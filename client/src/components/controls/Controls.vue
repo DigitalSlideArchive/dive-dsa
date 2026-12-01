@@ -1,6 +1,6 @@
 <script lang="ts">
 import {
-  defineComponent, reactive, watch,
+  computed, defineComponent, reactive, watch,
 } from 'vue';
 import { usePrompt } from 'dive-common/vue-utilities/prompt-service';
 import context from 'dive-common/store/context';
@@ -21,6 +21,24 @@ export default defineComponent({
     const route = useRoute();
     const configMan = useConfiguration();
     const getUISetting = (key: UISettingsKey) => (configMan.getUISetting(key));
+
+    // Multi-frame skip; amount is configurable in general configuration settings
+    const skipAmount = computed(() => configMan.getFrameSkipAmount());
+    // MDI only ships numbered rewind/fast-forward icons for these values
+    const NUMBERED_SKIP_ICONS = [5, 10, 15, 30, 45, 60];
+    const skipIcons = computed(() => {
+      const numbered = NUMBERED_SKIP_ICONS.includes(skipAmount.value);
+      return {
+        back: numbered ? `mdi-rewind-${skipAmount.value}` : 'mdi-rewind',
+        forward: numbered ? `mdi-fast-forward-${skipAmount.value}` : 'mdi-fast-forward',
+      };
+    });
+    function skipBack() {
+      mediaController.stepFrames(-skipAmount.value);
+    }
+    function skipForward() {
+      mediaController.stepFrames(skipAmount.value);
+    }
 
     watch(mediaController.frame, (frame) => {
       if (!data.dragging) {
@@ -67,6 +85,10 @@ export default defineComponent({
       toggleEnhancements,
       visible,
       getUISetting,
+      skipAmount,
+      skipIcons,
+      skipBack,
+      skipForward,
     };
   },
 });
@@ -80,6 +102,10 @@ export default defineComponent({
       { bind: 'space', handler: togglePlay, disabled: visible() },
       { bind: 'f', handler: mediaController.nextFrame, disabled: visible() },
       { bind: 'd', handler: mediaController.prevFrame, disabled: visible() },
+      { bind: 'shift+left', handler: skipBack, disabled: visible() },
+      { bind: 'shift+right', handler: skipForward, disabled: visible() },
+      { bind: 'shift+d', handler: skipBack, disabled: visible() },
+      { bind: 'shift+f', handler: skipForward, disabled: visible() },
       {
         bind: 'l',
         handler: () => mediaController.toggleSynchronizeCameras(!mediaController.cameraSync.value),
@@ -112,8 +138,17 @@ export default defineComponent({
         <v-col
           v-if="getUISetting('UIPlaybackControls')"
           class="py-1 shrink"
-          style="min-width: 100px;"
+          style="min-width: 160px;"
         >
+          <v-btn
+            v-if="getUISetting('UIFrameSkipControls')"
+            icon
+            small
+            :title="`(shift+d, shift+left-arrow) back ${skipAmount} frames`"
+            @click="skipBack"
+          >
+            <v-icon>{{ skipIcons.back }}</v-icon>
+          </v-btn>
           <v-btn
             icon
             small
@@ -147,6 +182,15 @@ export default defineComponent({
             @click="mediaController.nextFrame"
           >
             <v-icon>mdi-skip-next</v-icon>
+          </v-btn>
+          <v-btn
+            v-if="getUISetting('UIFrameSkipControls')"
+            icon
+            small
+            :title="`(shift+f, shift+right-arrow) forward ${skipAmount} frames`"
+            @click="skipForward"
+          >
+            <v-icon>{{ skipIcons.forward }}</v-icon>
           </v-btn>
         </v-col>
         <v-col

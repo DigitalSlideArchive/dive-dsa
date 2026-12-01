@@ -2,6 +2,7 @@ import { ref, Ref } from 'vue';
 import { DIVEAction, DIVEActionShortcut } from 'dive-common/use/useActions';
 import { isArray } from 'lodash';
 import migrateLegendSettingsUISettings from './components/controls/migrateLegendSettings';
+import { normalizeFrameSkipAmount } from './frameSkip';
 import type { FilterTimeline } from './use/useTimelineFilters';
 import type { CustomStyle } from './StyleManager';
 import type { Feature } from './track';
@@ -87,6 +88,7 @@ interface UITrackDetails {
 interface UIControls {
     UITimelineSelection?: boolean;
     UIPlaybackControls? : boolean;
+    UIFrameSkipControls? : boolean;
     UIAudioControls? : boolean;
     UISpeedControls? : boolean;
     UITimeDisplay? : boolean;
@@ -213,6 +215,8 @@ export interface Configuration {
     baseConfiguration?: string | null;
     disableConfigurationEditing?: boolean;
     configurationSettings?: ConfigurationSettings;
+    /** Number of frames moved by the multi-frame skip buttons/shortcuts */
+    frameSkipAmount?: number;
   };
   UISettings?: UISettings;
   actions?: DIVEAction[];
@@ -461,6 +465,14 @@ export default class ConfigurationManager {
       return (configurationSettings && configurationSettings[key]);
     }
     return true;
+  }
+
+  /**
+   * Number of frames to move with the multi-frame skip controls.
+   * Falls back to DEFAULT_FRAME_SKIP_AMOUNT if unset or invalid.
+   */
+  getFrameSkipAmount(): number {
+    return normalizeFrameSkipAmount(this.configuration.value?.general?.frameSkipAmount);
   }
 
   getFlatUISettingMap(addRoots = false) {
