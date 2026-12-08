@@ -43,6 +43,12 @@ export default defineComponent({
     const customUITitle = ref(configMan.configuration.value?.customUI?.title || 'Custom UI');
     const customUIInformation = ref(configMan.configuration.value?.customUI?.information || ['Custom UI Information']);
     const customUIWidth = ref(configMan.configuration.value?.customUI?.width || 300);
+    const DEFAULT_ATTRIBUTE_GROUP_SPACING = 12;
+    const customUIAttributeGroupSpacing = ref(
+      typeof configMan.configuration.value?.customUI?.attributeGroupSpacing === 'number'
+        ? configMan.configuration.value.customUI.attributeGroupSpacing
+        : DEFAULT_ATTRIBUTE_GROUP_SPACING,
+    );
     const customUIAttributeButtonOrder = ref<string[]>(
       [...(configMan.configuration.value?.customUI?.attributeButtonOrder || [])],
     );
@@ -146,6 +152,7 @@ export default defineComponent({
       customUITitle,
       customUIInformation,
       customUIWidth,
+      customUIAttributeGroupSpacing,
       customUIAttributeButtonOrder,
       trackListEnabled,
       trackListTitle,
@@ -199,10 +206,17 @@ export default defineComponent({
           returnToTrackId: normalizedReturnToTrackId,
         };
       }
+      const spacing = Number(customUIAttributeGroupSpacing.value);
+      const attributeGroupSpacing = Number.isFinite(spacing) && spacing >= 0
+        ? Math.trunc(spacing)
+        : DEFAULT_ATTRIBUTE_GROUP_SPACING;
       const data = {
         title: customUITitle.value,
         information: customUIInformation.value,
         width: customUIWidth.value,
+        attributeGroupSpacing: attributeGroupSpacing !== DEFAULT_ATTRIBUTE_GROUP_SPACING
+          ? attributeGroupSpacing
+          : undefined,
         attributeButtonOrder: customUIAttributeButtonOrder.value.length
           ? customUIAttributeButtonOrder.value
           : undefined,
@@ -216,6 +230,7 @@ export default defineComponent({
       customUITitle,
       customUIInformation,
       customUIWidth,
+      customUIAttributeGroupSpacing,
       attributeButtonOrderList,
       onAttributeButtonOrderEnd,
       addNewInformation,
@@ -257,6 +272,16 @@ export default defineComponent({
         <v-row dense>
           <v-text-field v-model="customUITitle" label="Title" />
           <v-text-field v-model.number="customUIWidth" label="Width" />
+        </v-row>
+        <v-row dense>
+          <v-text-field
+            v-model.number="customUIAttributeGroupSpacing"
+            label="Attribute group spacing (px)"
+            type="number"
+            min="0"
+            hint="Vertical space between attribute button groups (default: 4)"
+            persistent-hint
+          />
         </v-row>
         <v-row>
           <v-btn @click="addNewInformation()">
