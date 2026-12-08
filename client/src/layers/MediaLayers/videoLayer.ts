@@ -128,6 +128,9 @@ export default class VideoLayer {
     // Create the URL for the video:
     this.video = document.createElement('video');
     this.video.preload = 'auto';
+    // Match VideoAnnotator: CORS mode so canvas pixel reads are not tainted when
+    // Girder redirects media to S3/object storage. Must be set before src.
+    this.video.crossOrigin = 'Anonymous';
     this.video.src = url;
     this.video.addEventListener('loadedmetadata', () => this.loadedMetadata());
     this.opacity = opacity;
