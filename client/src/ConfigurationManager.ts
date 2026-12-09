@@ -176,6 +176,8 @@ export interface CustomUISettings {
   title?: string;
   information?: string[]; // multiple markdown pages of information to be displayed if it exists
   width? : number;
+  /** Vertical space in px between attribute button groups (default: 4) */
+  attributeGroupSpacing?: number;
   /** Attribute keys (`${belongs}_${name}`) controlling Custom UI attribute button group order */
   attributeButtonOrder?: string[];
   trackList?: CustomUITrackListSettings;

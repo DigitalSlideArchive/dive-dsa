@@ -128,9 +128,18 @@ export default defineComponent({
     const panelExpanded: Ref<Record<string, number | undefined>> = ref({});
     const trackPercentSize = 0.01; // 5% of the track length is used for segment creation
 
+    const DEFAULT_ATTRIBUTE_GROUP_SPACING = 0;
+
     const title = computed(() => configMan.configuration.value?.customUI?.title || 'Custom Actions');
     const information = computed(() => configMan.configuration.value?.customUI?.information || []);
     const updatedWidth = computed(() => configMan.configuration.value?.customUI?.width || props.width);
+    const attributeGroupSpacing = computed(() => {
+      const spacing = configMan.configuration.value?.customUI?.attributeGroupSpacing;
+      if (typeof spacing === 'number' && Number.isFinite(spacing) && spacing >= 0) {
+        return spacing;
+      }
+      return DEFAULT_ATTRIBUTE_GROUP_SPACING;
+    });
     const trackListSettings = computed(() => configMan.configuration.value?.customUI?.trackList);
     const trackListEnabled = computed(() => (
       trackListSettings.value !== undefined && trackListSettings.value.enabled !== false
@@ -797,6 +806,7 @@ export default defineComponent({
       title,
       information,
       updatedWidth,
+      attributeGroupSpacing,
       attributeButtons,
       actionButtons,
       selectedTrackIdRef,
@@ -879,122 +889,114 @@ export default defineComponent({
         <p v-else>
           Attribute Buttons
         </p>
-        <v-row
+        <div
           v-for="(attribute, index) in attributeButtons"
           :key="`attribute_${index}`"
           class="custom-ui-attribute-group"
+          :style="{ marginBottom: `${attributeGroupSpacing}px` }"
         >
-          <v-col cols="12">
-            <h4
-              v-if="attribute.customUI.showHeader
-                || (shouldShowDisplayValue(attribute)
-                  && attribute.customUI.valuePosition === 'header')"
-              class="custom-ui-attribute-title"
-              :class="{
-                'custom-ui-attribute-title--with-value':
-                  shouldShowDisplayValue(attribute)
-                  && attribute.customUI.valuePosition === 'header',
-              }"
+          <h4
+            v-if="attribute.customUI.showHeader
+              || (shouldShowDisplayValue(attribute)
+                && attribute.customUI.valuePosition === 'header')"
+            class="custom-ui-attribute-title"
+            :class="{
+              'custom-ui-attribute-title--with-value':
+                shouldShowDisplayValue(attribute)
+                && attribute.customUI.valuePosition === 'header',
+            }"
+          >
+            <span
+              v-if="attribute.customUI.showHeader"
+              class="custom-ui-attribute-title__label"
+            >
+              {{ attribute.name }}
+            </span>
+            <span
+              v-if="shouldShowDisplayValue(attribute)
+                && attribute.customUI.valuePosition === 'header'"
+              class="custom-ui-attribute-title__value"
             >
               <span
                 v-if="attribute.customUI.showHeader"
-                class="custom-ui-attribute-title__label"
-              >
-                {{ attribute.name }}
-              </span>
-              <span
-                v-if="shouldShowDisplayValue(attribute)
-                  && attribute.customUI.valuePosition === 'header'"
-                class="custom-ui-attribute-title__value"
-              >
-                <span
-                  v-if="attribute.customUI.showHeader"
-                  class="custom-ui-attribute-title__separator"
-                >{{ attribute.customUI.headerValueSeparator }}</span>
-                <CustomUIAttributeValueDisplay
-                  :entry="getDisplayValueEntry(attribute)"
-                  :attribute-name="attribute.name"
-                  :panel-expanded="panelExpanded[attribute.attrName]"
-                  inline
-                  :header-value-offset="attribute.customUI.headerValueOffset"
-                  @toggle-panel="expandPanel"
-                />
-              </span>
-            </h4>
-            <p
-              v-if="attribute.description && attribute.customUI.showDescription"
-              class="custom-ui-attribute-description"
-            >
-              {{ attribute.description }}
-            </p>
-            <div
-              v-if="shouldShowDisplayValue(attribute)
-                && attribute.customUI.valuePosition === 'above'"
-              class="custom-ui-attribute-value-row"
-            >
+                class="custom-ui-attribute-title__separator"
+              >{{ attribute.customUI.headerValueSeparator }}</span>
               <CustomUIAttributeValueDisplay
                 :entry="getDisplayValueEntry(attribute)"
                 :attribute-name="attribute.name"
                 :panel-expanded="panelExpanded[attribute.attrName]"
+                inline
+                :header-value-offset="attribute.customUI.headerValueOffset"
                 @toggle-panel="expandPanel"
               />
-            </div>
-            <v-row
-              v-if="attribute.buttons.length"
-              dense
-              class="custom-ui-attribute-buttons-row mx-0"
+            </span>
+          </h4>
+          <p
+            v-if="attribute.description && attribute.customUI.showDescription"
+            class="custom-ui-attribute-description"
+          >
+            {{ attribute.description }}
+          </p>
+          <div
+            v-if="shouldShowDisplayValue(attribute)
+              && attribute.customUI.valuePosition === 'above'"
+            class="custom-ui-attribute-value-row"
+          >
+            <CustomUIAttributeValueDisplay
+              :entry="getDisplayValueEntry(attribute)"
+              :attribute-name="attribute.name"
+              :panel-expanded="panelExpanded[attribute.attrName]"
+              @toggle-panel="expandPanel"
+            />
+          </div>
+          <div
+            v-if="attribute.buttons.length"
+            class="custom-ui-attribute-buttons-row"
+          >
+            <v-tooltip
+              v-for="(button, subIndex) in attribute.buttons"
+              :key="`button_${subIndex}`"
+              bottom
             >
-              <v-col
-                v-for="(button, subIndex) in attribute.buttons"
-                :key="`button_${subIndex}`"
-                cols="auto"
-                class="py-1 px-1"
-              >
-                <v-tooltip bottom>
-                  <template #activator="{ on }">
-                    <v-btn
-                      :color="button.disabled ? 'rgba(255, 255, 255, 0.3)' : button.color"
-                      outlined
-                      v-on="button.buttonToolTip && on"
-                      @click="!button.disabled ? button.action() : () => undefined"
-                    >
-                      <template v-if="button.prependIcon !== undefined">
-                        <v-icon>{{ button.prependIcon }}</v-icon>
-                      </template>
-                      {{ button.name }}
-                      <template v-if="button.appendIcon !== undefined">
-                        <v-icon>{{ button.appendIcon }}</v-icon>
-                      </template>
-                    </v-btn>
+              <template #activator="{ on }">
+                <v-btn
+                  :color="button.disabled ? 'rgba(255, 255, 255, 0.3)' : button.color"
+                  outlined
+                  class="custom-ui-attribute-button"
+                  v-on="button.buttonToolTip && on"
+                  @click="!button.disabled ? button.action() : () => undefined"
+                >
+                  <template v-if="button.prependIcon !== undefined">
+                    <v-icon>{{ button.prependIcon }}</v-icon>
                   </template>
-                  <span>{{ button.buttonToolTip }}</span>
-                </v-tooltip>
-              </v-col>
-            </v-row>
-            <div
-              v-if="shouldShowDisplayValue(attribute)
-                && attribute.customUI.valuePosition === 'below'"
-              class="custom-ui-attribute-value-row"
-            >
-              <CustomUIAttributeValueDisplay
-                :entry="getDisplayValueEntry(attribute)"
-                :attribute-name="attribute.name"
-                :panel-expanded="panelExpanded[attribute.attrName]"
-                @toggle-panel="expandPanel"
-              />
-            </div>
-          </v-col>
-        </v-row>
+                  {{ button.name }}
+                  <template v-if="button.appendIcon !== undefined">
+                    <v-icon>{{ button.appendIcon }}</v-icon>
+                  </template>
+                </v-btn>
+              </template>
+              <span>{{ button.buttonToolTip }}</span>
+            </v-tooltip>
+          </div>
+          <div
+            v-if="shouldShowDisplayValue(attribute)
+              && attribute.customUI.valuePosition === 'below'"
+            class="custom-ui-attribute-value-row"
+          >
+            <CustomUIAttributeValueDisplay
+              :entry="getDisplayValueEntry(attribute)"
+              :attribute-name="attribute.name"
+              :panel-expanded="panelExpanded[attribute.attrName]"
+              @toggle-panel="expandPanel"
+            />
+          </div>
+        </div>
       </v-container>
     </template>
   </StackedVirtualSidebarContainer>
 </template>
 
 <style scoped lang="scss">
-.custom-ui-attribute-group {
-  margin-bottom: 12px;
-}
-
 .custom-ui-attribute-title {
   margin-bottom: 4px;
 }
@@ -1034,6 +1036,13 @@ export default defineComponent({
 }
 
 .custom-ui-attribute-buttons-row {
+  display: flex;
   flex-wrap: wrap;
+  gap: 4px;
+  align-items: center;
+}
+
+.custom-ui-attribute-button {
+  margin: 0;
 }
 </style>

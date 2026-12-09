@@ -166,6 +166,7 @@ The panel itself is configured at the dataset level:
 1. Optionally set:
     * *Title* - Panel heading (defaults to `Custom Actions`).
     * *Width* - Panel width in pixels.
+    * *Attribute group spacing* - Vertical space in pixels between attribute button groups (default: 4).
     * *Information* - Markdown help pages shown in the panel.
     * *Attribute button order* - Drag to reorder attribute groups in the panel.
 
