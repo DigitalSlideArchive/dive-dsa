@@ -129,9 +129,6 @@ export default defineComponent({
     function makeVideo() {
       const video = document.createElement('video');
       video.preload = 'auto';
-      // Required so client SAM (and other canvas pixel reads) can call getImageData
-      // when Girder redirects media to S3/object storage. Must be set before src.
-      video.crossOrigin = 'Anonymous';
       video.src = props.videoUrl;
       Object.assign(video, props.videoPlayerAttributes);
       return video;
