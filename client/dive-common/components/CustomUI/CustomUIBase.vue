@@ -128,7 +128,7 @@ export default defineComponent({
     const panelExpanded: Ref<Record<string, number | undefined>> = ref({});
     const trackPercentSize = 0.01; // 5% of the track length is used for segment creation
 
-    const DEFAULT_ATTRIBUTE_GROUP_SPACING = 0;
+    const DEFAULT_ATTRIBUTE_GROUP_SPACING = 4;
 
     const title = computed(() => configMan.configuration.value?.customUI?.title || 'Custom Actions');
     const information = computed(() => configMan.configuration.value?.customUI?.information || []);
