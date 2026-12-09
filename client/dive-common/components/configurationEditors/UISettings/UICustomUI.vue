@@ -43,7 +43,7 @@ export default defineComponent({
     const customUITitle = ref(configMan.configuration.value?.customUI?.title || 'Custom UI');
     const customUIInformation = ref(configMan.configuration.value?.customUI?.information || ['Custom UI Information']);
     const customUIWidth = ref(configMan.configuration.value?.customUI?.width || 300);
-    const DEFAULT_ATTRIBUTE_GROUP_SPACING = 12;
+    const DEFAULT_ATTRIBUTE_GROUP_SPACING = 4;
     const customUIAttributeGroupSpacing = ref(
       typeof configMan.configuration.value?.customUI?.attributeGroupSpacing === 'number'
         ? configMan.configuration.value.customUI.attributeGroupSpacing
@@ -214,9 +214,8 @@ export default defineComponent({
         title: customUITitle.value,
         information: customUIInformation.value,
         width: customUIWidth.value,
-        attributeGroupSpacing: attributeGroupSpacing !== DEFAULT_ATTRIBUTE_GROUP_SPACING
-          ? attributeGroupSpacing
-          : undefined,
+        // Always persist so 0 and the default (4) are distinguishable from "unset"
+        attributeGroupSpacing,
         attributeButtonOrder: customUIAttributeButtonOrder.value.length
           ? customUIAttributeButtonOrder.value
           : undefined,
