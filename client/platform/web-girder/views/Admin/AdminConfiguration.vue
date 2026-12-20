@@ -192,7 +192,7 @@ export default defineComponent({
                 />
               </v-row>
               <v-row dense>
-                <span class="text-caption text--secondary">
+                <span class="text-body-small text-medium-emphasis">
                   When enabled, assetstore imports will not transcode videos. Compatible h264 mp4 files
                   will still become DIVE datasets. Incompatible videos are marked PreventTranscoding and
                   are not post-processed into datasets.
@@ -213,7 +213,7 @@ export default defineComponent({
             </v-expansion-panel-header>
             <v-expansion-panel-content>
               <v-row dense>
-                <span class="text-caption text--secondary mb-2">
+                <span class="text-body-small text-medium-emphasis mb-2">
                   Globally control what users can download from the Export / Download menu.
                   By default, media downloads (including media in zip exports) are disabled.
                 </span>
@@ -234,7 +234,7 @@ export default defineComponent({
                 />
               </v-row>
               <v-row dense>
-                <span class="text-caption text--secondary ml-8 mb-2">
+                <span class="text-body-small text-medium-emphasis ml-8 mb-2">
                   Blocks video/image downloads and media included in zip exports (Everything / media-only).
                 </span>
               </v-row>
@@ -247,7 +247,7 @@ export default defineComponent({
                 />
               </v-row>
               <v-row dense>
-                <span class="text-caption text--secondary ml-8 mb-2">
+                <span class="text-body-small text-medium-emphasis ml-8 mb-2">
                   Blocks annotation CSV/JSON and mask exports, and annotations inside zip exports.
                 </span>
               </v-row>
@@ -260,7 +260,7 @@ export default defineComponent({
                 />
               </v-row>
               <v-row dense>
-                <span class="text-caption text--secondary ml-8">
+                <span class="text-body-small text-medium-emphasis ml-8">
                   Blocks standalone configuration export and strips config fields
                   (attributes, styles, filters, timelines, etc.) from zip meta.json.
                 </span>

@@ -217,10 +217,10 @@ export default defineComponent({
           >
             <template #label>
               <div>
-                <div class="text-body-1">
+                <div class="text-body-large">
                   {{ option.label }}
                 </div>
-                <div class="text-caption grey--text">
+                <div class="text-body-small text-grey">
                   {{ option.hint }}
                 </div>
               </div>
@@ -303,7 +303,7 @@ export default defineComponent({
             >
               <td>
                 {{ row.label }}
-                <div class="text-caption grey--text">
+                <div class="text-body-small text-grey">
                   {{ row.id }}
                 </div>
               </td>
@@ -325,7 +325,7 @@ export default defineComponent({
               <td>
                 <span
                   v-if="checks[row.kind]"
-                  :class="`${checkIcons[checks[row.kind]].color}--text`"
+                  :class="`text-${checkIcons[checks[row.kind]].color}`"
                 >
                   <v-icon
                     small
@@ -343,7 +343,7 @@ export default defineComponent({
           v-if="otherRepos.length"
           class="mt-4"
         >
-          <div class="text-subtitle-2">
+          <div class="text-title-small">
             Other models stored in DIVE-DSA
           </div>
           <v-chip
@@ -355,7 +355,7 @@ export default defineComponent({
             {{ repo.repoId }}
           </v-chip>
         </div>
-        <p class="mt-4 mb-0 text-caption">
+        <p class="mt-4 mb-0 text-body-small">
           Models stored in DIVE-DSA are in the <b>DIVE HF Models</b> collection and are served from
           <code>{{ localHost }}</code>. To add or update them, run
           <code>dive-hf-models sync --api-url &lt;this server&gt;/api/v1</code>
