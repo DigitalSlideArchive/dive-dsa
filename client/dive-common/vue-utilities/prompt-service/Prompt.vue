@@ -145,7 +145,7 @@ export default defineComponent({
     content-class="theme--dark"
     :max-width="maxWidth"
   >
-    <v-card>
+    <v-card data-testid="dialog-prompt">
       <v-card-title
         v-if="title"
         v-mousetrap="[

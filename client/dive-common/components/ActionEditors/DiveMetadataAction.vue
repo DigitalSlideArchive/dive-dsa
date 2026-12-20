@@ -154,7 +154,10 @@ export default defineComponent({
 </script>
 
 <template>
-  <div class="ma-2 action-editor">
+  <div
+    data-testid="action-editor-dive-metadata"
+    class="ma-2 action-editor"
+  >
     <v-card>
       <v-card-title>Edit: DIVE Metadata Action</v-card-title>
       <v-card-text>

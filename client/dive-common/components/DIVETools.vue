@@ -47,6 +47,7 @@ export default defineComponent({
       <v-tooltip bottom>
         <template #activator="{ on: tooltipOn }">
           <v-btn
+            data-testid="topbar-tools-btn"
             class="ma-0"
             v-bind="buttonOptions"
             v-on="{ ...tooltipOn, ...menuOn }"
@@ -68,7 +69,7 @@ export default defineComponent({
       </v-tooltip>
     </template>
     <template>
-      <v-card>
+      <v-card data-testid="topbar-tools-menu">
         <v-card-title>Tools</v-card-title>
         <v-card-text>
           <generate-tracks />

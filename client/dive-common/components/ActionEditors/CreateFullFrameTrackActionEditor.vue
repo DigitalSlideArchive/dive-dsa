@@ -34,7 +34,10 @@ export default defineComponent({
 </script>
 
 <template>
-  <div class="ma-2 action-editor">
+  <div
+    data-testid="action-editor-create-full-frame-track"
+    class="ma-2 action-editor"
+  >
     <v-card>
       <v-card-title>Edit: Create  Full Frame Track Action</v-card-title>
       <v-card-text>

@@ -122,6 +122,7 @@ export default defineComponent({
 
 <template>
   <StackedVirtualSidebarContainer
+    data-testid="sidebar-left"
     :width="width"
     :enable-slot="enableSlot"
   >
@@ -129,6 +130,7 @@ export default defineComponent({
       <v-btn
         v-if="getUISetting('UITrackDetails') && !hideAttributeSwap"
         v-mousetrap="mouseTrap"
+        data-testid="sidebar-swap-btn"
         small
         icon
         title="press `a`"
@@ -141,6 +143,7 @@ export default defineComponent({
         <div
           v-if="data.currentTab === 'tracks'"
           key="type-tracks"
+          data-testid="sidebar-tracks-panel"
           class="wrapper d-flex flex-column"
         >
           <FilterList

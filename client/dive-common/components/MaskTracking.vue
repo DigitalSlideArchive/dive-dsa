@@ -183,6 +183,7 @@ export default defineComponent({
       <v-tooltip bottom>
         <template #activator="{ on: tooltipOn }">
           <v-btn
+            data-testid="editbar-mask-tracking-btn"
             class="ma-0"
             :color="trackingJob ? 'warning' : ''"
             v-bind="buttonOptions"
@@ -205,7 +206,10 @@ export default defineComponent({
       </v-tooltip>
     </template>
     <template>
-      <v-card v-if="!trackingJob">
+      <v-card
+        v-if="!trackingJob"
+        data-testid="editbar-mask-tracking-menu"
+      >
         <v-card-title>SAM2 Mask Tracking</v-card-title>
         <v-card-text>
           <v-row dense>

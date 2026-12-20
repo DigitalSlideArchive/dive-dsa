@@ -157,7 +157,11 @@ export default defineComponent({
 </script>
 
 <template>
-  <v-expansion-panel v-if="shouldShowAttributes" class="border">
+  <v-expansion-panel
+    v-if="shouldShowAttributes"
+    data-testid="dataset-info-attributes"
+    class="border"
+  >
     <v-expansion-panel-header>Attributes</v-expansion-panel-header>
     <v-expansion-panel-content class="pa-0">
       <v-expansion-panels multiple flat class="attribute-sections pa-0">

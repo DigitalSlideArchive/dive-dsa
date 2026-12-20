@@ -24,7 +24,7 @@ export default defineComponent({
 </script>
 
 <template>
-  <div>
+  <div data-testid="config-launch-configs-editor">
     <div
       v-if="description"
       class="mb-3"
@@ -53,6 +53,7 @@ export default defineComponent({
         <tr
           v-for="(row, index) in rows"
           :key="row.id"
+          :data-testid="'launch-config-row-' + index"
         >
           <td class="align-top py-2">
             <v-text-field

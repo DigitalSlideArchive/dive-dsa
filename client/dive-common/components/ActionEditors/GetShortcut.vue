@@ -147,8 +147,9 @@ export default defineComponent({
 </script>
 awaitingKeyPress
 <template>
-  <v-row>
+  <v-row data-testid="action-editor-get-shortcut">
     <v-btn
+      data-testid="action-editor-get-shortcut-btn"
       class="mr-4"
       @click="editKeyPress"
     >
