@@ -115,8 +115,15 @@ export default defineComponent({
 </script>
 
 <template>
-  <div class="ma-2">
-    <v-btn :disabled="disabled" @click="launchEditor">
+  <div
+    data-testid="config-ui-settings"
+    class="ma-2"
+  >
+    <v-btn
+      data-testid="config-ui-settings-btn"
+      :disabled="disabled"
+      @click="launchEditor"
+    >
       <span>
         UI Settings
         <br>
@@ -131,7 +138,7 @@ export default defineComponent({
       v-model="generalDialog"
       max-width="900"
     >
-      <v-card>
+      <v-card data-testid="dialog-ui-settings">
         <v-card-title>
           UI Settings
           <v-spacer />
@@ -149,8 +156,11 @@ export default defineComponent({
           </v-btn>
         </v-card-title>
         <v-card-text>
-          <div class="text-h6">
-            <v-tabs v-model="currentTab">
+          <div class="text-title-large">
+            <v-tabs
+              v-model="currentTab"
+              data-testid="dialog-ui-settings-tabs"
+            >
               <v-tab> Main </v-tab>
               <v-tab :disabled="!UIInteractions">
                 Interactions

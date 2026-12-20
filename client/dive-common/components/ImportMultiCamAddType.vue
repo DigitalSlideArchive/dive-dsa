@@ -32,6 +32,7 @@ export default defineComponent({
 
 <template>
   <v-row
+    data-testid="import-multicam-add-type"
     class="align-start"
     no-gutters
     style="height: 48px;"

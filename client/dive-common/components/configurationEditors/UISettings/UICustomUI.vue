@@ -258,7 +258,7 @@ export default defineComponent({
 </script>
 
 <template>
-  <v-card>
+  <v-card data-testid="uisettings-custom-ui">
     <v-card-title>Custom UI Settings</v-card-title>
     <v-card-text>
       <v-row dense>
@@ -287,7 +287,12 @@ export default defineComponent({
             Add New
           </v-btn>
         </v-row>
-        <v-row v-for="(info, index) in customUIInformation" :key="index" class="my-2">
+        <v-row
+          v-for="(info, index) in customUIInformation"
+          :key="index"
+          :data-testid="'uisettings-custom-ui-info-row-' + index"
+          class="my-2"
+        >
           <v-col>
             <v-text-field v-model="customUIInformation[index]" label="Information" />
           </v-col>
@@ -307,7 +312,7 @@ export default defineComponent({
             <v-expansion-panel-content>
               <p
                 v-if="!attributeButtonOrderList.length"
-                class="text-caption grey--text"
+                class="text-body-small text-grey"
               >
                 No attribute buttons configured. Enable a button on an attribute shortcut to order it here.
               </p>
@@ -330,7 +335,7 @@ export default defineComponent({
                   </v-col>
                   <v-col>
                     {{ item.label }}
-                    <span class="text-caption grey--text ml-1">({{ item.key }})</span>
+                    <span class="text-body-small text-grey ml-1">({{ item.key }})</span>
                   </v-col>
                 </v-row>
               </draggable>
@@ -398,7 +403,7 @@ export default defineComponent({
                   outlined
                   class="mt-2"
                 />
-                <p class="text-caption mb-1">
+                <p class="text-body-small mb-1">
                   Row actions
                 </p>
                 <v-row dense>
@@ -427,7 +432,7 @@ export default defineComponent({
                     />
                   </v-col>
                 </v-row>
-                <p class="text-caption mb-1">
+                <p class="text-body-small mb-1">
                   Row display
                 </p>
                 <v-row dense>
@@ -456,7 +461,7 @@ export default defineComponent({
                     />
                   </v-col>
                 </v-row>
-                <p class="text-caption mb-1 mt-2">
+                <p class="text-body-small mb-1 mt-2">
                   Editing behavior
                 </p>
                 <v-row dense>

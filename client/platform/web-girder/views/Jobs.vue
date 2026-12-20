@@ -51,15 +51,16 @@ export default defineComponent({
 </script>
 
 <template>
-  <v-container>
+  <v-container data-testid="girder-jobs">
     <v-alert
       v-if="outstandingJobs"
       type="warning"
+      data-testid="girder-jobs-queue-alert"
     >
       There are {{ outstandingJobs }} jobs currently in the job queue (including yours).
       Jobs will be processed in the order in which they are received.
     </v-alert>
-    <GirderJobList>
+    <GirderJobList data-testid="girder-jobs-list">
       <template #jobwidget="{ item }">
         <v-tooltip
           v-if="item.dataset_id"
@@ -103,10 +104,14 @@ export default defineComponent({
         <span>{{ item.statusText.replace('Inactive', 'Queued') }}</span>
       </template>
     </GirderJobList>
-    <v-card class="mt-4 pa-6">
+    <v-card
+      class="mt-4 pa-6"
+      data-testid="girder-jobs-runner-info"
+    >
       <v-card
         outlined
         class="mb-6"
+        data-testid="girder-jobs-shared-runner"
       >
         <v-card-title>
           Shared Job Runner
@@ -121,6 +126,7 @@ export default defineComponent({
       </v-card>
       <v-card
         outlined
+        data-testid="girder-jobs-private-runner"
       >
         <v-card-title>
           Private Job runner
@@ -131,14 +137,16 @@ export default defineComponent({
             compute resources. This could be a lab workstation or a cloud environment like
             Google Cloud. You'll need a local installtion of VIAME.
           </p>
-          <v-switch
-            :input-value="privateQueueEnabled"
-            :loading="loading"
-            :disabled="loading"
-            label="Enable private runner queue"
-            hide-details
-            @change="setPrivateQueueEnabled"
-          />
+          <div data-testid="girder-jobs-private-queue">
+            <v-switch
+              :input-value="privateQueueEnabled"
+              :loading="loading"
+              :disabled="loading"
+              label="Enable private runner queue"
+              hide-details
+              @change="setPrivateQueueEnabled"
+            />
+          </div>
           <v-alert
             v-if="privateQueueEnabled"
             type="warning"

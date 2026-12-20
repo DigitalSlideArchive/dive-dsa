@@ -1258,8 +1258,12 @@ export default defineComponent({
 </script>
 
 <template>
-  <v-main class="viewer">
+  <v-main
+    data-testid="annotator-shell"
+    class="viewer"
+  >
     <v-app-bar
+      data-testid="annotator-appbar"
       app
       class="flex-nowrap"
     >
@@ -1273,7 +1277,7 @@ export default defineComponent({
         </template>
       </prev-next>
       <span
-        class="title pl-3 flex-row"
+        class="text-title-large pl-3 flex-row"
         style="white-space:nowrap;overflow:hidden;text-overflow: ellipsis;"
       >
         {{ datasetName }}
@@ -1287,7 +1291,7 @@ export default defineComponent({
           >
             <template #activator="{ on }">
               <v-chip
-                class="warning pr-1"
+                class="bg-warning pr-1"
                 style="white-space:nowrap;display:inline"
                 small
                 v-on="on"
@@ -1311,6 +1315,7 @@ export default defineComponent({
         >
           <template #activator="{ on }">
             <v-icon
+              data-testid="annotator-sidebar-mode-btn"
               v-on="on"
               @click="sideBarCollapsed = !sideBarCollapsed"
             >
@@ -1382,6 +1387,7 @@ export default defineComponent({
         />
         <v-icon
           v-if="getUISetting('UIContextBar') && Object.values(context.componentMap).length && getUISetting('UIContextBarNotStatic')"
+          data-testid="annotator-context-toggle-btn"
           @click="context.toggle()"
         >
           {{ context.state.active ? 'mdi-chevron-right-box' : 'mdi-chevron-left-box' }}
@@ -1430,6 +1436,7 @@ export default defineComponent({
     </v-app-bar>
 
     <v-row
+      data-testid="annotator-layout-standard"
       no-gutters
       class="fill-height"
       style="min-width: 700px;"
@@ -1459,6 +1466,7 @@ export default defineComponent({
         </template>
       </sidebar>
       <v-col
+        data-testid="annotator-main"
         style="position: relative;"
         class="d-flex flex-column grow"
         dense
@@ -1472,10 +1480,14 @@ export default defineComponent({
           ]"
           class="d-flex flex-column grow"
         >
-          <div class="d-flex grow">
+          <div
+            data-testid="annotator-camera-panes"
+            class="d-flex grow"
+          >
             <div
               v-for="camera in multiCamList"
               :key="camera"
+              :data-testid="'annotator-camera-pane-' + camera"
               class="d-flex flex-column grow"
               :style="{ height: `calc(100% - ${controlsHeight}px)` }"
               @mousedown.left="changeCamera(camera, $event)"
@@ -1519,6 +1531,7 @@ export default defineComponent({
         </div>
         <div
           v-else
+          data-testid="annotator-loading"
           class="d-flex justify-center align-center fill-height"
         >
           <v-alert

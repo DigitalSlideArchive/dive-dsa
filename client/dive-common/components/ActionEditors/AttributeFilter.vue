@@ -145,7 +145,10 @@ export default defineComponent({
 </script>
 
 <template>
-  <div class="ma-2">
+  <div
+    data-testid="action-editor-attribute-filter"
+    class="ma-2"
+  >
     <v-row dense>
       <v-btn
         x-small
@@ -227,7 +230,7 @@ export default defineComponent({
       v-model="creatingAttribute"
       max-width="400"
     >
-      <v-card>
+      <v-card data-testid="dialog-attribute-filter">
         <v-card-title>Attribute Filter</v-card-title>
         <v-card-text>
           <v-row dense>

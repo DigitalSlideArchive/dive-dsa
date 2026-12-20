@@ -31,34 +31,34 @@ export default defineComponent({
 
 <template>
   <v-container>
-    <v-card>
+    <v-card data-testid="girder-admin-branding-card">
       <v-card-title> Branding </v-card-title>
       <v-card-text>
         <p>
           Below are settings that can be configured for branding.
         </p>
-        <v-row>
+        <v-row data-testid="girder-admin-branding-name">
           <v-text-field
             v-model="brandData.name"
             label="Name"
             type="text"
           />
         </v-row>
-        <v-row>
+        <v-row data-testid="girder-admin-branding-login-message">
           <v-text-field
             v-model="brandData.loginMessage"
             type="text"
             label="Login Message"
           />
         </v-row>
-        <v-row>
+        <v-row data-testid="girder-admin-branding-training-message">
           <v-text-field
             v-model="brandData.trainingMessage"
             type="text"
             label="Training Message"
           />
         </v-row>
-        <v-row>
+        <v-row data-testid="girder-admin-branding-alert-message">
           <v-text-field
             v-model="brandData.alertMessage"
             type="text"
@@ -72,6 +72,7 @@ export default defineComponent({
         <v-btn
           color="success"
           class="ml-2"
+          data-testid="girder-admin-branding-save-btn"
           @click="uploadBranding"
         >
           Set Branding

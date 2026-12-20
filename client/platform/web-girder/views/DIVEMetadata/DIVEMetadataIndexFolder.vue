@@ -120,7 +120,7 @@ export default defineComponent({
       </v-tooltip>
     </template>
 
-    <v-card>
+    <v-card data-testid="dialog-metadata-index-folder">
       <v-card-title>
         Index datasets from folder
       </v-card-title>

@@ -492,7 +492,10 @@ export default defineComponent({
 </script>
 
 <template>
-  <div class="pb-4">
+  <div
+    data-testid="attribute-metadata-link"
+    class="pb-4"
+  >
     <v-alert
       v-if="belongs !== 'detection'"
       type="info"
@@ -685,7 +688,7 @@ export default defineComponent({
 
       <template v-if="showConditionalSection">
         <v-divider class="my-4" />
-        <div class="text-subtitle-2 mb-2">
+        <div class="text-title-small mb-2">
           Conditional updates
         </div>
         <v-switch

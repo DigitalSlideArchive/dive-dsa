@@ -157,7 +157,7 @@ export default defineComponent({
 
 <template>
   <v-container>
-    <v-card>
+    <v-card data-testid="girder-admin-config-card">
       <v-card-title>DIVE Girder Configuration</v-card-title>
       <v-card-text>
         <v-expansion-panels
@@ -405,19 +405,23 @@ export default defineComponent({
         <v-btn
           color="primary"
           class="ml-2"
+          data-testid="girder-admin-config-default-btn"
           @click="loadDefault"
         >
           Load Default Config
         </v-btn>
 
         <v-spacer />
-        <v-switch
-          v-model="forceDownload"
-          label="Force Download"
-        />
+        <div data-testid="girder-admin-config-force-download">
+          <v-switch
+            v-model="forceDownload"
+            label="Force Download"
+          />
+        </div>
         <v-btn
           color="success"
           class="ml-2"
+          data-testid="girder-admin-config-download-btn"
           @click="saveSAM2Config"
         >
           Download SAM2 Configs

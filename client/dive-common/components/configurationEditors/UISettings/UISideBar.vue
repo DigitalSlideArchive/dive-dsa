@@ -43,7 +43,7 @@ export default defineComponent({
 </script>
 
 <template>
-  <v-card>
+  <v-card data-testid="uisettings-sidebar">
     <v-card-title>Side Bar Settings</v-card-title>
     <v-card-text>
       <div>

@@ -232,13 +232,13 @@ export default defineComponent({
             />
           </v-row>
           <div class="title-key-settings">
-            <h3 class="subtitle-1 mb-1">
+            <h3 class="text-title-medium mb-1">
               Title &amp; Key
               <v-icon @click="showTitleKeySettings = !showTitleKeySettings">
                 {{ showTitleKeySettings ? 'mdi-chevron-up' : 'mdi-chevron-down' }}
               </v-icon>
             </h3>
-            <p class="text-caption mb-2">
+            <p class="text-body-small mb-2">
               Control the swimlane section title and legend column labels
             </p>
             <div v-if="showTitleKeySettings">
@@ -275,7 +275,7 @@ export default defineComponent({
                 class="mt-2"
               >
                 <v-col cols="12">
-                  <span class="text-subtitle-2">Key Label Settings</span>
+                  <span class="text-title-small">Key Label Settings</span>
                 </v-col>
                 <v-col
                   v-for="attrName in appliedAttributeNames"
@@ -381,7 +381,7 @@ export default defineComponent({
           >
             <v-col cols="12">
               <div class="d-flex align-center">
-                <span class="text-subtitle-2 mr-2">Swimlane Row Background</span>
+                <span class="text-title-small mr-2">Swimlane Row Background</span>
                 <v-tooltip
                   open-delay="200"
                   top
@@ -423,7 +423,7 @@ export default defineComponent({
                 <span class="swimlane-bg-name">{{ item.name }}</span>
                 <span
                   v-if="!item.noneColor"
-                  class="text-caption ml-2 swimlane-bg-unset"
+                  class="text-body-small ml-2 swimlane-bg-unset"
                 >
                   None Color not set
                 </span>

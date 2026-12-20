@@ -116,7 +116,7 @@ export default defineComponent({
 </script>
 
 <template>
-  <v-card>
+  <v-card data-testid="config-timeline-configuration">
     <h2>Custom Timeline List</h2>
     <v-card-text>
       <v-row dense>

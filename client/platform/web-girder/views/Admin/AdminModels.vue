@@ -179,7 +179,7 @@ export default defineComponent({
 
 <template>
   <v-container>
-    <v-card>
+    <v-card data-testid="girder-admin-models-card">
       <v-card-title>Browser Model Source</v-card-title>
       <v-card-text>
         <p>
@@ -205,37 +205,43 @@ export default defineComponent({
           This client was built with <code>VUE_APP_SAM_MODEL_HOST={{ buildHost }}</code>,
           which overrides the setting below.
         </v-alert>
-        <v-radio-group
-          v-model="config.source"
-          class="mt-0"
-          :disabled="!!loadError"
-        >
-          <v-radio
-            v-for="option in sourceOptions"
-            :key="option.value"
-            :value="option.value"
+        <div data-testid="girder-admin-models-source">
+          <v-radio-group
+            v-model="config.source"
+            class="mt-0"
+            :disabled="!!loadError"
           >
-            <template #label>
-              <div>
-                <div class="text-body-large">
-                  {{ option.label }}
+            <v-radio
+              v-for="option in sourceOptions"
+              :key="option.value"
+              :value="option.value"
+            >
+              <template #label>
+                <div>
+                  <div class="text-body-large">
+                    {{ option.label }}
+                  </div>
+                  <div class="text-body-small text-grey">
+                    {{ option.hint }}
+                  </div>
                 </div>
-                <div class="text-body-small text-grey">
-                  {{ option.hint }}
-                </div>
-              </div>
-            </template>
-          </v-radio>
-        </v-radio-group>
-        <v-text-field
+              </template>
+            </v-radio>
+          </v-radio-group>
+        </div>
+        <div
           v-if="config.source === 'custom'"
-          v-model="config.customHost"
-          label="Custom server URL"
-          placeholder="https://models.example.org/"
-          :error-messages="customHostError"
-          outlined
-          dense
-        />
+          data-testid="girder-admin-models-custom-host"
+        >
+          <v-text-field
+            v-model="config.customHost"
+            label="Custom server URL"
+            placeholder="https://models.example.org/"
+            :error-messages="customHostError"
+            outlined
+            dense
+          />
+        </div>
         <v-alert
           v-if="config.source === 'local' && samRows.some((row) => !row.stored)"
           type="warning"

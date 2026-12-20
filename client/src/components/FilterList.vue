@@ -238,9 +238,13 @@ export default defineComponent({
 </script>
 
 <template>
-  <div class="d-flex flex-column">
+  <div :data-testid="`${group ? 'typelist-group' : 'typelist'}`" class="d-flex flex-column">
     <v-container dense class="py-0">
-      <v-row class="border-highlight align-center" dense>
+      <v-row
+        :data-testid="`${group ? 'typelist-group' : 'typelist'}-header`"
+        class="border-highlight align-center"
+        dense
+      >
         <v-col id="type-header" class="d-flex flex-row align-center py-0 mr-8">
           <v-checkbox
             :input-value="headCheckState !== -1 ? headCheckState : false"
@@ -264,6 +268,7 @@ export default defineComponent({
             <template #activator="{ on }">
               <v-btn
                 v-if="getUISetting('UIEditing')"
+                :data-testid="`${group ? 'typelist-group' : 'typelist'}-delete-btn`"
                 class="hover-show-child"
                 :disabled="checkedTypesRef.length === 0 || readOnlyMode"
                 icon
@@ -284,14 +289,26 @@ export default defineComponent({
     <input
       id="search-types"
       v-model="data.filterText"
+      :data-testid="`${group ? 'typelist-group' : 'typelist'}-search`"
       type="text"
       placeholder="Search types"
       class="mx-2 mt-2 mb-1 shrink input-box"
     >
-    <div class="pb-2 overflow-y-hidden">
-      <v-virtual-scroll class="tracks" :items="virtualTypes" :item-height="30" :height="virtualHeight" bench="1">
-        <template #default="{ item }">
+    <div
+      :data-testid="`${group ? 'typelist-group' : 'typelist'}-viewport`"
+      class="pb-2 overflow-y-hidden"
+    >
+      <v-virtual-scroll
+        :data-testid="`${group ? 'typelist-group' : 'typelist'}-rows`"
+        class="tracks"
+        :items="virtualTypes"
+        :item-height="30"
+        :height="virtualHeight"
+        bench="1"
+      >
+        <template #default="{ item, index }">
           <type-item
+            :data-testid="`${group ? 'typelist-group' : 'typelist'}-row-${index}`"
             :type="item.type"
             :checked="item.checked"
             :color="item.color"

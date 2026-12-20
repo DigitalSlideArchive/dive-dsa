@@ -112,7 +112,7 @@ export default defineComponent({
       :max-width="800"
       :overlay-opacity="0.95"
     >
-      <v-card>
+      <v-card data-testid="dialog-admin-transcode-stats">
         <v-card-title>Dataset Transcoding Stats</v-card-title>
         <v-card-text>
           <span class="text-body-small text-medium-emphasis">

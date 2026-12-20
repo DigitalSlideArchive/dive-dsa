@@ -50,7 +50,7 @@ export default defineComponent({
 
 <template>
   <v-container>
-    <v-card>
+    <v-card data-testid="girder-admin-recents-card">
       <v-card-title> Recent Datasets </v-card-title>
       <v-card-text>
         <v-data-table
@@ -61,6 +61,7 @@ export default defineComponent({
           :items-per-page="-1"
           hide-default-footer
           class="elevation-1"
+          data-testid="girder-admin-recents-table"
         >
           <template #item.userDir="{ item }">
             <v-tooltip

@@ -280,8 +280,15 @@ export default defineComponent({
 </script>
 
 <template>
-  <div class="ma-2">
-    <v-btn :disabled="disabled" @click="launchEditor">
+  <div
+    data-testid="config-timeline-settings"
+    class="ma-2"
+  >
+    <v-btn
+      data-testid="config-timeline-settings-btn"
+      :disabled="disabled"
+      @click="launchEditor"
+    >
       <span>
         Timeline Settings
         <br>
@@ -296,7 +303,7 @@ export default defineComponent({
       v-model="generalDialog"
       max-width="900"
     >
-      <v-card>
+      <v-card data-testid="dialog-timeline-settings">
         <v-card-title>
           Timeline Settings
           <v-spacer />
@@ -314,7 +321,7 @@ export default defineComponent({
           </v-btn>
         </v-card-title>
         <v-card-text>
-          <v-card-title class="text-h6">
+          <v-card-title class="text-title-large">
             <v-tabs v-model="currentTab">
               <v-tab> Main </v-tab>
               <v-tab>
