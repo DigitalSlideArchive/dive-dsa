@@ -348,12 +348,16 @@ export default defineComponent({
 </script>
 
 <template>
-  <div class="upload">
+  <div
+    class="upload"
+    data-testid="girder-upload"
+  >
     <v-dialog
       :value="importMultiCamDialog"
       persistent
       overlay-opacity="0.95"
       max-width="80%"
+      data-testid="dialog-girder-multicam-import"
     >
       <ImportMultiCamDialog
         v-if="importMultiCamDialog"
@@ -367,15 +371,18 @@ export default defineComponent({
     <v-card
       outlined
       color="default"
+      data-testid="dialog-upload"
     >
       <v-toolbar
         flat
         dark
+        data-testid="girder-upload-toolbar"
       >
         <v-toolbar-title>Upload datasets</v-toolbar-title>
         <v-spacer />
         <v-btn
           icon
+          data-testid="girder-upload-close-btn"
           @click="close"
         >
           <v-icon>mdi-close</v-icon>
@@ -404,9 +411,13 @@ export default defineComponent({
             :key="i"
             outlined
             class="pa-4 my-4"
+            :data-testid="'girder-upload-row-' + i"
           >
             <v-row class="align-center">
-              <v-col class="py-0">
+              <v-col
+                class="py-0"
+                data-testid="girder-upload-name"
+              >
                 <v-text-field
                   :value="getFilenameInputValue(pendingUpload)"
                   class="upload-name"
@@ -422,6 +433,7 @@ export default defineComponent({
               <v-col
                 cols="3"
                 class="py-0"
+                data-testid="girder-upload-fps"
               >
                 <v-select
                   v-model="pendingUpload.fps"
@@ -501,10 +513,12 @@ export default defineComponent({
               </v-col>
             </v-row>
             <v-row v-if="pendingUpload.type === 'video'">
-              <v-checkbox
-                v-model="pendingUpload.skipTranscoding"
-                label="Skip Transcoding"
-              />
+              <div data-testid="girder-upload-skip-transcoding">
+                <v-checkbox
+                  v-model="pendingUpload.skipTranscoding"
+                  label="Skip Transcoding"
+                />
+              </div>
               <v-tooltip
                 open-delay="200"
                 right
@@ -529,6 +543,7 @@ export default defineComponent({
           </v-card>
           <div
             class="d-flex my-6"
+            data-testid="girder-upload-import-list"
             :class="{
               'flex-column': pendingUploads.length === 0,
             }"
@@ -583,6 +598,7 @@ export default defineComponent({
             large
             color="primary"
             class="my-6"
+            data-testid="girder-upload-start-btn"
             @click="upload"
           >
             <v-icon class="pr-3">

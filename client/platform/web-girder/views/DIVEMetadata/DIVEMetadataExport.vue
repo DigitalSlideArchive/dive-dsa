@@ -62,7 +62,10 @@ export default defineComponent({
           </span>
         </v-btn>
       </template>
-      <v-card outlined>
+      <v-card
+        outlined
+        data-testid="metadata-export-menu"
+      >
         <v-card-title>Export Format</v-card-title>
         <v-list dense>
           <v-list-item

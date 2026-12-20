@@ -26,6 +26,7 @@ export default defineComponent({
 
 <template>
   <v-card
+    data-testid="customui-editing-status"
     outlined
     class="custom-ui-editing-status mb-3"
   >

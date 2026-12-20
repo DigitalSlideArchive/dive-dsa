@@ -171,8 +171,12 @@ export default defineComponent({
 </script>
 
 <template>
-  <div>
-    <v-btn v-if="!jobRunning" @click="mainDialog = true">
+  <div data-testid="metadata-slicer">
+    <v-btn
+      v-if="!jobRunning"
+      data-testid="metadata-slicer-btn"
+      @click="mainDialog = true"
+    >
       <v-icon>
         mdi-docker
       </v-icon>
@@ -210,7 +214,7 @@ export default defineComponent({
       </v-row>
     </v-card>
     <v-dialog v-model="mainDialog" width="800">
-      <v-card>
+      <v-card data-testid="dialog-metadata-slicer">
         <v-card-title>
           <v-row>
             <h3>Run Metadata Slicer CLI Task</h3>

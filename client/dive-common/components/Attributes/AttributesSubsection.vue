@@ -347,7 +347,10 @@ export default defineComponent({
 </script>
 
 <template>
-  <panel-subsection v-if="hasFeature">
+  <panel-subsection
+    v-if="hasFeature"
+    :data-testid="'trackdetails-attributes-' + mode.toLowerCase()"
+  >
     <template
       slot="header"
     >

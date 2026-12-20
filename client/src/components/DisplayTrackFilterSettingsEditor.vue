@@ -45,7 +45,7 @@ export default defineComponent({
 </script>
 
 <template>
-  <div>
+  <div data-testid="tracklist-settings-content">
     <v-row dense>
       <v-radio-group
         v-model="displaySettings.display"

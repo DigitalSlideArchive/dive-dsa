@@ -18,7 +18,10 @@ export default defineComponent({
     :value="value"
     :overlay-opacity="0.95"
   >
-    <v-card outlined>
+    <v-card
+      data-testid="dialog-autosave-prompt"
+      outlined
+    >
       <v-card-text class="py-4">
         <p class="text-h5">
           Do you want to save changes first?
