@@ -145,7 +145,7 @@ export default defineComponent({
 </script>
 
 <template>
-  <div>
+  <div data-testid="customui-button-shortcut-editor">
     <v-switch v-model="buttonShortcutEnabled" label="Enable Button Shortcut" />
     <div v-if="buttonShortcutEnabled">
       <v-text-field v-model="buttonShortcut.buttonText" label="Button Text" />

@@ -216,7 +216,7 @@ export default defineComponent({
 </script>
 
 <template>
-  <div>
+  <div data-testid="context-panel-attribute-filters">
     <v-card class="pa-0">
       <p>
         Add filters to decrease the number of attributes visible.
@@ -275,7 +275,7 @@ export default defineComponent({
       v-model="addFilterDialog"
       width="650"
     >
-      <v-card>
+      <v-card data-testid="dialog-attribute-add-filter">
         <v-card-title> Add Filter </v-card-title>
         <v-card-text>
           <v-stepper v-model="addFilterPosition">

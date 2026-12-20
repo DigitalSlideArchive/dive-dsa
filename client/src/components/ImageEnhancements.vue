@@ -26,7 +26,7 @@ export default defineComponent({
 </script>
 
 <template>
-  <div class="mx-4">
+  <div data-testid="context-panel-image-enhancements" class="mx-4">
     <span class="text-body-2">
       Controls for adjusting images.
     </span>

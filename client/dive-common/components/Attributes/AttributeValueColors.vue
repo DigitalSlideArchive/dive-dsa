@@ -207,7 +207,7 @@ export default defineComponent({
 });
 </script>
 <template>
-  <div>
+  <div data-testid="attribute-value-colors">
     <h3> Attribute Value Colors</h3>
     <v-container class="attribute-colors">
       <v-row
@@ -246,8 +246,9 @@ export default defineComponent({
         <v-spacer />
       </v-row>
       <v-row
-        v-for="(val, key) in attributeColors"
+        v-for="(val, key, index) in attributeColors"
         :key="val"
+        :data-testid="'attribute-value-color-row-' + index"
         style="border: 1px solid white;"
         class="align-center justify-center"
       >
@@ -391,7 +392,10 @@ export default defineComponent({
       v-model="editNoneColor"
       max-width="300"
     >
-      <v-card v-if="noneColor">
+      <v-card
+        v-if="noneColor"
+        data-testid="dialog-attribute-value-none-color"
+      >
         <v-card-title>
           Edit None color
         </v-card-title>
@@ -418,7 +422,7 @@ export default defineComponent({
       v-model="editingColor"
       max-width="300"
     >
-      <v-card>
+      <v-card data-testid="dialog-attribute-value-color">
         <v-card-title>
           Edit color
         </v-card-title>

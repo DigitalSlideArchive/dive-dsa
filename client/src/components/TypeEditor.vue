@@ -120,10 +120,11 @@ export default defineComponent({
 
 <template>
   <div
+    data-testid="typelist-editor"
     class="type-edit"
   >
     <v-card>
-      <v-card-title>
+      <v-card-title data-testid="typelist-editor-title">
         Editing Type
         <v-spacer />
         <v-btn
@@ -149,7 +150,7 @@ export default defineComponent({
       <v-card-text>
         <v-form v-model="data.valid">
           <v-row>
-            <v-col clas="py-0">
+            <v-col clas="py-0" data-testid="typelist-editor-name">
               <v-text-field
                 v-model="data.editingType"
                 :disabled="readOnlyMode"
@@ -178,7 +179,7 @@ export default defineComponent({
           </v-row>
 
           <v-row class="align-center">
-            <v-col>
+            <v-col data-testid="typelist-editor-thickness">
               <v-text-field
                 v-model="data.editingThickness"
                 type="number"
@@ -202,7 +203,7 @@ export default defineComponent({
             </v-col>
           </v-row>
           <v-row>
-            <v-col>
+            <v-col data-testid="typelist-editor-opacity">
               <v-slider
                 v-model="data.editingOpacity"
                 :label="`${data.editingOpacity.toFixed(2)}`"
@@ -220,7 +221,7 @@ export default defineComponent({
             dense
             class="align-center"
           >
-            <v-col class="mx-2">
+            <v-col class="mx-2" data-testid="typelist-editor-color">
               <v-color-picker
                 v-model="data.editingColor"
                 hide-inputs
@@ -229,7 +230,7 @@ export default defineComponent({
           </v-row>
         </v-form>
       </v-card-text>
-      <v-card-actions class="">
+      <v-card-actions data-testid="typelist-editor-actions" class="">
         <v-tooltip
           v-if="!group"
           open-delay="100"

@@ -51,7 +51,7 @@ export default defineComponent({
 </script>
 
 <template>
-  <v-card>
+  <v-card data-testid="uisettings-contextbar">
     <v-card-title>Context Bar (Right side) Settings</v-card-title>
     <v-card-text>
       <div>

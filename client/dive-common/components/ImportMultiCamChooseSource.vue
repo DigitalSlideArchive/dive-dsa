@@ -26,6 +26,7 @@ export default defineComponent({
 
 <template>
   <v-row
+    data-testid="import-multicam-choose-source"
     no-gutters
     class="align-center"
   >

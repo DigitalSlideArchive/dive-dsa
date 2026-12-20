@@ -58,7 +58,7 @@ export default defineComponent({
 </script>
 
 <template>
-  <v-card>
+  <v-card data-testid="uisettings-controls">
     <v-card-title>Playback Controls</v-card-title>
     <v-card-text>
       <div>

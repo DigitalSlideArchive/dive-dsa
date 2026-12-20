@@ -181,7 +181,10 @@ export default defineComponent({
 </script>
 
 <template>
-  <div class="ma-2 action-editor">
+  <div
+    data-testid="action-editor-track-filter"
+    class="ma-2 action-editor"
+  >
     <v-card>
       <v-card-title>Track Filter Creation</v-card-title>
       <v-card-text>
@@ -365,7 +368,7 @@ export default defineComponent({
       v-model="creatingAttribute"
       max-width="400"
     >
-      <v-card>
+      <v-card data-testid="dialog-action-attribute-filter">
         <v-card-title>Attribute Filter</v-card-title>
         <v-card-text>
           <v-row dense>
