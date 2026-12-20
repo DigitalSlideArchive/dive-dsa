@@ -13,8 +13,7 @@
 import {
   computed, defineComponent, ref, shallowRef,
 } from 'vue';
-// eslint-disable-next-line import/no-extraneous-dependencies
-import { mount } from '@vue/test-utils';
+import { mount } from 'vue-media-annotator/testing/testUtils';
 import type { AggregateMediaController } from 'vue-media-annotator/components/annotators/mediaControllerType';
 import type { Handler } from 'vue-media-annotator/provides';
 import { binaryMaskToCropped, DataArray, encode } from './rle';
