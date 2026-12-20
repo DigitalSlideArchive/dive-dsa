@@ -1,8 +1,8 @@
 /**
  * @jest-environment jsdom
  */
-/* eslint-disable @typescript-eslint/no-explicit-any, global-require, class-methods-use-this */
-/// <reference types="jest" />
+/* eslint-disable @typescript-eslint/no-explicit-any, class-methods-use-this */
+/// <reference types="vitest/globals" />
 /*
  * `createMaskFromBinary` (used to store confirmed SAM masks): the mask is
  * registered locally before the upload so a render triggered by flagging
@@ -18,6 +18,7 @@ import { mount } from '@vue/test-utils';
 import type { AggregateMediaController } from 'vue-media-annotator/components/annotators/mediaControllerType';
 import type { Handler } from 'vue-media-annotator/provides';
 import { binaryMaskToCropped, DataArray, encode } from './rle';
+import useMasks from './useMasks';
 
 const mockUploadMask = jest.fn();
 const mockBinaryMaskToImage = jest.fn();
@@ -25,7 +26,7 @@ const mockBinaryMaskToImage = jest.fn();
 let mockMaskImage: { data: Uint8Array; width: number; height: number } | null = null;
 
 const mockGetRLEMaskData = jest.fn(async () => ({ data: {} as unknown }));
-jest.mock('platform/web-girder/api/annotation.service', () => ({
+vi.mock('platform/web-girder/api/annotation.service', () => ({
   getRLEMaskData: () => mockGetRLEMaskData(),
   uploadMask: (folderId: string, trackId: number, frameId: number, blob: Blob) => mockUploadMask(folderId, trackId, frameId, blob),
   deleteMask: jest.fn(async () => undefined),
@@ -33,22 +34,22 @@ jest.mock('platform/web-girder/api/annotation.service', () => ({
 
 // The worker construction (import.meta) and worker pool cannot run under
 // Jest's CommonJS transform; the RLE encode/decode path stays real.
-jest.mock('./rleWorkerFactory', () => ({
+vi.mock('./rleWorkerFactory', () => ({
   __esModule: true,
   default: jest.fn(() => ({
     postMessage: jest.fn(), terminate: jest.fn(), onmessage: null, onerror: null,
   })),
 }));
 const mockPreloadRLEMasks = jest.fn();
-jest.mock('./usePreloadWorkers', () => ({
+vi.mock('./usePreloadWorkers', () => ({
   createRLEPreloader: () => ({
     preloadRLEMasks: (...args: unknown[]) => mockPreloadRLEMasks(...args),
     clearQueue: jest.fn(),
     cancelPending: jest.fn(),
   }),
 }));
-jest.mock('./rle', () => {
-  const actual = jest.requireActual('./rle');
+vi.mock('./rle', async () => {
+  const actual = await vi.importActual<typeof import('./rle')>('./rle');
   return {
     ...actual,
     binaryMaskToImage: (data: Uint8Array, width: number, height: number) => mockBinaryMaskToImage(data, width, height),
@@ -99,10 +100,6 @@ function stubCanvas() {
     }
   };
 }
-
-// Imported after the mocks/worker stub above are registered.
-// eslint-disable-next-line @typescript-eslint/no-var-requires
-const useMasks = require('./useMasks').default as typeof import('./useMasks').default;
 
 const flush = () => new Promise((resolve) => setTimeout(resolve, 0));
 
