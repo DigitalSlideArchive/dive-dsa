@@ -23,6 +23,7 @@
     "lint:fix": "eslint --fix --ext .js,.jsx,.ts,.tsx,.vue src/ dive-common/ platform/",
     "lint:templates": "vtc --workspace . --srcDir src/",
     "test": "jest src/ dive-common/ platform/",
+    "inventory:vue3": "node scripts/vue3-inventory.mjs",
     "parity:baseline": "cross-env PARITY_MODE=baseline playwright test -c parity/playwright.config.ts",
     "parity:check": "cross-env PARITY_MODE=check playwright test -c parity/playwright.config.ts"
   },
