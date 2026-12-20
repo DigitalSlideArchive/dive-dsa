@@ -1,4 +1,4 @@
-import Vue, { getCurrentInstance } from 'vue';
+import Vue from 'vue';
 import Vuetify from 'vuetify';
 import colors from 'vuetify/lib/util/colors';
 import { merge } from 'lodash';
@@ -28,7 +28,4 @@ function getVuetify(config: unknown) {
 
 export default getVuetify;
 
-export const useVuetify = () => {
-  const vm = getCurrentInstance();
-  return vm?.proxy?.$vuetify || undefined;
-};
+export { useVuetify } from 'vue-media-annotator/use/useDiveVuetify';
