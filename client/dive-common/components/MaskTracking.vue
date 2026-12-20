@@ -254,7 +254,7 @@ export default defineComponent({
                       <span>Limits frame loading to X subframes to prevent running out of GPU Memory</span>
                     </v-tooltip>
                   </v-row>
-                  <v-row dense align="center">
+                  <v-row dense class="align-center">
                     <v-slider v-model="notifyPercent" label="Notify %" min="0.01" max="0.5" step="0.01" hide-details /><span class="ml-2"> {{ (notifyPercent * 100).toFixed(0) }}</span>
                     <v-tooltip
                       open-delay="100"

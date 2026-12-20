@@ -1,5 +1,5 @@
 <script>
-import Vue from 'vue';
+import { defineComponent } from 'vue';
 import { mixins } from '@girder/components/src';
 import { clone } from 'lodash';
 import { getResponseError } from 'vue-media-annotator/utils';
@@ -15,7 +15,7 @@ import eventBus from 'platform/web-girder/eventBus';
 
 const JobStatus = allJobStatuses();
 
-export default Vue.extend({
+export default defineComponent({
   name: 'GirderUpload',
   mixins: [mixins.fileUploader, mixins.sizeFormatter, mixins.progressReporter],
   inject: ['girderRest'],

@@ -109,8 +109,8 @@ export default defineComponent({
         New Annotation Settings
       </div>
       <v-row
-        align="end"
         dense
+        class="align-end"
       >
         <v-col
           class="mx-2 px-0"
@@ -152,9 +152,8 @@ export default defineComponent({
         </v-col>
       </v-row>
       <v-row
-        align="end"
         dense
-        class="mb-2"
+        class="mb-2 align-end"
       >
         <v-col
           class="mx-2"
@@ -298,8 +297,8 @@ export default defineComponent({
         Deletion Settings
       </div>
       <v-row
-        align="end"
         dense
+        class="align-end"
       >
         <v-col class="py-1">
           <v-switch
@@ -339,9 +338,8 @@ export default defineComponent({
       <v-row
         v-for="setting in segmentationRows"
         :key="setting.key"
-        align="end"
         dense
-        class="mb-1"
+        class="mb-1 align-end"
       >
         <v-col
           class="mx-2 px-0"
@@ -382,9 +380,8 @@ export default defineComponent({
       </v-row>
       <v-row
         v-if="clientSettings.segmentationSettings.outputMode === 'polygon'"
-        align="end"
         dense
-        class="mb-1"
+        class="mb-1 align-end"
       >
         <v-col
           class="mx-2 px-0"

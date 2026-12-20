@@ -1,9 +1,21 @@
 /* eslint-disable import/no-extraneous-dependencies */
-import { defineConfig, loadEnv } from 'vite';
+import { loadEnv } from 'vite';
+import { defineConfig } from 'vitest/config';
 import vue from '@vitejs/plugin-vue2';
 import { gitDescribeSync } from 'git-describe';
 import path from 'path';
 import packagejson from './package.json';
+
+const testExcludes = ['**/node_modules/**', '**/dist/**'];
+// Jest 27 defaulted to jsdom. Specs that mount Vue, stub canvas, or read
+// window still need a DOM; the rest can stay on node.
+const domTests = [
+  'src/use/useMasks.spec.ts',
+  'src/layers/textMeasure.spec.ts',
+  'src/layers/AnnotationLayers/AttributeLayer.spec.ts',
+  'platform/web-girder/**/*.spec.ts',
+  'dive-common/use/useModeManager.segmentation.spec.ts',
+];
 
 const rootDir = __dirname;
 
@@ -92,6 +104,29 @@ export default defineConfig(({ mode }) => {
       // to its own module URL; pre-bundled into node_modules/.vite/deps that
       // path resolves to the SPA fallback and the runtime fails to start.
       exclude: ['onnxruntime-web', 'onnxruntime-web/webgpu'],
+    },
+    test: {
+      globals: true,
+      setupFiles: ['./test/vitest.setup.ts'],
+      projects: [
+        {
+          extends: true,
+          test: {
+            name: 'node',
+            environment: 'node',
+            exclude: [...testExcludes, ...domTests],
+          },
+        },
+        {
+          extends: true,
+          test: {
+            name: 'dom',
+            environment: 'jsdom',
+            include: domTests,
+            exclude: testExcludes,
+          },
+        },
+      ],
     },
   };
 });

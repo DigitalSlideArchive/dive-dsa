@@ -531,12 +531,11 @@ export default defineComponent({
               activeSettings
                 || frameValues.values[attribute.name] !== undefined
             "
-            class="ma-0"
+            class="ma-0 align-center"
             :class="{
               'highlighted-row': highlightedAttribute !== null && highlightedAttribute.key === attribute.key,
             }"
             dense
-            align="center"
             @click="selectAttributeRow(attribute)"
           >
             <v-col class="attribute-name">

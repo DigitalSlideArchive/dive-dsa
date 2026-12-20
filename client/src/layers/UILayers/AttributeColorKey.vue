@@ -171,8 +171,7 @@ export default defineComponent({
     >
       <v-row
         dense
-        align="center"
-        justify="center"
+        class="align-center justify-center"
       >
         <b>
           {{ item.displayName }}
@@ -180,8 +179,7 @@ export default defineComponent({
       </v-row>
       <v-row
         dense
-        align="center"
-        justify="center"
+        class="align-center justify-center"
       >
         <span class="mx-2">{{ item.range[0] }}</span>
         <svg
@@ -199,8 +197,7 @@ export default defineComponent({
     >
       <v-row
         dense
-        align="center"
-        justify="center"
+        class="align-center justify-center"
       >
         <b>
           {{ item.displayName }}
@@ -210,7 +207,7 @@ export default defineComponent({
         v-for="[value, color] in item.values"
         :key="`${value}_${color}`"
         dense
-        justify="center"
+        class="justify-center"
       >
         <v-col
           cols="4"

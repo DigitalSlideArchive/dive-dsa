@@ -303,8 +303,7 @@ export default defineComponent({
               <v-row
                 v-for="(model, key) in sam2Config.models"
                 :key="key"
-                class="my-2"
-                align="center"
+                class="my-2 align-center"
               >
                 <v-col
                   cols="1"

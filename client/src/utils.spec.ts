@@ -1,4 +1,4 @@
-/// <reference types="jest" />
+/// <reference types="vitest/globals" />
 import { updateSubset, reOrdergeoJSON, reOrderBounds } from './utils';
 
 describe('updateSubset', () => {

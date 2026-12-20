@@ -74,7 +74,7 @@ export default defineComponent({
         </v-alert>
 
         <!-- Editable Type Toggle -->
-        <v-row dense align="center" justify="center">
+        <v-row dense class="align-center justify-center">
           <v-switch
             v-model="localAction.editableType"
             label="Editable Type"
@@ -111,7 +111,7 @@ export default defineComponent({
           dense
         />
 
-        <v-row dense align="center" justify="center">
+        <v-row dense class="align-center justify-center">
           <v-switch
             v-model="editableTypeListEnabled"
             label="Type List"

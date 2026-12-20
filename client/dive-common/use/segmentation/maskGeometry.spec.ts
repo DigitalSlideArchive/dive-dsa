@@ -1,4 +1,4 @@
-/// <reference types="jest" />
+/// <reference types="vitest/globals" />
 import type { SegmentationPredictResponse } from './types';
 import {
   normalizeSegmentationPolygonPoints,
