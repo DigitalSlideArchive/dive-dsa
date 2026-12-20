@@ -23,7 +23,9 @@
     "lint:fix": "eslint --fix --ext .js,.jsx,.ts,.tsx,.vue src/ dive-common/ platform/",
     "lint:templates": "vtc --workspace . --srcDir src/",
     "test": "vitest run src/ dive-common/ platform/",
-    "inventory:vue3": "node scripts/vue3-inventory.mjs"
+    "inventory:vue3": "node scripts/vue3-inventory.mjs",
+    "parity:baseline": "cross-env PARITY_MODE=baseline playwright test -c parity/playwright.config.ts",
+    "parity:check": "cross-env PARITY_MODE=check playwright test -c parity/playwright.config.ts"
   },
   "resolutions": {
     "@types/babel__traverse": "7.18.2"
@@ -62,6 +64,8 @@
   "devDependencies": {
     "@babel/core": "^7.29.7",
     "@babel/preset-env": "^7.29.7",
+    "@fontsource/roboto": "^5.2.6",
+    "@playwright/test": "^1.56.1",
     "@types/body-parser": "^1.19.0",
     "@types/color-hash": "^1.0.0",
     "@types/cors": "^2.8.9",
@@ -77,6 +81,8 @@
     "@types/mock-fs": "^4.13.1",
     "@types/mousetrap": "^1.6.3",
     "@types/node": "^20.19.0",
+    "@types/pixelmatch": "^5.2.6",
+    "@types/pngjs": "^6.0.5",
     "@types/proper-lockfile": "^4.1.1",
     "@types/pump": "^1.1.0",
     "@types/range-parser": "^1.2.3",
@@ -95,6 +101,7 @@
     "babel-register": "^6.26.0",
     "body-parser": "^1.19.0",
     "cors": "^2.8.5",
+    "cross-env": "^10.1.0",
     "csv-parse": "^7.0.2",
     "eslint": "^8.55.0",
     "eslint-import-resolver-typescript": "^2.2.0",
@@ -107,6 +114,8 @@
     "jsdom": "~29.1.1",
     "mime-types": "^2.1.27",
     "mock-fs": "^5.1.1",
+    "pixelmatch": "^5.3.0",
+    "pngjs": "^7.0.0",
     "proper-lockfile": "^4.1.1",
     "pump": "^3.0.0",
     "range-parser": "^1.2.1",
