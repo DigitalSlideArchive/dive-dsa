@@ -193,7 +193,7 @@ export default defineComponent({
             />
             <div
               v-if="jumpMode === 'time' && targetFrame !== null"
-              class="mt-2 text-caption"
+              class="mt-2 text-body-small"
             >
               Nearest annotation frame: {{ targetFrame }}
             </div>
