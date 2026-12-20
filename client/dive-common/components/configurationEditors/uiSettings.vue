@@ -149,7 +149,7 @@ export default defineComponent({
           </v-btn>
         </v-card-title>
         <v-card-text>
-          <div class="text-h6">
+          <div class="text-title-large">
             <v-tabs v-model="currentTab">
               <v-tab> Main </v-tab>
               <v-tab :disabled="!UIInteractions">

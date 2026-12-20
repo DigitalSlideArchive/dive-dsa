@@ -140,7 +140,7 @@ export default defineComponent({
           dense
         />
 
-        <div class="text-subtitle-2 mt-3 mb-1">
+        <div class="text-title-small mt-3 mb-1">
           After track creation
         </div>
         <v-radio-group

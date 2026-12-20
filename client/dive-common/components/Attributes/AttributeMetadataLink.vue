@@ -685,7 +685,7 @@ export default defineComponent({
 
       <template v-if="showConditionalSection">
         <v-divider class="my-4" />
-        <div class="text-subtitle-2 mb-2">
+        <div class="text-title-small mb-2">
           Conditional updates
         </div>
         <v-switch

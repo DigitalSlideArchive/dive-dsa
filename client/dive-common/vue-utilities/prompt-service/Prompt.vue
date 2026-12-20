@@ -153,7 +153,7 @@ export default defineComponent({
           { bind: 'right', handler: () => focusPositive(), disable: !show },
           { bind: 'enter', handler: () => select(), disable: !show },
         ]"
-        class="title"
+        class="text-title-large"
       >
         {{ title }}
       </v-card-title>

@@ -360,7 +360,7 @@ export default defineComponent({
           <div
             v-if="mode === 'Detection'"
             no-gutters
-            class="text-caption"
+            class="text-body-small"
           >
             <current-frame-label />
             <tooltip-btn
@@ -458,7 +458,7 @@ export default defineComponent({
           class="text-center py-1"
         >
           <b class="attribute-header">Selected Attribute:</b>
-          <div class="text-caption selected-attribute-name">
+          <div class="text-body-small selected-attribute-name">
             <div
               class="type-color-box"
               :style="{

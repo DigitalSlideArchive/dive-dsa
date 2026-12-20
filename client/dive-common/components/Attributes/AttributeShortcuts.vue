@@ -321,7 +321,7 @@ export default defineComponent({
     <v-row
       v-if="copy.length"
       dense
-      class="px-2 pb-1 font-weight-bold text-caption grey--text text--darken-1 align-center"
+      class="px-2 pb-1 font-weight-bold text-body-small text-grey-darken-1 align-center"
     >
       <v-col cols="1">
         Drag
@@ -397,7 +397,7 @@ export default defineComponent({
           <v-chip v-if="shortcut.type === 'set'" small>
             {{ shortcut.value }}
           </v-chip>
-          <span v-else class="text-caption grey--text">—</span>
+          <span v-else class="text-body-small text-grey">—</span>
         </v-col>
         <v-col cols="2" class="shortcut-list-col-button">
           <v-tooltip
@@ -440,7 +440,7 @@ export default defineComponent({
             </template>
             <span>{{ shortcut.button.buttonText || 'Custom UI button' }}</span>
           </v-tooltip>
-          <span v-else class="text-caption grey--text">—</span>
+          <span v-else class="text-body-small text-grey">—</span>
         </v-col>
         <v-col cols="1">
           <v-tooltip

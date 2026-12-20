@@ -507,7 +507,7 @@ export default defineComponent({
               Inherited Value Indicator
             </v-expansion-panel-header>
             <v-expansion-panel-content>
-              <p class="text-caption grey--text mb-3">
+              <p class="text-body-small text-grey mb-3">
                 Style applied when the value is set on the current keyframe, not when it is inherited from a previous keyframe.
               </p>
               <v-row dense>

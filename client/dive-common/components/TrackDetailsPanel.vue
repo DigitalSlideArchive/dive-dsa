@@ -275,7 +275,7 @@ export default defineComponent({
     </v-subheader>
     <div
       v-if="!selectedTrackList.length"
-      class="ml-4 body-2 text-caption "
+      class="ml-4 text-body-medium text-body-small "
     >
       <p>No track or group selected.</p>
       <p>

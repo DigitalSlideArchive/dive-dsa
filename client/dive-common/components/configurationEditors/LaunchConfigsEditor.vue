@@ -75,8 +75,8 @@ export default defineComponent({
             />
             <div
               v-if="row.error || row.folderName"
-              class="caption mt-1"
-              :class="row.error ? 'error--text' : 'text--secondary'"
+              class="text-body-small mt-1"
+              :class="row.error ? 'text-error' : 'text-medium-emphasis'"
             >
               {{ row.error || row.folderName }}
             </div>
@@ -143,7 +143,7 @@ export default defineComponent({
         <tr v-if="!rows.length">
           <td
             colspan="5"
-            class="text--secondary text-center py-4"
+            class="text-medium-emphasis text-center py-4"
           >
             No launch configs — default Launch Annotator button will be shown.
           </td>

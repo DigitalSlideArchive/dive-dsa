@@ -501,7 +501,7 @@ export default defineComponent({
           {{ editingHeader.icon }}
         </v-icon>
         <div>
-          <div class="text-subtitle-2">
+          <div class="text-title-small">
             {{ editingHeader.text }}
           </div>
           <div
@@ -561,7 +561,7 @@ export default defineComponent({
           <v-icon class="pr-1">
             mdi-eye
           </v-icon>
-          <span class="text-subtitle-2">
+          <span class="text-title-small">
             Visibility
           </span>
         </span>

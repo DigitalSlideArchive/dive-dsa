@@ -170,7 +170,7 @@ export default defineComponent({
           />
           <div
             v-if="draftOutputMode === 'mask'"
-            class="text-caption mb-2"
+            class="text-body-small mb-2"
           >
             Confirming stores the segmentation as a mask on the detection
             instead of an editable polygon. While segmenting, the mask
@@ -206,7 +206,7 @@ export default defineComponent({
           </v-row>
           <div
             v-if="draftOutputMode === 'polygon'"
-            class="text-caption mt-2"
+            class="text-body-small mt-2"
           >
             Each outline starts with this many points and can grow to
             {{ draftMaxPolygonPoints }} points ({{ polygonPointsGrowthFactor }}x)
@@ -214,7 +214,7 @@ export default defineComponent({
             mask's area. Higher values follow complex outlines more closely
             but create larger polygons.
           </div>
-          <div class="text-caption mt-2">
+          <div class="text-body-small mt-2">
             Applying regenerates the current frame's result; otherwise it
             takes effect on the next click. Saved in this browser.
           </div>
@@ -256,7 +256,7 @@ export default defineComponent({
         color="primary"
         class="mr-2"
       />
-      <span class="text-caption">{{ statusText }}</span>
+      <span class="text-body-small">{{ statusText }}</span>
       <v-progress-linear
         v-if="downloading"
         :value="progress.percent"
