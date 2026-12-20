@@ -103,6 +103,7 @@ export default defineComponent({
   <GirderFileManager
     ref="fileManager"
     v-model="locationStore.selected"
+    data-testid="girder-data-browser"
     :selectable="!getters['Location/locationIsViameFolder']"
     :new-folder-enabled="
       !locationStore.selected.length && !getters['Location/locationIsViameFolder']
@@ -118,12 +119,14 @@ export default defineComponent({
         v-model="uploaderDialog"
         max-width="800px"
         :persistent="uploading"
+        data-testid="dialog-upload-host"
       >
         <template #activator="{ on }">
           <v-btn
             class="ma-0"
             text
             small
+            data-testid="girder-upload-btn"
             v-on="on"
           >
             <v-icon
@@ -142,8 +145,8 @@ export default defineComponent({
         />
       </v-dialog>
     </template>
-    <template #row="{ item }">
-      <span>{{ item.name }}</span>
+    <template #row="{ item, index }">
+      <span :data-testid="'girder-data-row-' + index">{{ item.name }}</span>
       <v-icon
         v-if="getters['Jobs/datasetRunningState'](item._id)"
         color="warning"

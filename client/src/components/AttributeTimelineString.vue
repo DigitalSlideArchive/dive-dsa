@@ -88,7 +88,7 @@ export default defineComponent({
 
 <template>
   <div>
-    <v-card>
+    <v-card data-testid="context-panel-attribute-timeline-string">
       <ul>
         <li>
           Display the selected attributes string values in the timeline

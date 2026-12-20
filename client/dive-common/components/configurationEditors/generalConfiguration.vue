@@ -296,8 +296,14 @@ export default defineComponent({
 </script>
 
 <template>
-  <div class="ma-2">
-    <v-btn @click="launchEditor">
+  <div
+    data-testid="config-general"
+    class="ma-2"
+  >
+    <v-btn
+      data-testid="config-general-btn"
+      @click="launchEditor"
+    >
       <span>
         General
         <br>
@@ -312,7 +318,7 @@ export default defineComponent({
       v-model="generalDialog"
       max-width="480"
     >
-      <v-card>
+      <v-card data-testid="dialog-general-configuration">
         <v-card-title>
           General Configuration Settings
           <v-spacer />
@@ -474,7 +480,7 @@ export default defineComponent({
       max-width="480"
       persistent
     >
-      <v-card>
+      <v-card data-testid="dialog-import-ui-configuration">
         <v-card-title>Import UI Configuration</v-card-title>
         <v-card-text>
           This will replace UI configuration, attributes, timelines, swimlanes,
@@ -522,6 +528,7 @@ export default defineComponent({
     </v-snackbar>
     <v-dialog v-model="transferFolder" width="600">
       <v-card
+        data-testid="dialog-transfer-config"
         outlined
         flat
       >

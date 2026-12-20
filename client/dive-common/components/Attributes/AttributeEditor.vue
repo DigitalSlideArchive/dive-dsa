@@ -356,11 +356,14 @@ export default defineComponent({
 </script>
 
 <template>
-  <v-card class="attribute-settings">
+  <v-card
+    data-testid="dialog-attribute-editor"
+    class="attribute-settings"
+  >
     <v-card-title class="pb-0">
       Attributes
       <v-card-text>
-        <v-card-title class="text-h6">
+        <v-card-title class="text-title-large">
           <v-tabs v-model="currentTab">
             <v-tab> Main </v-tab>
             <v-tab> Shortcuts </v-tab>

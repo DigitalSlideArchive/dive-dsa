@@ -11,6 +11,7 @@ export default defineComponent({
 
 <template>
   <v-row
+    data-testid="import-multicam-choose-annotation"
     class="align-center"
     no-gutters
   >

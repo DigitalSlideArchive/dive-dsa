@@ -51,7 +51,10 @@ export default defineComponent({
 </script>
 
 <template>
-  <div class="ma-2 action-editor">
+  <div
+    data-testid="action-editor-create-track"
+    class="ma-2 action-editor"
+  >
     <v-card>
       <v-card-title>Edit: Create Track Action</v-card-title>
       <v-card-text>
@@ -140,7 +143,7 @@ export default defineComponent({
           dense
         />
 
-        <div class="text-subtitle-2 mt-3 mb-1">
+        <div class="text-title-small mt-3 mb-1">
           After track creation
         </div>
         <v-radio-group

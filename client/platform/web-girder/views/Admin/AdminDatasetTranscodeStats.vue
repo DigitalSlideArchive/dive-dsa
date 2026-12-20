@@ -112,10 +112,10 @@ export default defineComponent({
       :max-width="800"
       :overlay-opacity="0.95"
     >
-      <v-card>
+      <v-card data-testid="dialog-admin-transcode-stats">
         <v-card-title>Dataset Transcoding Stats</v-card-title>
         <v-card-text>
-          <span class="text-caption text--secondary">
+          <span class="text-body-small text-medium-emphasis">
             Select a folder or collection to count DIVE datasets and how many are marked
             PreventTranscoding (non-transcoded) versus transcoded.
           </span>
@@ -178,31 +178,31 @@ export default defineComponent({
             class="mt-4"
           >
             <v-card-text>
-              <div class="text-subtitle-1 mb-2">
+              <div class="text-title-medium mb-2">
                 Results for {{ transcodeStats.resourceName }}
               </div>
               <v-row dense>
                 <v-col cols="12" sm="4">
-                  <div class="text-caption text--secondary">
+                  <div class="text-body-small text-medium-emphasis">
                     Total video folders
                   </div>
-                  <div class="text-h6">
+                  <div class="text-title-large">
                     {{ transcodeStats.totalCount }}
                   </div>
                 </v-col>
                 <v-col cols="12" sm="4">
-                  <div class="text-caption text--secondary">
+                  <div class="text-body-small text-medium-emphasis">
                     DIVE datasets (transcoded)
                   </div>
-                  <div class="text-h6">
+                  <div class="text-title-large">
                     {{ transcodeStats.transcodedCount }} ({{ transcodedPercent }}%)
                   </div>
                 </v-col>
                 <v-col cols="12" sm="4">
-                  <div class="text-caption text--secondary">
+                  <div class="text-body-small text-medium-emphasis">
                     PreventTranscoding
                   </div>
-                  <div class="text-h6">
+                  <div class="text-title-large">
                     {{ transcodeStats.preventTranscodingCount }} ({{ preventTranscodingPercent }}%)
                   </div>
                 </v-col>

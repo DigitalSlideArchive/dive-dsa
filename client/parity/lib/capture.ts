@@ -2,7 +2,7 @@ import { mkdirSync, writeFileSync } from 'node:fs';
 import { dirname } from 'node:path';
 import type { Locator, Page } from '@playwright/test';
 
-import { waitForSettled } from './stabilize';
+import { settleTabSliders, waitForSettled } from './stabilize';
 
 /** Computed style properties recorded per element; these explain most alignment drift. */
 export const TRACKED_STYLES = [
@@ -167,22 +167,9 @@ export async function collectSnapshot(
   };
 }
 
-async function snapTabSliders(page: Page) {
-  await page.evaluate(() => {
-    document.querySelectorAll('.v-tabs').forEach((tabs) => {
-      const active = tabs.querySelector('.v-tab--active') as HTMLElement | null;
-      const wrapper = tabs.querySelector('.v-tabs-slider-wrapper') as HTMLElement | null;
-      if (!active || !wrapper) return;
-      wrapper.style.transition = 'none';
-      wrapper.style.left = `${active.offsetLeft}px`;
-      wrapper.style.width = `${active.offsetWidth}px`;
-    });
-  });
-}
-
 export async function screenshot(page: Page, file: string, opts: CaptureOptions) {
   mkdirSync(dirname(file), { recursive: true });
-  await snapTabSliders(page);
+  await settleTabSliders(page);
   const shotOpts = {
     path: file,
     animations: 'disabled' as const,

@@ -238,8 +238,15 @@ export default defineComponent({
 </script>
 
 <template>
-  <div class="ma-2">
-    <v-btn :disabled="disabled" @click="generalDialog = true">
+  <div
+    data-testid="config-action-shortcuts"
+    class="ma-2"
+  >
+    <v-btn
+      data-testid="config-action-shortcuts-btn"
+      :disabled="disabled"
+      @click="generalDialog = true"
+    >
       <span>
         Action Shortcuts
         <br>
@@ -254,7 +261,7 @@ export default defineComponent({
       v-model="generalDialog"
       max-width="800"
     >
-      <v-card>
+      <v-card data-testid="dialog-action-shortcuts">
         <v-card-title>Action Shortcut Editor</v-card-title>
         <v-card-text>
           <div v-if="!addEditShortcut">
@@ -266,7 +273,7 @@ export default defineComponent({
             <v-row
               v-if="shortcutList.length"
               dense
-              class="px-2 pb-1 font-weight-bold text-caption grey--text text--darken-1 align-center"
+              class="px-2 pb-1 font-weight-bold text-body-small text-grey-darken-1 align-center"
             >
               <v-col cols="1">
                 Drag
@@ -295,6 +302,7 @@ export default defineComponent({
               <v-row
                 v-for="(item, index) in shortcutList"
                 :key="`shortcut_${item.shortcut.key}_${index}`"
+                :data-testid="'action-shortcut-row-' + index"
                 dense
                 class="px-2 py-1 action-shortcut-list-row align-center"
               >
@@ -366,7 +374,7 @@ export default defineComponent({
                     </template>
                     <span>Custom UI button</span>
                   </v-tooltip>
-                  <span v-else class="text-caption grey--text">—</span>
+                  <span v-else class="text-body-small text-grey">—</span>
                 </v-col>
                 <v-col cols="3">
                   {{ item.description || '—' }}

@@ -314,14 +314,18 @@ export default defineComponent({
 </script>
 
 <template>
-  <div>
-    <v-btn class="mb-2" @click="addShortcut">
+  <div data-testid="attribute-shortcuts">
+    <v-btn
+      data-testid="attribute-shortcuts-add-btn"
+      class="mb-2"
+      @click="addShortcut"
+    >
       Add Shortcut
     </v-btn>
     <v-row
       v-if="copy.length"
       dense
-      class="px-2 pb-1 font-weight-bold text-caption grey--text text--darken-1 align-center"
+      class="px-2 pb-1 font-weight-bold text-body-small text-grey-darken-1 align-center"
     >
       <v-col cols="1">
         Drag
@@ -353,6 +357,7 @@ export default defineComponent({
       <v-row
         v-for="(shortcut, index) in copy"
         :key="`${shortcut.type}_shortcut_${index}_${shortcut.key}`"
+        :data-testid="'attribute-shortcut-row-' + index"
         dense
         class="px-2 py-1 shortcut-list-row align-center"
       >
@@ -397,7 +402,7 @@ export default defineComponent({
           <v-chip v-if="shortcut.type === 'set'" small>
             {{ shortcut.value }}
           </v-chip>
-          <span v-else class="text-caption grey--text">—</span>
+          <span v-else class="text-body-small text-grey">—</span>
         </v-col>
         <v-col cols="2" class="shortcut-list-col-button">
           <v-tooltip
@@ -440,7 +445,7 @@ export default defineComponent({
             </template>
             <span>{{ shortcut.button.buttonText || 'Custom UI button' }}</span>
           </v-tooltip>
-          <span v-else class="text-caption grey--text">—</span>
+          <span v-else class="text-body-small text-grey">—</span>
         </v-col>
         <v-col cols="1">
           <v-tooltip
@@ -474,7 +479,7 @@ export default defineComponent({
       v-model="editShortcutDialog"
       max-width="850"
     >
-      <v-card>
+      <v-card data-testid="dialog-attribute-shortcut-editor">
         <v-card-title>
           Edit Shortcut
           <v-spacer />

@@ -84,7 +84,7 @@ export default defineComponent({
 
 <template>
   <div>
-    <v-card>
+    <v-card data-testid="context-panel-attribute-timeline-numeric">
       <ul>
         <li>
           Display the selected attributes numberical values in the timeline

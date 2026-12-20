@@ -35,7 +35,7 @@ export default defineComponent({
 </script>
 
 <template>
-  <span>
+  <span data-testid="girder-launch-buttons">
     <v-btn
       v-if="launchConfigs.length === 0"
       class="ml-2"

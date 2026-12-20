@@ -87,6 +87,12 @@ export const diveDatasetConfiguration = {
         title: 'CustomUI',
         information: ['Parity fixture CustomUI'],
       },
+      actions: [{
+        action: {
+          type: 'TrackSelection',
+          typeFilter: ['fish'],
+        },
+      }],
     },
     attributes: datasetMeta.attributes,
     customTypeStyling: datasetMeta.customTypeStyling,
@@ -166,7 +172,8 @@ export const annotatorRoutes: MockRoutes = {
   'GET dive_annotation/revision': [],
   'GET dive_annotation/labels': [],
   'GET dive_annotation/rle_mask': {},
-  'GET slicer_cli_web/cli': [],
+  'GET dive_annotation/export': {},
+  'PATCH dive_annotation': {},
   ...loggedInRoutes,
 };
 
@@ -186,7 +193,40 @@ export async function openAnnotator(
   await parity.mock(routes);
   await page.goto(`/#/viewer/${dataset._id}`);
   await page.getByText('Tracks (4)').waitFor({ state: 'visible', timeout: 30_000 });
-  // DSA has no data-testid yet (P0-6). The circular loader unmounts when the viewer finishes.
-  await page.locator('.main-progress-linear').waitFor({ state: 'detached', timeout: 30_000 });
+  // Tracks show before loading finishes; context panels are registered at the end.
+  await page.getByTestId('annotator-loading').first().waitFor({ state: 'detached', timeout: 30_000 });
   await page.addStyleTag({ content: HIDE_GEOJS_CSS });
 }
+
+export const groups = [
+  {
+    id: 0,
+    begin: 0,
+    end: 2,
+    confidencePairs: [['school', 1]],
+    attributes: {},
+    meta: {},
+    members: { 0: { ranges: [[0, 2]] }, 1: { ranges: [[0, 1]] } },
+  },
+];
+
+export const revisions = [3, 2, 1].map((n) => ({
+  revision: n,
+  additions: n * 2,
+  deletions: n - 1,
+  author_id: '650000000000000000000002',
+  author_name: 'Ann Otator',
+  created: `2026-01-1${n}T10:00:00.000000+00:00`,
+  dataset: dataset._id,
+  description: n === 1 ? 'Initial import' : `Save ${n}`,
+}));
+
+/**
+ * Default annotator data plus a track group and revision history, for the group
+ * manager and revision history panels. Kept separate so older captures stay put.
+ */
+export const annotatorRichRoutes: MockRoutes = {
+  ...annotatorRoutes,
+  'GET dive_annotation/group': groups,
+  'GET dive_annotation/revision': revisions,
+};

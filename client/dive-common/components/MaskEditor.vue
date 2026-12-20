@@ -142,6 +142,7 @@ export default defineComponent({
 <template>
   <v-row
     v-mousetrap="mousetrap"
+    data-testid="editbar-mask-editor"
     class="pa-0 ma-0 grow"
     no-gutters
   >
