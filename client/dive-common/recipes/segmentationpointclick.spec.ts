@@ -1,4 +1,4 @@
-/// <reference types="jest" />
+/// <reference types="vitest/globals" />
 import Track from 'vue-media-annotator/track';
 import type { SegmentationPredictRequest, SegmentationPredictResponse } from 'dive-common/use/segmentation/types';
 import SegmentationPointClick, {

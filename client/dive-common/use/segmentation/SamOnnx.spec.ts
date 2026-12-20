@@ -1,4 +1,4 @@
-/// <reference types="jest" />
+/// <reference types="vitest/globals" />
 import SamOnnx, {
   SAM_MODELS, configureSamOrtProxy, isOrtProxyWorkerError, samDevices, samDownloadPercent,
 } from './SamOnnx';
