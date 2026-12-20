@@ -32,13 +32,10 @@ jobs:
       name: Lint
       if: ${{ matrix.target == 'web' }}
       run: npm run lint
-    # vue3-migration: client unit tests stay off until the Vue 3 / Vuetify 4
-    # core swap boots (P1-7). Lint and the web build still run. Restore this
-    # step before vue3-migration merges. Pattern: DIVE 066fc3a3.
-    # -
-    #   name: Run tests
-    #   if: ${{ matrix.target == 'web' }}
-    #   run: npm test -- --collect-coverage
+    -
+      name: Run tests
+      if: ${{ matrix.target == 'web' }}
+      run: npm test
     -
       name: Build Web
       if: ${{ matrix.target == 'web' }}

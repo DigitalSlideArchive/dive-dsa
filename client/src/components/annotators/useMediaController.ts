@@ -1,10 +1,11 @@
 // Reference used because of https://github.com/Microsoft/TypeScript/issues/28502
 /// <reference types="resize-observer-browser" />
 import geo, { GeoEvent } from 'geojs';
-import Vue, {
+import {
   ref, reactive, provide, toRef, Ref, UnwrapRef, computed,
 } from 'vue';
 import { map, over } from 'lodash';
+import { createEventBus } from 'dive-common/utils/eventBus';
 
 import { DimensionBounds } from 'vue-media-annotator/layers/LayerTypes';
 import { use } from '../../provides';
@@ -16,7 +17,8 @@ function compareBounds(boundsA: DimensionBounds, boundsB: DimensionBounds) {
 
 const AggregateControllerSymbol = Symbol('aggregate-controller');
 const CameraInitializerSymbol = Symbol('camera-initializer');
-const bus = new Vue();
+interface CameraEvent { camera: string; event: GeoEvent }
+const bus = createEventBus<{ pan: [CameraEvent]; zoom: [CameraEvent] }>();
 let allowCameraTrigger = true; // Used to prevent infinite loop on Camera Sync
 
 interface MediaControllerReactiveData {
