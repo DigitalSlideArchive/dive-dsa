@@ -144,7 +144,7 @@ export default defineComponent({
       v-model="dialog"
       max-width="900"
     >
-      <v-card>
+      <v-card data-testid="dialog-metadata-launch-configs">
         <v-card-title>
           Launch Configs
           <v-spacer />

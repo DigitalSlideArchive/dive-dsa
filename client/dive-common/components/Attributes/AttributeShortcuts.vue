@@ -314,8 +314,12 @@ export default defineComponent({
 </script>
 
 <template>
-  <div>
-    <v-btn class="mb-2" @click="addShortcut">
+  <div data-testid="attribute-shortcuts">
+    <v-btn
+      data-testid="attribute-shortcuts-add-btn"
+      class="mb-2"
+      @click="addShortcut"
+    >
       Add Shortcut
     </v-btn>
     <v-row
@@ -353,6 +357,7 @@ export default defineComponent({
       <v-row
         v-for="(shortcut, index) in copy"
         :key="`${shortcut.type}_shortcut_${index}_${shortcut.key}`"
+        :data-testid="'attribute-shortcut-row-' + index"
         dense
         class="px-2 py-1 shortcut-list-row align-center"
       >
@@ -474,7 +479,7 @@ export default defineComponent({
       v-model="editShortcutDialog"
       max-width="850"
     >
-      <v-card>
+      <v-card data-testid="dialog-attribute-shortcut-editor">
         <v-card-title>
           Edit Shortcut
           <v-spacer />

@@ -203,6 +203,7 @@ export default defineComponent({
           <v-btn
             v-bind="{ ...tattrs, ...buttonOptions }"
             :disabled="datasetId === null"
+            data-testid="girder-create-metadata-btn"
             v-on="{ ...ton, click }"
           >
             <v-icon>
@@ -221,7 +222,10 @@ export default defineComponent({
       </v-tooltip>
     </template>
 
-    <v-card v-if="source">
+    <v-card
+      v-if="source"
+      data-testid="dialog-create-metadata"
+    >
       <v-divider />
       <v-card-title>
         Create DIVE metadata from {{ source.name }}
@@ -242,49 +246,61 @@ export default defineComponent({
             This indexes DIVE datasets under the current folder. Existing metadata rows are not
             replaced. Choose a destination folder, or enable per-subfolder creation below.
           </p>
-          <v-text-field
-            v-model="newName"
-            label="Metadata folder name"
+          <div
             class="mt-4"
-            outlined
-            dense
-            block
-          />
-          <v-text-field
-            v-model="categoricalLimit"
-            type="number"
-            label="Categorical Limit"
-            hint="number of unique values before converting to a searchable field"
-          />
-          <v-radio-group
-            v-if="isCollection"
-            v-model="scope"
-            label="Collection scope"
-            class="mt-2"
+            data-testid="girder-create-metadata-name"
           >
-            <v-radio
-              label="One metadata folder for the entire collection"
-              value="single"
+            <v-text-field
+              v-model="newName"
+              label="Metadata folder name"
+              outlined
+              dense
+              block
             />
-            <v-radio
-              label="One metadata folder per top-level folder"
-              value="subfolders"
+          </div>
+          <div data-testid="girder-create-metadata-limit">
+            <v-text-field
+              v-model="categoricalLimit"
+              type="number"
+              label="Categorical Limit"
+              hint="number of unique values before converting to a searchable field"
             />
-          </v-radio-group>
+          </div>
+          <div
+            v-if="isCollection"
+            class="mt-2"
+            data-testid="girder-create-metadata-scope"
+          >
+            <v-radio-group
+              v-model="scope"
+              label="Collection scope"
+            >
+              <v-radio
+                label="One metadata folder for the entire collection"
+                value="single"
+              />
+              <v-radio
+                label="One metadata folder per top-level folder"
+                value="subfolders"
+              />
+            </v-radio-group>
+          </div>
           <template v-else>
-            <v-checkbox
-              v-model="combineMetadataFolders"
-              label="Only combine nested DIVE Metadata folders"
-              :disabled="createLoading"
-              hide-details
-              class="mt-2"
-            />
-            <v-checkbox
-              v-model="perSubfolder"
-              label="Create a sibling metadata folder for each immediate subfolder"
-              :disabled="createLoading || combineMetadataFolders"
-              class="mt-2"
-            />
+            <div data-testid="girder-create-metadata-combine">
+              <v-checkbox
+                v-model="combineMetadataFolders"
+                label="Only combine nested DIVE Metadata folders"
+                :disabled="createLoading"
+                hide-details
+                class="mt-2"
+              />
+              <v-checkbox
+                v-model="perSubfolder"
+                label="Create a sibling metadata folder for each immediate subfolder"
+                :disabled="createLoading || combineMetadataFolders"
+                class="mt-2"
+              />
+            </div>
           </template>
 
           <v-card

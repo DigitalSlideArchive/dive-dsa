@@ -182,7 +182,7 @@ export default defineComponent({
 </script>
 
 <template>
-  <div>
+  <div data-testid="girder-upload-progress">
     <!-- errorMessage is provided by the fileUploader mixin -->
     <div v-if="errorMessage || preUploadErrorMessage">
       <v-alert

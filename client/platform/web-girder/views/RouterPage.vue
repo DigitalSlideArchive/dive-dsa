@@ -9,7 +9,7 @@ export default defineComponent({
 </script>
 
 <template>
-  <v-main>
+  <v-main data-testid="girder-main">
     <NavigationBar />
     <router-view />
   </v-main>

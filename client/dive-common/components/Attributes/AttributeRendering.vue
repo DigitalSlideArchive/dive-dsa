@@ -209,7 +209,7 @@ export default defineComponent({
 });
 </script>
 <template>
-  <div>
+  <div data-testid="attribute-rendering">
     <v-expansion-panels class="py-10">
       <v-expansion-panel>
         <v-expansion-panel-header>
@@ -576,7 +576,7 @@ export default defineComponent({
       v-model="editingColor"
       max-width="300"
     >
-      <v-card>
+      <v-card data-testid="dialog-attribute-rendering-color">
         <v-card-title>
           Edit color
         </v-card-title>

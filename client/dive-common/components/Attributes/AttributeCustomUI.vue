@@ -377,7 +377,10 @@ export default defineComponent({
 </script>
 
 <template>
-  <div class="custom-ui-editor">
+  <div
+    data-testid="attribute-custom-ui"
+    class="custom-ui-editor"
+  >
     <v-row
       dense
       no-gutters
@@ -814,7 +817,7 @@ export default defineComponent({
       v-model="editingValueColor"
       max-width="300"
     >
-      <v-card>
+      <v-card data-testid="dialog-attribute-custom-ui-value-color">
         <v-card-title>
           Edit Value Color
         </v-card-title>
@@ -840,7 +843,7 @@ export default defineComponent({
       v-model="editingHighlightColor"
       max-width="300"
     >
-      <v-card>
+      <v-card data-testid="dialog-attribute-custom-ui-highlight-color">
         <v-card-title>
           Edit Inherited Font Color
         </v-card-title>

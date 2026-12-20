@@ -23,6 +23,7 @@ export default {
   <div>
     <v-btn
       v-if="!annotating"
+      data-testid="topbar-user-guide-btn"
       dense
       depressed
       :href="userGuideLink"
@@ -42,6 +43,7 @@ export default {
     >
       <template #activator="{ on }">
         <v-btn
+          data-testid="topbar-help-btn"
           dense
           depressed
           target="_blank"
@@ -59,7 +61,7 @@ export default {
           </span>
         </v-btn>
       </template>
-      <v-card>
+      <v-card data-testid="dialog-help">
         <user-guide-dialog />
         <v-card-actions>
           <v-spacer />

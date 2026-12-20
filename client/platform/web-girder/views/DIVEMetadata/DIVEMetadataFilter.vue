@@ -330,7 +330,10 @@ export default defineComponent({
 </script>
 
 <template>
-  <v-card class="pb-2">
+  <v-card
+    class="pb-2"
+    data-testid="metadata-search-toolbar"
+  >
     <v-container>
       <v-row class="pt-2">
         <v-btn
@@ -384,16 +387,21 @@ export default defineComponent({
         <DIVEMetadataImportVue v-if="ownerAdmin" :metadata-root="id" class="mr-2" @updated="metadataImported()" />
         <DIVEMetadataExportVue :metadata-root="id" :filters="currentFilter" class="pr-4" />
         <v-chip><span class="pr-1">Filtered:</span>{{ filtered }} / {{ count }}</v-chip>
-        <v-select
-          v-model="sortValue"
-          class="mx-2 pa-0 fit"
-          style="max-width: 150px"
-          x-small
-          :items="sortParams"
-          dense
-          label="Sort"
-          hide-details
-        />
+        <div
+          class="mx-2"
+          data-testid="metadata-search-sort"
+        >
+          <v-select
+            v-model="sortValue"
+            class="pa-0 fit"
+            style="max-width: 150px"
+            x-small
+            :items="sortParams"
+            dense
+            label="Sort"
+            hide-details
+          />
+        </div>
         <v-icon v-if="sortDir === 1" @click="sortDir = -1">
           mdi-sort-ascending
         </v-icon>
@@ -405,12 +413,17 @@ export default defineComponent({
         no-wrap
         class="mt-3 mx-2"
       >
-        <v-text-field
-          v-model="search"
-          label="search"
-          clearable
-          @change="updateFilter"
-        />
+        <div
+          class="grow"
+          data-testid="metadata-search-query"
+        >
+          <v-text-field
+            v-model="search"
+            label="search"
+            clearable
+            @change="updateFilter"
+          />
+        </div>
         <v-tooltip
           open-delay="100"
           bottom

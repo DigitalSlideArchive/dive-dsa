@@ -100,7 +100,7 @@ export default defineComponent({
 </script>
 
 <template>
-  <v-card>
+  <v-card data-testid="config-timeline-filter-settings">
     <h2>Filter Timelines</h2>
     <v-btn
       @click="$emit('add-timeline')"
@@ -110,6 +110,7 @@ export default defineComponent({
     <v-row
       v-for="(timeline, index) in filterTimelines"
       :key="timeline.name"
+      :data-testid="'timeline-filter-row-' + index"
       dense
     >
       <v-col>

@@ -42,7 +42,10 @@ export default defineComponent({
 </script>
 
 <template>
-  <div class="mx-4">
+  <div
+    data-testid="typelist-threshold"
+    class="mx-4"
+  >
     <span class="text-body-2">
       Any individual type thresholds take effect when they are set higher than the base threshold.
     </span>
@@ -54,8 +57,9 @@ export default defineComponent({
     />
     <v-divider class="my-3" />
     <div
-      v-for="type in checkedTypesRef"
+      v-for="(type, index) in checkedTypesRef"
       :key="type"
+      :data-testid="'typelist-threshold-row-' + index"
       class="slidercontainer"
     >
       <ConfidenceFilter
@@ -66,6 +70,7 @@ export default defineComponent({
       />
     </div>
     <v-btn
+      data-testid="typelist-threshold-reset-btn"
       block
       depressed
       class="my-3"
