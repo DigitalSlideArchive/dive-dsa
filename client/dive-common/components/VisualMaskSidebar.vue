@@ -149,6 +149,7 @@ export default defineComponent({
 
 <template>
   <div
+    data-testid="context-panel-visual-masks"
     class="visual-mask-sidebar d-flex flex-column"
   >
     <div class="sidebar-scroll">
@@ -158,22 +159,23 @@ export default defineComponent({
       >
         <div class="d-flex align-center mb-3">
           <div>
-            <div class="text-h6">
+            <div class="text-title-large">
               Visual Masks
             </div>
-            <div class="text-caption grey--text">
+            <div class="text-body-small text-grey">
               Config-backed masks apply to the current camera and stay active until changed.
             </div>
           </div>
         </div>
-        <div class="text-caption grey--text mb-3">
+        <div class="text-body-small text-grey mb-3">
           Visual mask changes are stored in the dataset configuration and saved with the standard save button.
         </div>
-        <div class="text-caption grey--text mb-2">
+        <div class="text-body-small text-grey mb-2">
           Add Visual Mask
         </div>
         <div class="d-flex mb-3">
           <v-btn
+            data-testid="visualmasks-add-box-btn"
             small
             color="primary"
             class="mr-2"
@@ -186,7 +188,7 @@ export default defineComponent({
             Add Box
           </v-btn>
         </div>
-        <div class="text-caption grey--text mb-2">
+        <div class="text-body-small text-grey mb-2">
           Camera: {{ selectedCamera }}
         </div>
         <v-list
@@ -195,8 +197,9 @@ export default defineComponent({
           class="mask-list"
         >
           <v-list-item
-            v-for="mask in cameraMasks"
+            v-for="(mask, index) in cameraMasks"
             :key="mask.id"
+            :data-testid="'visualmasks-row-' + index"
             :input-value="selectedMask && selectedMask.id === mask.id"
             @click="selectMask(mask.id)"
           >
@@ -274,7 +277,7 @@ export default defineComponent({
         fluid
         class="pa-3"
       >
-        <div class="text-subtitle-1 mb-2">
+        <div class="text-title-medium mb-2">
           Selected Mask
         </div>
         <v-text-field
@@ -296,7 +299,7 @@ export default defineComponent({
           :disabled="!canEditMasks"
           @change="setRelativePositioning"
         />
-        <div class="text-caption grey--text mb-3">
+        <div class="text-body-small text-grey mb-3">
           Store mask bounds as a percentage of the video size so the mask scales across videos with different resolutions.
         </div>
         <div class="d-flex flex-wrap mb-3">
@@ -325,7 +328,7 @@ export default defineComponent({
             Remove Change
           </v-btn>
         </div>
-        <div class="text-caption grey--text mb-2">
+        <div class="text-body-small text-grey mb-2">
           Styling
         </div>
         <div class="d-flex align-center mb-2">
@@ -353,7 +356,7 @@ export default defineComponent({
           @change="updateStyle('fill', $event)"
         />
         <div class="mb-3">
-          <div class="text-caption mb-1">
+          <div class="text-body-small mb-1">
             Opacity: {{ Number(selectedMask.style.opacity || 0).toFixed(2) }}
           </div>
           <v-slider
@@ -368,7 +371,7 @@ export default defineComponent({
           />
         </div>
         <div class="mb-4">
-          <div class="text-caption mb-1">
+          <div class="text-body-small mb-1">
             Line Thickness: {{ selectedMask.style.strokeWidth }}
           </div>
           <v-slider
@@ -382,7 +385,7 @@ export default defineComponent({
             @input="updateStyle('strokeWidth', $event)"
           />
         </div>
-        <div class="text-caption grey--text mb-2">
+        <div class="text-body-small text-grey mb-2">
           Shape changes
         </div>
         <div class="d-flex flex-wrap">

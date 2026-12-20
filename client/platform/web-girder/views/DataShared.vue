@@ -100,9 +100,13 @@ export default defineComponent({
     :footer-props="{ itemsPerPageOptions }"
     item-key="_id"
     show-select
+    data-testid="girder-shared-table"
     @input="$emit('input', $event)"
     @update:location="setLocation"
   >
+    <template #item.name="{ item, index }">
+      <span :data-testid="'girder-shared-row-' + index">{{ item.name }}</span>
+    </template>
     <!-- eslint-disable-next-line -->
     <template v-slot:item.annotator="{item}">
       <v-btn

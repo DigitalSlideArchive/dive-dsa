@@ -59,6 +59,7 @@ export default defineComponent({
     >
       <template #activator="{ on, attrs }">
         <v-btn
+          data-testid="typelist-settings-btn"
           icon
           small
           class="mx-2"
@@ -75,6 +76,7 @@ export default defineComponent({
       </template>
 
       <v-card
+        data-testid="typelist-settings-menu"
         outlined
         class="pa-2 pr-4"
         color="blue-grey darken-3"
@@ -188,7 +190,7 @@ export default defineComponent({
       width="350"
     >
       <div>
-        <v-card>
+        <v-card data-testid="typelist-import-dialog">
           <v-card-title>
             Types
             <v-spacer />

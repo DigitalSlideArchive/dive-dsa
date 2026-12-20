@@ -78,8 +78,15 @@ export default defineComponent({
 </script>
 
 <template>
-  <div class="ma-2">
-    <v-btn :disabled="disabled" @click="launchEditor">
+  <div
+    data-testid="config-saving-editing"
+    class="ma-2"
+  >
+    <v-btn
+      data-testid="config-saving-editing-btn"
+      :disabled="disabled"
+      @click="launchEditor"
+    >
       <span>
         Saving/Editing
         <br>
@@ -94,7 +101,7 @@ export default defineComponent({
       v-model="generalDialog"
       max-width="400"
     >
-      <v-card>
+      <v-card data-testid="dialog-configuration-settings">
         <v-card-title>
           Configuration Settings
           <v-spacer />

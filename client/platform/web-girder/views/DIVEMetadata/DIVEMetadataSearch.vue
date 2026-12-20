@@ -261,7 +261,10 @@ export default defineComponent({
 </script>
 
 <template>
-  <v-container v-if="!loading">
+  <v-container
+    v-if="!loading"
+    data-testid="metadata-search"
+  >
     <DIVEMetadataFilterVue
       :id="id"
       :current-page="currentPage"
@@ -289,16 +292,30 @@ export default defineComponent({
               </span>
               <v-spacer />
             </v-btn>
-            <v-dialog v-model="openClone" width="800">
-              <DIVEMetadataCloneVue :base-id="id" :filter="currentFilter" />
+            <v-dialog
+              v-model="openClone"
+              width="800"
+            >
+              <DIVEMetadataCloneVue
+                :base-id="id"
+                :filter="currentFilter"
+              />
             </v-dialog>
           </template>
           <span>Create a clone of this data</span>
         </v-tooltip>
       </template>
     </DIVEMetadataFilterVue>
-    <span v-if="!openClone">
-      <v-card v-for="(item, key) in folderList" :key="`${key}_${timeString}`" class="my-2 pa-2">
+    <span
+      v-if="!openClone"
+      data-testid="metadata-search-results"
+    >
+      <v-card
+        v-for="(item, key) in folderList"
+        :key="`${key}_${timeString}`"
+        class="my-2 pa-2"
+        :data-testid="'metadata-search-row-' + key"
+      >
         <v-row class="ma-4">
           <div>{{ item.filename }}</div>
           <div>

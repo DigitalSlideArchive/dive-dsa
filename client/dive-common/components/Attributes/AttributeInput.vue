@@ -123,7 +123,7 @@ export default defineComponent({
 </script>
 
 <template>
-  <div>
+  <div data-testid="attribute-input">
     <datalist
       v-if="datatype === 'text' && values && values.length"
       :id="`optionsList_${_uid}`"

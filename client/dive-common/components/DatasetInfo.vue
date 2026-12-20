@@ -190,6 +190,7 @@ export default defineComponent({
 
 <template>
   <StackedVirtualSidebarContainer
+    data-testid="context-panel-dataset-info"
     :width="width"
     :enable-slot="false"
   >
@@ -213,8 +214,9 @@ export default defineComponent({
                   </thead>
                   <tbody>
                     <tr
-                      v-for="(value, name) in datasetInfo"
+                      v-for="(value, name, index) in datasetInfo"
                       :key="`datasetInfo_${name}`"
+                      :data-testid="'dataset-info-row-' + index"
                     >
                       <td>{{ name }}</td>
                       <td>{{ value !== undefined ? value.toString() : '' }}</td>

@@ -253,13 +253,19 @@ export default defineComponent({
 </script>
 
 <template>
-  <div class="slicer-task-runner d-flex flex-column">
+  <div
+    class="slicer-task-runner d-flex flex-column"
+    data-testid="slicer-task-runner"
+  >
     <div class="sidebar-scroll">
       <v-container
         fluid
         class="pa-3"
       >
-        <div class="d-flex align-center mb-2">
+        <div
+          class="d-flex align-center mb-2"
+          data-testid="slicer-task-runner-toolbar"
+        >
           <v-spacer />
           <v-btn
             icon
@@ -311,7 +317,7 @@ export default defineComponent({
       </v-container>
     </div>
     <v-dialog v-model="dialog" width="500">
-      <v-card>
+      <v-card data-testid="dialog-slicer-task-runner">
         <v-card-title>
           Girder Slicer CLI UI
         </v-card-title>

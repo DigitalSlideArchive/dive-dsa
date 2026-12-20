@@ -1,5 +1,5 @@
 <template>
-  <v-app>
+  <v-app data-testid="girder-app">
     <router-view />
   </v-app>
 </template>

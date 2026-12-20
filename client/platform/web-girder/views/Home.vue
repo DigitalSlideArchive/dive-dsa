@@ -146,7 +146,7 @@ export default defineComponent({
 </script>
 
 <template>
-  <div>
+  <div data-testid="girder-home">
     <v-progress-linear
       :indeterminate="loading"
       height="6"
@@ -158,12 +158,18 @@ export default defineComponent({
       <v-row
         class="fill-height nowraptable"
       >
-        <v-col cols="3">
+        <v-col
+          cols="3"
+          data-testid="girder-home-details-col"
+        >
           <DataDetails
             :value="selected.length ? selected : [location]"
           >
             <template #actions>
-              <div class="pa-2">
+              <div
+                class="pa-2"
+                data-testid="girder-home-actions"
+              >
                 <Clone
                   v-bind="{ buttonOptions, menuOptions }"
                   :dataset-id="locationInputs.length === 1 ? locationInputs[0] : null"
@@ -183,6 +189,7 @@ export default defineComponent({
                   :disabled="!selected.length"
                   v-bind="{ ...buttonOptions }"
                   color="error"
+                  data-testid="girder-home-delete-btn"
                   @click="deleteSelection"
                 >
                   <v-icon>
@@ -196,11 +203,15 @@ export default defineComponent({
             </template>
           </DataDetails>
         </v-col>
-        <v-col :cols="9">
+        <v-col
+          :cols="9"
+          data-testid="girder-home-browser-col"
+        >
           <v-toolbar
             dense
             class="mb-4"
             rounded
+            data-testid="girder-share-toolbar"
           >
             <ShareTab
               :value="0"

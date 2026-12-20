@@ -49,7 +49,7 @@ export default defineComponent({
 </script>
 
 <template>
-  <v-container>
+  <v-container data-testid="girder-login">
     <v-dialog
       :value="userDialog"
       persistent
@@ -61,6 +61,7 @@ export default defineComponent({
         colored-border
         color="primary"
         class="pl-8"
+        data-testid="dialog-login"
       >
         <img
           style="width: 100%"
@@ -74,6 +75,7 @@ export default defineComponent({
         <v-alert
           outlined
           class="my-4"
+          data-testid="girder-login-message"
         >
           {{ brandData.loginMessage }}
         </v-alert>
@@ -87,6 +89,7 @@ export default defineComponent({
       </v-alert>
       <GirderAuthentication
         register
+        data-testid="girder-login-form"
         forgot-password-url="/girder#?dialog=resetpassword"
       />
     </v-dialog>

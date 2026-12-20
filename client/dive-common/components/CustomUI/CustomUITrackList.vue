@@ -56,6 +56,7 @@ export default defineComponent({
 <template>
   <v-expansion-panels
     v-model="panelExpanded"
+    data-testid="customui-track-list"
     flat
     class="custom-ui-track-list mb-3"
   >
@@ -66,7 +67,7 @@ export default defineComponent({
       <v-expansion-panel-content>
         <p
           v-if="!resolvedSettings.typeFilter.length"
-          class="text-caption grey--text mb-2"
+          class="text-body-small text-grey mb-2"
         >
           Configure track types in Custom UI settings to populate this list.
         </p>
@@ -75,8 +76,9 @@ export default defineComponent({
           :style="{ maxHeight: `${resolvedSettings.maxHeight}px` }"
         >
           <div
-            v-for="entry in filteredTracks"
+            v-for="(entry, index) in filteredTracks"
             :key="entry.trackId"
+            :data-testid="'customui-track-row-' + index"
             class="custom-ui-track-list__row d-flex align-center"
             :class="{
               'custom-ui-track-list__row--selected': isSelected(entry.trackId),
@@ -103,7 +105,7 @@ export default defineComponent({
               </span>
               <span
                 v-if="resolvedSettings.display.showFrameRange"
-                class="custom-ui-track-list__frames text-caption grey--text"
+                class="custom-ui-track-list__frames text-body-small text-grey"
               >
                 f:{{ entry.track.begin }}–{{ entry.track.end }}
               </span>

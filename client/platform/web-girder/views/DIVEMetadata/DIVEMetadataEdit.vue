@@ -504,22 +504,33 @@ export default defineComponent({
 </script>
 
 <template>
-  <v-container v-if="isOwnerAdmin">
-    <v-row dense class="pb-4 align-center">
+  <v-container
+    v-if="isOwnerAdmin"
+    data-testid="metadata-edit"
+  >
+    <v-row
+      dense
+      class="pb-4 align-center"
+      data-testid="metadata-edit-toolbar"
+    >
       <v-btn color="warning" @click="returnToMetadata()">
         Return to Metadata
       </v-btn>
       <v-spacer />
-      <v-select
-        v-model="slicerCLI"
-        label="Slicer CLI:"
-        variant="outlined"
-        :items="['Disabled', 'Owner', 'All Users']"
-        dense
-        hide-details
-        style="max-width:200px"
+      <div
         class="mr-6"
-      />
+        data-testid="metadata-edit-slicer-cli"
+      >
+        <v-select
+          v-model="slicerCLI"
+          label="Slicer CLI:"
+          variant="outlined"
+          :items="['Disabled', 'Owner', 'All Users']"
+          dense
+          hide-details
+          style="max-width:200px"
+        />
+      </div>
 
       <v-btn color="success" @click="initializeNewKey()">
         Add Metadata Field
@@ -528,11 +539,14 @@ export default defineComponent({
         Add Group
       </v-btn>
     </v-row>
-    <v-card class="pa-3 mb-4">
-      <div class="text-subtitle-1 mb-2">
+    <v-card
+      class="pa-3 mb-4"
+      data-testid="metadata-edit-keys"
+    >
+      <div class="text-title-medium mb-2">
         Ungrouped Metadata Keys
       </div>
-      <v-row dense class="px-2 pb-2 font-weight-bold text-caption">
+      <v-row dense class="px-2 pb-2 font-weight-bold text-body-small">
         <v-col cols="1">
           Drag
         </v-col>
@@ -584,7 +598,7 @@ export default defineComponent({
             <v-col cols="1">
               {{ item.category }}
             </v-col>
-            <v-col cols="2" class="text-caption">
+            <v-col cols="2" class="text-body-small">
               {{ getDetailsText(item) }}
             </v-col>
             <v-col cols="3">
@@ -644,7 +658,7 @@ export default defineComponent({
           </v-btn>
         </v-col>
       </v-row>
-      <v-row dense class="px-2 pb-2 font-weight-bold text-caption">
+      <v-row dense class="px-2 pb-2 font-weight-bold text-body-small">
         <v-col cols="1">
           Drag
         </v-col>
@@ -696,7 +710,7 @@ export default defineComponent({
             <v-col cols="1">
               {{ item.category }}
             </v-col>
-            <v-col cols="2" class="text-caption">
+            <v-col cols="2" class="text-body-small">
               {{ getDetailsText(item) }}
             </v-col>
             <v-col cols="3">
@@ -742,7 +756,7 @@ export default defineComponent({
       </draggable>
     </v-card>
     <v-dialog v-model="deleteDialog" width="600">
-      <v-card>
+      <v-card data-testid="dialog-metadata-delete-key">
         <v-card-title>Delete Metadata Key: {{ deleteKey }}</v-card-title>
         <v-card-text v-if="!processing">
           <p>The simple 'Delete' Button will delete the key from the Metadata structure but the values will remain on all DIVEDatasets but won't be displayed in the filters</p>
@@ -773,10 +787,13 @@ export default defineComponent({
       </v-card>
     </v-dialog>
     <v-dialog v-model="addKeyDialog" width="600">
-      <v-card>
+      <v-card data-testid="dialog-metadata-add-key">
         <v-card-title>Add New Metadata Key</v-card-title>
         <v-card-text v-if="!processing">
-          <v-row dense>
+          <v-row
+            dense
+            data-testid="metadata-add-key-name"
+          >
             <v-text-field v-model="addKeyData.key" label="Name" />
           </v-row>
           <v-row dense>
@@ -789,10 +806,16 @@ export default defineComponent({
               persistent-hint
             />
           </v-row>
-          <v-row dense>
+          <v-row
+            dense
+            data-testid="metadata-add-key-category"
+          >
             <v-select v-model="addKeyData.category" :items="['numerical', 'categorical', 'search', 'boolean']" label="Category" />
           </v-row>
-          <v-row dense>
+          <v-row
+            dense
+            data-testid="metadata-add-key-unlocked"
+          >
             <v-switch v-model="addKeyData.unlocked" label="Unlocked" />
           </v-row>
           <v-row v-if="addKeyData.category === 'categorical'" dense>
@@ -825,7 +848,7 @@ export default defineComponent({
       </v-card>
     </v-dialog>
     <v-dialog v-model="descriptionDialog" width="560" @click:outside="closeDescriptionDialog">
-      <v-card>
+      <v-card data-testid="dialog-metadata-description">
         <v-card-title>Description: {{ descriptionEditKey }}</v-card-title>
         <v-card-text>
           <v-textarea
@@ -850,12 +873,14 @@ export default defineComponent({
       </v-card>
     </v-dialog>
     <v-dialog v-model="groupDialog" width="520">
-      <v-card>
+      <v-card data-testid="dialog-metadata-group">
         <v-card-title>
           {{ groupName && editingGroupId ? 'Edit Group' : 'Add Group' }}
         </v-card-title>
         <v-card-text>
-          <v-text-field v-model="groupName" label="Group name" />
+          <div data-testid="metadata-edit-group-name">
+            <v-text-field v-model="groupName" label="Group name" />
+          </div>
           <v-textarea
             v-model="groupDescription"
             auto-grow

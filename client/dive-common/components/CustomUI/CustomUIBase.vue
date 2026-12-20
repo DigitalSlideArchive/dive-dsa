@@ -829,7 +829,11 @@ export default defineComponent({
 </script>
 
 <template>
-  <StackedVirtualSidebarContainer :width="updatedWidth" :enable-slot="false">
+  <StackedVirtualSidebarContainer
+    data-testid="context-panel-custom-ui"
+    :width="updatedWidth"
+    :enable-slot="false"
+  >
     <template #default>
       <v-container>
         <p v-for="(item, index) in information" :key="`information_${index}`">
@@ -848,7 +852,11 @@ export default defineComponent({
           Action Buttons
         </v-row>
         <v-row v-if="actionButtons.length" class="my-1">
-          <v-col v-for="(button, index) in actionButtons" :key="`action_${index}`">
+          <v-col
+            v-for="(button, index) in actionButtons"
+            :key="`action_${index}`"
+            :data-testid="'customui-action-btn-' + index"
+          >
             <v-tooltip bottom>
               <template #activator="{ on }">
                 <v-btn
@@ -892,6 +900,7 @@ export default defineComponent({
         <div
           v-for="(attribute, index) in attributeButtons"
           :key="`attribute_${index}`"
+          :data-testid="'customui-attribute-group-' + index"
           class="custom-ui-attribute-group"
           :style="{ marginBottom: `${attributeGroupSpacing}px` }"
         >
