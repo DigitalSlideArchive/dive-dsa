@@ -6,7 +6,7 @@
  * Point-click segmentation as driven through the mode manager: previews on the
  * selected detection, restoring on reset/cancel, and what happens on confirm.
  */
-import Vue, { ref, shallowRef } from 'vue';
+import { defineComponent, ref, shallowRef } from 'vue';
 // eslint-disable-next-line import/no-extraneous-dependencies
 import { mount } from '@vue/test-utils';
 import CameraStore from 'vue-media-annotator/CameraStore';
@@ -67,7 +67,7 @@ function setup() {
   const polygonRecipe = new PolygonBase();
   const recipes = [polygonRecipe, new HeadTail(), segmentation];
   let manager!: ReturnType<typeof useModeManager>;
-  const wrapper = mount(Vue.extend({
+  const wrapper = mount(defineComponent({
     setup() {
       manager = useModeManager({
         cameraStore,
