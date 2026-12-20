@@ -111,6 +111,7 @@ export default defineComponent({
           <v-btn
             v-bind="{ ...tattrs, ...buttonOptions }"
             :disabled="datasetId === null"
+            data-testid="girder-clone-btn"
             v-on="{ ...ton, click }"
           >
             <v-icon>
@@ -132,7 +133,10 @@ export default defineComponent({
       </v-tooltip>
     </template>
 
-    <v-card v-if="source">
+    <v-card
+      v-if="source"
+      data-testid="dialog-clone"
+    >
       <template v-if="source.foreign_media_id">
         <v-card-title>
           This dataset is a clone
@@ -167,14 +171,18 @@ export default defineComponent({
         Create a copy of this dataset in your personal workspace.  You will be able
         to edit annotations and run pipelines on the clone.  This operation does not
         copy, but instead directly references the source media.
-        <v-text-field
-          v-model="newName"
-          label="New clone name"
+        <div
           class="mt-4"
-          outlined
-          dense
-          block
-        />
+          data-testid="girder-clone-name"
+        >
+          <v-text-field
+            v-model="newName"
+            label="New clone name"
+            outlined
+            dense
+            block
+          />
+        </div>
         <v-card
           outlined
           flat
@@ -206,6 +214,7 @@ export default defineComponent({
           class="mt-4"
           :loading="cloneLoading"
           :disabled="!locationIsFolder || cloneLoading"
+          data-testid="girder-clone-confirm-btn"
           @click="doClone"
         >
           <span v-if="!locationIsFolder">

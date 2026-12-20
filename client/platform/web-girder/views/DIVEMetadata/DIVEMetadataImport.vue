@@ -109,6 +109,7 @@ export default defineComponent({
             class="ma-0 mx-2"
             v-bind="buttonOptions"
             :disabled="processing"
+            data-testid="metadata-import-btn"
             v-on="{ ...tooltipOn, ...menuOn }"
           >
             <div>
@@ -130,6 +131,7 @@ export default defineComponent({
     <template>
       <v-card
         outlined
+        data-testid="metadata-import-menu"
       >
         <v-card-title>
           Import Formats

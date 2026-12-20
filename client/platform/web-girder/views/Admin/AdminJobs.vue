@@ -177,10 +177,10 @@ export default defineComponent({
 
 <template>
   <v-container>
-    <v-card>
+    <v-card data-testid="girder-admin-jobs-card">
       <v-card-title> Recent Jobs </v-card-title>
       <v-card-text>
-        <v-row>
+        <v-row data-testid="girder-admin-jobs-type-filter">
           <v-combobox
             v-model="filterTypes"
             :items="jobTypes"
@@ -207,7 +207,7 @@ export default defineComponent({
             </template>
           </v-combobox>
         </v-row>
-        <v-row>
+        <v-row data-testid="girder-admin-jobs-status-filter">
           <v-combobox
             v-model="filterStatus"
             :items="jobStatusList"
@@ -242,6 +242,7 @@ export default defineComponent({
           :items-per-page="-1"
           hide-default-footer
           class="elevation-1"
+          data-testid="girder-admin-jobs-table"
         >
           <template #item.userDir="{ item }">
             <div v-if="item.userDir === 'Unknown'">
@@ -394,7 +395,7 @@ export default defineComponent({
       width="250"
       color="blue-grey darken-4"
     >
-      <v-card>
+      <v-card data-testid="dialog-admin-training">
         <v-card-title> Training Datasets </v-card-title>
         <v-card-text>
           <v-row
