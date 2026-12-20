@@ -198,8 +198,8 @@ export default defineComponent({
           <v-row
             v-for="item in getDetectionTypeItems"
             :key="item.name"
-            justify="center"
             dense
+            class="justify-center"
           >
             <span
               class="key-subitem"
@@ -239,8 +239,8 @@ export default defineComponent({
           <v-row
             v-for="item in getGraphAttributeItems(timeline.name)"
             :key="item.name"
-            justify="center"
             dense
+            class="justify-center"
           >
             <span
               class="key-subitem"
@@ -287,8 +287,8 @@ export default defineComponent({
           <v-row
             v-for="item in uniqueFilterItems(getEventChartValues(timeline))"
             :key="item.value"
-            justify="center"
             dense
+            class="justify-center"
           >
             <span
               class="key-subitem"
@@ -328,8 +328,8 @@ export default defineComponent({
           <v-row
             v-for="item in getFilterTypeItems(timeline.name)"
             :key="item.value"
-            justify="center"
             dense
+            class="justify-center"
           >
             <span
               class="key-subitem"
@@ -398,8 +398,8 @@ export default defineComponent({
               <v-row
                 v-for="subData in uniqueKeys(subItem.data, subItem.order)"
                 :key="subData.value"
-                justify="center"
                 dense
+                class="justify-center"
               >
                 <span
                   class="key-subitem"
@@ -455,8 +455,8 @@ export default defineComponent({
           <v-row
             v-for="item in getDetectionTypeItems"
             :key="item.name"
-            justify="center"
             dense
+            class="justify-center"
           >
             <span
               class="key-subitem"
@@ -488,8 +488,8 @@ export default defineComponent({
           <v-row
             v-for="item in uniqueFilterItems(eventChartData.values || [])"
             :key="item.value"
-            justify="center"
             dense
+            class="justify-center"
           >
             <span
               class="key-subitem"
@@ -521,8 +521,8 @@ export default defineComponent({
           <v-row
             v-for="item in uniqueFilterItems(groupChartData.values || [])"
             :key="item.value"
-            justify="center"
             dense
+            class="justify-center"
           >
             <span
               class="key-subitem"
@@ -561,8 +561,8 @@ export default defineComponent({
           <v-row
             v-for="item in getGraphAttributeItems(legacyView)"
             :key="item.name"
-            justify="center"
             dense
+            class="justify-center"
           >
             <span
               class="key-subitem"
@@ -615,8 +615,8 @@ export default defineComponent({
           <v-row
             v-for="item in getFilterTypeItems(legacyView)"
             :key="item.value"
-            justify="center"
             dense
+            class="justify-center"
           >
             <span
               class="key-subitem"
@@ -684,8 +684,8 @@ export default defineComponent({
               <v-row
                 v-for="subData in uniqueKeys(subItem.data, subItem.order)"
                 :key="subData.value"
-                justify="center"
                 dense
+                class="justify-center"
               >
                 <span
                   class="key-subitem"

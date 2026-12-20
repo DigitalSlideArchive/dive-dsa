@@ -320,9 +320,8 @@ export default defineComponent({
                 <v-row
                   v-for="item in attributeButtonOrderList"
                   :key="item.key"
-                  align="center"
                   dense
-                  class="mb-1"
+                  class="mb-1 align-center"
                 >
                   <v-col cols="auto">
                     <v-icon class="drag-handle">

@@ -240,7 +240,7 @@ export default defineComponent({
 <template>
   <div class="d-flex flex-column">
     <v-container dense class="py-0">
-      <v-row class="border-highlight" align="center" dense>
+      <v-row class="border-highlight align-center" dense>
         <v-col id="type-header" class="d-flex flex-row align-center py-0 mr-8">
           <v-checkbox
             :input-value="headCheckState !== -1 ? headCheckState : false"

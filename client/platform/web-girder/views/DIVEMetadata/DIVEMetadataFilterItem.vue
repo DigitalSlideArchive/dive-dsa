@@ -198,7 +198,7 @@ export default defineComponent({
       </v-row>
     </div>
     <div v-else-if="filterItem.category === 'boolean'">
-      <v-row dense align="center" class="pt-1">
+      <v-row dense class="pt-1 align-center">
         <v-checkbox v-model="value" hide-details class="ma-0 pa-0 shrink" />
         <span class="body-2">{{ label }}</span>
         <v-tooltip v-if="filterItem.description" bottom max-width="320" open-delay="200">
@@ -212,7 +212,7 @@ export default defineComponent({
       </v-row>
     </div>
     <div v-else-if="filterItem.category === 'numerical' && filterItem.range">
-      <v-row dense align="center" class="mt-2">
+      <v-row dense class="mt-2 align-center">
         <v-menu
           open-on-hover
           location="bottom"

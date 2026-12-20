@@ -178,7 +178,7 @@ export default defineComponent({
       </v-icon>
     </v-btn>
     <v-card v-else class="pl-4">
-      <v-row dense align="center">
+      <v-row dense class="align-center">
         <v-icon>
           mdi-docker
         </v-icon>

@@ -179,8 +179,8 @@ export default defineComponent({
           </div>
           <v-row
             v-if="draftOutputMode === 'polygon'"
-            align="center"
             dense
+            class="align-center"
           >
             <v-col>
               <v-slider

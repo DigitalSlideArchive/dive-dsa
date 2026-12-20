@@ -205,8 +205,7 @@ export default defineComponent({
               :key="`ActionItem_${index}`"
               dense
               style="border: 1px gray solid; margin:2px"
-              align="center"
-              justify="center"
+              class="align-center justify-center"
             >
               <v-col cols="3">
                 <span style="font-size: 10px">{{ item.action.type }}</span>
