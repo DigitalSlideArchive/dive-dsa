@@ -66,7 +66,7 @@ export default defineComponent({
 </script>
 
 <template>
-  <div>
+  <div data-testid="girder-revision-history">
     <v-alert
       v-if="revisionId"
       type="info"

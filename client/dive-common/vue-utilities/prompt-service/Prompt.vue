@@ -145,7 +145,7 @@ export default defineComponent({
     content-class="theme--dark"
     :max-width="maxWidth"
   >
-    <v-card>
+    <v-card data-testid="dialog-prompt">
       <v-card-title
         v-if="title"
         v-mousetrap="[
@@ -153,7 +153,7 @@ export default defineComponent({
           { bind: 'right', handler: () => focusPositive(), disable: !show },
           { bind: 'enter', handler: () => select(), disable: !show },
         ]"
-        class="title"
+        class="text-title-large"
       >
         {{ title }}
       </v-card-title>

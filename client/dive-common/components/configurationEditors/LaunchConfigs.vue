@@ -108,8 +108,12 @@ export default defineComponent({
 </script>
 
 <template>
-  <div class="ma-2">
+  <div
+    data-testid="config-launch-configs"
+    class="ma-2"
+  >
     <v-btn
+      data-testid="config-launch-configs-btn"
       :disabled="disabled"
       @click="launchEditor"
     >
@@ -122,7 +126,7 @@ export default defineComponent({
       v-model="dialog"
       max-width="900"
     >
-      <v-card>
+      <v-card data-testid="dialog-launch-configs">
         <v-card-title>
           Launch Configs
           <v-spacer />

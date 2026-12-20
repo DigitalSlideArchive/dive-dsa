@@ -4,6 +4,10 @@ import colors from 'vuetify/lib/util/colors';
 import { merge } from 'lodash';
 
 import '@mdi/font/css/materialdesignicons.css';
+// Vuetify 3/4 class names with Vuetify 2 styles (P0-11a). They must load before
+// vuetify.min.css so its later component rules still win equal-specificity ties.
+import 'dive-common/styles/v4-typography-shim.scss';
+import 'dive-common/styles/v3-color-shim.scss';
 import { ThemeOptions } from 'vuetify/types/services/theme';
 import { vuetifyConfig } from '@girder/components/src';
 

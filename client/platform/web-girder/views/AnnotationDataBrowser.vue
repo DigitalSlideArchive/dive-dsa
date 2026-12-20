@@ -112,7 +112,10 @@ export default defineComponent({
       max-width="800px"
       scrollable
     >
-      <v-card style="min-height: 70vh; max-height: 70vh;">
+      <v-card
+        style="min-height: 70vh; max-height: 70vh;"
+        data-testid="dialog-annotation-data-browser"
+      >
         <v-card-title>
           Data Browser
           <v-spacer />

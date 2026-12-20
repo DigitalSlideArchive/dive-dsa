@@ -58,7 +58,7 @@ export default defineComponent({
 </script>
 
 <template>
-  <div>
+  <div data-testid="metadata-edit-key-value">
     <span v-if="!openDialog"> <v-icon color="warning" class="mx-2" @click="openDialog = true">mdi-pencil</v-icon>{{ localValue }} </span>
 
     <div v-else-if="openDialog">

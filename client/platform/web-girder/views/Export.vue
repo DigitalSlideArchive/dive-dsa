@@ -268,6 +268,7 @@ export default defineComponent({
             class="ma-0"
             v-bind="buttonOptions"
             :disabled="!datasetIds.length"
+            data-testid="girder-download-btn"
             v-on="{ ...tooltipOn, ...menuOn }"
           >
             <v-icon>
@@ -295,6 +296,7 @@ export default defineComponent({
       />
       <v-card
         outlined
+        data-testid="girder-download-menu"
       >
         <v-card-title>
           Download options
@@ -311,7 +313,7 @@ export default defineComponent({
           color="error"
           class="mx-2"
         >
-          <p class="text-h5">
+          <p class="text-headline-small">
             Error
           </p>
           {{ error }}
@@ -340,12 +342,14 @@ export default defineComponent({
             <v-card-text class="pb-2">
               <div>Get latest annotation csv only</div>
               <template v-if="dataset.confidenceFilters">
-                <v-checkbox
-                  v-model="excludeBelowThreshold"
-                  label="exclude tracks below confidence threshold"
-                  dense
-                  hide-details
-                />
+                <div data-testid="girder-download-exclude-threshold">
+                  <v-checkbox
+                    v-model="excludeBelowThreshold"
+                    label="exclude tracks below confidence threshold"
+                    dense
+                    hide-details
+                  />
+                </div>
                 <div class="pt-2">
                   <span>Current thresholds:</span>
                   <span
@@ -359,14 +363,16 @@ export default defineComponent({
               </template>
 
               <template v-if="checkedTypes.length">
-                <v-checkbox
-                  v-model="excludeUncheckedTypes"
-                  label="export checked types only"
-                  dense
-                  hint="Export only the track types currently enabled in the type filter"
-                  persistent-hint
-                  class="pt-0"
-                />
+                <div data-testid="girder-download-checked-types">
+                  <v-checkbox
+                    v-model="excludeUncheckedTypes"
+                    label="export checked types only"
+                    dense
+                    hint="Export only the track types currently enabled in the type filter"
+                    persistent-hint
+                    class="pt-0"
+                  />
+                </div>
               </template>
             </v-card-text>
 

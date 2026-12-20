@@ -134,7 +134,15 @@ Helpers (`lib/helpers.ts`):
 | File | Scenarios |
 |---|---|
 | `web-shell` | login dialog, data browser (+ row selected), jobs (empty) |
-| `annotator` | viewer default |
+| `web-pages` | shared, summary, admin tabs (recents, users, jobs, config, models, branding), metadata search/edit, upload, new folder, export, empty subfolder |
+| `annotator` | viewer default, track selected |
+| `annotator-menus` | tools, import, download, help, configuration |
+| `annotator-sidebar` | type settings, track settings, type editor, type search, confidence advanced, track type combobox |
+| `annotator-controls` | timeline events, timeline collapsed, image adjustments, lock-to-track, next frame, context sidebar |
+| `annotator-details` | track details (empty, selected), attribute editor (edit, add), merge, group, delete-all-tracks |
+| `annotator-context` | group manager, revision history, dataset info, threshold, attribute user review, visual masks, CustomUI, attribute details, add-filter dialog, panel picker |
+| `annotator-dialogs` | delete confirmation |
+| `annotator-dsa` | Action Editor, Action Shortcuts, UI Settings tabs, slicer task runner, CustomUI |
 
 ## Layout
 
@@ -150,4 +158,4 @@ parity/
 
 - GeoJS layers are hidden in annotator captures (WebGL drawing isn't a Vuetify concern).
 - The Vite dev server is used, not a production build.
-- DSA `data-testid`s are added in P0-6; this unit uses visible text and roles.
+- Prefer `[data-testid=...]` selectors from P0-6. Keep capture names stable.

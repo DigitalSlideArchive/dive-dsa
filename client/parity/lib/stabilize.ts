@@ -22,6 +22,24 @@ export const STABILIZE_CSS = `
 }
 .v-ripple__container, .v-ripple__animation { display: none !important; }
 ::-webkit-scrollbar { width: 0 !important; height: 0 !important; }
+/* Vuetify's tab slider is driven by selectedItems and often stays width 0 even
+   after the active tab class is painted. Hide that slider and draw the underline
+   on the active tab so captures do not depend on callSlider. Bars with hide-slider
+   have no wrapper and keep their current look. */
+.v-tabs-slider-wrapper { visibility: hidden !important; }
+.v-tabs-bar__content:has(> .v-tabs-slider-wrapper) > .v-tab--active {
+  position: relative;
+}
+.v-tabs-bar__content:has(> .v-tabs-slider-wrapper) > .v-tab--active::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  height: 2px;
+  background: currentColor;
+  pointer-events: none;
+}
 `;
 
 const ROBOTO_WEIGHTS = [100, 300, 400, 500, 700, 900];
@@ -76,23 +94,49 @@ export async function stabilizePage(page: Page, baseURL: string) {
     // Keep Vuetify 2 tab underlines pinned to the active tab. Router tabs can
     // paint `.v-tab--active` while `callSlider` still writes width 0.
     const snap = () => {
+      let settled = true;
       document.querySelectorAll('.v-tabs').forEach((tabs) => {
-        const active = tabs.querySelector('.v-tab--active') as HTMLElement | null;
-        const wrapper = tabs.querySelector('.v-tabs-slider-wrapper') as HTMLElement | null;
-        if (!active || !wrapper) return;
+        const root = tabs as HTMLElement;
+        if (root.getClientRects().length === 0) return;
+        const wrapper = root.querySelector('.v-tabs-slider-wrapper') as HTMLElement | null;
+        // hide-slider tab bars have no wrapper. Visible underlines are drawn by
+        // STABILIZE_CSS on the active tab, so a hidden Vuetify slider is already settled.
+        if (!wrapper || getComputedStyle(wrapper).visibility === 'hidden') return;
+        const active = [...root.querySelectorAll('.v-tab--active')]
+          .map((el) => el as HTMLElement)
+          .find((el) => el.offsetWidth > 0 && el.closest('.v-tabs') === root);
+        if (!active) {
+          if (root.querySelector('.v-tab')) settled = false;
+          return;
+        }
         const left = `${active.offsetLeft}px`;
-        const width = `${active.offsetWidth}px`;
-        if (wrapper.style.left !== left) wrapper.style.left = left;
-        if (wrapper.style.width !== width) wrapper.style.width = width;
-        if (wrapper.style.transition !== 'none') wrapper.style.transition = 'none';
+        const width = `${active.scrollWidth}px`;
+        wrapper.style.setProperty('--parity-slider-left', left);
+        wrapper.style.setProperty('--parity-slider-width', width);
+        if (!wrapper.hasAttribute('data-parity-slider')) wrapper.setAttribute('data-parity-slider', '');
+        const wrapBox = wrapper.getBoundingClientRect();
+        const activeBox = active.getBoundingClientRect();
+        if (Math.abs(wrapBox.width - activeBox.width) > 1
+          || Math.abs(wrapBox.left - activeBox.left) > 1) {
+          settled = false;
+        }
       });
+      return settled;
     };
+    (window as unknown as { __paritySnapTabSliders: () => boolean }).__paritySnapTabSliders = snap;
     const start = () => {
       snap();
-      const obs = new MutationObserver(snap);
+      const obs = new MutationObserver(() => { snap(); });
       obs.observe(document.documentElement, {
         attributes: true, childList: true, subtree: true, attributeFilter: ['style', 'class'],
       });
+      // Vuetify's callSlider can write width 0 after the active class is already painted.
+      // Keep the underline pinned through the frame that the screenshot reads.
+      const pin = () => {
+        snap();
+        requestAnimationFrame(pin);
+      };
+      requestAnimationFrame(pin);
     };
     if (document.readyState === 'loading') {
       document.addEventListener('DOMContentLoaded', start);
@@ -124,6 +168,25 @@ export async function stabilizePage(page: Page, baseURL: string) {
   );
 }
 
+/** Wait until every visible tab underline matches its active tab, then snap once more. */
+export async function settleTabSliders(page: Page, timeoutMs = 10000) {
+  try {
+    await page.waitForFunction(() => {
+      const snap = (window as unknown as { __paritySnapTabSliders?: () => boolean }).__paritySnapTabSliders;
+      return snap ? snap() : document.querySelectorAll('.v-tabs').length === 0;
+    }, undefined, { timeout: timeoutMs });
+  } catch {
+    // A tab bar that never marks an active tab should still be captured.
+  }
+  await page.evaluate(() => new Promise<void>((done) => {
+    requestAnimationFrame(() => {
+      const snap = (window as unknown as { __paritySnapTabSliders?: () => boolean }).__paritySnapTabSliders;
+      snap?.();
+      done();
+    });
+  }));
+}
+
 /**
  * Wait until the page has settled: fonts loaded, no pending app requests for a moment,
  * and a couple of animation frames rendered.
@@ -140,17 +203,5 @@ export async function waitForSettled(page: Page, { quietMs = 300, timeoutMs = 15
   await page.evaluate(() => new Promise<void>((done) => {
     requestAnimationFrame(() => requestAnimationFrame(() => done()));
   }));
-  // Vuetify 2 router tabs can show `.v-tab--active` while `selectedItems` is still
-  // empty, so `callSlider` leaves the underline at width 0 on some runs. Snap each
-  // slider to its active tab so baseline and check captures match.
-  await page.evaluate(() => {
-    document.querySelectorAll('.v-tabs').forEach((tabs) => {
-      const active = tabs.querySelector('.v-tab--active') as HTMLElement | null;
-      const wrapper = tabs.querySelector('.v-tabs-slider-wrapper') as HTMLElement | null;
-      if (!active || !wrapper) return;
-      wrapper.style.transition = 'none';
-      wrapper.style.left = `${active.offsetLeft}px`;
-      wrapper.style.width = `${active.offsetWidth}px`;
-    });
-  });
+  await settleTabSliders(page);
 }

@@ -179,7 +179,7 @@ export default defineComponent({
 
 <template>
   <v-container>
-    <v-card>
+    <v-card data-testid="girder-admin-models-card">
       <v-card-title>Browser Model Source</v-card-title>
       <v-card-text>
         <p>
@@ -205,37 +205,43 @@ export default defineComponent({
           This client was built with <code>VUE_APP_SAM_MODEL_HOST={{ buildHost }}</code>,
           which overrides the setting below.
         </v-alert>
-        <v-radio-group
-          v-model="config.source"
-          class="mt-0"
-          :disabled="!!loadError"
-        >
-          <v-radio
-            v-for="option in sourceOptions"
-            :key="option.value"
-            :value="option.value"
+        <div data-testid="girder-admin-models-source">
+          <v-radio-group
+            v-model="config.source"
+            class="mt-0"
+            :disabled="!!loadError"
           >
-            <template #label>
-              <div>
-                <div class="text-body-1">
-                  {{ option.label }}
+            <v-radio
+              v-for="option in sourceOptions"
+              :key="option.value"
+              :value="option.value"
+            >
+              <template #label>
+                <div>
+                  <div class="text-body-large">
+                    {{ option.label }}
+                  </div>
+                  <div class="text-body-small text-grey">
+                    {{ option.hint }}
+                  </div>
                 </div>
-                <div class="text-caption grey--text">
-                  {{ option.hint }}
-                </div>
-              </div>
-            </template>
-          </v-radio>
-        </v-radio-group>
-        <v-text-field
+              </template>
+            </v-radio>
+          </v-radio-group>
+        </div>
+        <div
           v-if="config.source === 'custom'"
-          v-model="config.customHost"
-          label="Custom server URL"
-          placeholder="https://models.example.org/"
-          :error-messages="customHostError"
-          outlined
-          dense
-        />
+          data-testid="girder-admin-models-custom-host"
+        >
+          <v-text-field
+            v-model="config.customHost"
+            label="Custom server URL"
+            placeholder="https://models.example.org/"
+            :error-messages="customHostError"
+            outlined
+            dense
+          />
+        </div>
         <v-alert
           v-if="config.source === 'local' && samRows.some((row) => !row.stored)"
           type="warning"
@@ -303,7 +309,7 @@ export default defineComponent({
             >
               <td>
                 {{ row.label }}
-                <div class="text-caption grey--text">
+                <div class="text-body-small text-grey">
                   {{ row.id }}
                 </div>
               </td>
@@ -325,7 +331,7 @@ export default defineComponent({
               <td>
                 <span
                   v-if="checks[row.kind]"
-                  :class="`${checkIcons[checks[row.kind]].color}--text`"
+                  :class="`text-${checkIcons[checks[row.kind]].color}`"
                 >
                   <v-icon
                     small
@@ -343,7 +349,7 @@ export default defineComponent({
           v-if="otherRepos.length"
           class="mt-4"
         >
-          <div class="text-subtitle-2">
+          <div class="text-title-small">
             Other models stored in DIVE-DSA
           </div>
           <v-chip
@@ -355,7 +361,7 @@ export default defineComponent({
             {{ repo.repoId }}
           </v-chip>
         </div>
-        <p class="mt-4 mb-0 text-caption">
+        <p class="mt-4 mb-0 text-body-small">
           Models stored in DIVE-DSA are in the <b>DIVE HF Models</b> collection and are served from
           <code>{{ localHost }}</code>. To add or update them, run
           <code>dive-hf-models sync --api-url &lt;this server&gt;/api/v1</code>

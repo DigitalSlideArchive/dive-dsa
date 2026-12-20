@@ -55,7 +55,10 @@ export default defineComponent({
 </script>
 
 <template>
-  <span class="mx-1">
+  <span
+    data-testid="editbar-delete-controls"
+    class="mx-1"
+  >
     <v-btn
       v-if="!disabled"
       color="error"
@@ -63,7 +66,7 @@ export default defineComponent({
       small
       @click="deleteSelected"
     >
-      <pre class="mr-1 text-body-2">del</pre>
+      <pre class="mr-1 text-body-medium">del</pre>
       <span v-if="selectedFeatureHandle >= 0">
         point {{ selectedFeatureHandle }}
       </span>

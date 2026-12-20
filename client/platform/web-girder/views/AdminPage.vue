@@ -29,16 +29,34 @@ export default {
 </script>
 
 <template>
-  <v-container>
-    <v-card class="mt-4">
-      <v-card-title class="text-h6">
-        <v-tabs v-model="currentTab">
-          <v-tab> Recents </v-tab>
-          <v-tab> Users </v-tab>
-          <v-tab> Jobs </v-tab>
-          <v-tab> Config </v-tab>
-          <v-tab> Models </v-tab>
-          <v-tab> Branding </v-tab>
+  <v-container data-testid="girder-admin">
+    <v-card
+      class="mt-4"
+      data-testid="girder-admin-card"
+    >
+      <v-card-title class="text-title-large">
+        <v-tabs
+          v-model="currentTab"
+          data-testid="girder-admin-tabs"
+        >
+          <v-tab data-testid="girder-admin-tab-recents">
+            Recents
+          </v-tab>
+          <v-tab data-testid="girder-admin-tab-users">
+            Users
+          </v-tab>
+          <v-tab data-testid="girder-admin-tab-jobs">
+            Jobs
+          </v-tab>
+          <v-tab data-testid="girder-admin-tab-config">
+            Config
+          </v-tab>
+          <v-tab data-testid="girder-admin-tab-models">
+            Models
+          </v-tab>
+          <v-tab data-testid="girder-admin-tab-branding">
+            Branding
+          </v-tab>
         </v-tabs>
       </v-card-title>
       <v-tabs-items v-model="currentTab">

@@ -142,7 +142,10 @@ export default defineComponent({
 </script>
 
 <template>
-  <div class="mx-4">
+  <div
+    class="mx-4"
+    data-testid="metadata-search-filter-item"
+  >
     <div v-if="filterItem.category === 'categorical' && filterItem.unique || 0 < categoricalLimit && set?.length">
       <v-row dense>
         <v-select
@@ -200,7 +203,7 @@ export default defineComponent({
     <div v-else-if="filterItem.category === 'boolean'">
       <v-row dense class="pt-1 align-center">
         <v-checkbox v-model="value" hide-details class="ma-0 pa-0 shrink" />
-        <span class="body-2">{{ label }}</span>
+        <span class="text-body-medium">{{ label }}</span>
         <v-tooltip v-if="filterItem.description" bottom max-width="320" open-delay="200">
           <template #activator="{ on }">
             <v-icon small class="ml-1" color="grey lighten-1" v-on="on">

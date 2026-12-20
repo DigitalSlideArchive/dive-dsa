@@ -137,7 +137,7 @@ export default defineComponent({
 </script>
 
 <template>
-  <v-card>
+  <v-card data-testid="dialog-action-editor-form">
     <v-card-title>Action Editor</v-card-title>
     <v-card-text>
       <div>
