@@ -1,4 +1,4 @@
-/// <reference types="jest" />
+/// <reference types="vitest/globals" />
 import { ref, shallowRef } from 'vue';
 import type Vuetify from 'vuetify/lib';
 import StyleManager from '../StyleManager';
