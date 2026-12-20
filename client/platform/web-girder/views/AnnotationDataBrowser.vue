@@ -10,7 +10,8 @@ import { clientSettings } from 'dive-common/store/settings';
 import { getFolder } from 'platform/web-girder/api/girder.service';
 import TooltipButton from 'vue-media-annotator/components/TooltipButton.vue';
 import { useHandler } from 'vue-media-annotator/provides';
-import { useStore } from '../store/types';
+import { useLocation } from '../store/useLocation';
+import { useJobs } from '../store/useJobs';
 import { useLaunchConfigs } from '../use/useLaunchConfigs';
 import LaunchButtons from './LaunchButtons.vue';
 
@@ -29,11 +30,10 @@ export default defineComponent({
 
   setup(props) {
     const fileManager = ref();
-    const store = useStore();
     const { getDiveMetadataRootId } = useHandler();
     const localDiveMetadataRootId = ref(getDiveMetadataRootId());
-    const locationStore = store.state.Location;
-    const { getters } = store;
+    const { location: browseLocation, selected, locationIsViameFolder } = useLocation();
+    const { datasetRunningState } = useJobs();
     const showDialog = ref(false);
     const location: Ref<null | {_modelType: GirderModel['_modelType']; _id: string}> = ref(null);
     const loadLocation = async () => {
@@ -56,10 +56,10 @@ export default defineComponent({
     }
 
     const shouldShowUpload = computed(() => (
-      locationStore.location
-      && !getters['Location/locationIsViameFolder']
-      && getLocationType(locationStore.location) === 'folder'
-      && !locationStore.selected.length
+      browseLocation.value
+      && !locationIsViameFolder.value
+      && getLocationType(browseLocation.value) === 'folder'
+      && !selected.value.length
     ));
 
     watch(showDialog, () => {
@@ -73,7 +73,7 @@ export default defineComponent({
 
     const queryParams = computed(() => {
       const params: Record<string, string> = {};
-      if (localDiveMetadataRootId.value !== null && (location.value?._id === (locationStore.location as GirderModel)?._id)) {
+      if (localDiveMetadataRootId.value !== null && (location.value?._id === (browseLocation.value as GirderModel)?._id)) {
         params.diveMetadataRootId = localDiveMetadataRootId.value;
       }
       return params;
@@ -81,8 +81,10 @@ export default defineComponent({
 
     return {
       fileManager,
-      locationStore,
-      getters,
+      browseLocation,
+      selected,
+      locationIsViameFolder,
+      datasetRunningState,
       shouldShowUpload,
       clientSettings,
       itemsPerPageOptions,
@@ -142,7 +144,7 @@ export default defineComponent({
             <template #row="{ item }">
               <span>{{ item.name }}</span>
               <v-icon
-                v-if="getters['Jobs/datasetRunningState'](item._id)"
+                v-if="datasetRunningState(item._id)"
                 color="warning"
                 class="rotate"
               >

@@ -8,7 +8,7 @@ import { EditAnnotationTypes, VisibleAnnotationTypes } from 'vue-media-annotator
 import Recipe from 'vue-media-annotator/recipe';
 import { hexToRgb } from 'vue-media-annotator/utils';
 import { useMasks, useConfiguration, useVisualMaskManager } from 'vue-media-annotator/provides';
-import { useStore } from 'platform/web-girder/store/types';
+import { useUser } from 'platform/web-girder/store/useUser';
 import MaskTracking from 'dive-common/components/MaskTracking.vue';
 import SegmentationPointClick, { SegmentationRecipeName } from 'dive-common/recipes/segmentationpointclick';
 import {
@@ -116,9 +116,9 @@ export default defineComponent({
     const { editorOptions, editorFunctions } = useMasks();
     const configMan = useConfiguration();
     const visualMaskManager = useVisualMaskManager();
-    const store = useStore();
+    const { user } = useUser();
     const isOwnerAdmin = computed(() => {
-      const currentUser = store.state.User.user as ({
+      const currentUser = user.value as ({
         admin?: boolean;
         _id?: string;
         groups?: string[];

@@ -15,7 +15,7 @@ import {
 } from 'platform/web-girder/api/configuration.service';
 import { cloneDeep } from 'lodash';
 import { usePrompt } from 'dive-common/vue-utilities/prompt-service';
-import { useStore } from 'platform/web-girder/store/types';
+import { useGirderConfig } from 'platform/web-girder/store/useGirderConfig';
 import AdminDatasetTranscodeStats from './AdminDatasetTranscodeStats.vue';
 
 const defaultSAM2Config: SAM2Config = {
@@ -50,7 +50,7 @@ export default defineComponent({
       models: {},
     });
     const { prompt } = usePrompt();
-    const store = useStore();
+    const { loadDIVEGirderConfig } = useGirderConfig();
 
     const newModelKey = ref('');
     const newModelConfig = ref('');
@@ -106,7 +106,7 @@ export default defineComponent({
         },
       };
       await putDIVEGirderConfig(data);
-      await store.dispatch('GirderConfig/loadDIVEGirderConfig');
+      await loadDIVEGirderConfig();
     };
 
     const saveSAM2Config = async () => {

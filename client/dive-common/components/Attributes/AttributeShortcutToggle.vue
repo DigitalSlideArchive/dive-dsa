@@ -6,7 +6,7 @@ import {
 } from 'vue';
 import { DIVEAction, DIVEActionShortcut, UIDIVEAction } from 'dive-common/use/useActions';
 import { usePrompt } from 'dive-common/vue-utilities/prompt-service';
-import { useStore } from 'platform/web-girder/store/types';
+import { useUser } from 'platform/web-girder/store/useUser';
 import {
   useAttributes, useCameraStore, useConfiguration, useHandler, useSelectedTrackId, useTime,
   useUINotifications,
@@ -33,7 +33,7 @@ export default defineComponent({
     const showShortcuts = ref(false);
     const configMan = useConfiguration();
     const { diveActionShortcuts } = useUINotifications();
-    const store = useStore();
+    const { user } = useUser();
     const { inputValue } = usePrompt();
     const shortcutsOn = ref(true);
     const attributes = useAttributes();
@@ -148,7 +148,7 @@ export default defineComponent({
     function getAttributeUser({ name, belongs }: { name: string; belongs: 'track' | 'detection' }) {
       const attribute = attributes.value.find((attr) => attr.name === name && attr.belongs === belongs);
       if (attribute?.user) {
-        return store.state.User.user?.login || null;
+        return user.value?.login || null;
       }
       return null;
     }
@@ -178,7 +178,7 @@ export default defineComponent({
           const [feat] = track?.getFeature(frameRef.value) ?? [null];
           metaCtx = {
             featureAttributes: feat?.attributes,
-            userLogin: store.state.User.user?.login || null,
+            userLogin: user.value?.login || null,
             frame: frameRef.value,
             track: track ?? undefined,
           };
@@ -195,7 +195,7 @@ export default defineComponent({
       const index = actionShortcuts.value.findIndex((item) => item.shortcut === shortcut);
       if (index !== -1) {
         actionShortcuts.value[index].actions.forEach((action) => {
-          systemHandler.processAction(action, true, { frame: frameRef.value }, store.state.User.user?.login);
+          systemHandler.processAction(action, true, { frame: frameRef.value }, user.value?.login);
         });
       }
     };
@@ -209,7 +209,7 @@ export default defineComponent({
       });
       if (index !== -1) {
         diveActionShortcuts.value[index].actions.forEach((action) => {
-          systemHandler.processAction(action, true, { frame: frameRef.value }, store.state.User.user?.login);
+          systemHandler.processAction(action, true, { frame: frameRef.value }, user.value?.login);
         });
       }
     };

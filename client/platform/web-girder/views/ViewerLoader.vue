@@ -1,6 +1,6 @@
 <script lang="ts">
 import {
-  computed, defineComponent, onBeforeUnmount, onMounted, ref, toRef, watch, Ref,
+  computed, defineComponent, onBeforeUnmount, onMounted, ref, watch, Ref,
 } from 'vue';
 
 import Viewer from 'dive-common/components/Viewer.vue';
@@ -9,7 +9,10 @@ import ImportAnnotations from 'dive-common/components/ImportAnnotations.vue';
 import DIVETools from 'dive-common/components/DIVETools.vue';
 import SidebarContext from 'dive-common/components/SidebarContext.vue';
 import context from 'dive-common/store/context';
-import { useStore } from 'platform/web-girder/store/types';
+import { useBrand } from 'platform/web-girder/store/useBrand';
+import { useDataset } from 'platform/web-girder/store/useDataset';
+import { useJobs } from 'platform/web-girder/store/useJobs';
+import { useLocation } from 'platform/web-girder/store/useLocation';
 import { usePrompt } from 'dive-common/vue-utilities/prompt-service';
 import ConfigurationEditor from 'dive-common/components/ConfigurationEditor.vue';
 import VisualMaskSidebar from 'dive-common/components/VisualMaskSidebar.vue';
@@ -93,22 +96,24 @@ export default defineComponent({
     const router = useRouter();
     const { prompt } = usePrompt();
     const viewerRef = ref();
-    const store = useStore();
-    const brandData = toRef(store.state.Brand, 'brandData');
+    const { brandData } = useBrand();
+    const { meta: datasetMeta } = useDataset();
+    const jobs = useJobs();
+    const { locationRoute } = useLocation();
     const revisionNum = computed(() => {
       const parsed = Number.parseInt(props.revision, 10);
       if (Number.isNaN(parsed)) return undefined;
       return parsed;
     });
-    const { getters } = store;
-    const currentJob = computed(() => getters['Jobs/datasetCompleteJobs'](props.id));
+    const currentJob = computed(() => jobs.datasetCompleteJobs(props.id));
     const runningPipelines = computed(() => {
       const results: string[] = [];
-      if (getters['Jobs/datasetRunningState'](props.id)) {
+      if (jobs.datasetRunningState(props.id)) {
         results.push(props.id);
       }
       return results;
     });
+    const datasetRunning = computed(() => jobs.datasetRunningState(props.id));
 
     if (props.revision) {
       /* When a revision is loaded, toggle the revision history on */
@@ -127,7 +132,7 @@ export default defineComponent({
             positiveButton: 'Reload',
             negativeButton: '',
           });
-          store.dispatch('Jobs/removeCompleteJob', { datasetId: props.id });
+          jobs.removeCompleteJob({ datasetId: props.id });
           if (result) {
             viewerRef.value.reloadAnnotations();
           }
@@ -138,7 +143,7 @@ export default defineComponent({
               'either failed or was cancelled by the user',
             ],
           });
-          store.dispatch('Jobs/removeCompleteJob', { datasetId: props.id });
+          jobs.removeCompleteJob({ datasetId: props.id });
         }
       }
     });
@@ -205,13 +210,14 @@ export default defineComponent({
       menuOptions,
       revisionNum,
       viewerRef,
-      getters,
       currentJob,
       runningPipelines,
+      datasetRunning,
+      locationRoute,
+      datasetMeta,
       routeRevision,
       enabledFeatures,
       enabledUISettings,
-      store,
     };
   },
 });
@@ -223,7 +229,7 @@ export default defineComponent({
     :key="id"
     ref="viewerRef"
     :revision="revisionNum"
-    :read-only-mode="!!getters['Jobs/datasetRunningState'](id)"
+    :read-only-mode="!!datasetRunning"
     @get-ui-settings="enabledUISettings($event)"
   >
     <template #title>
@@ -237,7 +243,7 @@ export default defineComponent({
       >
         <v-tab
           v-if="enabledFeatures.data"
-          :to="getters['Location/locationRoute']"
+          :to="locationRoute"
         >
           Data
           <v-icon>mdi-database</v-icon>
@@ -286,7 +292,7 @@ export default defineComponent({
         v-if="enabledFeatures['import']"
         :button-options="buttonOptions"
         :menu-options="menuOptions"
-        :read-only-mode="!!getters['Jobs/datasetRunningState'](id) || revisionNum !== undefined"
+        :read-only-mode="!!datasetRunning || revisionNum !== undefined"
         :dataset-id="id"
         block-on-unsaved
       />
@@ -297,7 +303,7 @@ export default defineComponent({
         block-on-unsaved
       />
       <Clone
-        v-if="store.state.Dataset.meta && enabledFeatures['clone']"
+        v-if="datasetMeta && enabledFeatures['clone']"
         v-bind="{ buttonOptions, menuOptions }"
         :dataset-id="id"
         :revision="revisionNum"

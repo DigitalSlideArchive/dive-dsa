@@ -4,7 +4,7 @@ import {
 } from 'vue';
 
 import { UISettingsKey } from 'vue-media-annotator/ConfigurationManager';
-import { useStore } from 'platform/web-girder/store/types';
+import { useUser } from 'platform/web-girder/store/useUser';
 import geo, { GeoEvent } from 'geojs';
 import VideoLayerManager from 'vue-media-annotator/layers/MediaLayers/videoLayerManager';
 import MaskLayer, { SegmentationPreviewOpacity } from 'vue-media-annotator/layers/MediaLayers/maskLayer';
@@ -87,7 +87,7 @@ export default defineComponent({
     },
   },
   setup(props) {
-    const store = useStore();
+    const { user } = useUser();
     const handler = useHandler();
     const cameraStore = useCameraStore();
     const selectedCamera = useSelectedCamera();
@@ -295,8 +295,8 @@ export default defineComponent({
         }
         return 0;
       });
-      const user = store.state.User.user?.login as string || '';
-      attributeLayer.updateRenderAttributes(newList, user);
+      const userLogin = user.value?.login as string || '';
+      attributeLayer.updateRenderAttributes(newList, userLogin);
       attributeBoxLayer.updateRenderAttributes(newList);
     };
     updateAttributes();

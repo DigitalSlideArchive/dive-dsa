@@ -3,7 +3,7 @@ import { StringKeyObject } from 'vue-media-annotator/BaseAnnotation';
 import type Track from 'vue-media-annotator/track';
 import { locateSegment } from 'vue-media-annotator/listUtils';
 import { useHandler, useAttributes } from 'vue-media-annotator/provides';
-import { useStore } from 'platform/web-girder/store/types';
+import { useDataset } from 'platform/web-girder/store/useDataset';
 import { usePrompt } from 'dive-common/vue-utilities/prompt-service';
 import {
   getDiveDatasetMetadataRow,
@@ -171,7 +171,7 @@ function resolveDynamicKeySourceRaw(
 
 export default function useMetadataLinkUpdater() {
   const { prompt } = usePrompt();
-  const store = useStore();
+  const { meta } = useDataset();
   const handler = useHandler();
   const attributes = useAttributes();
 
@@ -201,7 +201,7 @@ export default function useMetadataLinkUpdater() {
       return;
     }
     const metadataRootId = handler.getDiveMetadataRootId();
-    const datasetId = store.state.Dataset.meta?.id;
+    const datasetId = meta.value?.id;
     if (!metadataRootId || !datasetId) {
       return;
     }

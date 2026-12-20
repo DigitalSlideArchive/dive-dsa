@@ -3,7 +3,7 @@
 import {
   defineComponent, ref, PropType, Ref, watch, del as VueDel, computed,
 } from 'vue';
-import { useStore } from 'platform/web-girder/store/types';
+import { useUser } from 'platform/web-girder/store/useUser';
 import { StringKeyObject } from 'vue-media-annotator/BaseAnnotation';
 import { useCameraStore, useTrackFilters, useTrackStyleManager } from 'vue-media-annotator/provides';
 import { Attribute } from 'vue-media-annotator/use/AttributeTypes';
@@ -25,8 +25,8 @@ export default defineComponent({
     const types = computed(() => ['all', ...trackFilterControls.allTypes.value]);
 
     const cameraStore = useCameraStore();
-    const store = useStore();
-    const user = (store.state.User.user?.login || '') as string;
+    const { user: currentUser } = useUser();
+    const user = (currentUser.value?.login || '') as string;
 
     const predeterminedValues = ref(props.attribute.values || []);
 

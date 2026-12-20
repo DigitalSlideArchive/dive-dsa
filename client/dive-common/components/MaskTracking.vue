@@ -1,7 +1,7 @@
 <script lang="ts">
 import { maskTracking } from 'platform/web-girder/api/rpc.service';
 import { cancelJob } from 'platform/web-girder/api/admin.service';
-import { useStore } from 'platform/web-girder/store/types';
+import { useGirderConfig } from 'platform/web-girder/store/useGirderConfig';
 import {
   computed, defineComponent, Ref, ref,
 } from 'vue';
@@ -57,10 +57,10 @@ export default defineComponent({
     const masks = useMasks();
     const datasetId = useDatasetId();
     const { frame } = useTime();
-    const store = useStore();
-    const maskTrackingEnabled = computed(() => store.state.GirderConfig.girderState.EnabledFeatures?.annotator.sam2MaskTracking);
-    const models = computed(() => store.state.GirderConfig.girderState.SAM2Config?.models);
-    const queues = computed(() => store.state.GirderConfig.girderState.SAM2Config?.queues);
+    const { girderState } = useGirderConfig();
+    const maskTrackingEnabled = computed(() => girderState.value.EnabledFeatures?.annotator.sam2MaskTracking);
+    const models = computed(() => girderState.value.SAM2Config?.models);
+    const queues = computed(() => girderState.value.SAM2Config?.queues);
     const menuOpen = ref(false);
 
     const selectedModel = ref(models.value?.length ? models.value[0] : 'Tiny');

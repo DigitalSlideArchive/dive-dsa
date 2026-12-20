@@ -24,7 +24,7 @@ import PanelSubsection from 'dive-common/components/PanelSubsection.vue';
 import TooltipBtn from 'vue-media-annotator/components/TooltipButton.vue';
 import context from 'dive-common/store/context';
 import { UISettingsKey } from 'vue-media-annotator/ConfigurationManager';
-import { useStore } from 'platform/web-girder/store/types';
+import { useUser } from 'platform/web-girder/store/useUser';
 import { StringKeyObject } from 'vue-media-annotator/BaseAnnotation';
 import { usePrompt } from 'dive-common/vue-utilities/prompt-service';
 import useMetadataLinkUpdater from 'dive-common/use/useMetadataLinkUpdater';
@@ -65,7 +65,7 @@ export default defineComponent({
 
     const { frame: frameRef } = useTime();
     const selectedTrackIdRef = useSelectedTrackId();
-    const store = useStore();
+    const { user: currentUser } = useUser();
     const configMan = useConfiguration();
     const getUISetting = (key: UISettingsKey) => (configMan.getUISetting(key));
     const {
@@ -171,7 +171,7 @@ export default defineComponent({
         const tracks = cameraStore.getTrackAll(selectedTrackIdRef.value);
         let user: null | string = null;
         if (attribute.user) {
-          user = props.user || store.state.User.user?.login || null;
+          user = props.user || currentUser.value?.login || null;
         }
         if (tracks.length) {
           if (props.mode === 'Track') {
@@ -190,7 +190,7 @@ export default defineComponent({
           const [feat] = track?.getFeature(frameRef.value) ?? [null];
           metaCtx = {
             featureAttributes: feat?.attributes,
-            userLogin: props.user || store.state.User.user?.login || null,
+            userLogin: props.user || currentUser.value?.login || null,
             frame: frameRef.value,
             track: track ?? undefined,
           };
@@ -235,7 +235,7 @@ export default defineComponent({
       if (!attribute.user) {
         return values[attribute.name];
       }
-      const user = props.user || store.state.User.user?.login || null;
+      const user = props.user || currentUser.value?.login || null;
       const userAttributes = values.userAttributes as StringKeyObject | undefined;
       if (user && userAttributes !== undefined && userAttributes[user]) {
         if ((userAttributes[user] as StringKeyObject)[attribute.name]) {
@@ -264,7 +264,7 @@ export default defineComponent({
         const track = cameraStore.getTrack(selectedTrackIdRef.value);
         let user: null | string = null;
         if (attribute.user) {
-          user = props.user || store.state.User.user?.login || null;
+          user = props.user || currentUser.value?.login || null;
         }
         if (track) {
           const newFrame = track.getFeatureAttributeFrame(attribute.name, action, frameRef.value, user);
@@ -302,7 +302,7 @@ export default defineComponent({
         const track = cameraStore.getTrack(selectedTrackIdRef.value);
         let user: null | string = null;
         if (attribute.user) {
-          user = props.user || store.state.User.user?.login || null;
+          user = props.user || currentUser.value?.login || null;
         }
         if (track) {
           track.clearFeatureAttributeValues(attribute.name, user);

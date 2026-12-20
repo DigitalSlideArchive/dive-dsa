@@ -12,7 +12,7 @@ import {
   useSelectedTrackId,
   useTime,
 } from 'vue-media-annotator/provides';
-import { useStore } from 'platform/web-girder/store/types';
+import { useJobs } from 'platform/web-girder/store/useJobs';
 import { usePrompt } from 'dive-common/vue-utilities/prompt-service';
 import type { JobResponse, SlicerTask } from 'vue-girder-slicer-cli-ui/dist/api/girderSlicerApi';
 import { GirderJob } from '@girder/components/src';
@@ -45,7 +45,7 @@ export default defineComponent({
     const girderRest = useGirderRest();
     const latestRevisionId = useLatestRevisionId();
     const handler = useHandler();
-    const store = useStore();
+    const jobs = useJobs();
     const { prompt } = usePrompt();
     const folderName = ref('');
     const dialog = ref(false);
@@ -134,7 +134,7 @@ export default defineComponent({
     let interval: NodeJS.Timeout | null = null;
 
     const datasetJobUrl = computed(
-      () => store.getters['Jobs/datasetRunningState'](datasetId.value) as string | false,
+      () => jobs.datasetRunningState(datasetId.value),
     );
     const isJobRunning = computed(() => !!datasetJobUrl.value || !!localJobId.value);
     const jobLink = computed(() => {
@@ -153,10 +153,10 @@ export default defineComponent({
     };
 
     const markJobFinished = (job: GirderJob) => {
-      store.commit('Jobs/setJobState', {
+      jobs.setJobState({
         jobId: job._id, value: job.status,
       });
-      store.commit('Jobs/setDatasetStatus', {
+      jobs.setDatasetStatus({
         datasetId: datasetId.value,
         status: job.status,
         jobId: job._id,
@@ -212,18 +212,18 @@ export default defineComponent({
 
     const triggerRunTask = async (jobData: false | JobResponse) => {
       // We can now check the job status:
-      store.dispatch('Jobs/updateJobs');
+      jobs.updateJobs();
       if (jobData) {
         const jobId = jobData._id;
         localJobId.value = jobId;
         localJobTitle.value = jobData.title;
         // Keep viewer/slicer UI in sync with other dataset-bound jobs.
-        store.commit('Jobs/setDatasetStatus', {
+        jobs.setDatasetStatus({
           datasetId: datasetId.value,
           status: JobStatus.RUNNING.value,
           jobId,
         });
-        store.commit('Jobs/setJobState', {
+        jobs.setJobState({
           jobId,
           value: JobStatus.RUNNING.value,
         });

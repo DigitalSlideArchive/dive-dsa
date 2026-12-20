@@ -6,7 +6,7 @@ import {
 
 import StackedVirtualSidebarContainer from 'dive-common/components/StackedVirtualSidebarContainer.vue';
 import { getFolder } from 'platform/web-girder/api';
-import { useStore } from 'platform/web-girder/store/types';
+import { useDataset } from 'platform/web-girder/store/useDataset';
 import { useHandler } from 'vue-media-annotator/provides';
 import DIVEMetadataEditKey from 'platform/web-girder/views/DIVEMetadata/DIVEMetadataEditKey.vue';
 import MetadataKeyLabel from 'platform/web-girder/views/DIVEMetadata/MetadataKeyLabel.vue';
@@ -38,7 +38,7 @@ export default defineComponent({
   },
 
   setup() {
-    const store = useStore();
+    const { meta } = useDataset();
     const prompt = usePrompt();
     const { getDiveMetadataRootId } = useHandler();
     const diveMetadataRootId = ref(getDiveMetadataRootId());
@@ -52,8 +52,8 @@ export default defineComponent({
     const unlockedMap: Ref<Record<string, MetadataFilterKeysItem>> = ref({});
     const metadataKeysByName: Ref<Record<string, MetadataFilterKeysItem>> = ref({});
     const getMetadata = async () => {
-      if (store.state.Dataset.meta) {
-        const resp = await getFolder(store.state.Dataset.meta?.id);
+      if (meta.value) {
+        const resp = await getFolder(meta.value?.id);
         if (resp.data) {
           // eslint-disable-next-line @typescript-eslint/no-explicit-any
           datasetInfo.value = resp.data.meta.datasetInfo as Record<string, any>;
@@ -63,7 +63,7 @@ export default defineComponent({
     onMounted(async () => {
       diveMetadataRootId.value = getDiveMetadataRootId();
       await getMetadata();
-      if (diveMetadataRootId.value && store.state.Dataset.meta?.id) {
+      if (diveMetadataRootId.value && meta.value?.id) {
         const outline = await getFolder(diveMetadataRootId.value);
         if (outline.data.meta.DIVEMetadataFilter) {
           diveMetadataFilter.value = outline.data.meta.DIVEMetadataFilter;
@@ -74,7 +74,7 @@ export default defineComponent({
             metadataFilters: {
               DIVE_DatasetId: {
                 category: 'search',
-                value: store.state.Dataset.meta.id,
+                value: meta.value.id,
               },
             },
           },
@@ -150,9 +150,9 @@ export default defineComponent({
 
     const updateDiveMetadataKeyVal = async (key: string, val: boolean | number | string) => {
       try {
-        if (!store.state.Dataset.meta?.id) return;
+        if (!meta.value?.id) return;
         if (diveMetadataRootId.value === null) return;
-        await setDiveDatasetMetadataKey(store.state.Dataset.meta?.id, diveMetadataRootId.value, key, val);
+        await setDiveDatasetMetadataKey(meta.value?.id, diveMetadataRootId.value, key, val);
       // eslint-disable-next-line @typescript-eslint/no-explicit-any
       } catch (err: any) {
         prompt.prompt({

@@ -57,7 +57,7 @@ import context from 'dive-common/store/context';
 import { DiveConfiguration, UISettingsKey } from 'vue-media-annotator/ConfigurationManager';
 import ImageEnhancementsVue from 'vue-media-annotator/components/ImageEnhancements.vue';
 import RevisionHistoryVue from 'platform/web-girder/views/RevisionHistory.vue';
-import { useStore } from 'platform/web-girder/store/types';
+import { useUser } from 'platform/web-girder/store/useUser';
 import UseTimelineFilters from 'vue-media-annotator/use/useTimelineFilters';
 import { checkAttributes } from 'dive-common/use/useActions';
 import SlicerTaskRunnerVue from 'platform/web-girder/views/SlicerTaskRunner.vue';
@@ -151,7 +151,7 @@ export default defineComponent({
     const progress = reactive({
       // Loaded flag prevents annotator window from populating
       // with stale data from props, for example if a persistent store
-      // like vuex is used to drive them.
+      // like a persistent global store is used to drive them.
       loaded: false,
       // Tracks loaded
       progress: 0,
@@ -180,9 +180,9 @@ export default defineComponent({
       return 'track';
     });
 
-    const store = useStore();
+    const { user } = useUser();
     const isConfigOwnerAdmin = computed(() => {
-      const currentUser = store.state.User.user as ({
+      const currentUser = user.value as ({
         admin?: boolean;
         _id?: string;
         groups?: string[];
@@ -387,7 +387,7 @@ export default defineComponent({
       trackStyleManager,
       selectedTrackId,
       cameraStore,
-      login: store.state.User.user?.login || '',
+      login: user.value?.login || '',
     });
 
     const allSelectedIds = computed(() => {

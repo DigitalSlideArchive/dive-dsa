@@ -2,7 +2,7 @@
 import {
   computed, defineComponent, ref,
 } from 'vue';
-import { useStore } from 'platform/web-girder/store/types';
+import { useUser } from 'platform/web-girder/store/useUser';
 import {
   useConfiguration,
   useHandler,
@@ -28,12 +28,12 @@ export default defineComponent({
     const readOnlyMode = useReadOnlyMode();
     const selectedCamera = useSelectedCamera();
     const time = useTime();
-    const store = useStore();
+    const { user } = useUser();
     const visualMaskManager = useVisualMaskManager();
     const showColorPicker = ref(false);
 
     const isOwnerAdmin = computed(() => {
-      const currentUser = store.state.User.user as ({
+      const currentUser = user.value as ({
         admin?: boolean;
         _id?: string;
         groups?: string[];
