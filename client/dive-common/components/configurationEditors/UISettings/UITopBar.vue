@@ -59,7 +59,7 @@ export default defineComponent({
 </script>
 
 <template>
-  <v-card>
+  <v-card data-testid="uisettings-topbar">
     <v-card-title> Top Bar UI Settings</v-card-title>
     <v-card-text>
       <div>

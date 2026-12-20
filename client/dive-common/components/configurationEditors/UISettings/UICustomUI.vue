@@ -258,7 +258,7 @@ export default defineComponent({
 </script>
 
 <template>
-  <v-card>
+  <v-card data-testid="uisettings-custom-ui">
     <v-card-title>Custom UI Settings</v-card-title>
     <v-card-text>
       <v-row dense>
@@ -287,7 +287,12 @@ export default defineComponent({
             Add New
           </v-btn>
         </v-row>
-        <v-row v-for="(info, index) in customUIInformation" :key="index" class="my-2">
+        <v-row
+          v-for="(info, index) in customUIInformation"
+          :key="index"
+          :data-testid="'uisettings-custom-ui-info-row-' + index"
+          class="my-2"
+        >
           <v-col>
             <v-text-field v-model="customUIInformation[index]" label="Information" />
           </v-col>

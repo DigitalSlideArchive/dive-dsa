@@ -60,7 +60,7 @@ export default defineComponent({
 </script>
 
 <template>
-  <v-card>
+  <v-card data-testid="dialog-metadata-clone-card">
     <v-divider />
     <v-card-title>
       Create a new clone
@@ -107,6 +107,7 @@ export default defineComponent({
         class="mt-4"
         :loading="cloneLoading"
         :disabled="!locationIsFolder || cloneLoading"
+        data-testid="metadata-clone-confirm-btn"
         @click="doClone"
       >
         <span v-if="!locationIsFolder">

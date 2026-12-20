@@ -492,7 +492,10 @@ export default defineComponent({
 </script>
 
 <template>
-  <div class="pb-4">
+  <div
+    data-testid="attribute-metadata-link"
+    class="pb-4"
+  >
     <v-alert
       v-if="belongs !== 'detection'"
       type="info"

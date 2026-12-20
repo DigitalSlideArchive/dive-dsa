@@ -104,7 +104,7 @@ export default defineComponent({
 </script>
 
 <template>
-  <v-card>
+  <v-card data-testid="uisettings-timeline">
     <v-card-title>Timeline Settings</v-card-title>
     <v-card-text>
       <div>

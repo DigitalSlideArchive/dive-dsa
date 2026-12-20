@@ -101,6 +101,7 @@ export default defineComponent({
 
 <template>
   <div
+    data-testid="customui-attribute-value"
     class="custom-ui-attribute-value-display"
     :class="{
       'custom-ui-attribute-value-display--inline': inline,

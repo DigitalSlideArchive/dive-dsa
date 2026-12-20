@@ -112,22 +112,27 @@ export default defineComponent({
         disabled: visible(),
       },
     ]"
+    data-testid="controls-bar"
   >
     <v-card
       class="px-4 py-1 controller"
       tile
     >
-      <v-slider
-        hide-details
-        :min="0"
-        :max="mediaController.maxFrame.value"
-        :value="data.frame"
-        @start="dragHandler.start"
-        @end="dragHandler.end"
-        @input="input"
-      />
-      <v-row no-gutters>
-        <v-col class="pl-1 py-1 grow">
+      <!-- Plain wrapper so the test id sits on the slider's box in Vuetify 2 and 3
+        (Vuetify 2's VSlider forwards $attrs to its inner <input>). -->
+      <div data-testid="controls-frame-slider">
+        <v-slider
+          hide-details
+          :min="0"
+          :max="mediaController.maxFrame.value"
+          :value="data.frame"
+          @start="dragHandler.start"
+          @end="dragHandler.end"
+          @input="input"
+        />
+      </div>
+      <v-row data-testid="controls-row" no-gutters>
+        <v-col data-testid="controls-left" class="pl-1 py-1 grow">
           <v-row>
             <slot
               justify="start"
@@ -137,6 +142,7 @@ export default defineComponent({
         </v-col>
         <v-col
           v-if="getUISetting('UIPlaybackControls')"
+          data-testid="controls-playback-buttons"
           class="py-1 shrink"
           style="min-width: 160px;"
         >
@@ -194,16 +200,19 @@ export default defineComponent({
           </v-btn>
         </v-col>
         <v-col
+          data-testid="controls-middle"
           class="pl-1 py-1"
         >
           <slot name="middle" />
         </v-col>
         <v-col
+          data-testid="controls-actions"
           class="pl-1 py-1 shrink d-flex"
           align="right"
         >
           <v-btn
             v-if="getUISetting('UILockCamera')"
+            data-testid="controls-lock-camera-btn"
             icon
             small
             :color="mediaController.lockedCamera.value ? 'primary' : 'default'"
@@ -225,6 +234,7 @@ export default defineComponent({
           </v-btn>
           <v-btn
             v-if="getUISetting('UIImageEnhancements')"
+            data-testid="controls-image-adjust-btn"
             icon
             small
             title="Image Enhancements"

@@ -179,8 +179,15 @@ export default defineComponent({
 </script>
 
 <template>
-  <div class="ma-2">
-    <v-btn :disabled="disabled" @click="generalDialog = true">
+  <div
+    data-testid="config-action-editor"
+    class="ma-2"
+  >
+    <v-btn
+      data-testid="config-action-editor-btn"
+      :disabled="disabled"
+      @click="generalDialog = true"
+    >
       <span>
         Launch Actions
         <br>
@@ -195,7 +202,7 @@ export default defineComponent({
       v-model="generalDialog"
       max-width="800"
     >
-      <v-card>
+      <v-card data-testid="dialog-action-editor">
         <v-card-title>Action Editor</v-card-title>
         <v-card-text>
           <div v-if="!addEditAction">
@@ -203,6 +210,7 @@ export default defineComponent({
             <v-row
               v-for="(item, index) in actionList"
               :key="`ActionItem_${index}`"
+              :data-testid="'action-editor-row-' + index"
               dense
               style="border: 1px gray solid; margin:2px"
               class="align-center justify-center"

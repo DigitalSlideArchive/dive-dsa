@@ -104,6 +104,7 @@ export default defineComponent({
 <template>
   <span
     v-if="visible"
+    data-testid="editbar-segmentation-controls"
     class="d-flex align-center segmentation-controls"
   >
     <v-tooltip bottom>
@@ -157,7 +158,7 @@ export default defineComponent({
       v-model="settingsOpen"
       max-width="440"
     >
-      <v-card>
+      <v-card data-testid="dialog-segmentation-settings">
         <v-card-title>Segment Settings</v-card-title>
         <v-card-text>
           <v-select

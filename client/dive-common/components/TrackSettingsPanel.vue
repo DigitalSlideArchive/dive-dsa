@@ -98,8 +98,12 @@ export default defineComponent({
 </script>
 
 <template>
-  <div class="TrackSettings">
+  <div
+    data-testid="tracklist-settings-panel"
+    class="TrackSettings"
+  >
     <v-card
+      data-testid="tracklist-settings-section-new-tracks"
       outlined
       class="pa-2"
       width="300"
@@ -118,7 +122,7 @@ export default defineComponent({
         >
           Mode:
         </v-col>
-        <v-col>
+        <v-col data-testid="tracklist-settings-mode">
           <v-select
             v-model="clientSettings.trackSettings.newTrackSettings.mode"
             class="ml-0 pa-0"
@@ -161,7 +165,7 @@ export default defineComponent({
         >
           Type:
         </v-col>
-        <v-col>
+        <v-col data-testid="tracklist-settings-default-type">
           <v-combobox
             v-model="clientSettings.trackSettings.newTrackSettings.type"
             class="ml-0 pa-0"
@@ -293,7 +297,10 @@ export default defineComponent({
         </v-col>
       </v-row>
       <v-divider class="my-2" />
-      <div class="subheading">
+      <div
+        data-testid="tracklist-settings-section-track-list"
+        class="subheading"
+      >
         Deletion Settings
       </div>
       <v-row
@@ -332,7 +339,10 @@ export default defineComponent({
         </v-col>
       </v-row>
       <v-divider class="my-2" />
-      <div class="subheading">
+      <div
+        data-testid="tracklist-settings-section-segmentation"
+        class="subheading"
+      >
         Segmentation (SAM2)
       </div>
       <v-row

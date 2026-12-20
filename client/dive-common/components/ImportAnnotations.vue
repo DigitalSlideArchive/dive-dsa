@@ -115,6 +115,7 @@ export default defineComponent({
       <v-tooltip bottom>
         <template #activator="{ on: tooltipOn }">
           <v-btn
+            data-testid="topbar-import-btn"
             class="ma-0"
             v-bind="buttonOptions"
             :disabled="!datasetId || processing"
@@ -137,7 +138,10 @@ export default defineComponent({
       </v-tooltip>
     </template>
     <template>
-      <v-card v-if="readOnlyMode">
+      <v-card
+        v-if="readOnlyMode"
+        data-testid="topbar-import-menu-readonly"
+      >
         <v-card-title> Read only Mode</v-card-title>
         <v-card-text>
           This Dataset is in ReadOnly Mode.  You cannot import annotations for this dataset.
@@ -145,6 +149,7 @@ export default defineComponent({
       </v-card>
       <v-card
         v-else
+        data-testid="topbar-import-menu"
         outlined
       >
         <v-card-title>
@@ -168,6 +173,7 @@ export default defineComponent({
           <v-col>
             <v-row>
               <v-btn
+                data-testid="topbar-import-menu-upload-btn"
                 depressed
                 block
                 :disabled="!datasetId || processing"
@@ -176,20 +182,23 @@ export default defineComponent({
                 Import
               </v-btn>
             </v-row>
-            <v-row>
+            <v-row data-testid="topbar-import-menu-additive">
               <v-switch
                 v-model="additive"
                 label="Additive"
               />
             </v-row>
-            <div v-if="additive">
+            <div
+              v-if="additive"
+              data-testid="topbar-import-menu-prepend"
+            >
               <v-text-field
                 v-model="additivePrepend"
                 label="Prepend to types"
                 clearable
               />
             </div>
-            <v-row>
+            <v-row data-testid="topbar-import-menu-mask-action">
               <v-select
                 v-model="maskActionSelection"
                 :items="maskActions"

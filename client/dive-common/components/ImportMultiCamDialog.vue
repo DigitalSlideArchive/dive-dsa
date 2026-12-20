@@ -291,6 +291,7 @@ export default defineComponent({
 
 <template>
   <v-card
+    data-testid="dialog-import-multicam"
     outlined
     class="import-card px-3"
   >
@@ -319,8 +320,9 @@ export default defineComponent({
       <!-- Multicam Builder -->
       <div v-if="importType === 'multi'">
         <ImportMultiCamCameraGroup
-          v-for="(item, key) in folderList"
+          v-for="(item, key, index) in folderList"
           :key="key"
+          :data-testid="'import-multicam-camera-row-' + index"
           :camera-name="key"
           :show-delete="!stereo"
           class="mb-3"

@@ -55,7 +55,10 @@ export default defineComponent({
 </script>
 
 <template>
-  <span class="mx-1">
+  <span
+    data-testid="editbar-delete-controls"
+    class="mx-1"
+  >
     <v-btn
       v-if="!disabled"
       color="error"

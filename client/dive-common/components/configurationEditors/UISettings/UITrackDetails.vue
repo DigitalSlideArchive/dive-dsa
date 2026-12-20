@@ -41,7 +41,7 @@ export default defineComponent({
 </script>
 
 <template>
-  <v-card>
+  <v-card data-testid="uisettings-track-details">
     <v-card-title>Track Details</v-card-title>
     <v-card-text>
       <div>

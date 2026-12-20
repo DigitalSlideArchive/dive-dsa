@@ -56,6 +56,7 @@ export default defineComponent({
 <template>
   <v-expansion-panels
     v-model="panelExpanded"
+    data-testid="customui-track-list"
     flat
     class="custom-ui-track-list mb-3"
   >
@@ -75,8 +76,9 @@ export default defineComponent({
           :style="{ maxHeight: `${resolvedSettings.maxHeight}px` }"
         >
           <div
-            v-for="entry in filteredTracks"
+            v-for="(entry, index) in filteredTracks"
             :key="entry.trackId"
+            :data-testid="'customui-track-row-' + index"
             class="custom-ui-track-list__row d-flex align-center"
             :class="{
               'custom-ui-track-list__row--selected': isSelected(entry.trackId),

@@ -54,6 +54,7 @@ export default defineComponent({
       <template #activator="{ on }">
         <v-btn
           v-bind="buttonAttrs"
+          :data-testid="'import-btn-' + openType"
           :large="!small"
           :small="small"
           class="px-0"
@@ -74,7 +75,10 @@ export default defineComponent({
           </v-icon>
         </v-btn>
       </template>
-      <v-card outlined>
+      <v-card
+        :data-testid="'import-menu-' + openType"
+        outlined
+      >
         <v-list dense>
           <v-list-item
             v-if="openType === 'image-sequence'"

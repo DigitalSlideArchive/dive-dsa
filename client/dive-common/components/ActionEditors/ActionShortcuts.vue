@@ -238,8 +238,15 @@ export default defineComponent({
 </script>
 
 <template>
-  <div class="ma-2">
-    <v-btn :disabled="disabled" @click="generalDialog = true">
+  <div
+    data-testid="config-action-shortcuts"
+    class="ma-2"
+  >
+    <v-btn
+      data-testid="config-action-shortcuts-btn"
+      :disabled="disabled"
+      @click="generalDialog = true"
+    >
       <span>
         Action Shortcuts
         <br>
@@ -254,7 +261,7 @@ export default defineComponent({
       v-model="generalDialog"
       max-width="800"
     >
-      <v-card>
+      <v-card data-testid="dialog-action-shortcuts">
         <v-card-title>Action Shortcut Editor</v-card-title>
         <v-card-text>
           <div v-if="!addEditShortcut">
@@ -295,6 +302,7 @@ export default defineComponent({
               <v-row
                 v-for="(item, index) in shortcutList"
                 :key="`shortcut_${item.shortcut.key}_${index}`"
+                :data-testid="'action-shortcut-row-' + index"
                 dense
                 class="px-2 py-1 action-shortcut-list-row align-center"
               >
