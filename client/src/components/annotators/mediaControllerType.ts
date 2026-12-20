@@ -27,6 +27,8 @@ export interface AggregateMediaController {
   seek: (frame: number) => void;
   nextFrame: () => void;
   prevFrame: () => void;
+  /** Move by `delta` frames (negative for backwards), clamped to [0, maxFrame] */
+  stepFrames: (delta: number) => void;
   setVolume: (volume: number) => void;
   setSpeed: (speed: number) => void;
   toggleLockedCamera: () => void;

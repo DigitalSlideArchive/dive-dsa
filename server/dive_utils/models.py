@@ -370,6 +370,7 @@ class GeneralSettings(BaseModel):
     baseConfiguration: Optional[str]  # the folderId to use as the current write to configuration
     disableConfigurationEditing: Optional[bool]
     configurationSettings: Optional[ConfigurationSettings]
+    frameSkipAmount: Optional[int]
 
 
 class UITopBar(BaseModel):
@@ -425,6 +426,7 @@ class UITrackDetails(BaseModel):
 class UIControls(BaseModel):
     UITimelineSelection: Optional[bool]
     UIPlaybackControls: Optional[bool]
+    UIFrameSkipControls: Optional[bool]
     UIAudioControls: Optional[bool]
     UISpeedControls: Optional[bool]
     UITimeDisplay: Optional[bool]

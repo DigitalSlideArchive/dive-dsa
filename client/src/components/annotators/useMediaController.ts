@@ -368,6 +368,18 @@ export function useMediaController() {
       }
     }
 
+    /**
+     * Step by an arbitrary number of frames (negative to go backwards),
+     * clamping to the valid frame range instead of refusing the move.
+     */
+    function stepFrames(delta: number) {
+      const { frame, maxFrame } = state[camera];
+      const targetFrame = Math.min(Math.max(frame + delta, 0), maxFrame);
+      if (targetFrame !== frame) {
+        _seek(targetFrame);
+      }
+    }
+
     const imageCursorRef = imageCursors[camera];
 
     const cursorHandler = {
@@ -412,6 +424,7 @@ export function useMediaController() {
       syncedFrame: toRef(state[camera], 'syncedFrame'),
       prevFrame,
       nextFrame,
+      stepFrames,
       play: _play,
       pause: _pause,
       seek: _seek,
@@ -459,6 +472,7 @@ export function useMediaController() {
       seek: over(map(subControllers, 'seek')),
       nextFrame: over(map(subControllers, 'nextFrame')),
       prevFrame: over(map(subControllers, 'prevFrame')),
+      stepFrames: over(map(subControllers, 'stepFrames')),
       volume: defaultController.volume,
       setVolume: over(map(subControllers, 'setVolume')),
       speed: defaultController.speed,

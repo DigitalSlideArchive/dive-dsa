@@ -52,7 +52,7 @@ The Editing Types are, in `UIEditingTypes` index order: bounding box, polygon, l
 
 Hide or enable the additional contextual menus on the right side of the screen.
 
-The Context Bar settings also control the **Custom UI** panel, which shows attribute button shortcuts and live attribute values. Enable **Custom UI Enabled** to show the panel, then configure title, width, help text, and attribute group order. Per-attribute display options (value position, sticky value, colors, and more) are configured in the attribute editor under the **Custom UI** tab. See **[Attributes — Custom UI](UI-Attributes.md#custom-ui)** for details.
+The Context Bar settings also control the **Custom UI** panel, which shows attribute button shortcuts and live attribute values. Enable **Custom UI Enabled** to show the panel, then configure title, width, help text, attribute group order, and **Attribute group spacing** (vertical pixels between attribute button groups; default: 4). Per-attribute display options (value position, sticky value, colors, and more) are configured in the attribute editor under the **Custom UI** tab. See **[Attributes — Custom UI](UI-Attributes.md#custom-ui)** for details.
 
 ## Track Details
 ![Track Details](images/Configuration/UISettings/TrackDetails.png)
@@ -63,6 +63,10 @@ Customize the interface of the track Details.  The details of Track/Detection At
 ![Playback Controls](images/Configuration/UISettings/PlaybackControls.png)
 
 Customize the interface on the playback controls to hide interfaces not needed.
+
+* **Frame Skip Buttons** — show or hide the skip back/forward buttons on either side of the previous/play/next controls (default: on). The ++shift+arrow-left++/++shift+arrow-right++ (or ++shift+d++/++shift+f++) keyboard shortcuts work regardless of this setting.
+
+The number of frames skipped is a behavior setting rather than a UI setting, so it lives in the **General** configuration dialog as **Frame Skip Amount** (default: 5). It is stored as `general.frameSkipAmount` in the configuration. When the amount is 5, 10, 15, 30, 45 or 60 the buttons show a numbered rewind/fast-forward icon; other values use the plain icons, and the tooltip always shows the amount.
 
 ## Timeline
 ![Timeline](images/Configuration/UISettings/TimelineSettings.png)

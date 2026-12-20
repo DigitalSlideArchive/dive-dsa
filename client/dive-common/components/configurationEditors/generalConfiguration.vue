@@ -11,6 +11,8 @@ import {
   defineComponent, computed, ref, Ref,
 } from 'vue';
 import { useConfiguration, useDatasetId } from 'vue-media-annotator/provides';
+import { Configuration } from 'vue-media-annotator/ConfigurationManager';
+import { DEFAULT_FRAME_SKIP_AMOUNT, normalizeFrameSkipAmount } from 'vue-media-annotator/frameSkip';
 import { DatasetMetaMutable } from 'dive-common/apispec';
 
 export default defineComponent({
@@ -53,6 +55,10 @@ export default defineComponent({
     const disableConfigurationEditing = ref(
       configMan.configuration.value?.general?.disableConfigurationEditing,
     );
+    const frameSkipAmount = ref(configMan.getFrameSkipAmount());
+    const normalizeFrameSkipInput = () => {
+      frameSkipAmount.value = normalizeFrameSkipAmount(frameSkipAmount.value);
+    };
     const mergeSelection = ref(['merge up', 'merge down', 'disabled']);
     const launchEditor = () => {
       generalDialog.value = true;
@@ -87,11 +93,20 @@ export default defineComponent({
       // We need to take the new values and set them on the 'general' settings
       if (baseConfiguration.value) {
         configMan.setConfigurationId(baseConfiguration.value);
-        const general = {
+        normalizeFrameSkipInput();
+        const general: Configuration['general'] = {
+          // Preserve other general settings (e.g. configurationSettings)
+          ...configMan.configuration.value?.general,
           baseConfiguration: baseConfiguration.value,
           configurationMerge: mergeType.value,
           disableConfigurationEditing: disableConfigurationEditing.value,
+          frameSkipAmount: frameSkipAmount.value !== DEFAULT_FRAME_SKIP_AMOUNT
+            ? frameSkipAmount.value : undefined,
         };
+        // Apply locally so the playback controls pick up the change immediately
+        if (configMan.configuration.value) {
+          configMan.configuration.value = { ...configMan.configuration.value, general };
+        }
         // Need to disable the previous base configuration value if it's lower
         if (configMan.hierarchy.value) {
           const origIndex = configMan.hierarchy.value.findIndex((item) => item.id === originalConfiguration.baseConfiguration);
@@ -252,6 +267,8 @@ export default defineComponent({
       selectedFolderName,
       mergeType,
       mergeSelection,
+      frameSkipAmount,
+      normalizeFrameSkipInput,
       launchEditor,
       saveChanges,
       transferConfig,
@@ -355,6 +372,23 @@ export default defineComponent({
             <v-checkbox
               v-model="disableConfigurationEditing"
               label="Disable Configuration Editing"
+            />
+          </v-row>
+          <v-row class="pb-4">
+            <p>
+              Number of frames to move with the skip back/forward buttons
+              and the shift+left/right (shift+d/f) keyboard shortcuts.
+            </p>
+            <v-text-field
+              v-model.number="frameSkipAmount"
+              type="number"
+              min="1"
+              step="1"
+              label="Frame Skip Amount"
+              hide-details
+              dense
+              outlined
+              @blur="normalizeFrameSkipInput"
             />
           </v-row>
           <v-row>

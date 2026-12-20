@@ -12,6 +12,7 @@ export default defineComponent({
     const configMan = useConfiguration();
     const UITimelineSelection = ref(configMan.getUISetting('UITimelineSelection') as boolean);
     const UIPlaybackControls = ref(configMan.getUISetting('UIPlaybackControls') as boolean);
+    const UIFrameSkipControls = ref(configMan.getUISetting('UIFrameSkipControls') as boolean);
     const UIAudioControls = ref(configMan.getUISetting('UIAudioControls') as boolean);
     const UISpeedControls = ref(configMan.getUISetting('UISpeedControls') as boolean);
     const UITimeDisplay = ref(configMan.getUISetting('UITimeDisplay') as boolean);
@@ -21,13 +22,14 @@ export default defineComponent({
     const UIResetCamera = ref(configMan.getUISetting('UIResetCamera') as boolean);
 
     watch([
-      UITimelineSelection, UIPlaybackControls,
+      UITimelineSelection, UIPlaybackControls, UIFrameSkipControls,
       UIAudioControls, UITimeDisplay, UIFrameDisplay, UIImageNameDisplay, UILockCamera, UISpeedControls,
       UIResetCamera,
     ], () => {
       const data = {
         UITimelineSelection: UITimelineSelection.value ? undefined : false,
         UIPlaybackControls: UIPlaybackControls.value ? undefined : false,
+        UIFrameSkipControls: UIFrameSkipControls.value ? undefined : false,
         UIAudioControls: UIAudioControls.value ? undefined : false,
         UISpeedControls: UISpeedControls.value ? undefined : false,
         UITimeDisplay: UITimeDisplay.value ? undefined : false,
@@ -41,6 +43,7 @@ export default defineComponent({
     return {
       UITimelineSelection,
       UIPlaybackControls,
+      UIFrameSkipControls,
       UIAudioControls,
       UISpeedControls,
       UITimeDisplay,
@@ -69,6 +72,13 @@ export default defineComponent({
           <v-switch
             v-model="UIPlaybackControls"
             label="Playback Controls"
+          />
+        </v-row>
+        <v-row dense>
+          <v-switch
+            v-model="UIFrameSkipControls"
+            :disabled="!UIPlaybackControls"
+            label="Frame Skip Buttons (amount set in General settings)"
           />
         </v-row>
         <v-row dense>

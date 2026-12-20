@@ -21,6 +21,8 @@
 | ---------- | ------------|
 | ++arrow-left++ or ++d++ | previous frame |
 | ++arrow-right++ or ++f++ | next frame |
+| ++shift+arrow-left++ or ++shift+d++ | skip back multiple frames (default 5, see [General Settings](UI-Settings.md#playback-controls)) |
+| ++shift+arrow-right++ or ++shift+f++ | skip forward multiple frames (default 5, see [General Settings](UI-Settings.md#playback-controls)) |
 | ++space++ | play/pause |
 
 ## Editing
