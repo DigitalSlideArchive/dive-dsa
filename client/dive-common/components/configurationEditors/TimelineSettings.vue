@@ -498,11 +498,11 @@ export default defineComponent({
 </template>
 
 <style lang="scss">
-::v-deep .active-timeline-row {
+:deep(.active-timeline-row) {
   background-color: rgba(25, 118, 210, 0.1) !important;
 }
 
-::v-deep .active-timeline-row:hover {
+:deep(.active-timeline-row:hover) {
   background-color: rgba(25, 118, 210, 0.15) !important;
 }
 </style>

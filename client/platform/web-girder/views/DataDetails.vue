@@ -21,7 +21,7 @@
 </template>
 
 <script>
-import Vue from 'vue';
+import { defineComponent } from 'vue';
 import { readVuetify } from 'vue-media-annotator/use/useDiveVuetify';
 import {
   GirderDetailList,
@@ -73,7 +73,7 @@ export const DefaultInfoKeys = [
   },
 ];
 
-export default Vue.extend({
+export default defineComponent({
   components: {
     GirderDetailList,
   },
