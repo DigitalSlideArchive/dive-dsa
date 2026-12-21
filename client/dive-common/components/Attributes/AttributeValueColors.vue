@@ -1,9 +1,10 @@
 <!-- eslint-disable max-len -->
 <script lang="ts">
 import {
-  defineComponent, ref, PropType, Ref, watch, del as VueDel, computed,
+  defineComponent, ref, PropType, Ref, watch, computed,
 } from 'vue';
 import { useUser } from 'platform/web-girder/store/useUser';
+import { deleteRecordKey } from 'dive-common/utils/recordRef';
 import { StringKeyObject } from 'vue-media-annotator/BaseAnnotation';
 import { useCameraStore, useTrackFilters, useTrackStyleManager } from 'vue-media-annotator/provides';
 import { Attribute } from 'vue-media-annotator/use/AttributeTypes';
@@ -131,7 +132,7 @@ export default defineComponent({
 
     const setOrder = (key: string, order: number) => {
       if (order === -1) {
-        VueDel(attributeColors.value, key);
+        deleteRecordKey(attributeColors, key);
         updateColors();
       } else {
         attributeOrder.value[key] = order;
@@ -140,9 +141,9 @@ export default defineComponent({
     };
 
     const deleteValue = (key: string) => {
-      VueDel(attributeColors.value, key);
+      deleteRecordKey(attributeColors, key);
       if (attributeOrder.value[key]) {
-        VueDel(attributeOrder.value, key);
+        deleteRecordKey(attributeOrder, key);
       }
       updateColors();
     };
@@ -313,6 +314,7 @@ export default defineComponent({
         <v-btn
           icon
           :color="toggleKeySettings ? 'primary' : ''"
+          variant="text"
           @click="setKeySettings()"
         >
           <v-icon>
