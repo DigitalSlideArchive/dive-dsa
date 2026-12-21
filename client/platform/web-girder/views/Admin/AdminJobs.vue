@@ -192,7 +192,7 @@ export default defineComponent({
           >
             <template
               #selection="{
-                attrs, item, select, selected,
+                attrs, item, select,
               }"
             >
               <v-chip
@@ -218,7 +218,7 @@ export default defineComponent({
           >
             <template
               #selection="{
-                attrs, item, select, selected,
+                attrs, item, select,
               }"
             >
               <v-chip
