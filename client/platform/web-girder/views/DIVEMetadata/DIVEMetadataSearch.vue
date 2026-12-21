@@ -13,7 +13,7 @@ import {
 import { AccessType, getFolder, getFolderAccess } from 'platform/web-girder/api/girder.service';
 import { useGirderRest } from 'platform/web-girder/plugins/girder';
 import { usePrompt } from 'dive-common/vue-utilities/prompt-service';
-import { useRouter } from 'vue-router/composables';
+import { useRouter } from 'vue-router';
 import { useLaunchConfigs } from 'platform/web-girder/use/useLaunchConfigs';
 import LaunchButtons from 'platform/web-girder/views/LaunchButtons.vue';
 import DIVEMetadataFilterVue from './DIVEMetadataFilter.vue';

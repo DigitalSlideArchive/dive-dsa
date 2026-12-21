@@ -6,7 +6,7 @@ import { GirderFileManager, GirderModelType } from '@girder/components';
 import useRequest from 'dive-common/use/useRequest';
 import { RootlessLocationType } from 'platform/web-girder/store/types';
 import { useGirderRest } from 'platform/web-girder/plugins/girder';
-import { useRouter } from 'vue-router/composables';
+import { useRouter } from 'vue-router';
 import { DIVEMetadataFilter, createDiveMetadataClone } from 'platform/web-girder/api/divemetadata.service';
 
 export default defineComponent({

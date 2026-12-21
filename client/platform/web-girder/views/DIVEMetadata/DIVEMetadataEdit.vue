@@ -23,7 +23,7 @@ import {
 } from 'platform/web-girder/api/divemetadata.service';
 import { AccessType, getFolder, getFolderAccess } from 'platform/web-girder/api/girder.service';
 import { useGirderRest } from 'platform/web-girder/plugins/girder';
-import { useRouter } from 'vue-router/composables';
+import { useRouter } from 'vue-router';
 import DIVEMetadataFilterVue from './DIVEMetadataFilter.vue';
 import DIVEMetadataCloneVue from './DIVEMetadataClone.vue';
 import MetadataKeyLabel from './MetadataKeyLabel.vue';

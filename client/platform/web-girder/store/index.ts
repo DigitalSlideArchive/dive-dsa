@@ -3,11 +3,10 @@ import { useLocation } from './useLocation';
 import { init as JobsInit } from './useJobs';
 
 /* Keep location state up to date with current route */
-router.beforeEach((to, from, next) => {
+router.beforeEach((to) => {
   if (to.name === 'home') {
     useLocation().setLocationFromRoute(to);
   }
-  next();
 });
 
 JobsInit();

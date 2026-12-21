@@ -14,6 +14,7 @@ const domTests = [
   'src/use/useMasks.spec.ts',
   'src/layers/textMeasure.spec.ts',
   'src/layers/AnnotationLayers/AttributeLayer.spec.ts',
+  'src/notificatonBus.spec.ts',
   'platform/web-girder/**/*.spec.ts',
   'dive-common/use/useModeManager.segmentation.spec.ts',
 ];

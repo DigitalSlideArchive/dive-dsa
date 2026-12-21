@@ -1,6 +1,6 @@
 <script lang="ts">
 import {
-  defineComponent, watch, PropType, Ref, ref, computed, toRef, onBeforeUnmount,
+  defineComponent, watch, PropType, Ref, ref, computed, toRef, onBeforeUnmount, getCurrentInstance,
 } from 'vue';
 
 import { UISettingsKey } from 'vue-media-annotator/ConfigurationManager';
@@ -309,7 +309,14 @@ export default defineComponent({
       selected: selectedTrackIdRef,
       stateStyling: trackStyleManager.stateStyles,
     };
-    toolTipLayer.addDOMWidget('customToolTip', ToolTipWidget, toolTipWidgetProps, { x: 10, y: 10 });
+    const appContext = getCurrentInstance()?.appContext ?? null;
+    toolTipLayer.addDOMWidget(
+      'customToolTip',
+      ToolTipWidget,
+      toolTipWidgetProps,
+      { x: 10, y: 10 },
+      appContext,
+    );
 
     const includesAttributeKey = computed(() => visibleModesRef.value.includes('attributeKey'));
     function updateLayers(

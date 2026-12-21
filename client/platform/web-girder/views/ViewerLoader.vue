@@ -18,7 +18,7 @@ import ConfigurationEditor from 'dive-common/components/ConfigurationEditor.vue'
 import VisualMaskSidebar from 'dive-common/components/VisualMaskSidebar.vue';
 import { UISettingsKey } from 'vue-media-annotator/ConfigurationManager';
 
-import { useRouter } from 'vue-router/composables';
+import { useRouter } from 'vue-router';
 import JobsTab from './JobsTab.vue';
 import Export from './Export.vue';
 import Clone from './Clone.vue';

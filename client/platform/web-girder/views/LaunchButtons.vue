@@ -1,6 +1,6 @@
 <script lang="ts">
 import { computed, defineComponent, PropType } from 'vue';
-import { useRouter } from 'vue-router/composables';
+import { useRouter } from 'vue-router';
 import { LaunchConfig } from 'vue-media-annotator/ConfigurationManager';
 import { splitLaunchConfigs } from 'vue-media-annotator/launchConfigs';
 

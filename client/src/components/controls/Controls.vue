@@ -6,7 +6,7 @@ import { usePrompt } from 'dive-common/vue-utilities/prompt-service';
 import context from 'dive-common/store/context';
 import { useConfiguration } from 'vue-media-annotator/provides';
 import { UISettingsKey } from 'vue-media-annotator/ConfigurationManager';
-import { useRoute } from 'vue-router/composables';
+import { useRoute } from 'vue-router';
 import { injectAggregateController } from '../annotators/useMediaController';
 
 export default defineComponent({
