@@ -146,6 +146,7 @@ export default defineComponent({
             icon
             size="small"
             color="white"
+            variant="text"
             @click="generalDialog = false"
           >
             <v-icon

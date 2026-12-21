@@ -331,6 +331,7 @@ export default defineComponent({
         <v-btn
           icon
           :color="toggleKeySettings ? 'primary' : ''"
+          variant="text"
           @click="setKeySettings()"
         >
           <v-icon>

@@ -217,6 +217,7 @@ export default defineComponent({
             size="small"
             :color="mediaController.lockedCamera.value ? 'primary' : 'default'"
             title="center camera on selected track"
+            variant="text"
             @click="mediaController.toggleLockedCamera"
           >
             <v-icon>

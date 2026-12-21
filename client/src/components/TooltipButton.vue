@@ -62,6 +62,7 @@ export default defineComponent({
         class="ma-0"
         :to="to !== '' ? to : undefined"
         v-bind="props"
+        variant="text"
         @click="$emit('click')"
       >
         <v-icon>

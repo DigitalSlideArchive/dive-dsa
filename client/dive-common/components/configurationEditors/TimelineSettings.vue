@@ -311,6 +311,7 @@ export default defineComponent({
             icon
             size="small"
             color="white"
+            variant="text"
             @click="generalDialog = false"
           >
             <v-icon
@@ -389,6 +390,7 @@ export default defineComponent({
 
                             :color="item.isActive ? 'primary' : ''"
                             v-bind="props"
+                            variant="text"
                             @click="switchTimelineConfig(item.index)"
                           >
                             <v-icon size="x-small">
@@ -440,6 +442,7 @@ export default defineComponent({
 
                             color="error"
                             v-bind="props"
+                            variant="text"
                             @click="removeTimelineConfig(item.index)"
                           >
                             <v-icon size="x-small">

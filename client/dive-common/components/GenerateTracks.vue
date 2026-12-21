@@ -71,6 +71,7 @@ export default defineComponent({
             icon
             size="small"
             color="white"
+            variant="text"
             @click="generateSettings = false"
           >
             <v-icon
