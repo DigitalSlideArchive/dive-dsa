@@ -142,8 +142,9 @@ export default defineComponent({
 <template>
   <v-dialog
     v-model="show"
-    content-class="theme--dark"
     :max-width="maxWidth"
+    scrim="#212121"
+    :opacity="0.46"
   >
     <v-card data-testid="dialog-prompt">
       <v-card-title
@@ -153,7 +154,8 @@ export default defineComponent({
           { bind: 'right', handler: () => focusPositive(), disable: !show },
           { bind: 'enter', handler: () => select(), disable: !show },
         ]"
-        class="text-title-large"
+        class="text-title-large text-wrap"
+        style="word-break: normal;"
       >
         {{ title }}
       </v-card-title>
