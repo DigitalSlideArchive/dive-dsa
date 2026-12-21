@@ -306,8 +306,8 @@ export default defineComponent({
           <div v-else>
             <action-editor
               v-if="editingAction !== null"
-              :value="editingAction"
-              @input="saveAction($event)"
+              :model-value="editingAction"
+              @update:model-value="saveAction($event)"
               @cancel="addEditAction = false"
             />
           </div>

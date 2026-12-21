@@ -9,7 +9,7 @@ import { Attribute, AttributeRendering } from 'vue-media-annotator/use/Attribute
 export default defineComponent({
   name: 'AttributeRendering',
   props: {
-    value: {
+    modelValue: {
       type: Object as PropType<AttributeRendering>,
       required: true,
     },
@@ -19,46 +19,47 @@ export default defineComponent({
     },
 
   },
+  emits: ['update:modelValue'],
   setup(props, { emit }) {
     const typeStylingRef = useTrackStyleManager().typeStyling;
     const trackFilterControls = useTrackFilters();
     const types = computed(() => ['all', ...trackFilterControls.allTypes.value]);
 
-    const typeFilter: Ref<string[]> = ref(props.value.typeFilter || ['all']);
+    const typeFilter: Ref<string[]> = ref(props.modelValue.typeFilter || ['all']);
 
     const deleteChip = (item: string) => {
       typeFilter.value.splice(typeFilter.value.findIndex((data) => data === item));
     };
 
-    const selected = ref(props.value.selected || false);
+    const selected = ref(props.modelValue.selected || false);
 
-    const displayName = ref(props.value.displayName);
-    const displayTextSize = ref(props.value.displayTextSize);
-    const valueTextSize = ref(props.value.valueTextSize);
-    const displayColor = ref(props.value.displayColor);
-    const displayColorAuto = ref(props.value.displayColor === 'auto');
-    const valueColor = ref(props.value.valueColor);
-    const valueColorAuto = ref(props.value.valueColor === 'auto');
-    const order = ref(props.value.order);
+    const displayName = ref(props.modelValue.displayName);
+    const displayTextSize = ref(props.modelValue.displayTextSize);
+    const valueTextSize = ref(props.modelValue.valueTextSize);
+    const displayColor = ref(props.modelValue.displayColor);
+    const displayColorAuto = ref(props.modelValue.displayColor === 'auto');
+    const valueColor = ref(props.modelValue.valueColor);
+    const valueColorAuto = ref(props.modelValue.valueColor === 'auto');
+    const order = ref(props.modelValue.order);
     const locationOptions = ref(['inside', 'outside']);
-    const location = ref(props.value.location);
-    const box = ref(props.value.box);
-    const boxColor = ref(props.value.boxColor);
-    const boxColorAuto = ref(props.value.boxColor === 'auto');
-    const boxThickness = ref(props.value.boxThickness);
-    const boxBackground: Ref<string | undefined> = ref(props.value.boxBackground);
-    const boxBackgroundSwitch = ref(!!props.value.boxBackground);
-    const boxOpacity: Ref<number | undefined> = ref(props.value.boxOpacity);
+    const location = ref(props.modelValue.location);
+    const box = ref(props.modelValue.box);
+    const boxColor = ref(props.modelValue.boxColor);
+    const boxColorAuto = ref(props.modelValue.boxColor === 'auto');
+    const boxThickness = ref(props.modelValue.boxThickness);
+    const boxBackground: Ref<string | undefined> = ref(props.modelValue.boxBackground);
+    const boxBackgroundSwitch = ref(!!props.modelValue.boxBackground);
+    const boxOpacity: Ref<number | undefined> = ref(props.modelValue.boxOpacity);
     const layoutOptions = ref(['vertical', 'horizontal']);
-    const layout = ref(props.value.layout);
+    const layout = ref(props.modelValue.layout);
     const cornerOptions = ref(['SE', 'SW', 'NW']);
-    const corner = ref(props.value.corner);
-    const sticky = ref(props.value.sticky || false);
+    const corner = ref(props.modelValue.corner);
+    const sticky = ref(props.modelValue.sticky || false);
     const displayDimOptions = ref(['px', '%', 'auto']);
-    const displayWidthType = ref(props.value.displayWidth.type);
-    const displayWidthVal = ref(props.value.displayWidth.val);
-    const displayHeightType = ref(props.value.displayHeight.type);
-    const displayHeightVal = ref(props.value.displayHeight.val);
+    const displayWidthType = ref(props.modelValue.displayWidth.type);
+    const displayWidthVal = ref(props.modelValue.displayWidth.val);
+    const displayHeightType = ref(props.modelValue.displayHeight.type);
+    const displayHeightVal = ref(props.modelValue.displayHeight.val);
     const currentEditColor = ref('');
     const currentEditColorType = ref('');
     const editingColor = ref(false);
@@ -86,7 +87,7 @@ export default defineComponent({
       location, box, boxColor, boxThickness, layout, location, corner, displayWidthType, displayWidthVal,
       displayHeightType, displayHeightVal, typeFilter, computedBoxColor,
       computedDisplayColor, computedValueColor, selected, boxBackground, boxOpacity, boxThickness, sticky], () => {
-      emit('input', {
+      emit('update:modelValue', {
         selected: selected.value,
         typeFilter: typeFilter.value,
         displayName: displayName.value,

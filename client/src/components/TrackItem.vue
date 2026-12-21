@@ -224,11 +224,11 @@ export default defineComponent({
       </v-tooltip>
       <v-spacer />
       <TypePicker
-        :value="trackType"
+        :model-value="trackType"
         v-bind="{
           lockTypes, readOnlyMode, allTypes, selected,
         }"
-        @input="setTrackType($event)"
+        @update:model-value="setTrackType($event)"
       />
     </v-row>
     <v-row

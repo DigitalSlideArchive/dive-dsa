@@ -3,7 +3,7 @@ import { defineComponent } from 'vue';
 
 export default defineComponent({
   props: {
-    value: {
+    modelValue: {
       type: Boolean,
       default: false,
     },
@@ -20,14 +20,15 @@ export default defineComponent({
       default: '',
     },
   },
+  emits: ['close', 'update:modelValue'],
 });
 </script>
 
 <template>
   <v-dialog
-    :model-value="value"
+    :model-value="modelValue"
     max-width="400"
-    @update:model-value="!$event && $emit('close')"
+    @update:model-value="!$event && ($emit('update:modelValue', false), $emit('close'))"
   >
     <v-card
       data-testid="dialog-job-launch"

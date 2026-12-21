@@ -1337,8 +1337,8 @@ export default defineComponent({
             groupEditActive: editingGroupId !== null,
           }"
           :get-u-i-setting="getUISetting"
-          :tail-settings.sync="clientSettings.annotatorPreferences.trackTails"
-          :overlay-settings.sync="clientSettings.annotatorPreferences.overlays"
+          v-model:tail-settings="clientSettings.annotatorPreferences.trackTails"
+          v-model:overlay-settings="clientSettings.annotatorPreferences.overlays"
           :attribute-key="attributeKeyVisible"
           @set-annotation-state="handler.setAnnotationState"
           @exit-edit="handler.trackAbort"
@@ -1452,7 +1452,7 @@ export default defineComponent({
           <ConfidenceFilter
             v-if="getUISetting('UIConfidenceThreshold')"
             class="ma-2 mb-0"
-            :confidence.sync="confidenceFilters.default"
+            v-model:confidence="confidenceFilters.default"
             @end="saveThreshold"
           >
             <a
@@ -1521,7 +1521,7 @@ export default defineComponent({
           </div>
           <ControlsContainer
             ref="controlsRef"
-            :collapsed.sync="controlsCollapsed"
+            v-model:collapsed="controlsCollapsed"
             v-bind="{
               lineChartData, eventChartData, groupChartData, datasetType,
             }"

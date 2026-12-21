@@ -35,6 +35,7 @@ export default defineComponent({
       default: false,
     },
   },
+  emits: ['update:begin', 'update:end', 'click:begin', 'click:end', 'click:add-range', 'click:remove-range'],
   setup(_, { emit }) {
     function updateBegin(input: string) {
       const num = parseInt(input, 10);

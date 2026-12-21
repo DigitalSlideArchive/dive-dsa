@@ -10,7 +10,7 @@ import { useTrackStyleManager } from '../provides';
 export default defineComponent({
   name: 'DisplayTrackFilterSettingsEditor',
   props: {
-    value: {
+    modelValue: {
       type: Object as PropType<DisplayTrackFilterSettings>,
       required: true,
     },
@@ -19,12 +19,13 @@ export default defineComponent({
       required: true,
     },
   },
+  emits: ['update:modelValue'],
   setup(props, { emit }) {
     const typeStylingRef = useTrackStyleManager().typeStyling;
 
     const displaySettings = computed({
-      get: () => props.value,
-      set: (val: DisplayTrackFilterSettings) => emit('input', val),
+      get: () => props.modelValue,
+      set: (val: DisplayTrackFilterSettings) => emit('update:modelValue', val),
     });
 
     const deleteChip = (item: string) => {

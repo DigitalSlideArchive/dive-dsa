@@ -84,9 +84,9 @@ export default defineComponent({
           <v-row class="pb-4">
             <span>Default Type:</span>
             <TypePicker
-              :value="trackType"
+              :model-value="trackType"
               v-bind="{ allTypes }"
-              @input="trackType = ($event)"
+              @update:model-value="trackType = ($event)"
             />
           </v-row>
           <v-row>

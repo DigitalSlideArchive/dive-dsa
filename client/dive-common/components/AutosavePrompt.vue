@@ -4,19 +4,21 @@ import { defineComponent } from 'vue';
 export default defineComponent({
   name: 'AutosavePrompt',
   props: {
-    value: {
+    modelValue: {
       type: Boolean,
       required: true,
     },
   },
+  emits: ['save', 'update:modelValue'],
 });
 </script>
 <template>
   <v-dialog
     max-width="500"
     persistent
-    :model-value="value"
+    :model-value="modelValue"
     :overlay-opacity="0.95"
+    @update:model-value="$emit('update:modelValue', $event)"
   >
     <v-card
       data-testid="dialog-autosave-prompt"
@@ -38,7 +40,7 @@ export default defineComponent({
         <v-spacer />
         <v-btn
           variant="text"
-          @click="$emit('input', false)"
+          @click="$emit('update:modelValue', false)"
         >
           Cancel
         </v-btn>

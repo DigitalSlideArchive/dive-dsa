@@ -17,7 +17,7 @@ export default defineComponent({
     draggable,
   },
   props: {
-    value: {
+    modelValue: {
       type: Array as PropType<AttributeShortcut[]>,
       required: true,
     },
@@ -34,6 +34,7 @@ export default defineComponent({
       default: '',
     },
   },
+  emits: ['update:modelValue'],
   setup(props, { emit }) {
     const editShortcutDialog = ref(false);
     const attributes = useAttributes();
@@ -49,7 +50,7 @@ export default defineComponent({
     const segmentEditable = ref(false);
     const segmentSize = ref(0.01);
     const segmentSizeType: Ref<'frames' | 'seconds' | 'percent'> = ref('percent');
-    const copy = ref(props.value);
+    const copy = ref(props.modelValue);
     const awaitingKeyPress = ref(false);
     const shortcutError: Ref<{description: string; type: 'System' | 'Custom'}| null> = ref(null);
 
@@ -149,14 +150,14 @@ export default defineComponent({
       };
       selectedShortcutButton.value = undefined;
       editShortcutDialog.value = false;
-      emit('input', copy.value);
+      emit('update:modelValue', copy.value);
     };
     const deleteShortcut = (index: number) => {
       copy.value.splice(index, 1);
-      emit('input', copy.value);
+      emit('update:modelValue', copy.value);
     };
     const addShortcut = () => {
-      selectedShortcut.value = props.value.length;
+      selectedShortcut.value = props.modelValue.length;
       selectedShortcutType.value = 'set';
       selectedShortcutDescription.value = defaultDescription('set');
       if (props.valueType === 'boolean') {
@@ -275,10 +276,10 @@ export default defineComponent({
     });
 
     const onShortcutOrderEnd = () => {
-      emit('input', copy.value);
+      emit('update:modelValue', copy.value);
     };
 
-    watch(() => props.value, (val) => {
+    watch(() => props.modelValue, (val) => {
       copy.value = val;
     });
 
