@@ -543,10 +543,10 @@ export default defineComponent({
       class="pa-3 mb-4"
       data-testid="metadata-edit-keys"
     >
-      <div class="text-subtitle-1 mb-2">
+      <div class="text-title-medium mb-2">
         Ungrouped Metadata Keys
       </div>
-      <v-row dense class="px-2 pb-2 font-weight-bold text-caption">
+      <v-row dense class="px-2 pb-2 font-weight-bold text-body-small">
         <v-col cols="1">
           Drag
         </v-col>
@@ -598,7 +598,7 @@ export default defineComponent({
             <v-col cols="1">
               {{ item.category }}
             </v-col>
-            <v-col cols="2" class="text-caption">
+            <v-col cols="2" class="text-body-small">
               {{ getDetailsText(item) }}
             </v-col>
             <v-col cols="3">
@@ -658,7 +658,7 @@ export default defineComponent({
           </v-btn>
         </v-col>
       </v-row>
-      <v-row dense class="px-2 pb-2 font-weight-bold text-caption">
+      <v-row dense class="px-2 pb-2 font-weight-bold text-body-small">
         <v-col cols="1">
           Drag
         </v-col>
@@ -710,7 +710,7 @@ export default defineComponent({
             <v-col cols="1">
               {{ item.category }}
             </v-col>
-            <v-col cols="2" class="text-caption">
+            <v-col cols="2" class="text-body-small">
               {{ getDetailsText(item) }}
             </v-col>
             <v-col cols="3">

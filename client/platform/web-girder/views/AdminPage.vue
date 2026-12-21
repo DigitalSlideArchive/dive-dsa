@@ -34,7 +34,7 @@ export default {
       class="mt-4"
       data-testid="girder-admin-card"
     >
-      <v-card-title class="text-h6">
+      <v-card-title class="text-title-large">
         <v-tabs
           v-model="currentTab"
           data-testid="girder-admin-tabs"
