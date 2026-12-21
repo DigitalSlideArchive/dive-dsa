@@ -1,6 +1,6 @@
 import { computed, ref } from 'vue';
-import { GirderJob } from '@girder/components/src';
-import { all } from '@girder/components/src/components/Job/status';
+import type { GirderJob } from 'platform/web-girder/components/job/status';
+import { all } from 'platform/web-girder/components/job/status';
 
 import eventBus from 'platform/web-girder/eventBus';
 import girderRest from 'platform/web-girder/plugins/girder';

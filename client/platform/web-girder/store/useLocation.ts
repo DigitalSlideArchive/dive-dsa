@@ -1,4 +1,4 @@
-import type { GirderModel } from '@girder/components/src';
+import type { GirderModel } from '@girder/components';
 import { computed, ref } from 'vue';
 import type { Route } from 'vue-router';
 import type VueRouter from 'vue-router';

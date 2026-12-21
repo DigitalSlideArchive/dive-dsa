@@ -4,7 +4,7 @@ import {
 } from 'vue';
 import {
   GirderFileManager, getLocationType, GirderModel,
-} from '@girder/components/src';
+} from '@girder/components';
 import { itemsPerPageOptions } from 'dive-common/constants';
 import { clientSettings } from 'dive-common/store/settings';
 import { getFolder } from 'platform/web-girder/api/girder.service';

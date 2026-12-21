@@ -2,7 +2,7 @@
 import {
   defineComponent, ref, watch,
 } from 'vue';
-import { GirderJobList } from '@girder/components/src';
+import { GirderJobList } from 'platform/web-girder/components/job';
 import { setUsePrivateQueue } from 'platform/web-girder/api';
 import { useGirderRest } from 'platform/web-girder/plugins/girder';
 import { useJobs } from '../store/useJobs';

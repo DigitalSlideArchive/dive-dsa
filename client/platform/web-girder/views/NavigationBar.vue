@@ -1,5 +1,5 @@
 <script>
-import { GirderSearch } from '@girder/components/src';
+import { GirderSearch } from '@girder/components';
 import NavigationTitle from 'dive-common/components/NavigationTitle.vue';
 import UserGuideButton from 'dive-common/components/UserGuideButton.vue';
 

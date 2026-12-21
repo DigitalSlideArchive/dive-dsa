@@ -1,4 +1,5 @@
-import { GirderJob, GirderModel } from '@girder/components/src';
+import type { GirderModel } from '@girder/components';
+import type { GirderJob } from 'platform/web-girder/components/job/status';
 import girderRest from 'platform/web-girder/plugins/girder';
 
 function deleteResources(resources: Array<GirderModel>) {

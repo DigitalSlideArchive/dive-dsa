@@ -27,6 +27,9 @@
       ],
       "vue-girder-slicer-cli-ui/*": [
         "stubs/vue-girder-slicer-cli-ui/*"
+      ],
+      "@girder/components": [
+        "node_modules/@girder/components/src/index.d.ts"
       ]
     },
     "lib": [

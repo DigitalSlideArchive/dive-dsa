@@ -2,7 +2,7 @@
 import {
   defineComponent, reactive, toRefs, onBeforeUnmount,
 } from 'vue';
-import { GirderAuthentication } from '@girder/components/src';
+import { GirderAuthentication } from '@girder/components';
 import { useBrand } from 'platform/web-girder/store/useBrand';
 import { useUser } from 'platform/web-girder/store/useUser';
 import { useJobs } from 'platform/web-girder/store/useJobs';

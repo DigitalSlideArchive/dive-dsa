@@ -15,9 +15,9 @@ import {
 import { useJobs } from 'platform/web-girder/store/useJobs';
 import { usePrompt } from 'dive-common/vue-utilities/prompt-service';
 import type { JobResponse, SlicerTask } from 'vue-girder-slicer-cli-ui/dist/api/girderSlicerApi';
-import { GirderJob } from '@girder/components/src';
+import type { GirderJob } from 'platform/web-girder/components/job/status';
 import { useGirderRest } from 'platform/web-girder/plugins/girder';
-import { all } from '@girder/components/src/components/Job/status';
+import { all } from 'platform/web-girder/components/job/status';
 import { getLatestRevision } from 'platform/web-girder/api/annotation.service';
 
 interface DefaultSlicerParam {

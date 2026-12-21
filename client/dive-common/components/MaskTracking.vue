@@ -10,9 +10,9 @@ import {
   useCameraStore,
   useHandler,
 } from 'vue-media-annotator/provides';
-import type { GirderJob } from '@girder/components/src';
+import type { GirderJob } from 'platform/web-girder/components/job/status';
 import girderRest from 'platform/web-girder/plugins/girder';
-import { all } from '@girder/components/src/components/Job/status';
+import { all } from 'platform/web-girder/components/job/status';
 import Track from 'vue-media-annotator/track';
 import { MaskSAM2UpdateItem } from 'vue-media-annotator/use/useMasks';
 
