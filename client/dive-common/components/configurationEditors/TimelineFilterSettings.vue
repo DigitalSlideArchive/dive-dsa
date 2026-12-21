@@ -49,7 +49,10 @@ export default defineComponent({
       }
     };
     const deleteChip = (item: string) => {
-      currentEditTypeFilter.value.splice(currentEditTypeFilter.value.findIndex((data) => data === item));
+      const index = currentEditTypeFilter.value.indexOf(item);
+      if (index !== -1) {
+        currentEditTypeFilter.value.splice(index, 1);
+      }
     };
 
     const cancel = () => {
@@ -165,7 +168,8 @@ export default defineComponent({
                 <v-chip
                   closable
                   :color="typeStylingRef.color(item)"
-                  text-color="gray"
+                  variant="flat"
+                  :style="{ color: 'gray' }"
                   @click:close="deleteChip(item)"
                 >
                   {{ item }}
