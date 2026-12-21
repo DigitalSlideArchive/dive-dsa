@@ -234,10 +234,12 @@ export default defineComponent({
         hide-slider
         class="mx-2"
         style="flex-basis:0; flex-grow:0;"
+        data-testid="topbar-nav-tabs"
       >
         <v-tab
           v-if="enabledFeatures.data"
           :to="getters['Location/locationRoute']"
+          data-testid="topbar-data-tab"
         >
           Data
           <v-icon>mdi-database</v-icon>
@@ -259,6 +261,7 @@ export default defineComponent({
           <v-btn
             class="ma-0"
             v-bind="buttonOptions"
+            data-testid="slicer-task-runner-btn"
             @click="context.toggle('SlicerTaskRunner')"
             v-on="{ ...tooltipOn }"
           >
