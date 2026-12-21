@@ -7,8 +7,7 @@
  * selected detection, restoring on reset/cancel, and what happens on confirm.
  */
 import { defineComponent, ref, shallowRef } from 'vue';
-// eslint-disable-next-line import/no-extraneous-dependencies
-import { mount } from '@vue/test-utils';
+import { mount } from 'vue-media-annotator/testing/testUtils';
 import CameraStore from 'vue-media-annotator/CameraStore';
 import TrackFilterControls from 'vue-media-annotator/TrackFilterControls';
 import GroupFilterControls from 'vue-media-annotator/GroupFilterControls';
