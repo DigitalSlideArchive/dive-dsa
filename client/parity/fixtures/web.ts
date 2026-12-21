@@ -4,7 +4,7 @@
  * Extend these as scenarios need more endpoints; unanswered requests are listed in the
  * report under "unmocked API request(s)".
  */
-import { reply } from '../lib/mockApi';
+import { raw, reply } from '../lib/mockApi';
 import type { MockRoutes } from '../lib/mockApi';
 
 const T = '2026-01-10T09:30:00.000000+00:00';
@@ -170,13 +170,49 @@ export const loggedInRoutes: MockRoutes = {
     _id: params.id,
     created: T,
     root: params.id,
-    metadataKeys: {},
-    unlocked: [],
+    metadataKeys: {
+      site: {
+        category: 'categorical', count: 2, unique: 2, set: ['reef-a', 'reef-b'],
+      },
+      depth: {
+        category: 'numerical', count: 2, unique: 2, range: { min: 4, max: 12 },
+      },
+    },
+    unlocked: ['site'],
   }),
   'GET dive_metadata/:id/filter': {
     pageResults: [], totalPages: 0, filtered: 0, count: 0,
   },
-  'GET slicer_cli_web/cli': [],
+  'GET dive_configuration/sam2_configs': {
+    celeryQueue: 'celery',
+    models: {},
+  },
+  'GET slicer_cli_web/cli': [{
+    _id: '650000000000000000000030',
+    name: 'parity-dive-task',
+    type: 'slicer_cli_web',
+    image: 'ghcr.io/digitalslidearchive/dive-dsa/parity-dive-task:latest',
+    description: 'Deterministic DIVE slicer fixture',
+  }],
+  'GET slicer_cli_web/cli/:id/xml': () => raw(`<?xml version="1.0" encoding="utf-8"?>
+<executable>
+  <category>DIVE</category>
+  <title>Parity Dive Task</title>
+  <description>Deterministic DIVE slicer fixture</description>
+  <version>1.0</version>
+  <parameters>
+    <label>IO</label>
+    <description>Inputs</description>
+    <string>
+      <name>note</name>
+      <label>Note</label>
+      <description>Unused fixture parameter</description>
+      <channel>input</channel>
+      <default>parity</default>
+    </string>
+  </parameters>
+</executable>
+`, 'application/xml'),
   'GET dive_hf_models/config': { source: 'auto' },
   'GET dive_hf_models/repos': [],
   'GET resource/search': { folder: [], user: [], item: [], collection: [] },
