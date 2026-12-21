@@ -5,6 +5,7 @@ import {
   PropType,
   onMounted,
   watch,
+  useId,
 } from 'vue';
 import { NumericAttributeEditorOptions, StringAttributeEditorOptions } from 'vue-media-annotator/use/AttributeTypes';
 
@@ -46,6 +47,7 @@ export default defineComponent({
   setup(props, { emit }) {
     const tempVal = ref(props.value as null | boolean | number | string);
     const inputBoxRef = ref(undefined as undefined | HTMLInputElement);
+    const optionsListId = useId();
     const boolOpts = [
       { text: '', value: undefined },
       { text: 'true', value: true },
@@ -110,6 +112,7 @@ export default defineComponent({
 
     return {
       inputBoxRef,
+      optionsListId,
       tempVal,
       boolOpts,
       blurType,
@@ -126,7 +129,7 @@ export default defineComponent({
   <div data-testid="attribute-input">
     <datalist
       v-if="datatype === 'text' && values && values.length"
-      :id="`optionsList_${_uid}`"
+      :id="`optionsList_${optionsListId}`"
       :disabled="disabled"
     >
       <option
@@ -143,7 +146,7 @@ export default defineComponent({
       v-model="tempVal"
       type="text"
       :disabled="disabled"
-      :list="`optionsList_${_uid}`"
+      :list="`optionsList_${optionsListId}`"
       class="input-box"
       @change="change"
       @focus="onFocus"

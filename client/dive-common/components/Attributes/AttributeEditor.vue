@@ -365,19 +365,22 @@ export default defineComponent({
       <v-card-text>
         <v-card-title class="text-title-large">
           <v-tabs v-model="currentTab">
-            <v-tab> Main </v-tab>
-            <v-tab> Shortcuts </v-tab>
-            <v-tab> Custom UI </v-tab>
-            <v-tab> Rendering </v-tab>
-            <v-tab v-if="datatype === 'text' || datatype === 'number'">
+            <v-tab value="Main"> Main </v-tab>
+            <v-tab value="Shortcuts"> Shortcuts </v-tab>
+            <v-tab value="Custom UI"> Custom UI </v-tab>
+            <v-tab value="Rendering"> Rendering </v-tab>
+            <v-tab
+              v-if="datatype === 'text' || datatype === 'number'"
+              value="Value Colors"
+            >
               Value Colors
             </v-tab>
-            <v-tab> MetadataLink </v-tab>
+            <v-tab value="MetadataLink"> MetadataLink </v-tab>
           </v-tabs>
         </v-card-title>
 
-        <v-tabs-items v-model="currentTab">
-          <v-tab-item>
+        <v-tabs-window v-model="currentTab">
+          <v-tabs-window-item value="Main">
             <v-alert
               v-if="error || !addNew"
               :type="error ? 'error' : 'info'"
@@ -554,19 +557,19 @@ export default defineComponent({
               </v-col>
               <v-spacer />
             </v-row>
-          </v-tab-item>
-          <v-tab-item>
+          </v-tabs-window-item>
+          <v-tabs-window-item value="Shortcuts">
             <attribute-shortcuts
               v-model="shortcuts"
               :value-type="datatype"
               :attribute-name="displayText || name"
               :attribute-color="color || tempColor"
             />
-          </v-tab-item>
-          <v-tab-item>
+          </v-tabs-window-item>
+          <v-tabs-window-item value="Custom UI">
             <AttributeCustomUIEditor v-model="customUI" :attribute="selectedAttribute" />
-          </v-tab-item>
-          <v-tab-item>
+          </v-tabs-window-item>
+          <v-tabs-window-item value="Rendering">
             <v-switch
               v-model="attributeRendering"
               label="Rendering"
@@ -576,20 +579,26 @@ export default defineComponent({
               v-model="renderingVals"
               :attribute="selectedAttribute"
             />
-          </v-tab-item>
-          <v-tab-item v-if="datatype === 'text'">
+          </v-tabs-window-item>
+          <v-tabs-window-item
+            v-if="datatype === 'text'"
+            value="Value Colors"
+          >
             <attribute-value-colors
               :attribute="selectedAttribute"
               @save="saveAttributeValueColors($event)"
             />
-          </v-tab-item>
-          <v-tab-item v-else-if="datatype === 'number'">
+          </v-tabs-window-item>
+          <v-tabs-window-item
+            v-else-if="datatype === 'number'"
+            value="Value Colors"
+          >
             <attribute-number-value-colors
               :attribute="selectedAttribute"
               @save="saveAttributeValueColors($event)"
             />
-          </v-tab-item>
-          <v-tab-item>
+          </v-tabs-window-item>
+          <v-tabs-window-item value="MetadataLink">
             <attribute-metadata-link
               v-model="metadataLink"
               :belongs="belongs"
@@ -597,8 +606,8 @@ export default defineComponent({
               :all-attributes="allAttributes"
               :current-attribute-key="selectedAttribute.key"
             />
-          </v-tab-item>
-        </v-tabs-items>
+          </v-tabs-window-item>
+        </v-tabs-window>
 
         <v-card-actions>
           <v-row>

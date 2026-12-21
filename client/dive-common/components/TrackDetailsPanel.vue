@@ -268,15 +268,15 @@ export default defineComponent({
     class="d-flex flex-column fill-height overflow-hidden"
     @click="resetEditIndividual"
   >
-    <v-subheader
+    <div
       data-testid="trackdetails-header"
-      class="pl-2"
+      class="pl-2 py-2 text-body-medium"
     >
       {{ multiSelectInProgress
         ? (editingGroupIdRef !== null ? 'Editing Group' : 'Merge Candidates')
         : 'Track Editor'
       }}
-    </v-subheader>
+    </div>
     <div
       v-if="!selectedTrackList.length"
       data-testid="trackdetails-empty"
@@ -367,9 +367,9 @@ export default defineComponent({
           <v-spacer />
           Cancel (esc)
         </v-btn>
-        <v-subheader class="pl-0">
+        <div class="pl-0 py-2 text-body-medium">
           Group Members:
-        </v-subheader>
+        </div>
       </div>
       <datalist id="allTypesOptions">
         <option

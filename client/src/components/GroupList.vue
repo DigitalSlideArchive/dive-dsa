@@ -133,13 +133,13 @@ export default defineComponent({
 
 <template>
   <div data-testid="context-panel-group-list" class="d-flex flex-column">
-    <v-subheader data-testid="context-panel-group-list-header" class="flex-grow-1 trackHeader px-2">
+    <div data-testid="context-panel-group-list-header" class="flex-grow-1 trackHeader px-2">
       <v-container class="py-2">
         <v-row class="align-center">
           Groups ({{ virtualListItems.length }})
         </v-row>
       </v-container>
-    </v-subheader>
+    </div>
     <datalist id="allGroupTypesOptions">
       <option
         v-for="type in groupFilters.allTypes.value"
