@@ -158,7 +158,7 @@ export default defineComponent({
           :label="label"
           hide-details
         >
-          <template v-if="filterItem.description" #append-outer>
+          <template v-if="filterItem.description" #append>
             <v-tooltip location="bottom" max-width="320" open-delay="200">
               <template #activator="{ props }">
                 <v-icon size="small" class="mt-2" color="grey-lighten-1" v-bind="props">
@@ -174,7 +174,7 @@ export default defineComponent({
     <div v-else-if="filterItem.category === 'search' || (filterItem.category === 'categorical' && filterItem.unique >= categoricalLimit)">
       <v-row density="compact" class="pt-3">
         <v-text-field v-model="value" :label="label" hide-details>
-          <template v-if="filterItem.description" #append-outer>
+          <template v-if="filterItem.description" #append>
             <v-tooltip location="bottom" max-width="320" open-delay="200">
               <template #activator="{ props }">
                 <v-icon size="small" class="mt-2" color="grey-lighten-1" v-bind="props">
@@ -202,7 +202,7 @@ export default defineComponent({
     </div>
     <div v-else-if="filterItem.category === 'boolean'">
       <v-row density="compact" class="pt-1 align-center">
-        <v-checkbox v-model="value" hide-details class="ma-0 pa-0 shrink" />
+        <v-checkbox v-model="value" hide-details class="ma-0 pa-0 flex-shrink-1" />
         <span class="text-body-medium">{{ label }}</span>
         <v-tooltip v-if="filterItem.description" location="bottom" max-width="320" open-delay="200">
           <template #activator="{ props }">
@@ -220,7 +220,7 @@ export default defineComponent({
           open-on-hover
           location="bottom"
           open-delay="250"
-          nudge-bottom="30"
+          :offset="8"
         >
           <template #activator="{ props }">
             <v-checkbox

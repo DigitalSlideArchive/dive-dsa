@@ -281,7 +281,6 @@ export default defineComponent({
           type="info"
           density="compact"
           border="start"
-          colored-border
           class="mb-3"
         >
           <div class="d-flex align-center">

@@ -82,7 +82,7 @@ export default defineComponent({
           label="Value"
           :items="setValues"
           hide-details
-          @change="emitUpdate(localValue)"
+          @update:model-value="emitUpdate(localValue)"
         />
       </div>
     </div>

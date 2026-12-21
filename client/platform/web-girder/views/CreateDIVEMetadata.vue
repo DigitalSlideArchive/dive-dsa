@@ -191,7 +191,7 @@ export default defineComponent({
   <v-dialog
     v-model="open"
     :max-width="800"
-    :overlay-opacity="0.95"
+    :opacity="0.95"
   >
     <!-- click() loads folder data and then opens the dialog, so the
          dialog's activator props are not bound to the button. -->
@@ -307,7 +307,7 @@ export default defineComponent({
             v-if="!useRecursiveApi"
             border
             flat
-            class="mt-2"
+            class="mt-2 girder-data-browser-snippet"
           >
             <p>Choose where the new metadata folder should be placed</p>
             <GirderFileManager
