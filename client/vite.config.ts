@@ -126,7 +126,13 @@ export default defineConfig(({ mode }) => {
     },
     test: {
       globals: true,
-      setupFiles: ['./test/vitest.setup.ts'],
+      // Vuetify 4 imports its own .css per component. Node cannot load those, so
+      // run Vuetify through Vite, which hands CSS to Vitest.
+      server: { deps: { inline: ['vuetify'] } },
+      setupFiles: ['./test/vitest.setup.ts', './test/setup/vuetify.ts'],
+      // vite-plugin-vuetify keeps generated style modules in memory, so modules
+      // restored from Vitest's on-disk cache can import styles that no longer exist.
+      fsModuleCache: false,
       projects: [
         {
           extends: true,
