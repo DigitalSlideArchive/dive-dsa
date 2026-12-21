@@ -290,7 +290,7 @@ export default defineComponent({
         <span>Download media and annotations</span>
       </v-tooltip>
     </template>
-    <template>
+    <template #default>
       <AutosavePrompt
         v-model="savePrompt"
         @save="doExport({ forceSave: true })"

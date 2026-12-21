@@ -239,7 +239,7 @@ export default defineComponent({
 
 <template>
   <div :data-testid="`${group ? 'typelist-group' : 'typelist'}`" class="d-flex flex-column">
-    <v-container dense class="py-0">
+    <v-container class="py-0">
       <v-row
         :data-testid="`${group ? 'typelist-group' : 'typelist'}-header`"
         class="border-highlight align-center"
@@ -249,8 +249,7 @@ export default defineComponent({
           <v-checkbox
             :model-value="headCheckState !== -1 ? headCheckState : false"
             :indeterminate="headCheckState === -1"
-            dense
-            shrink
+            density="compact"
             hide-details
             color="white"
             class="my-1 type-checkbox"
@@ -343,6 +342,8 @@ export default defineComponent({
 .type-checkbox {
   max-width: 80%;
   overflow-wrap: anywhere;
+  /* v2 dense checkbox: 28px control, so the header row stays 32px with mb-1. */
+  --v-input-control-height: 28px;
 }
 
 .hover-show-parent {

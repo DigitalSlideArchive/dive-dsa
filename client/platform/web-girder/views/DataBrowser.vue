@@ -171,6 +171,7 @@ export default defineComponent({
         color="purple"
         variant="flat"
         :to="{ name: 'metadata', params: { id: item._id } }"
+        @click.stop
       >
         View Metadata
       </v-btn>
@@ -181,6 +182,7 @@ export default defineComponent({
         color="info"
         variant="flat"
         :to="{ name: 'metadata', params: { id: isClonedMetadataFolder(item).id }, query: { filter: isClonedMetadataFolder(item).filter } }"
+        @click.stop
       >
         View Metadata Filter
       </v-btn>

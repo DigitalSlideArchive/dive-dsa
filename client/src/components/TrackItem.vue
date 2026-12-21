@@ -186,7 +186,7 @@ export default defineComponent({
     :style="style"
   >
     <v-row
-      class="pt-2 justify-center item-row"
+      class="pt-2 justify-center item-row align-center"
       no-gutters
     >
       <div
@@ -196,11 +196,10 @@ export default defineComponent({
           backgroundColor: color,
         }"
       />
-      <v-checkbox
+      <v-checkbox-btn
         v-else
-        class="my-0 ml-1 pt-0"
-        dense
-        hide-details
+        class="track-checkbox"
+        density="compact"
         :model-value="inputValue"
         :color="color"
         @update:model-value="trackFilters.updateCheckedId(track.trackId, $event)"
@@ -339,9 +338,19 @@ export default defineComponent({
 
 .track-item {
   border-radius: inherit;
+  /* TrackList's itemHeight. v2's virtual scroll placed rows 70px apart while their content was 72px;
+     v4 measures each row, so pin the height to keep the same spacing. */
+  height: 70px;
 
   .item-row {
     width: 100%;
+  }
+
+  /* v2's dense checkbox: a 24px box, 4px from the row's edge and 8px before the id */
+  .track-checkbox {
+    --v-selection-control-size: 24px;
+    flex: 0 0 auto;
+    margin: 0 8px 0 4px;
   }
 
   .type-color-box {

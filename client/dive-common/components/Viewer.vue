@@ -1586,4 +1586,15 @@ html {
 .text-xs-center {
   text-align: center !important;
 }
+
+// v2 toolbar rows were padded 4px 16px (v4: none).
+.viewer .v-app-bar .v-toolbar__content,
+.viewer .v-app-bar .v-toolbar__extension {
+  padding: 4px 16px;
+}
+
+// v2 toolbars made default-size icon buttons 48px (v4/G-2: 36px).
+.viewer .v-app-bar .v-toolbar__content .v-btn--icon.v-btn--size-default {
+  --v-btn-height: 48px;
+}
 </style>

@@ -127,7 +127,7 @@ export default defineComponent({
         <span>Import Metadata</span>
       </v-tooltip>
     </template>
-    <template>
+    <template #default>
       <v-card
         border
         data-testid="metadata-import-menu"

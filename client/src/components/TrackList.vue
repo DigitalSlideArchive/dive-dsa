@@ -221,8 +221,8 @@ export default defineComponent({
 
 <template>
   <div data-testid="tracklist" class="d-flex flex-column">
-    <v-subheader data-testid="tracklist-header" class="flex-grow-1 trackHeader px-2">
-      <v-container class="py-2">
+    <div data-testid="tracklist-header" class="flex-grow-1 trackHeader px-2">
+      <v-container class="py-2 px-3">
         <v-row data-testid="tracklist-toolbar" class="align-center">
           Tracks ({{ filteredTracks.length }})
           <v-spacer />
@@ -306,7 +306,7 @@ export default defineComponent({
           </v-tooltip>
         </v-row>
       </v-container>
-    </v-subheader>
+    </div>
     <datalist id="allTypesOptions">
       <option
         v-for="type in allTypes"
@@ -344,15 +344,14 @@ export default defineComponent({
 }
 .trackHeader{
   height: auto;
+  font-size: 14px;
 }
 .tracks {
   overflow-y: auto;
   overflow-x: hidden;
 
-  .v-input--checkbox {
-    label {
-      white-space: pre-wrap;
-    }
+  .v-selection-control .v-label {
+    white-space: pre-wrap;
   }
 }
 </style>
