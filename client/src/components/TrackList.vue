@@ -220,10 +220,10 @@ export default defineComponent({
 </script>
 
 <template>
-  <div class="d-flex flex-column">
-    <v-subheader class="flex-grow-1 trackHeader px-2">
+  <div data-testid="tracklist" class="d-flex flex-column">
+    <v-subheader data-testid="tracklist-header" class="flex-grow-1 trackHeader px-2">
       <v-container class="py-2">
-        <v-row class="align-center">
+        <v-row data-testid="tracklist-toolbar" class="align-center">
           Tracks ({{ filteredTracks.length }})
           <v-spacer />
           <v-menu
@@ -234,6 +234,7 @@ export default defineComponent({
           >
             <template #activator="{ on, attrs }">
               <v-btn
+                data-testid="tracklist-settings-btn"
                 icon
                 small
                 class="mr-2"
@@ -260,7 +261,7 @@ export default defineComponent({
           >
             <template #activator="{ on }">
               <v-btn
-
+                data-testid="tracklist-delete-btn"
                 :disabled="filteredTracks.length === 0 || readOnlyMode"
                 icon
                 small
@@ -286,6 +287,7 @@ export default defineComponent({
           >
             <template #activator="{ on }">
               <v-btn
+                data-testid="tracklist-add-btn"
                 :disabled="readOnlyMode"
                 outlined
                 x-small
@@ -317,14 +319,16 @@ export default defineComponent({
     <v-virtual-scroll
       ref="virtualList"
       v-mousetrap="mouseTrap"
+      data-testid="tracklist-rows"
       class="tracks"
       :items="virtualListItems"
       :item-height="data.itemHeight"
       :height="virtualHeight"
       bench="1"
     >
-      <template #default="{ item }">
+      <template #default="{ item, index }">
         <track-item
+          :data-testid="'tracklist-row-' + index"
           v-bind="getItemProps(item)"
           :lock-types="lockTypes"
           @seek="$emit('track-seek', $event)"
