@@ -42,7 +42,7 @@ function isLockedTextDetection(attr: Attribute, excludeKey: string): boolean {
 export default defineComponent({
   name: 'AttributeMetadataLink',
   props: {
-    value: {
+    modelValue: {
       type: Object as PropType<MetadataLinkOptions>,
       default: () => ({
         key: '',
@@ -66,6 +66,7 @@ export default defineComponent({
       default: '',
     },
   },
+  emits: ['update:modelValue'],
   setup(props, { emit }) {
     const { getDiveMetadataRootId } = useHandler();
     const girderRest = useGirderRest();
@@ -80,8 +81,8 @@ export default defineComponent({
     const operationError = ref('');
 
     const mergeEmit = (partial: Partial<MetadataLinkOptions>) => {
-      const current = props.value || { key: '', updateValue: false };
-      emit('input', {
+      const current = props.modelValue || { key: '', updateValue: false };
+      emit('update:modelValue', {
         ...current,
         ...partial,
       });
@@ -157,14 +158,14 @@ export default defineComponent({
     const isMetadataConnected = computed(() => !!getDiveMetadataRootId());
 
     const updateValueModel = computed({
-      get: () => props.value?.updateValue || false,
+      get: () => props.modelValue?.updateValue || false,
       set: (newVal: boolean) => {
         mergeEmit({ updateValue: newVal });
       },
     });
 
     const metadataKeyModel = computed({
-      get: () => props.value?.key || '',
+      get: () => props.modelValue?.key || '',
       set: (newVal: string | null) => {
         const key = newVal != null ? String(newVal) : '';
         mergeEmit({ key });
@@ -172,7 +173,7 @@ export default defineComponent({
     });
 
     const useDynamicKeyModel = computed({
-      get: () => !!props.value?.useDynamicKeyFromAttribute,
+      get: () => !!props.modelValue?.useDynamicKeyFromAttribute,
       set: (enabled: boolean) => {
         if (!enabled) {
           mergeEmit({ useDynamicKeyFromAttribute: false });
@@ -183,7 +184,7 @@ export default defineComponent({
     });
 
     const dynamicKeyAttributeKeyModel = computed({
-      get: () => props.value?.dynamicKeyAttributeKey || '',
+      get: () => props.modelValue?.dynamicKeyAttributeKey || '',
       set: (newVal: string | null) => {
         mergeEmit({
           dynamicKeyAttributeKey: newVal != null ? String(newVal) : '',
@@ -199,7 +200,7 @@ export default defineComponent({
       })));
 
     const selectedDynamicKeySource = computed((): Attribute | null => {
-      const k = props.value?.dynamicKeyAttributeKey;
+      const k = props.modelValue?.dynamicKeyAttributeKey;
       if (!k) {
         return null;
       }
@@ -250,7 +251,7 @@ export default defineComponent({
       if (!showMetadataLinkFields.value || !isMetadataConnected.value) return false;
       if (!isMetadataRootOwnerAdmin.value) return false;
       if (keysLoadState.value !== 'ready') return false;
-      if (!props.value?.useDynamicKeyFromAttribute) return false;
+      if (!props.modelValue?.useDynamicKeyFromAttribute) return false;
       if (!selectedDynamicKeySource.value) return false;
       if (!uniqueCandidateMetadataKeys.value.length) return false;
       return dynamicUnknownKeys.value.length > 0 || dynamicLockedKeys.value.length > 0;
@@ -262,17 +263,17 @@ export default defineComponent({
     );
 
     const useConditionalsModel = computed({
-      get: () => props.value?.useConditionals || false,
+      get: () => props.modelValue?.useConditionals || false,
       set: (enabled: boolean) => {
         if (!enabled) {
           mergeEmit({ useConditionals: false });
           return;
         }
         const next: Partial<MetadataLinkOptions> = { useConditionals: true };
-        if (props.datatype === 'number' && !props.value?.numberConditions) {
+        if (props.datatype === 'number' && !props.modelValue?.numberConditions) {
           next.numberConditions = { mode: 'greater_than', threshold: 0 };
         }
-        if (props.datatype === 'text' && !props.value?.stringConditions) {
+        if (props.datatype === 'text' && !props.modelValue?.stringConditions) {
           next.stringConditions = { mode: 'contains', substring: '' };
         }
         mergeEmit(next);
@@ -287,11 +288,11 @@ export default defineComponent({
     ];
 
     const numberModeModel = computed({
-      get: () => props.value?.numberConditions?.mode ?? 'greater_than',
+      get: () => props.modelValue?.numberConditions?.mode ?? 'greater_than',
       set: (mode: MetadataLinkNumberConditions['mode']) => {
         mergeEmit({
           numberConditions: {
-            ...props.value?.numberConditions,
+            ...props.modelValue?.numberConditions,
             mode,
           },
         });
@@ -299,12 +300,12 @@ export default defineComponent({
     });
 
     const numberThresholdModel = computed({
-      get: () => props.value?.numberConditions?.threshold ?? 0,
+      get: () => props.modelValue?.numberConditions?.threshold ?? 0,
       set: (threshold: number) => {
         mergeEmit({
           numberConditions: {
-            ...props.value?.numberConditions,
-            mode: props.value?.numberConditions?.mode ?? 'greater_than',
+            ...props.modelValue?.numberConditions,
+            mode: props.modelValue?.numberConditions?.mode ?? 'greater_than',
             threshold,
           },
         });
@@ -312,7 +313,7 @@ export default defineComponent({
     });
 
     const stringContainsModel = computed({
-      get: () => props.value?.stringConditions?.substring ?? '',
+      get: () => props.modelValue?.stringConditions?.substring ?? '',
       set: (substring: string) => {
         mergeEmit({
           stringConditions: {
@@ -324,18 +325,18 @@ export default defineComponent({
     });
 
     const showNumberThreshold = computed(() => {
-      const m = props.value?.numberConditions?.mode;
+      const m = props.modelValue?.numberConditions?.mode;
       return m === 'greater_than' || m === 'less_than';
     });
 
-    const trimmedMetadataKey = computed(() => (props.value?.key || '').trim());
+    const trimmedMetadataKey = computed(() => (props.modelValue?.key || '').trim());
 
     const showUnlinkedWarning = computed(
       () => showMetadataLinkFields.value && !isMetadataConnected.value,
     );
 
     const showUnknownKeyWarning = computed(() => {
-      if (props.value?.useDynamicKeyFromAttribute) {
+      if (props.modelValue?.useDynamicKeyFromAttribute) {
         return false;
       }
       if (!showMetadataLinkFields.value || !isMetadataConnected.value) {
@@ -348,7 +349,7 @@ export default defineComponent({
     });
 
     const showLockedKeyWarning = computed(() => {
-      if (props.value?.useDynamicKeyFromAttribute) {
+      if (props.modelValue?.useDynamicKeyFromAttribute) {
         return false;
       }
       if (!showMetadataLinkFields.value || !isMetadataConnected.value) {
@@ -372,7 +373,7 @@ export default defineComponent({
     });
 
     const showCreateOrUnlockButton = computed(() => {
-      if (props.value?.useDynamicKeyFromAttribute) return false;
+      if (props.modelValue?.useDynamicKeyFromAttribute) return false;
       if (!showMetadataLinkFields.value || !isMetadataConnected.value) return false;
       if (!isMetadataRootOwnerAdmin.value) return false;
       if (keysLoadState.value !== 'ready') return false;
@@ -448,7 +449,7 @@ export default defineComponent({
     };
 
     watch(
-      () => [props.value?.key, props.value?.dynamicKeyAttributeKey],
+      () => [props.modelValue?.key, props.modelValue?.dynamicKeyAttributeKey],
       () => {
         operationError.value = '';
       },

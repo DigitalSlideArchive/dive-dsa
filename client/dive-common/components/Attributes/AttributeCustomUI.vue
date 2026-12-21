@@ -83,7 +83,7 @@ function customUIPayloadsEqual(a: AttributeCustomUI, b: AttributeCustomUI): bool
 export default defineComponent({
   name: 'AttributeCustomUIEditor',
   props: {
-    value: {
+    modelValue: {
       type: Object as PropType<AttributeCustomUI>,
       required: true,
     },
@@ -92,38 +92,39 @@ export default defineComponent({
       default: undefined,
     },
   },
+  emits: ['update:modelValue'],
   setup(props, { emit }) {
     const getAttributeValueColor = createGetAttributeValueColor(useTrackStyleManager());
-    const enabled = ref(props.value.enabled ?? true);
-    const showWithoutButtons = ref(props.value.showWithoutButtons ?? false);
-    const displayValue = ref(props.value.displayValue ?? false);
-    const stickyValue = ref(props.value.stickyValue ?? false);
+    const enabled = ref(props.modelValue.enabled ?? true);
+    const showWithoutButtons = ref(props.modelValue.showWithoutButtons ?? false);
+    const displayValue = ref(props.modelValue.displayValue ?? false);
+    const stickyValue = ref(props.modelValue.stickyValue ?? false);
     const stickyIndicator = ref<AttributeCustomUIStickyIndicator>(
-      props.value.stickyValueIndicator
-        ? { ...defaultStickyIndicator(), ...props.value.stickyValueIndicator }
+      props.modelValue.stickyValueIndicator
+        ? { ...defaultStickyIndicator(), ...props.modelValue.stickyValueIndicator }
         : defaultStickyIndicator(),
     );
-    const valuePosition = ref(props.value.valuePosition ?? 'below');
+    const valuePosition = ref(props.modelValue.valuePosition ?? 'below');
     const headerValueSeparator = ref<AttributeCustomUI['headerValueSeparator']>(
-      props.value.headerValueSeparator ?? ':',
+      props.modelValue.headerValueSeparator ?? ':',
     );
-    const headerValueOffset = ref(props.value.headerValueOffset ?? 4);
-    const longValueMode = ref(props.value.longValueMode ?? 'expand');
-    const emptyValueLabel = ref(props.value.emptyValueLabel ?? '');
-    const valuePrepend = ref(props.value.valuePrepend ?? '');
-    const valueAppend = ref(props.value.valueAppend ?? '');
-    const showHeader = ref(props.value.showHeader ?? true);
-    const valueFontSizeScale = ref(props.value.valueFontSizeScale ?? 1);
-    const valueAlign = ref(props.value.valueAlign ?? 'left');
-    const valueColor = ref<string | undefined>(props.value.valueColor);
+    const headerValueOffset = ref(props.modelValue.headerValueOffset ?? 4);
+    const longValueMode = ref(props.modelValue.longValueMode ?? 'expand');
+    const emptyValueLabel = ref(props.modelValue.emptyValueLabel ?? '');
+    const valuePrepend = ref(props.modelValue.valuePrepend ?? '');
+    const valueAppend = ref(props.modelValue.valueAppend ?? '');
+    const showHeader = ref(props.modelValue.showHeader ?? true);
+    const valueFontSizeScale = ref(props.modelValue.valueFontSizeScale ?? 1);
+    const valueAlign = ref(props.modelValue.valueAlign ?? 'left');
+    const valueColor = ref<string | undefined>(props.modelValue.valueColor);
     const valueColorCustom = ref(
-      props.value.valueColor && props.value.valueColor !== 'auto'
-        ? props.value.valueColor
+      props.modelValue.valueColor && props.modelValue.valueColor !== 'auto'
+        ? props.modelValue.valueColor
         : '#FFFFFF',
     );
     const editingValueColor = ref(false);
     const editingHighlightColor = ref(false);
-    const showDescription = ref(props.value.showDescription ?? true);
+    const showDescription = ref(props.modelValue.showDescription ?? true);
     let syncingFromProps = false;
 
     const supportsStickyValue = computed(() => props.attribute?.belongs === 'detection');
@@ -181,14 +182,14 @@ export default defineComponent({
         headerValueSeparator.value,
         headerValueOffset.value,
       );
-      if (customUIPayloadsEqual(payload, props.value)) {
+      if (customUIPayloadsEqual(payload, props.modelValue)) {
         return;
       }
-      emit('input', payload);
+      emit('update:modelValue', payload);
     };
 
     watch(
-      () => props.value,
+      () => props.modelValue,
       (newValue) => {
         syncingFromProps = true;
         enabled.value = newValue.enabled ?? true;

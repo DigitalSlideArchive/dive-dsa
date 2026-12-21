@@ -48,6 +48,7 @@ export default defineComponent({
       default: false,
     },
   },
+  emits: ['update:collapsed', 'timeline-height', 'select-track'],
   setup(_, { emit }) {
     const currentView = ref('Detections');
     const ticks = ref([0.25, 0.5, 0.75, 1.0, 2.0, 4.0, 8.0]);

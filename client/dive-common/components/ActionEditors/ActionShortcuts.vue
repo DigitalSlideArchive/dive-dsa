@@ -408,8 +408,8 @@ export default defineComponent({
             <v-row density="compact">
               <get-shortcut
                 v-if="editingShortcut"
-                :value="editingShortcut.shortcut"
-                @input="saveShortcutKey($event)"
+                :model-value="editingShortcut.shortcut"
+                @update:model-value="saveShortcutKey($event)"
               />
             </v-row>
             <v-row density="compact">
@@ -519,8 +519,8 @@ export default defineComponent({
             <div v-else>
               <action-editor
                 v-if="editingAction !== null"
-                :value="editingAction"
-                @input="saveAction($event)"
+                :model-value="editingAction"
+                @update:model-value="saveAction($event)"
                 @cancel="addEditAction = false"
               />
             </div>

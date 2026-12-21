@@ -22,6 +22,7 @@ export default defineComponent({
       default: null,
     },
   },
+  emits: ['update:confidence', 'end'],
   setup(props, { emit }) {
     function _updateConfidence(event: InputEvent) {
       if (event.target) {

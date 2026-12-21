@@ -315,11 +315,11 @@ export default defineComponent({
           <v-spacer />
           <div data-testid="trackdetails-group-type">
             <TypePicker
-              :value="editingGroup.getType()[0]"
+              :model-value="editingGroup.getType()[0]"
               :all-types="allGroupTypesRef"
               :read-only-mode="readOnlyMode"
               data-list-source="allGroupTypesOptions"
-              @input="editingGroup.setType($event)"
+              @update:model-value="editingGroup.setType($event)"
             />
           </div>
         </div>

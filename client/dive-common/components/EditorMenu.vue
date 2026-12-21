@@ -110,6 +110,7 @@ export default defineComponent({
     },
     getUISetting: { type: Function, required: true },
   },
+  emits: ['set-annotation-state', 'update:overlay-settings', 'update:tail-settings'],
   setup(props, { emit }) {
     const toolTipForce = ref(false);
     let toolTimeTimeout: number | undefined;
