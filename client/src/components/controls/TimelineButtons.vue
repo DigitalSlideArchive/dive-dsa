@@ -151,12 +151,10 @@ export default defineComponent({
         v-if="timelineConfigsList.length > 1"
         :close-on-content-click="true"
         location="top start"
-        offset-y
-        nudge-left="3"
+        :offset="8"
         open-on-hover
         close-delay="500"
         open-delay="250"
-        rounded="lg"
       >
         <template #activator="{ props }">
           <v-btn variant="outlined" size="x-small" class="mr-1" v-bind="props">
@@ -192,12 +190,10 @@ export default defineComponent({
         <v-menu
           :close-on-content-click="true"
           location="top start"
-          offset-y
-          nudge-left="3"
+          :offset="8"
           open-on-hover
           close-delay="500"
           open-delay="250"
-          rounded="lg"
         >
           <template #activator="{ props }">
             <v-btn variant="outlined" size="x-small" class="mr-1" v-bind="props">
@@ -251,12 +247,10 @@ export default defineComponent({
         <v-menu
           :close-on-content-click="true"
           location="top start"
-          offset-y
-          nudge-left="3"
+          :offset="8"
           open-on-hover
           close-delay="500"
           open-delay="250"
-          rounded="lg"
         >
           <template #activator="{ props }">
             <v-btn

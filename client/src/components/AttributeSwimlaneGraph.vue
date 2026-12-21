@@ -286,7 +286,7 @@ export default defineComponent({
                   <v-checkbox
                     :model-value="getAttributeDisplayNameSetting(attrName)"
                     :label="`Show '${attrName}' in key`"
-                    dense
+                    density="compact"
                     hide-details
                     class="mx-2 mt-0"
                     @update:model-value="setAttributeDisplayNameSetting(attrName, $event)"

@@ -108,7 +108,7 @@ export default defineComponent({
         >
           <v-checkbox
             class="my-0 ml-1 pt-0 mr-2"
-            dense
+            density="compact"
             hide-details
             :model-value="item.enabled"
             @click="setSwimlaneEnabled(item.name, !item.enabled)"
