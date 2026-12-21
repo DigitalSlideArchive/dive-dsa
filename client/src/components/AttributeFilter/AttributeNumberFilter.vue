@@ -121,7 +121,7 @@ export default defineComponent({
     <div v-else-if="attributeFilter.type === 'top'">
       <v-row no-gutters>
         <v-checkbox
-          :value="attributeFilter.active"
+          :model-value="attributeFilter.active"
           label="enabled"
           @update:model-value="setActive"
         />
@@ -152,7 +152,7 @@ export default defineComponent({
         data-testid="dialog-attribute-number-filter"
         :filter-names="filterNames"
       >
-        <template>
+        <template #default>
           <v-card-actions>
             <v-spacer />
             <v-btn

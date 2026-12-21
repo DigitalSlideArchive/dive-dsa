@@ -149,8 +149,11 @@ export default defineComponent({
     }
 
     async function submit(close = true) {
-      if (form.value && !form.value.validate()) {
-        return;
+      if (form.value) {
+        const { valid } = await form.value.validate();
+        if (!valid) {
+          return;
+        }
       }
 
       const data: Attribute = {
@@ -419,6 +422,8 @@ export default defineComponent({
                   { text: 'Number', value: 'number' },
                   { text: 'Text', value: 'text' },
                 ]"
+                item-title="text"
+                item-value="value"
                 label="Datatype"
                 @update:model-value="typeChange"
               />

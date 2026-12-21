@@ -358,7 +358,7 @@ export default defineComponent({
         class="align-center"
         no-gutters
       >
-        <v-col dense>
+        <v-col>
           <b class="attribute-header">{{ mode }} Attributes</b>
           <div
             v-if="mode === 'Detection'"

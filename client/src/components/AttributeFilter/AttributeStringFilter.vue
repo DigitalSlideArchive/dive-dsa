@@ -93,7 +93,7 @@ export default defineComponent({
         class="align-center"
       >
         <v-checkbox
-          :value="attributeFilter.active"
+          :model-value="attributeFilter.active"
           label="enabled"
           @update:model-value="setActive"
         />
@@ -113,8 +113,8 @@ export default defineComponent({
         data-testid="dialog-attribute-string-filter"
         :filter-names="filterNames"
       >
-        <v-card-title> Number Filter Settings </v-card-title>
-        <template>
+        <template #default>
+          <v-card-title> Number Filter Settings </v-card-title>
           <v-card-actions>
             <v-spacer />
             <v-btn

@@ -185,7 +185,7 @@ export default defineComponent({
         :max="typeSettings.range[1]"
         density="compact"
         class="attribute-slider"
-        @change="sliderChange"
+        @update:model-value="sliderChange"
       />
     </div>
     <select

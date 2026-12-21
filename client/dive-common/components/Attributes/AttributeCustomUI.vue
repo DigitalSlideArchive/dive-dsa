@@ -391,7 +391,7 @@ export default defineComponent({
         v-model="enabled"
         label="Show in Custom UI"
         hide-details
-        dense
+        density="compact"
         class="mt-0 pt-0"
       />
       <v-tooltip
@@ -416,7 +416,7 @@ export default defineComponent({
         v-model="showWithoutButtons"
         label="Show Without Buttons"
         hide-details
-        dense
+        density="compact"
         class="mt-0 pt-0 ml-4"
       />
       <v-tooltip
@@ -447,7 +447,7 @@ export default defineComponent({
         v-model="displayValue"
         label="Display Value"
         hide-details
-        dense
+        density="compact"
         class="mt-0 pt-0"
       />
       <v-tooltip
@@ -480,7 +480,7 @@ export default defineComponent({
             v-model="stickyValue"
             label="Sticky Value"
             hide-details
-            dense
+            density="compact"
             class="mt-0 pt-0"
           />
           <v-tooltip
@@ -506,7 +506,7 @@ export default defineComponent({
           v-if="stickyValue"
           class="mb-4"
         >
-          <v-expansion-panel outlined>
+          <v-expansion-panel>
             <v-expansion-panel-title>
               Inherited Value Indicator
             </v-expansion-panel-title>
@@ -520,7 +520,7 @@ export default defineComponent({
                     v-model="stickyIndicator.bold"
                     label="Bold"
                     hide-details
-                    dense
+                    density="compact"
                   />
                 </v-col>
                 <v-col cols="12" sm="4">
@@ -528,7 +528,7 @@ export default defineComponent({
                     v-model="stickyIndicator.italic"
                     label="Italic"
                     hide-details
-                    dense
+                    density="compact"
                   />
                 </v-col>
                 <v-col cols="12" sm="4">
@@ -536,7 +536,7 @@ export default defineComponent({
                     v-model="stickyIndicator.underline"
                     label="Underline"
                     hide-details
-                    dense
+                    density="compact"
                   />
                 </v-col>
               </v-row>
@@ -549,7 +549,7 @@ export default defineComponent({
                     v-model="highlightEnabled"
                     label="Font Color"
                     hide-details
-                    dense
+                    density="compact"
                     class="mt-0 pt-0"
                   />
                 </v-col>
@@ -586,7 +586,7 @@ export default defineComponent({
         </v-expansion-panels>
       </template>
       <v-expansion-panels class="mb-4">
-        <v-expansion-panel outlined>
+        <v-expansion-panel>
           <v-expansion-panel-title>
             Value Display
           </v-expansion-panel-title>
@@ -660,7 +660,7 @@ export default defineComponent({
                   v-model="valueColorEnabled"
                   label="Value Color"
                   hide-details
-                  dense
+                  density="compact"
                   class="mt-0 pt-0"
                 />
               </v-col>
@@ -744,7 +744,7 @@ export default defineComponent({
       </v-expansion-panels>
     </template>
     <v-expansion-panels class="mb-4">
-      <v-expansion-panel outlined>
+      <v-expansion-panel>
         <v-expansion-panel-title>
           Header
         </v-expansion-panel-title>
@@ -758,7 +758,7 @@ export default defineComponent({
               v-model="showHeader"
               label="Show Header"
               hide-details
-              dense
+              density="compact"
               class="mt-0 pt-0"
             />
             <v-tooltip
@@ -789,7 +789,7 @@ export default defineComponent({
               v-model="showDescription"
               label="Show Description"
               hide-details
-              dense
+              density="compact"
               class="mt-0 pt-0"
             />
             <v-tooltip
