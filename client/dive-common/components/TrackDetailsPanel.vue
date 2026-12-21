@@ -392,7 +392,7 @@ export default defineComponent({
           :data-testid="'trackdetails-track-' + index"
           class="mx-2 mb-2"
           border
-          flat
+          variant="flat"
         >
           <div class="d-flex align-center">
             <TrackItem
@@ -406,7 +406,7 @@ export default defineComponent({
               :input-value="true"
               :color="typeStylingRef.color(track.confidencePairs[0][0])"
               :lock-types="lockTypes"
-              class="grow"
+              class="flex-grow-1"
               @seek="$emit('track-seek', $event)"
             />
             <tooltip-btn
@@ -452,7 +452,7 @@ export default defineComponent({
           v-if="getUISetting('UITrackMerge') && !multiSelectInProgress && !multiCam"
           data-testid="trackdetails-merge-btn"
           color="primary-lighten-1"
-          class="mx-2 mb-2 grow"
+          class="mx-2 mb-2 flex-grow-1"
           :disabled="readOnlyMode"
           variant="flat"
           size="x-small"
@@ -471,7 +471,7 @@ export default defineComponent({
           v-if="getUISetting('UIGroupManager') && !multiSelectInProgress && !multiCam"
           data-testid="trackdetails-create-group-btn"
           color="primary-darken-1"
-          class="mx-2 mb-2 grow"
+          class="mx-2 mb-2 flex-grow-1"
           :disabled="readOnlyMode"
           variant="flat"
           size="x-small"
@@ -493,7 +493,7 @@ export default defineComponent({
           size="x-small"
           variant="flat"
           :disabled="multiSelectList.length < 2"
-          class="mx-2 mb-2 grow"
+          class="mx-2 mb-2 flex-grow-1"
           @click="$emit('commit-merge')"
         >
           <v-icon
@@ -515,7 +515,7 @@ export default defineComponent({
           v-if="multiSelectInProgress && (editingGroupIdRef === null)"
           data-testid="trackdetails-abort-merge-btn"
           color="error"
-          class="mx-2 mb-2 grow"
+          class="mx-2 mb-2 flex-grow-1"
           :disabled="readOnlyMode"
           variant="flat"
           size="x-small"

@@ -225,7 +225,7 @@ export default defineComponent({
         >
           <v-expansion-panel-title class="text-title-small py-2 attribute-section-header">
             <span>Detection Attributes</span>
-            <v-menu location="bottom start" offset-y @click.stop>
+            <v-menu location="bottom start" @click.stop>
               <template #activator="{ props }">
                 <v-btn
                   icon
@@ -263,14 +263,14 @@ export default defineComponent({
                     </v-tooltip>
                   </v-list-item-title>
 
-                  <v-list-item-action>
+                  <template #append>
                     <v-switch
                       v-model="stickyDetectionEnabled"
                       hide-details
                       density="compact"
                       inset
                     />
-                  </v-list-item-action>
+                  </template>
                 </v-list-item>
               </v-list>
             </v-menu>

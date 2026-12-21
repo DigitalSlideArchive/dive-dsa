@@ -200,7 +200,7 @@ export default defineComponent({
           <v-expansion-panel v-if="datasetInfoLength" class="border">
             <v-expansion-panel-title>Folder Info</v-expansion-panel-title>
             <v-expansion-panel-text>
-              <v-table dark>
+              <v-table>
                 <template #default>
                   <thead>
                     <tr>
