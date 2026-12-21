@@ -4,7 +4,6 @@ This directory contains the code for:
 
 * The DIVE web client deployed to [viame.kitware.com](https://viame.kitware.com)
 * The DIVE desktop electron app.
-* The annotation js library published to npm as [`vue-media-annotator`](https://www.npmjs.com/package/vue-media-annotator)
 
 ## Development
 
@@ -19,9 +18,6 @@ npm run serve
 
 # build for production
 npm run build:web
-
-# build vue-media-server library
-npm run build:lib
 
 # Electron
 npm run serve:electron
@@ -223,29 +219,4 @@ Note that `tsconfig.spec.json` is an exact copy of `tsconfig.json` but the `targ
 
 ## Typescript vue-media-annotator library
 
-Parts of the annotator in `src/` can be included from an external annotator library.  Requires `@vue/composition-api`.
-
-``` bash
-npm install vue-media-annotator
-```
-
-Now include the parts you want.
-
-``` js
-import {
-  providers,
-  use,
-  Track,
-  components,
-} from 'vue-media-annotator/lib';
-
-const {
-  VideoAnnotator, LayerManager, Controls, Timeline, LineChart,
-} = components;
-```
-
-> **Note** that you must abandon `vuetify-loader` in order to use this lib.  It relies on vuetify's components to be registered with the global context, which doesn't happen with an a-la-carte installation.
-
-> **Note** you can clone this repo, use `npm link`, and `npm link vue-media-annotator` in your own project to modify the source library as you go.  You'll have to `npm run build:lib` after changes, and you must `mv node_modeles/ node_modules.old/` in order to prevent your consumer app from using this project's `node_modules` libs instead of yours.  This could cause problems like multiple instances of vue or composition api.
-
-The above problems are known and we are working to solve them.
+DIVE-DSA does not publish a JavaScript library build. The npm package `dive-dsa` ships the web client `dist/` only, and the published tarball does not contain `lib/`. The [`vue-media-annotator`](https://www.npmjs.com/package/vue-media-annotator) package is maintained by upstream DIVE, not this repository. Inside this repo, `vue-media-annotator` is a Vite/TypeScript alias to `client/src`. The unused Vue 2 rollup library build was removed because no in-repo, documented, or published consumer of the DIVE-DSA `lib/` output was found.
