@@ -57,7 +57,7 @@ export default defineComponent({
     >
       <v-alert
         border="start"
-        elevation="2"
+        elevation="1"
         colored-border
         color="primary"
         class="pl-8"
