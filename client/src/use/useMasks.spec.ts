@@ -10,8 +10,8 @@
  * and rejects — callers flag `hasMask` only after this resolves, so a
  * rejection must leave nothing behind that a later Save could point at.
  */
-import Vue, {
-  computed, ref, shallowRef,
+import {
+  computed, defineComponent, ref, shallowRef,
 } from 'vue';
 // eslint-disable-next-line import/no-extraneous-dependencies
 import { mount } from '@vue/test-utils';
@@ -118,7 +118,7 @@ function setup(visibleMaskIds: number[] = [], options: { frame?: number; playing
     playing: ref(options.playing ?? false),
   } as unknown as AggregateMediaController);
   let api!: ReturnType<typeof useMasks>;
-  const wrapper = mount(Vue.extend({
+  const wrapper = mount(defineComponent({
     setup() {
       api = useMasks(
         ref(options.frame ?? 0),

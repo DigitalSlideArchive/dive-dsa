@@ -1,7 +1,6 @@
 import { Store, Module } from 'vuex';
 import { GirderJob } from '@girder/components/src';
 import { all } from '@girder/components/src/components/Job/status';
-import Vue from 'vue';
 
 import eventBus from 'platform/web-girder/eventBus';
 import girderRest from 'platform/web-girder/plugins/girder';
@@ -69,21 +68,26 @@ const jobModule: Module<JobState, RootState> = {
   },
   mutations: {
     setJobState(state, { jobId, value }: { jobId: string; value: number }) {
-      Vue.set(state.jobIds, jobId, value);
+      state.jobIds = { ...state.jobIds, [jobId]: value };
     },
     setDatasetStatus(state, { datasetId, status, jobId }:
       { datasetId: string; status: number; jobId: string }) {
-      Vue.set(state.datasetStatus, datasetId, { status, jobId });
+      state.datasetStatus = { ...state.datasetStatus, [datasetId]: { status, jobId } };
     },
     setCompleteJobsInfo(state, {
       datasetId, type, title, success,
     }:
       { datasetId: string; type: string; title: string; success: boolean }) {
-      Vue.set(state.completeJobsInfo, datasetId, { type, title, success });
+      state.completeJobsInfo = {
+        ...state.completeJobsInfo,
+        [datasetId]: { type, title, success },
+      };
     },
     removeCompleteJobsInfo(state, { datasetId }: { datasetId: string }) {
       if (datasetId in state.completeJobsInfo) {
-        Vue.delete(state.completeJobsInfo, datasetId);
+        const next = { ...state.completeJobsInfo };
+        delete next[datasetId];
+        state.completeJobsInfo = next;
       }
     },
   },

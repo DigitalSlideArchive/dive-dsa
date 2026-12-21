@@ -1,5 +1,5 @@
 <script lang="ts">
-import Vue, {
+import {
   computed, defineComponent, ref, Ref, PropType,
 } from 'vue';
 import {
@@ -10,6 +10,7 @@ import {
   MultiCamImportKeywordArgs,
 } from 'dive-common/apispec';
 import globToRegexp from 'glob-to-regexp';
+import { deleteRecordKey, setRecordKey } from 'dive-common/utils/recordRef';
 
 import ImportMultiCamCameraGroup from 'dive-common/components/ImportMultiCamCameraGroup.vue';
 import ImportMultiCamChooseSource from 'dive-common/components/ImportMultiCamChooseSource.vue';
@@ -205,8 +206,8 @@ export default defineComponent({
             folderList.value[folder].sourcePath = path;
           }
           folderList.value[folder].trackFile = '';
-          Vue.set(
-            pendingImportPayloads.value,
+          setRecordKey(
+            pendingImportPayloads,
             folder,
             await importRequest(() => props.importMedia(path)),
           );
@@ -222,18 +223,18 @@ export default defineComponent({
 
     const deleteSet = (key: string) => {
       if (importType.value === 'multi') {
-        Vue.delete(folderList.value, key);
-        Vue.delete(pendingImportPayloads.value, key);
+        deleteRecordKey(folderList, key);
+        deleteRecordKey(pendingImportPayloads, key);
       } else if (importType.value === 'keyword') {
-        Vue.delete(globList.value, key);
+        deleteRecordKey(globList, key);
       }
     };
     const addNewSet = (name: string) => {
       if (importType.value === 'multi') {
-        Vue.set(folderList.value, name, { sourcePath: '', trackFile: '' });
-        Vue.set(pendingImportPayloads.value, name, null);
+        setRecordKey(folderList, name, { sourcePath: '', trackFile: '' });
+        setRecordKey(pendingImportPayloads, name, null);
       } else if (importType.value === 'keyword') {
-        Vue.set(globList.value, name, { glob: '', trackFile: '' });
+        setRecordKey(globList, name, { glob: '', trackFile: '' });
       }
     };
 
