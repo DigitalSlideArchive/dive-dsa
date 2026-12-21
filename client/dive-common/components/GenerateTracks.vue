@@ -37,8 +37,11 @@ export default defineComponent({
 </script>
 
 <template>
-  <div>
-    <v-btn @click="generateTrack">
+  <div data-testid="tools-generate-tracks">
+    <v-btn
+      data-testid="tools-generate-tracks-btn"
+      @click="generateTrack"
+    >
       <span>
         Generate Tracks
         <br>
@@ -60,7 +63,7 @@ export default defineComponent({
       v-model="generateSettings"
       max-width="400"
     >
-      <v-card>
+      <v-card data-testid="dialog-generate-track-settings">
         <v-card-title>
           Generate Track Settings
           <v-spacer />

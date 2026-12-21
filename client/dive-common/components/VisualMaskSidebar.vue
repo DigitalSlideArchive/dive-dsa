@@ -149,6 +149,7 @@ export default defineComponent({
 
 <template>
   <div
+    data-testid="context-panel-visual-masks"
     class="visual-mask-sidebar d-flex flex-column"
   >
     <div class="sidebar-scroll">
@@ -174,6 +175,7 @@ export default defineComponent({
         </div>
         <div class="d-flex mb-3">
           <v-btn
+            data-testid="visualmasks-add-box-btn"
             small
             color="primary"
             class="mr-2"
@@ -195,8 +197,9 @@ export default defineComponent({
           class="mask-list"
         >
           <v-list-item
-            v-for="mask in cameraMasks"
+            v-for="(mask, index) in cameraMasks"
             :key="mask.id"
+            :data-testid="'visualmasks-row-' + index"
             :input-value="selectedMask && selectedMask.id === mask.id"
             @click="selectMask(mask.id)"
           >

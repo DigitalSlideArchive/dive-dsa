@@ -306,7 +306,7 @@ export default defineComponent({
 </script>
 
 <template>
-  <div>
+  <div data-testid="topbar-attribute-shortcuts">
     <v-tooltip
       open-delay="200"
       left
@@ -343,7 +343,7 @@ export default defineComponent({
       v-model="showShortcuts"
       max-width="600"
     >
-      <v-card>
+      <v-card data-testid="dialog-attribute-shortcuts">
         <v-card-title>
           Configured Shortcuts
         </v-card-title>
