@@ -297,8 +297,7 @@ export default defineComponent({
           </div>
           <v-row
             dense
-            align="center"
-            class="render-mode-row"
+            class="render-mode-row align-center"
           >
             <v-select
               v-model="editSwimlaneDisplay.renderMode"

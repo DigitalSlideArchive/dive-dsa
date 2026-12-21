@@ -211,9 +211,8 @@ export default defineComponent({
     <h3> Attribute Value Colors</h3>
     <v-container class="attribute-colors">
       <v-row
-        align="center"
-        justify="center"
         style="border: 2px solid white;"
+        class="align-center justify-center"
       >
         <v-spacer />
         <v-col
@@ -249,9 +248,8 @@ export default defineComponent({
       <v-row
         v-for="(val, key) in attributeColors"
         :key="val"
-        align="center"
-        justify="center"
         style="border: 1px solid white;"
+        class="align-center justify-center"
       >
         <v-spacer />
         <v-col
@@ -346,7 +344,7 @@ export default defineComponent({
       <v-row
         v-if="toggleKeySettings && colorKeySettings"
         dense
-        align="center"
+        class="align-center"
       >
         <v-radio-group
           v-model="colorKeySettings.display"

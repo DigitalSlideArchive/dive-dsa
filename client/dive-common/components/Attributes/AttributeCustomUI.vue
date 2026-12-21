@@ -380,9 +380,8 @@ export default defineComponent({
   <div class="custom-ui-editor">
     <v-row
       dense
-      align="center"
       no-gutters
-      class="custom-ui-option"
+      class="custom-ui-option align-center"
     >
       <v-checkbox
         v-model="enabled"
@@ -437,9 +436,8 @@ export default defineComponent({
     </v-row>
     <v-row
       dense
-      align="center"
       no-gutters
-      class="custom-ui-option"
+      class="custom-ui-option align-center"
     >
       <v-checkbox
         v-model="displayValue"
@@ -471,9 +469,8 @@ export default defineComponent({
       <template v-if="supportsStickyValue">
         <v-row
           dense
-          align="center"
           no-gutters
-          class="custom-ui-option"
+          class="custom-ui-option align-center"
         >
           <v-checkbox
             v-model="stickyValue"
@@ -541,8 +538,7 @@ export default defineComponent({
               </v-row>
               <v-row
                 dense
-                align="center"
-                class="mt-2 mb-2"
+                class="mt-2 mb-2 align-center"
               >
                 <v-col cols="auto" class="py-0">
                   <v-checkbox
@@ -653,8 +649,7 @@ export default defineComponent({
             />
             <v-row
               dense
-              align="center"
-              class="mb-4"
+              class="mb-4 align-center"
             >
               <v-col cols="auto" class="py-0">
                 <v-checkbox
@@ -752,9 +747,8 @@ export default defineComponent({
         <v-expansion-panel-content>
           <v-row
             dense
-            align="center"
             no-gutters
-            class="custom-ui-option"
+            class="custom-ui-option align-center"
           >
             <v-checkbox
               v-model="showHeader"
@@ -784,9 +778,8 @@ export default defineComponent({
           </v-row>
           <v-row
             dense
-            align="center"
             no-gutters
-            class="custom-ui-option"
+            class="custom-ui-option align-center"
           >
             <v-checkbox
               v-model="showDescription"

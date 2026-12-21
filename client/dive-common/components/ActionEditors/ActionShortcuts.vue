@@ -266,8 +266,7 @@ export default defineComponent({
             <v-row
               v-if="shortcutList.length"
               dense
-              class="px-2 pb-1 font-weight-bold text-caption grey--text text--darken-1"
-              align="center"
+              class="px-2 pb-1 font-weight-bold text-caption grey--text text--darken-1 align-center"
             >
               <v-col cols="1">
                 Drag
@@ -297,8 +296,7 @@ export default defineComponent({
                 v-for="(item, index) in shortcutList"
                 :key="`shortcut_${item.shortcut.key}_${index}`"
                 dense
-                align="center"
-                class="px-2 py-1 action-shortcut-list-row"
+                class="px-2 py-1 action-shortcut-list-row align-center"
               >
                 <v-col cols="1">
                   <v-icon class="drag-handle">

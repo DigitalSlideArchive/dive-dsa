@@ -505,7 +505,7 @@ export default defineComponent({
 
 <template>
   <v-container v-if="isOwnerAdmin">
-    <v-row dense class="pb-4" align="center">
+    <v-row dense class="pb-4 align-center">
       <v-btn color="warning" @click="returnToMetadata()">
         Return to Metadata
       </v-btn>
@@ -554,7 +554,7 @@ export default defineComponent({
       </v-row>
       <draggable :list="ungroupedKeys" :group="{ name: 'metadata-keys' }" handle=".drag-handle" @end="onDragEnd">
         <v-card v-for="item in ungroupedKeys" :key="item.name" outlined class="mb-2 pa-2">
-          <v-row align="center" dense>
+          <v-row dense class="align-center">
             <v-col cols="1">
               <v-icon class="drag-handle" :disabled="processing">
                 mdi-drag
@@ -631,7 +631,7 @@ export default defineComponent({
     </v-card>
 
     <v-card v-for="group in groupedKeys" :key="group.id" class="pa-3 mb-4">
-      <v-row align="center" dense>
+      <v-row dense class="align-center">
         <v-col cols="8">
           <MetadataKeyLabel :key-name="group.name" :description="group.description" />
         </v-col>
@@ -666,7 +666,7 @@ export default defineComponent({
       </v-row>
       <draggable :list="group.keys" :group="{ name: 'metadata-keys' }" handle=".drag-handle" @end="onDragEnd">
         <v-card v-for="item in group.keys" :key="item.name" outlined class="mb-2 pa-2">
-          <v-row align="center" dense>
+          <v-row dense class="align-center">
             <v-col cols="1">
               <v-icon class="drag-handle" :disabled="processing">
                 mdi-drag

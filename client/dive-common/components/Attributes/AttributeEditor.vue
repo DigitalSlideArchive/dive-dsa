@@ -512,18 +512,17 @@ export default defineComponent({
             </v-form>
             <v-row
               v-if="!colorEditor"
-              align="center"
-              justify="start"
+              class="align-center justify-start"
             >
               <v-col
-                align-self="center"
                 cols="2"
+                class="align-self-center"
               >
                 <h2>
                   Color:
                 </h2>
               </v-col>
-              <v-col align-self="center">
+              <v-col class="align-self-center">
                 <div
                   v-if="!color"
                   class="edit-color-box"

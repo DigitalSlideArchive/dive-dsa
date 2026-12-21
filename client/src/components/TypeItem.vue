@@ -46,8 +46,7 @@ export default defineComponent({
 <template>
   <v-row
     :style="cssVars"
-    align="center"
-    class="hover-show-parent"
+    class="hover-show-parent align-center"
   >
     <v-col class="d-flex flex-row py-0 align-center">
       <v-checkbox

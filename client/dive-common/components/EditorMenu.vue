@@ -882,7 +882,7 @@ export default defineComponent({
                   <v-row
                     v-if="overlay.colorTransparency"
                     dense
-                    align="center"
+                    class="align-center"
                   >
                     <span> Transparency Color:</span>
                     <div
@@ -926,7 +926,7 @@ export default defineComponent({
                   <v-row
                     v-if="overlay.colorScale"
                     dense
-                    align="center"
+                    class="align-center"
                   >
                     <span> Black Color Replacement:</span>
                     <div
@@ -947,8 +947,7 @@ export default defineComponent({
                   <v-row
                     v-if="overlay.colorScale"
                     dense
-                    class="mt-2"
-                    align="center"
+                    class="mt-2 align-center"
                   >
                     <span> White Color Replacement:</span>
                     <div

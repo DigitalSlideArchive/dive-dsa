@@ -330,7 +330,7 @@ export default defineComponent({
             </v-btn>
           </div>
         </v-row>
-        <v-row v-for="display in getDisplayedSections(item).ungrouped" :key="`${display}_${timeString}`" class="ma-4" align="center">
+        <v-row v-for="display in getDisplayedSections(item).ungrouped" :key="`${display}_${timeString}`" class="ma-4 align-center">
           <span class="font-weight-bold">
             <MetadataKeyLabel
               :key-name="display"
@@ -366,7 +366,7 @@ export default defineComponent({
               </span>
             </v-expansion-panel-header>
             <v-expansion-panel-content>
-              <v-row v-for="display in group.keys" :key="`${group.id}_${display}_${timeString}`" class="ma-2" align="center">
+              <v-row v-for="display in group.keys" :key="`${group.id}_${display}_${timeString}`" class="ma-2 align-center">
                 <span class="font-weight-bold">
                   <MetadataKeyLabel
                     :key-name="display"
