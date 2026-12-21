@@ -75,13 +75,12 @@ export default defineComponent({
     :style="style"
   >
     <v-row
-      class="pt-2"
+      class="pt-2 align-center"
       no-gutters
     >
-      <v-checkbox
-        class="my-0 ml-0 pt-0"
-        dense
-        hide-details
+      <v-checkbox-btn
+        class="track-checkbox"
+        density="compact"
         :model-value="inputValue"
         :color="color"
         @update:model-value="groupFilters.updateCheckedId(group.id, $event)"
@@ -129,5 +128,11 @@ export default defineComponent({
 
 .freeform-input {
   width: 150px;
+}
+
+.track-checkbox {
+  --v-selection-control-size: 24px;
+  flex: 0 0 auto;
+  margin: 0 8px 0 4px;
 }
 </style>

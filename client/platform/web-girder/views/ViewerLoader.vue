@@ -27,17 +27,15 @@ import RevisionHistory from './RevisionHistory.vue';
 import AnnotationDataBrowser from './AnnotationDataBrowser.vue';
 import SlicerTaskRunnerVue from './SlicerTaskRunner.vue';
 
+// v2 `outlined` + `text` + `depressed` was a transparent button with a border.
 const buttonOptions = {
-  text: true,
-  color: 'grey lighten-1',
-  outlined: true,
-  depressed: true,
+  variant: 'outlined',
+  color: 'grey-lighten-1',
   class: ['mx-1'],
 };
 
 const menuOptions = {
-  offsetY: true,
-  bottom: true,
+  location: 'bottom',
 };
 
 context.register({
@@ -235,24 +233,25 @@ export default defineComponent({
   >
     <template #title>
       <ViewerAlert />
-      <NavigationTitle :name="brandData.name" />
-      <v-tabs
-        stacked
-        hide-slider
-        class="mx-2"
-        style="flex-basis:0; flex-grow:0;"
-        data-testid="topbar-nav-tabs"
-      >
-        <v-tab
-          v-if="enabledFeatures.data"
-          :to="locationRoute"
-          data-testid="topbar-data-tab"
+      <div class="dive-nav-brand">
+        <NavigationTitle :name="brandData.name" />
+        <v-tabs
+          stacked
+          hide-slider
+          class="viewer-nav-tabs"
+          data-testid="topbar-nav-tabs"
         >
-          Data
-          <v-icon>mdi-database</v-icon>
-        </v-tab>
-        <JobsTab v-if="enabledFeatures.jobs" />
-      </v-tabs>
+          <v-tab
+            v-if="enabledFeatures.data"
+            :to="locationRoute"
+            data-testid="topbar-data-tab"
+          >
+            Data
+            <v-icon>mdi-database</v-icon>
+          </v-tab>
+          <JobsTab v-if="enabledFeatures.jobs" />
+        </v-tabs>
+      </div>
     </template>
     <template #prevnextmiddle>
       <annotation-data-browser

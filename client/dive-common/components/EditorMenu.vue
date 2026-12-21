@@ -58,17 +58,15 @@ interface ButtonData {
   click: () => void;
 }
 
+// v2 `outlined` + `text` + `depressed` was a transparent button with a border.
 const buttonOptions = {
-  text: true,
-  color: 'grey lighten-1',
-  outlined: true,
-  depressed: true,
+  variant: 'outlined',
+  color: 'grey-lighten-1',
   class: ['mx-1'],
 };
 
 const menuOptions = {
-  offsetY: true,
-  bottom: true,
+  location: 'bottom',
 };
 
 export default defineComponent({
@@ -491,10 +489,10 @@ export default defineComponent({
   <v-row
     v-mousetrap="mousetrap"
     data-testid="editbar"
-    class="pa-0 ma-0 grow"
+    class="pa-0 ma-0 flex-grow-1 flex-shrink-0"
     no-gutters
   >
-    <div class="d-flex align-center grow">
+    <div class="d-flex align-center flex-grow-1 flex-shrink-0">
       <div
         v-if="getUISetting('UIEditingInfo')"
         data-testid="editbar-mode-header"
@@ -524,7 +522,10 @@ export default defineComponent({
           </div>
         </div>
       </div>
-      <span data-testid="editbar-edit-buttons">
+      <span
+        data-testid="editbar-edit-buttons"
+        class="d-inline-flex align-center flex-nowrap"
+      >
         <span
           v-for="(button, index) in editButtons"
           :key="button.id + 'view'"
@@ -536,7 +537,7 @@ export default defineComponent({
                   v-if="getUISetting('UIEditingTypes') === true || getUISetting('UIEditingTypes')[button.uiIndex] !== false"
                   :data-testid="'editbar-btn-' + index"
                   :disabled="button.disabled"
-                  :variant="!button.active ? 'outlined' : undefined"
+                  :variant="button.active ? 'flat' : 'outlined'"
                   :color="button.color || ''"
                   class="mx-1"
                   size="small"
@@ -565,7 +566,7 @@ export default defineComponent({
       />
       <span
         data-testid="visibility-bar"
-        class="pb-1"
+        class="visibility-bar pb-1 d-inline-flex align-center"
       >
         <span class="mr-1 px-3 py-1">
           <v-icon class="pr-1">
@@ -609,8 +610,9 @@ export default defineComponent({
                         v-if="getUISetting('Masks')"
                         v-bind="mergeProps(menuProps, tooltipProps)"
                         :data-testid="'visibility-btn-' + index"
-                        :color="isVisible('Mask') ? 'grey darken-2' : ''"
+                        :color="isVisible('Mask') ? 'grey-darken-2' : ''"
                         class="mx-1 mode-button"
+                        variant="flat"
                         size="small"
                         @click="button.click"
                       >
@@ -675,10 +677,11 @@ export default defineComponent({
                 <v-btn
                   v-else
                   :data-testid="'visibility-btn-' + index"
-                  :color="button.active ? 'grey darken-2' : ''"
+                  :color="button.active ? 'grey-darken-2' : ''"
                   class="mx-1 mode-button"
+                  variant="flat"
                   size="small"
-                  v-bind="props"
+                  v-bind="tooltipProps"
                   @click="button.click"
                 >
                   <v-icon>{{ button.icon }}</v-icon>
@@ -695,8 +698,9 @@ export default defineComponent({
             <v-btn
               v-else-if="getUISetting('UIVisibility') === true || getUISetting('UIVisibility')[index]"
               :data-testid="'visibility-btn-' + index"
-              :color="button.active ? 'grey darken-2' : ''"
+              :color="button.active ? 'grey-darken-2' : ''"
               class="mx-1 mode-button"
+              variant="flat"
               size="small"
               @click="button.click"
             >
@@ -714,8 +718,9 @@ export default defineComponent({
             <v-btn
               v-if="getUISetting('UITrackTrails')"
 
-              :color="isVisible('TrackTail') ? 'grey darken-2' : ''"
+              :color="isVisible('TrackTail') ? 'grey-darken-2' : ''"
               class="mx-1 mode-button"
+              variant="flat"
               size="small"
               v-bind="props"
               @click="toggleVisible('TrackTail')"
@@ -767,8 +772,9 @@ export default defineComponent({
           <template #activator="{ props }">
             <v-btn
 
-              :color="isVisible('overlays') ? 'grey darken-2' : ''"
+              :color="isVisible('overlays') ? 'grey-darken-2' : ''"
               class="mx-1 mode-button"
+              variant="flat"
               size="small"
               v-bind="props"
               @click="toggleVisible('overlays')"
@@ -1037,6 +1043,12 @@ export default defineComponent({
 }
 .mode-button{
   border: 1px solid grey;
+}
+.visibility-bar :deep(.v-badge),
+.visibility-bar :deep(.v-menu) {
+  display: inline-flex;
+  align-items: center;
+  vertical-align: middle;
 }
 .tail-slider-width {
   width: 240px;

@@ -162,38 +162,65 @@ export default defineComponent({
               v-model="currentTab"
               data-testid="dialog-ui-settings-tabs"
             >
-              <v-tab> Main </v-tab>
-              <v-tab :disabled="!UIInteractions">
+              <v-tab value="Main"> Main </v-tab>
+              <v-tab
+                value="Interactions"
+                :disabled="!UIInteractions"
+              >
                 Interactions
               </v-tab>
-              <v-tab :disabled="!UITopBar">
+              <v-tab
+                value="TopBar"
+                :disabled="!UITopBar"
+              >
                 TopBar
               </v-tab>
-              <v-tab :disabled="!UIToolBar">
+              <v-tab
+                value="ToolBar"
+                :disabled="!UIToolBar"
+              >
                 ToolBar
               </v-tab>
-              <v-tab :disabled="!UISideBar">
+              <v-tab
+                value="Sidebar"
+                :disabled="!UISideBar"
+              >
                 Sidebar
               </v-tab>
-              <v-tab :disabled="!UIContextBar">
+              <v-tab
+                value="ContextBar"
+                :disabled="!UIContextBar"
+              >
                 ContextBar
               </v-tab>
-              <v-tab :disabled="!UICustomUI">
+              <v-tab
+                value="CustomUI"
+                :disabled="!UICustomUI"
+              >
                 CustomUI
               </v-tab>
-              <v-tab :disabled="!UITrackDetails">
+              <v-tab
+                value="TrackDetails"
+                :disabled="!UITrackDetails"
+              >
                 TrackDetails
               </v-tab>
-              <v-tab :disabled="!UIControls">
+              <v-tab
+                value="Playback Controls"
+                :disabled="!UIControls"
+              >
                 Playback Controls
               </v-tab>
-              <v-tab :disabled="!UITimeline">
+              <v-tab
+                value="Timeline"
+                :disabled="!UITimeline"
+              >
                 Timeline
               </v-tab>
             </v-tabs>
           </div>
-          <v-tabs-items v-model="currentTab">
-            <v-tab-item>
+          <v-tabs-window v-model="currentTab">
+            <v-tabs-window-item value="Main">
               <v-switch
                 v-model="UIInteractions"
                 label="Interactions"
@@ -232,35 +259,35 @@ export default defineComponent({
                 v-model="UITimeline"
                 label="Timeline"
               />
-            </v-tab-item>
-            <v-tab-item>
+            </v-tabs-window-item>
+            <v-tabs-window-item value="Interactions">
               <ui-interactions />
-            </v-tab-item>
-            <v-tab-item>
+            </v-tabs-window-item>
+            <v-tabs-window-item value="TopBar">
               <ui-top-bar />
-            </v-tab-item>
-            <v-tab-item>
+            </v-tabs-window-item>
+            <v-tabs-window-item value="ToolBar">
               <ui-tool-bar />
-            </v-tab-item>
-            <v-tab-item>
+            </v-tabs-window-item>
+            <v-tabs-window-item value="Sidebar">
               <ui-side-bar />
-            </v-tab-item>
-            <v-tab-item>
+            </v-tabs-window-item>
+            <v-tabs-window-item value="ContextBar">
               <ui-context-bar />
-            </v-tab-item>
-            <v-tab-item>
+            </v-tabs-window-item>
+            <v-tabs-window-item value="CustomUI">
               <ui-custom-ui :enabled="UICustomUI" />
-            </v-tab-item>
-            <v-tab-item>
+            </v-tabs-window-item>
+            <v-tabs-window-item value="TrackDetails">
               <ui-track-details />
-            </v-tab-item>
-            <v-tab-item>
+            </v-tabs-window-item>
+            <v-tabs-window-item value="Playback Controls">
               <ui-controls />
-            </v-tab-item>
-            <v-tab-item>
+            </v-tabs-window-item>
+            <v-tabs-window-item value="Timeline">
               <ui-timeline />
-            </v-tab-item>
-          </v-tabs-items>
+            </v-tabs-window-item>
+          </v-tabs-window>
         </v-card-text>
         <v-card-actions>
           <v-spacer />

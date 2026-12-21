@@ -6,7 +6,9 @@
  * Point-click segmentation as driven through the mode manager: previews on the
  * selected detection, restoring on reset/cancel, and what happens on confirm.
  */
-import { defineComponent, ref, shallowRef } from 'vue';
+import {
+  defineComponent, h, ref, shallowRef,
+} from 'vue';
 import { mount } from 'vue-media-annotator/testing/testUtils';
 import CameraStore from 'vue-media-annotator/CameraStore';
 import TrackFilterControls from 'vue-media-annotator/TrackFilterControls';
@@ -79,7 +81,7 @@ function setup() {
       });
       return {};
     },
-    render(h) { return h('div'); },
+    render() { return h('div'); },
   }));
   const { trackStore } = cameraStore.camMap.value.get('singleCam')!;
   return {

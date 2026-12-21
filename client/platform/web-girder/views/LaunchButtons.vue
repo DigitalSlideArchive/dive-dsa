@@ -43,6 +43,7 @@ export default defineComponent({
       color="primary"
       variant="flat"
       :to="linkFor()"
+      @click.stop
     >
       Launch Annotator
       <template v-if="showOpenInNew">
@@ -72,6 +73,7 @@ export default defineComponent({
             variant="flat"
             :to="linkFor(config)"
             v-bind="props"
+            @click.stop
           >
             {{ config.label }}
             <template v-if="showOpenInNew">
@@ -99,6 +101,7 @@ export default defineComponent({
             :size="xSmall ? 'x-small' : undefined"
             variant="flat"
             v-bind="props"
+            @click.stop
           >
             <v-icon size="small">
               mdi-dots-horizontal
@@ -111,6 +114,7 @@ export default defineComponent({
             :key="config.id"
             :to="linkFor(config)"
             :title="config.tooltip"
+            @click.stop
           >
             <v-list-item-title>
               <v-icon

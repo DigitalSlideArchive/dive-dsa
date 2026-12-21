@@ -138,7 +138,7 @@ export default defineComponent({
         <span> Import Annotation Data </span>
       </v-tooltip>
     </template>
-    <template>
+    <template #default>
       <v-card
         v-if="readOnlyMode"
         data-testid="topbar-import-menu-readonly"

@@ -99,7 +99,7 @@ export default defineComponent({
         <span> Tools for Generating/Modifying Tracks</span>
       </v-tooltip>
     </template>
-    <template>
+    <template #default>
       <v-card data-testid="topbar-configuration-menu">
         <v-card-title>Tools</v-card-title>
         <v-card-text>

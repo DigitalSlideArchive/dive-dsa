@@ -131,9 +131,19 @@ export default defineComponent({
           @update:model-value="input"
         />
       </div>
-      <v-row data-testid="controls-row" no-gutters>
-        <v-col data-testid="controls-left" class="pl-1 py-1 grow">
-          <v-row>
+      <v-row
+        class="align-center"
+        data-testid="controls-row"
+        no-gutters
+      >
+        <v-col
+          data-testid="controls-left"
+          class="pl-1 py-1 flex-grow-1"
+        >
+          <v-row
+            class="align-center"
+            no-gutters
+          >
             <slot
               justify="start"
               name="timelineControls"
@@ -143,7 +153,7 @@ export default defineComponent({
         <v-col
           v-if="getUISetting('UIPlaybackControls')"
           data-testid="controls-playback-buttons"
-          class="py-1 shrink"
+          class="py-1 flex-grow-0 d-flex align-center"
           style="min-width: 160px;"
         >
           <v-btn
@@ -201,14 +211,13 @@ export default defineComponent({
         </v-col>
         <v-col
           data-testid="controls-middle"
-          class="pl-1 py-1"
+          class="pl-1 py-1 d-flex align-center"
         >
           <slot name="middle" />
         </v-col>
         <v-col
           data-testid="controls-actions"
-          class="pl-1 py-1 shrink d-flex"
-          align="right"
+          class="pl-1 py-1 flex-grow-0 d-flex align-center justify-end"
         >
           <v-btn
             v-if="getUISetting('UILockCamera')"

@@ -324,14 +324,14 @@ export default defineComponent({
         <v-card-text>
           <v-card-title class="text-title-large">
             <v-tabs v-model="currentTab">
-              <v-tab> Main </v-tab>
-              <v-tab>
+              <v-tab value="Main"> Main </v-tab>
+              <v-tab value="Filter Timelines">
                 Filter Timelines
               </v-tab>
             </v-tabs>
           </v-card-title>
-          <v-tabs-items v-model="currentTab">
-            <v-tab-item>
+          <v-tabs-window v-model="currentTab">
+            <v-tabs-window-item value="Main">
               <div class="mb-4">
                 <v-data-table
                   :headers="headers"
@@ -475,16 +475,16 @@ export default defineComponent({
                   @update-config-name="updateConfigName(selectedConfigIndex, $event)"
                 />
               </div>
-            </v-tab-item>
-            <v-tab-item>
+            </v-tabs-window-item>
+            <v-tabs-window-item value="Filter Timelines">
               <timeline-filter-settings
                 :filter-timelines="timelineFilters"
                 @update-timeline="updateTimelineFilter($event)"
                 @delete-timeline="deleteTimelineFilter($event)"
                 @add-timeline="addTimelineFilter()"
               />
-            </v-tab-item>
-          </v-tabs-items>
+            </v-tabs-window-item>
+          </v-tabs-window>
         </v-card-text>
         <v-card-actions>
           <v-spacer />

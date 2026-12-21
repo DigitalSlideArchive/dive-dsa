@@ -219,7 +219,7 @@ export default defineComponent({
   <v-col
     data-testid="controls-container"
     dense
-    style="position:absolute; bottom: 0px; padding: 0px; margin:0px;"
+    style="position:absolute; bottom: 0px; padding: 0px; margin:0px; width: 100%;"
   >
     <Controls ref="controlsRef">
       <template

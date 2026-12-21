@@ -481,7 +481,9 @@ export default function UseAttributes(
    * to notice a displayed (e.g. pinned) track being created or deleted.
    */
   function dependOnTrackIds() {
-    cameraStore.camMap.value.forEach((camera) => camera.trackStore.annotationIds.value);
+    // Vue 3 tracks array mutations only when the computed reads the list itself,
+    // such as its length. Reading the ref value alone is not enough after a push.
+    cameraStore.camMap.value.forEach((camera) => camera.trackStore.annotationIds.value.length);
   }
 
   interface GraphTrackState {

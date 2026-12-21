@@ -72,6 +72,17 @@
     cursor: pointer;
   }
 
+  // Vuetify 2 `.grow` / `.shrink`. v4 dropped these helpers, so every
+  // `v-col` keeps `flex: 1 0 0` and toolbars/control rows collapse or
+  // split into equal columns.
+  .grow {
+    flex-grow: 1 !important;
+  }
+
+  .shrink {
+    flex-grow: 0 !important;
+  }
+
   // G-2: v2 toolbar icon buttons were transparent squares sized by the button
   // height; v4 draws an elevated circle (50% radius + surface fill). Keep the
   // square hit target for flat/text icons, but outlined (and tonal) icon

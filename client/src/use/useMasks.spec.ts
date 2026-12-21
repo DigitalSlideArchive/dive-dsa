@@ -11,7 +11,7 @@
  * rejection must leave nothing behind that a later Save could point at.
  */
 import {
-  computed, defineComponent, nextTick, ref, shallowRef,
+  computed, defineComponent, h, nextTick, ref, shallowRef,
 } from 'vue';
 import { mount } from 'vue-media-annotator/testing/testUtils';
 import type { AggregateMediaController } from 'vue-media-annotator/components/annotators/mediaControllerType';
@@ -131,7 +131,7 @@ function setup(visibleMaskIds: number[] = [], options: { frame?: number; playing
       );
       return {};
     },
-    render(h) { return h('div'); },
+    render() { return h('div'); },
   }));
   return { api, wrapper };
 }
@@ -298,7 +298,7 @@ it('does not throw when cameras are not registered yet', async () => {
         );
         return {};
       },
-      render(h) { return h('div'); },
+      render() { return h('div'); },
     }));
     expect(errors).toEqual([]);
     camerasReady.value = true;
