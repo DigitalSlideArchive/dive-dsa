@@ -129,7 +129,10 @@ export default defineComponent({
     };
 
     const deleteChip = (item: string) => {
-      typeFilter.value.splice(typeFilter.value.findIndex((data) => data === item));
+      const index = typeFilter.value.indexOf(item);
+      if (index !== -1) {
+        typeFilter.value.splice(index, 1);
+      }
     };
 
     const getAttributeColor = (item: string) => {
@@ -208,7 +211,8 @@ export default defineComponent({
                   <v-chip
                     closable
                     :color="typeStylingRef.color(item)"
-                    text-color="gray"
+                    variant="flat"
+                    :style="{ color: 'gray' }"
                     @click:close="deleteChip(item)"
                   >
                     {{ item }}
