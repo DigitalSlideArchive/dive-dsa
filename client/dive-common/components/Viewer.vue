@@ -4,7 +4,7 @@ import {
   defineComponent, ref, toRef, computed, Ref, reactive, watch, inject, nextTick, onBeforeUnmount,
 } from 'vue';
 import type { Vue } from 'vue/types/vue';
-import type Vuetify from 'vuetify/lib';
+import type { ThemeInstance } from 'vuetify';
 import { cloneDeep } from 'lodash';
 
 /* VUE MEDIA ANNOTATOR */
@@ -224,7 +224,7 @@ export default defineComponent({
       }
     });
 
-    const vuetify = inject('vuetify') as Vuetify;
+    const vuetify = inject('vuetify') as { theme: ThemeInstance };
     const trackStyleManager = new StyleManager({ markChangesPending, vuetify });
     const groupStyleManager = new StyleManager({ markChangesPending, vuetify });
     const visualMaskStyleManager = new StyleManager({ markChangesPending, vuetify });

@@ -1,54 +1,51 @@
 /**
- * The only place DIVE-DSA reads `$vuetify`.
+ * The only place DIVE-DSA reads Vuetify's display, theme and layout state.
  *
- * Today these reads are backed by Vuetify 2. For Vuetify 3/4, rewrite this file
- * to use `useDisplay()`, `useTheme()` and `useLayout()` and keep the returned
- * shapes. Options API components pass `this`; setup() callers use the composables.
+ * Backed by Vuetify 4's `useDisplay()`, `useTheme()` and `useLayout()`. The
+ * returned shapes are the ones the Vuetify 2 version had (P0-10), so callers
+ * didn't change.
  */
-import { computed, getCurrentInstance } from 'vue';
-import type { Framework } from 'vuetify';
+import { computed } from 'vue';
+import { useDisplay, useLayout, useTheme } from 'vuetify';
 
-type VuetifyHost = { $vuetify?: Framework } | null | undefined;
+/** Girder aliases registered in `createDiveVuetify`, for Options API icon lookups. */
+export const diveIconValues = {
+  collection: 'mdi-file-tree',
+  file: 'mdi-file',
+  fileMultiple: 'mdi-file-multiple',
+  folder: 'mdi-folder',
+  item: 'mdi-file',
+  user: 'mdi-account',
+} as const;
 
-/** `$vuetify` for an Options API instance, or undefined when Vuetify is not installed. */
-export function readVuetify(vm: VuetifyHost): Framework | undefined {
-  return vm?.$vuetify;
-}
-
-function useFramework(): () => Framework | undefined {
-  const vm = getCurrentInstance();
-  return () => readVuetify(vm?.proxy as VuetifyHost);
-}
-
-/**
- * Current Vuetify framework object.
- * Safe to call from setup(). Existing annotator code also calls the old
- * `useVuetify()` helper from methods; that path stays on getCurrentInstance().
- */
-export function useVuetify(): Framework | undefined {
-  return useFramework()();
-}
-
-/** Breakpoint state (Vuetify 3: `useDisplay()`). */
-export function useDiveDisplay() {
-  const vuetify = useFramework();
-  return {
-    mdAndDown: computed(() => vuetify()?.breakpoint.mdAndDown),
-  };
-}
-
-/** Theme state (Vuetify 3: `useTheme()`). */
-export function useDiveTheme() {
-  const vuetify = useFramework();
-  return {
-    themes: computed(() => vuetify()?.theme.themes),
-  };
-}
-
-/** Icon names registered on the Vuetify instance. */
 export function useDiveIcons() {
-  const vuetify = useFramework();
   return {
-    values: computed(() => vuetify()?.icons.values),
+    values: computed(() => diveIconValues),
+  };
+}
+
+/** Breakpoint state. Thresholds are v2's (see createDiveVuetify). */
+export function useDiveDisplay() {
+  const { mdAndDown } = useDisplay();
+  return { mdAndDown };
+}
+
+/** Theme state. */
+export function useDiveTheme() {
+  const theme = useTheme();
+  return {
+    /** Configured colors of each theme, e.g. `themes.value.dark.accent`. */
+    themes: computed(() => Object.fromEntries(
+      Object.entries(theme.themes.value).map(([name, value]) => [name, value.colors]),
+    ) as Record<string, Record<string, string>>),
+  };
+}
+
+/** Space taken by app-level layout components. */
+export function useDiveApplication() {
+  const { mainRect } = useLayout();
+  return {
+    /** Height above the main content: system bar plus app bar. */
+    appTopOffset: computed(() => mainRect.value.top),
   };
 }

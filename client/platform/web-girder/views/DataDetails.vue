@@ -27,7 +27,7 @@
 
 <script>
 import { defineComponent } from 'vue';
-import { readVuetify } from 'vue-media-annotator/use/useDiveVuetify';
+import { diveIconValues } from 'vue-media-annotator/use/useDiveVuetify';
 import {
   GirderDetailList,
   mixins,
@@ -129,10 +129,10 @@ export default defineComponent({
       return this.value.length === 1 ? this.value[0] : undefined;
     },
     icon() {
-      const icons = readVuetify(this)?.icons.values;
+      const icons = diveIconValues;
       return this.datum
-        ? icons?.[this.datum._modelType]
-        : icons?.fileMultiple;
+        ? icons[this.datum._modelType as keyof typeof icons]
+        : icons.fileMultiple;
     },
     info() {
       if (this.details) {

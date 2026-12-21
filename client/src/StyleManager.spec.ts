@@ -2,21 +2,17 @@
 
 import { ref } from 'vue';
 
-import type Vuetify from 'vuetify/lib';
+import type { ThemeInstance } from 'vuetify';
 
 import StyleManager from './StyleManager';
 
 const vuetify = {
-  preset: {
-    theme: {
-      themes: {
-        dark: {
-          accent: 'blue',
-        },
-      },
-    },
-  },
-} as Vuetify;
+  theme: {
+    themes: ref({
+      dark: { colors: { accent: 'blue' } },
+    }),
+  } as unknown as ThemeInstance,
+};
 
 describe('StyleManager', () => {
   it('can updates custom colors', () => {
