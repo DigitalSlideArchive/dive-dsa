@@ -21,7 +21,7 @@ import { GirderMetadataStatic } from 'platform/web-girder/constants';
 import {
   ImageSequenceType, MultiType, VideoType,
 } from 'dive-common/constants';
-import { useStore } from 'platform/web-girder/store/types';
+import { useGirderConfig } from 'platform/web-girder/store/useGirderConfig';
 
 export default defineComponent({
   components: { AutosavePrompt },
@@ -44,7 +44,7 @@ export default defineComponent({
     },
   },
   setup(props) {
-    const store = useStore();
+    const { girderState } = useGirderConfig();
     const savePrompt = ref(false);
     let currentSaveUrl = '';
     /** State populated from provides if the dialog exists inside a viewer context */
@@ -67,7 +67,7 @@ export default defineComponent({
 
     /** Resolve admin download restrictions; media prevented by default when unset */
     const downloadRestrictions = computed(() => {
-      const settings = store.state.GirderConfig.girderState.DownloadRestrictionSettings;
+      const settings = girderState.value.DownloadRestrictionSettings;
       const preventAll = settings?.preventAllDownloads ?? false;
       return {
         preventAll,

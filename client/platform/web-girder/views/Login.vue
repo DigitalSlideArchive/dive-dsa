@@ -1,9 +1,11 @@
 <script lang="ts">
 import {
-  defineComponent, reactive, toRefs, onBeforeUnmount, toRef,
+  defineComponent, reactive, toRefs, onBeforeUnmount,
 } from 'vue';
 import { GirderAuthentication } from '@girder/components/src';
-import { useStore } from 'platform/web-girder/store/types';
+import { useBrand } from 'platform/web-girder/store/useBrand';
+import { useUser } from 'platform/web-girder/store/useUser';
+import { useJobs } from 'platform/web-girder/store/useJobs';
 import { useRouter } from 'vue-router/composables';
 
 import { useGirderRest } from 'platform/web-girder/plugins/girder';
@@ -14,20 +16,19 @@ export default defineComponent({
     GirderAuthentication,
   },
   setup() {
-    const store = useStore();
     const router = useRouter();
     const data = reactive({
       form: 'login',
       userDialog: true,
     });
-    const brandData = toRef(store.state.Brand, 'brandData');
+    const { brandData } = useBrand();
     const girderRest = useGirderRest();
     function onLogin() {
       if (girderRest.token) {
         window.localStorage.setItem('girderToken', girderRest.token);
       }
-      store.dispatch('User/loadUser');
-      store.dispatch('Jobs/updateJobs').catch(() => { /* ignore */ });
+      useUser().loadUser();
+      useJobs().updateJobs().catch(() => { /* ignore */ });
       router.push('/');
     }
     girderRest.$on('login', onLogin);

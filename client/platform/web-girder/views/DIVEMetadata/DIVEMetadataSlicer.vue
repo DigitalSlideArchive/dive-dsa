@@ -7,7 +7,7 @@ import {
 } from 'vue';
 import { GirderSlicerTasksIntegrated } from 'vue-girder-slicer-cli-ui';
 import type { XMLBaseValue } from 'vue-girder-slicer-cli-ui/dist/parser/parserTypes';
-import { useStore } from 'platform/web-girder/store/types';
+import { useJobs } from 'platform/web-girder/store/useJobs';
 import { usePrompt } from 'dive-common/vue-utilities/prompt-service';
 import type { SlicerTask } from 'vue-girder-slicer-cli-ui/dist/api/girderSlicerApi';
 import { GirderJob } from '@girder/components/src';
@@ -52,7 +52,7 @@ export default defineComponent({
   emits: ['job-complete'],
   setup(props, { emit }) {
     const girderRest = useGirderRest();
-    const store = useStore();
+    const jobs = useJobs();
     const helpDialog = ref(false);
     const mainDialog = ref(false);
     const automaticParams = ref(['DIVEVideo', 'DIVEDataset', 'DIVEMetadataRoot', 'DIVEMetadata', 'DIVEDirectory', 'girderApiUrl', 'girderToken']);
@@ -94,7 +94,7 @@ export default defineComponent({
         if (interval) {
           clearInterval(interval);
         }
-        store.commit('Jobs/setJobState', {
+        jobs.setJobState({
           jobId: resp.data._id,
           value: resp.data.status,
         });
@@ -107,7 +107,7 @@ export default defineComponent({
         if (interval) {
           clearInterval(interval);
         }
-        store.commit('Jobs/setJobState', {
+        jobs.setJobState({
           jobId: resp.data._id,
           value: resp.data.status,
         });
@@ -130,7 +130,7 @@ export default defineComponent({
       );
       jobRunning.value = true;
       // We can now check the job status:
-      store.dispatch('Jobs/updateJobs');
+      jobs.updateJobs();
       if (jobData) {
         jobId.value = jobData.data._id;
         // get Job status on internval until complete

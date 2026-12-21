@@ -7,7 +7,8 @@ import { GirderModel, mixins } from '@girder/components/src';
 import { clientSettings } from 'dive-common/store/settings';
 import { itemsPerPageOptions } from 'dive-common/constants';
 import { getDatasetList } from '../api';
-import { useStore, LocationType } from '../store/types';
+import { LocationType } from '../store/types';
+import { useLocation } from '../store/useLocation';
 
 export default defineComponent({
   name: 'DataShared',
@@ -19,9 +20,9 @@ export default defineComponent({
       sortBy: ['created'],
       sortDesc: [true],
     } as DataOptions);
-    const store = useStore();
-    const { getters } = store;
-    const locationStore = store.state.Location;
+    const {
+      location, selected, locationIsViameFolder, setRouteFromLocation,
+    } = useLocation();
 
     const headers = [
       { text: 'File Name', value: 'name' },
@@ -51,8 +52,8 @@ export default defineComponent({
       });
     };
 
-    function setLocation(location: LocationType) {
-      store.dispatch('Location/setRouteFromLocation', location);
+    function setLocation(nextLocation: LocationType) {
+      setRouteFromLocation(nextLocation);
     }
 
     function isAnnotationFolder(item: GirderModel) {
@@ -68,11 +69,12 @@ export default defineComponent({
     return {
       isAnnotationFolder,
       dataList,
-      getters,
+      location,
+      selected,
+      locationIsViameFolder,
       updateOptions,
       setLocation,
       total,
-      locationStore,
       clientSettings,
       itemsPerPageOptions,
       ...toRefs(tableOptions),
@@ -85,9 +87,9 @@ export default defineComponent({
 
 <template>
   <v-data-table
-    v-model="locationStore.selected"
-    :selectable="!getters['Location/locationIsViameFolder']"
-    :location="locationStore.location"
+    v-model="selected"
+    :selectable="!locationIsViameFolder"
+    :location="location"
     :headers="headers"
     :page.sync="page"
     :items-per-page.sync="clientSettings.rowsPerPage"

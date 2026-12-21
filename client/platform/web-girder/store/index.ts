@@ -1,36 +1,21 @@
-import Vue from 'vue';
-import Vuex from 'vuex';
-
 import router from '../router';
-import { RootState } from './types';
-import Location from './Location';
-import Dataset from './Dataset';
-import Brand from './Brand';
-import User from './User';
-import Jobs, { init as JobsInit } from './Jobs';
-import GirderConfig from './GirderConfig';
-
-Vue.use(Vuex);
-
-const store = new Vuex.Store<RootState>({
-  modules: {
-    Brand,
-    User,
-    Location,
-    Dataset,
-    Jobs,
-    GirderConfig,
-  },
-});
+import { useLocation } from './useLocation';
+import { init as JobsInit } from './useJobs';
 
 /* Keep location state up to date with current route */
 router.beforeEach((to, from, next) => {
   if (to.name === 'home') {
-    store.dispatch('Location/setLocationFromRoute', to);
+    useLocation().setLocationFromRoute(to);
   }
   next();
 });
 
-JobsInit(store);
+JobsInit();
 
-export default store;
+export { useBrand } from './useBrand';
+export { useDataset } from './useDataset';
+export { useGirderConfig } from './useGirderConfig';
+export { useJobs, init as initJobs } from './useJobs';
+export { useLocation, bindWebGirderRouter } from './useLocation';
+export { useUser } from './useUser';
+export * from './types';

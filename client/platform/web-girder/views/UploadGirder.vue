@@ -12,6 +12,7 @@ import {
 import { makeViameFolder, postProcess } from 'platform/web-girder/api';
 import { all as allJobStatuses } from '@girder/components/src/components/Job/status';
 import eventBus from 'platform/web-girder/eventBus';
+import { useJobs } from 'platform/web-girder/store/useJobs';
 
 const JobStatus = allJobStatuses();
 
@@ -157,12 +158,13 @@ export default defineComponent({
           const jobIds = (result?.job_ids || []).map(String);
           if (jobIds.length) {
             // Update Jobs tab + folder spinner immediately; do not wait for websockets.
-            this.$store.dispatch('Jobs/trackJobs', {
+            const jobs = useJobs();
+            jobs.trackJobs({
               jobIds,
               datasetId: folder._id,
               status: JobStatus.QUEUED.value,
             });
-            this.$store.dispatch('Jobs/updateJobs');
+            jobs.updateJobs();
           }
           eventBus.$emit('refresh-data-browser');
         } catch (err) {

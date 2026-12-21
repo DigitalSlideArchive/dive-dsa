@@ -1,10 +1,10 @@
 <script>
-import { mapActions, mapGetters, mapState } from 'vuex';
-
 import { GirderSearch } from '@girder/components/src';
 import NavigationTitle from 'dive-common/components/NavigationTitle.vue';
 import UserGuideButton from 'dive-common/components/UserGuideButton.vue';
 
+import { useBrand } from '../store/useBrand';
+import { useLocation } from '../store/useLocation';
 import JobsTab from './JobsTab.vue';
 
 export default {
@@ -16,12 +16,19 @@ export default {
     GirderSearch,
   },
   inject: ['girderRest'],
+  setup() {
+    const { brandData } = useBrand();
+    const { locationRoute, setRouteFromLocation } = useLocation();
+    return {
+      brandData,
+      locationRoute,
+      setRouteFromLocation,
+    };
+  },
   data: () => ({
     runningJobIds: [],
   }),
   computed: {
-    ...mapGetters('Location', ['locationRoute']),
-    ...mapState('Brand', ['brandData']),
     isAdmin() {
       if (this.girderRest) {
         return this.girderRest?.user?.admin || false;
@@ -36,7 +43,6 @@ export default {
     this.girderRest.$off('logout', this.onLogout);
   },
   methods: {
-    ...mapActions('Location', ['setRouteFromLocation']),
     onLogout() {
       this.$router.push({ name: 'login' });
     },

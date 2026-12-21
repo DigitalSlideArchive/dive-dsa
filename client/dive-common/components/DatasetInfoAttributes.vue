@@ -2,7 +2,7 @@
 import {
   computed, defineComponent, ref, watch,
 } from 'vue';
-import { useStore } from 'platform/web-girder/store/types';
+import { useUser } from 'platform/web-girder/store/useUser';
 import {
   useAttributes, useCameraStore, useSelectedTrackId, useTime,
 } from 'vue-media-annotator/provides';
@@ -14,7 +14,7 @@ const STICKY_DETECTION_STORAGE_KEY = 'dive.datasetInfoAttributes.stickyDetection
 export default defineComponent({
   name: 'DatasetInfoAttributes',
   setup() {
-    const store = useStore();
+    const { user } = useUser();
     const attributes = useAttributes();
     const cameraStore = useCameraStore();
     const selectedTrackId = useSelectedTrackId();
@@ -49,9 +49,9 @@ export default defineComponent({
       source: StringKeyObject | undefined,
       attribute: Attribute,
     ) => {
-      const user = store.state.User.user?.login;
-      if (attribute.user && user && source?.userAttributes) {
-        return (source.userAttributes as StringKeyObject)[user] as StringKeyObject | undefined;
+      const userLogin = user.value?.login;
+      if (attribute.user && userLogin && source?.userAttributes) {
+        return (source.userAttributes as StringKeyObject)[userLogin] as StringKeyObject | undefined;
       }
       return source;
     };

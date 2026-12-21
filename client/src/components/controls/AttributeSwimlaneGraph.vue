@@ -16,7 +16,7 @@ import {
 import { SwimlaneAttribute, SwimlaneData, SwimlaneGraph } from 'vue-media-annotator/use/AttributeTypes';
 import { getDisplayTrackId } from 'vue-media-annotator/use/displayTrackFilterSettings';
 import { mdiArrowLeftRightBold } from '@mdi/js';
-import { useStore } from 'platform/web-girder/store/types';
+import { useUser } from 'platform/web-girder/store/useUser';
 import { injectAggregateController } from '../annotators/useMediaController';
 import BodyPortal from './BodyPortal.vue';
 import { timelineTooltipStyle } from './timelineTooltip';
@@ -70,7 +70,7 @@ export default defineComponent({
     const attributes = useAttributes();
     const cameraStore = useCameraStore();
     const selectedTrackIdRef = useSelectedTrackId();
-    const store = useStore();
+    const { user } = useUser();
     const chartTop = ref(0);
     const x = ref<any>(null);
     const tooltip: Ref<null | {
@@ -109,7 +109,7 @@ export default defineComponent({
     function getAttributeUser({ name, belongs }: { name: string; belongs: 'track' | 'detection' }) {
       const attribute = attributes.value.find((attr) => attr.name === name && attr.belongs === belongs);
       if (attribute?.user) {
-        return store.state.User.user?.login || null;
+        return user.value?.login || null;
       }
       return null;
     }

@@ -1,13 +1,12 @@
 <script lang="ts">
-import { defineComponent, ref, toRef } from 'vue';
-import { useStore } from 'platform/web-girder/store/types';
+import { defineComponent, ref } from 'vue';
+import { useBrand } from 'platform/web-girder/store/useBrand';
 
 export default defineComponent({
   name: 'ViewerAlert',
   setup() {
     const dialog = ref(false);
-    const store = useStore();
-    const brandData = toRef(store.state.Brand, 'brandData');
+    const { brandData } = useBrand();
 
     return {
       dialog,

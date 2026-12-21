@@ -6,8 +6,6 @@ import {
 import {
   GirderFileManager, GirderMarkdown,
 } from '@girder/components/src';
-import { mapGetters, mapState } from 'vuex';
-
 import { usePrompt } from 'dive-common/vue-utilities/prompt-service';
 
 import { deleteResources } from '../api';
@@ -17,7 +15,8 @@ import DataDetails from './DataDetails.vue';
 import Clone from './Clone.vue';
 import ShareTab from './ShareTab.vue';
 import DataShared from './DataShared.vue';
-import { useStore } from '../store/types';
+import { useLocation } from '../store/useLocation';
+import { useJobs } from '../store/useJobs';
 import eventBus from '../eventBus';
 import CreateDIVEMetadata from './CreateDIVEMetadata.vue';
 
@@ -53,11 +52,13 @@ export default defineComponent({
   setup() {
     const loading = ref(false);
     const { prompt } = usePrompt();
-    const store = useStore();
-    const { getters } = store;
+    const {
+      location, selected, locationIsViameFolder, setSelected,
+    } = useLocation();
+    const { datasetRunningState } = useJobs();
 
     const clearSelected = () => {
-      store.commit('Location/setSelected', []);
+      setSelected([]);
     };
 
     return {
@@ -65,16 +66,17 @@ export default defineComponent({
       buttonOptions,
       menuOptions,
       loading,
+      location,
+      selected,
+      locationIsViameFolder,
+      datasetRunningState,
       // methods
       prompt,
       clearSelected,
       eventBus,
-      getters,
     };
   },
   computed: {
-    ...mapState('Location', ['selected', 'location']),
-    ...mapGetters('Location', ['locationIsViameFolder']),
     selectedViameFolderIds() {
       return this.selected.filter(
         ({ _modelType, meta }) => _modelType === 'folder' && meta && meta.annotate,
@@ -89,7 +91,7 @@ export default defineComponent({
     runningPipelines() {
       const results = [];
       this.locationInputs.forEach((item) => {
-        if (this.getters['Jobs/datasetRunningState'](item)) {
+        if (this.datasetRunningState(item)) {
           results.push(item);
         }
       });

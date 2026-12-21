@@ -1,9 +1,7 @@
 import type { GirderModel, GirderModelType } from '@girder/components/src';
-import { inject } from 'vue';
 import type { BrandData, DIVEGirderConfig } from 'platform/web-girder/api';
 import type { GirderMetadata } from 'platform/web-girder/constants';
 import { DiveConfiguration } from 'vue-media-annotator/ConfigurationManager';
-import { Store } from 'vuex';
 
 /**
  * Location can be either
@@ -48,22 +46,6 @@ export interface JobState {
   jobIds: Record<string, number>;
   datasetStatus: Record<string, {status: number; jobId: string}>;
   completeJobsInfo: Record<string, {type: string; title: string; success: boolean}>;
-}
-
-export interface RootState {
-  Location: LocationState;
-  Dataset: DatasetState;
-  Brand: BrandState;
-  User: UserState;
-  GirderConfig: DIVEGirderState;
-}
-
-export function useStore(): Store<RootState> {
-  const store: Store<RootState> | undefined = inject('store');
-  if (store === undefined) {
-    throw new Error('Store was undefined');
-  }
-  return store;
 }
 
 // eslint-disable-next-line @typescript-eslint/no-explicit-any

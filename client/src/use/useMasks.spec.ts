@@ -11,7 +11,7 @@
  * rejection must leave nothing behind that a later Save could point at.
  */
 import {
-  computed, defineComponent, ref, shallowRef,
+  computed, defineComponent, nextTick, ref, shallowRef,
 } from 'vue';
 import { mount } from 'vue-media-annotator/testing/testUtils';
 import type { AggregateMediaController } from 'vue-media-annotator/components/annotators/mediaControllerType';
@@ -262,4 +262,51 @@ describe('preload window', () => {
     expect(min).toBe(100);
     expect(max).toBe(101);
   });
+});
+
+it('does not throw when cameras are not registered yet', async () => {
+  const handler = {
+    updateRectBounds: jest.fn(),
+    trackSelect: jest.fn(),
+    save: jest.fn(),
+    removeAnnotation: jest.fn(),
+  } as unknown as Handler;
+  const camerasReady = ref(false);
+  const playing = ref(false);
+  const aggregateController = computed(() => {
+    if (!camerasReady.value) {
+      throw new Error('no camera controllers currently exist');
+    }
+    return { playing } as unknown as AggregateMediaController;
+  });
+  const errors: unknown[] = [];
+  const spy = vi.spyOn(console, 'error').mockImplementation((...args) => {
+    errors.push(args);
+  });
+  try {
+    mount(defineComponent({
+      setup() {
+        useMasks(
+          ref(0),
+          ref(0),
+          ref('dataset-id'),
+          handler,
+          computed(() => false),
+          ref([1]),
+          aggregateController,
+          ref(null),
+        );
+        return {};
+      },
+      render(h) { return h('div'); },
+    }));
+    expect(errors).toEqual([]);
+    camerasReady.value = true;
+    await nextTick();
+    playing.value = true;
+    await nextTick();
+    expect(errors).toEqual([]);
+  } finally {
+    spy.mockRestore();
+  }
 });

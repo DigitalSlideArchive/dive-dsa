@@ -7,7 +7,9 @@ import {
 } from '@girder/components/src';
 import { itemsPerPageOptions } from 'dive-common/constants';
 import { clientSettings } from 'dive-common/store/settings';
-import { useStore, LocationType } from '../store/types';
+import { LocationType } from '../store/types';
+import { useLocation } from '../store/useLocation';
+import { useJobs } from '../store/useJobs';
 import { useLaunchConfigs } from '../use/useLaunchConfigs';
 import Upload from './Upload.vue';
 import LaunchButtons from './LaunchButtons.vue';
@@ -22,14 +24,14 @@ export default defineComponent({
 
   setup() {
     const fileManager = ref();
-    const store = useStore();
     const uploading = ref(false);
     const uploaderDialog = ref(false);
-    const locationStore = store.state.Location;
-    const { getters } = store;
+    const {
+      location, selected, locationIsViameFolder, setRouteFromLocation,
+    } = useLocation();
 
-    function setLocation(location: LocationType) {
-      store.dispatch('Location/setRouteFromLocation', location);
+    function setLocation(nextLocation: LocationType) {
+      setRouteFromLocation(nextLocation);
     }
 
     function handleNotification() {
@@ -59,15 +61,15 @@ export default defineComponent({
     }
 
     const shouldShowUpload = computed(() => (
-      locationStore.location
-      && !getters['Location/locationIsViameFolder']
-      && getLocationType(locationStore.location) === 'folder'
-      && !locationStore.selected.length
+      location.value
+      && !locationIsViameFolder.value
+      && getLocationType(location.value) === 'folder'
+      && !selected.value.length
     ));
 
     // Resolve launch configs once per browse location, never per row
     const { launchConfigs, load } = useLaunchConfigs();
-    watch(() => locationStore.location, (loc) => {
+    watch(location, (loc) => {
       const folder = loc && getLocationType(loc) === 'folder' ? (loc as GirderModel)._id : null;
       load(folder);
     }, { immediate: true });
@@ -79,9 +81,11 @@ export default defineComponent({
 
     return {
       fileManager,
-      locationStore,
+      location,
+      selected,
+      locationIsViameFolder,
+      datasetRunningState: useJobs().datasetRunningState,
       launchConfigs,
-      getters,
       shouldShowUpload,
       uploaderDialog,
       uploading,
@@ -102,13 +106,13 @@ export default defineComponent({
 <template>
   <GirderFileManager
     ref="fileManager"
-    v-model="locationStore.selected"
+    v-model="selected"
     data-testid="girder-data-browser"
-    :selectable="!getters['Location/locationIsViameFolder']"
+    :selectable="!locationIsViameFolder"
     :new-folder-enabled="
-      !locationStore.selected.length && !getters['Location/locationIsViameFolder']
+      !selected.length && !locationIsViameFolder
     "
-    :location="locationStore.location"
+    :location="location"
     :items-per-page.sync="clientSettings.rowsPerPage"
     :items-per-page-options="itemsPerPageOptions"
     @update:location="setLocation($event)"
@@ -139,7 +143,7 @@ export default defineComponent({
           </v-btn>
         </template>
         <Upload
-          :location="locationStore.location"
+          :location="location"
           @update:uploading="updateUploading"
           @close="uploaderDialog = false"
         />
@@ -148,7 +152,7 @@ export default defineComponent({
     <template #row="{ item, index }">
       <span :data-testid="'girder-data-row-' + index">{{ item.name }}</span>
       <v-icon
-        v-if="getters['Jobs/datasetRunningState'](item._id)"
+        v-if="datasetRunningState(item._id)"
         color="warning"
         class="rotate"
       >
