@@ -124,7 +124,10 @@ export default defineComponent({
     class="type-edit"
   >
     <v-card>
-      <v-card-title data-testid="typelist-editor-title">
+      <v-card-title
+        data-testid="typelist-editor-title"
+        class="d-flex align-center"
+      >
         Editing Type
         <v-spacer />
         <v-btn
@@ -151,7 +154,10 @@ export default defineComponent({
       <v-card-text>
         <v-form v-model="data.valid">
           <v-row>
-            <v-col clas="py-0" data-testid="typelist-editor-name">
+            <v-col
+              class="py-0"
+              data-testid="typelist-editor-name"
+            >
               <v-text-field
                 v-model="data.editingType"
                 :disabled="readOnlyMode"
@@ -164,16 +170,16 @@ export default defineComponent({
             <v-col>
               <v-checkbox
                 v-model="data.editingShowLabel"
+                class="type-editor-checkbox"
                 label="Show Label"
-                dense
-                shrink
+                density="compact"
                 hide-details
               />
               <v-checkbox
                 v-model="data.editingShowConfidence"
+                class="type-editor-checkbox"
                 label="Show Confidence"
-                dense
-                shrink
+                density="compact"
                 hide-details
               />
             </v-col>
@@ -196,8 +202,7 @@ export default defineComponent({
               <v-checkbox
                 v-model="data.editingFill"
                 label="Fill"
-                dense
-                shrink
+                density="compact"
                 hint="Toggle Box Shading"
                 persistent-hint
               />
@@ -211,7 +216,6 @@ export default defineComponent({
                 min="0.0"
                 max="1.0"
                 step="0.01"
-                height="8"
                 hint="Border & Fill Opacity"
                 class="pr-3"
                 persistent-hint
@@ -276,3 +280,10 @@ export default defineComponent({
     </v-card>
   </div>
 </template>
+
+<style scoped>
+/* v2 dense checkboxes stacked at 32px; v3 compact checkboxes are 40px. */
+.type-editor-checkbox {
+  --v-input-control-height: 32px;
+}
+</style>

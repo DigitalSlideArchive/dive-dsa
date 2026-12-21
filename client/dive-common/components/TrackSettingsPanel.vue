@@ -126,7 +126,6 @@ export default defineComponent({
           <v-select
             v-model="clientSettings.trackSettings.newTrackSettings.mode"
             class="ml-0 pa-0"
-            x-small
             :items="modes"
             density="compact"
             hide-details
@@ -134,7 +133,7 @@ export default defineComponent({
         </v-col>
         <v-col
           cols="2"
-          align="right"
+          class="text-right"
         >
           <v-tooltip
             open-delay="200"
@@ -169,7 +168,6 @@ export default defineComponent({
           <v-combobox
             v-model="clientSettings.trackSettings.newTrackSettings.type"
             class="ml-0 pa-0"
-            x-small
             :items="typeList"
             density="compact"
             hide-details
@@ -177,7 +175,7 @@ export default defineComponent({
         </v-col>
         <v-col
           cols="2"
-          align="right"
+          class="text-right"
         >
           <v-tooltip
             open-delay="200"
@@ -209,8 +207,7 @@ export default defineComponent({
             />
           </v-col>
           <v-col
-            class="py-1 shrink"
-            align="right"
+            class="py-1 shrink text-right"
           >
             <v-tooltip
               open-delay="200"
@@ -241,8 +238,7 @@ export default defineComponent({
             />
           </v-col>
           <v-col
-            class="py-1 shrink"
-            align="right"
+            class="py-1 shrink text-right"
           >
             <v-tooltip
               open-delay="200"
@@ -276,8 +272,7 @@ export default defineComponent({
           />
         </v-col>
         <v-col
-          class="py-1 shrink"
-          align="right"
+          class="py-1 shrink text-right"
         >
           <v-tooltip
             open-delay="200"
@@ -318,8 +313,7 @@ export default defineComponent({
         </v-col>
         <v-col
           cols="2"
-          class="py-1"
-          align="right"
+          class="py-1 text-right"
         >
           <v-tooltip
             open-delay="200"
@@ -361,15 +355,16 @@ export default defineComponent({
           <v-select
             v-model="clientSettings.segmentationSettings[setting.key]"
             class="ml-0 pa-0"
-            x-small
             :items="setting.items"
+            item-title="text"
+            item-value="value"
             density="compact"
             hide-details
           />
         </v-col>
         <v-col
           cols="2"
-          align="right"
+          class="text-right"
         >
           <v-tooltip
             open-delay="200"
@@ -409,12 +404,12 @@ export default defineComponent({
             step="5"
             density="compact"
             hide-details
-            @change="clampPolygonPoints"
+            @update:model-value="clampPolygonPoints"
           />
         </v-col>
         <v-col
           cols="2"
-          align="right"
+          class="text-right"
         >
           <v-tooltip
             open-delay="200"

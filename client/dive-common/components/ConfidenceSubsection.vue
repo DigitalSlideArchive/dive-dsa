@@ -107,6 +107,7 @@ export default defineComponent({
                   <v-btn
                     size="x-small"
                     icon
+                    variant="text"
                     v-bind="props"
                     @click="$emit('set-type', pair[0])"
                   >

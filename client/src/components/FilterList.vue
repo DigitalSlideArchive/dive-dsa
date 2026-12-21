@@ -303,7 +303,6 @@ export default defineComponent({
         :items="virtualTypes"
         :item-height="30"
         :height="virtualHeight"
-        bench="1"
       >
         <template #default="{ item, index }">
           <type-item
