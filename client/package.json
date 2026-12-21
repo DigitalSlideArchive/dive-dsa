@@ -22,7 +22,8 @@
     "lint": "eslint --ext .js,.jsx,.ts,.tsx,.vue src/ dive-common/ platform/",
     "lint:fix": "eslint --fix --ext .js,.jsx,.ts,.tsx,.vue src/ dive-common/ platform/",
     "lint:templates": "vtc --workspace . --srcDir src/",
-    "test": "jest src/ dive-common/ platform/"
+    "test": "jest src/ dive-common/ platform/",
+    "inventory:vue3": "node scripts/vue3-inventory.mjs"
   },
   "resolutions": {
     "@types/babel__traverse": "7.18.2"
