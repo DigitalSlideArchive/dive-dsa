@@ -131,6 +131,7 @@ export default defineComponent({
                 size="x-small"
                 color="error"
                 :disabled="readOnlyMode"
+                variant="text"
                 @click="deleteTrack(entry.trackId)"
               >
                 <v-icon size="small">

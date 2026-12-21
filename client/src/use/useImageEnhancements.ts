@@ -1,6 +1,6 @@
 import {
   computed,
-  ref, Ref, set as VueSet,
+  ref, Ref,
 } from 'vue';
 
 // Expecting this may be a placeholder for more complicated client side enhancements
@@ -15,8 +15,11 @@ export default function useImageEnhancements() {
 
   const setSVGFilters = ({ blackPoint, whitePoint }:
     {blackPoint?: number; whitePoint?: number }) => {
-    VueSet(imageEnhancements.value, 'blackPoint', blackPoint);
-    VueSet(imageEnhancements.value, 'whitePoint', whitePoint);
+    imageEnhancements.value = {
+      ...imageEnhancements.value,
+      blackPoint,
+      whitePoint,
+    };
   };
 
   const brightness = computed(() => {

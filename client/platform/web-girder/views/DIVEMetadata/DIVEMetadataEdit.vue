@@ -653,7 +653,7 @@ export default defineComponent({
           <v-btn icon size="small" @click="editGroup(group)">
             <v-icon>mdi-pencil</v-icon>
           </v-btn>
-          <v-btn icon size="small" color="error" @click="removeGroup(group)">
+          <v-btn icon size="small" color="error" variant="text" @click="removeGroup(group)">
             <v-icon>mdi-delete</v-icon>
           </v-btn>
         </v-col>

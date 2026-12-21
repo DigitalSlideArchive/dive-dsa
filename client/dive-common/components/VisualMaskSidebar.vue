@@ -240,6 +240,7 @@ export default defineComponent({
                 size="small"
                 :color="editingMaskId === mask.id ? 'primary' : undefined"
                 :disabled="!canEditMasks"
+                variant="text"
                 @click.stop="toggleEditing(mask.id)"
               >
                 <v-icon size="small">
@@ -251,6 +252,7 @@ export default defineComponent({
                 size="small"
                 color="error"
                 :disabled="!canEditMasks"
+                variant="text"
                 @click.stop="visualMaskManager.removeMask(selectedCamera, mask.id)"
               >
                 <v-icon size="small">

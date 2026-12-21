@@ -395,7 +395,7 @@ export default defineComponent({
                       mdi-pencil
                     </v-icon>
                   </v-btn>
-                  <v-btn icon size="x-small" class="ma-0" color="error" @click="removeShortcut(index)">
+                  <v-btn icon size="x-small" class="ma-0" color="error" variant="text" @click="removeShortcut(index)">
                     <v-icon size="small">
                       mdi-delete
                     </v-icon>

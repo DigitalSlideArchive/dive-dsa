@@ -69,6 +69,7 @@ export default defineComponent({
           icon
           color="white"
           class="shrink"
+          variant="text"
           @click="context.toggle(null)"
         >
           <v-icon>

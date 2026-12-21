@@ -31,6 +31,7 @@ export default defineComponent({
         data-testid="topbar-alert-btn"
 
         v-bind="props"
+        variant="text"
       >
         <v-icon
           size="large"

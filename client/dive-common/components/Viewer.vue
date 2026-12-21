@@ -3,7 +3,7 @@
 import {
   defineComponent, ref, toRef, computed, Ref, reactive, watch, inject, nextTick, onBeforeUnmount,
 } from 'vue';
-import type { Vue } from 'vue/types/vue';
+import type { ComponentPublicInstance } from 'vue';
 import type { ThemeInstance } from 'vuetify';
 import { cloneDeep } from 'lodash';
 
@@ -124,7 +124,7 @@ export default defineComponent({
     const datasetId = toRef(props, 'id');
     const multiCamList: Ref<string[]> = ref(['singleCam']);
     const defaultCamera = ref('singleCam');
-    const playbackComponent = ref(undefined as Vue | undefined);
+    const playbackComponent = ref(undefined as ComponentPublicInstance | undefined);
     const readonlyState = computed(() => props.readOnlyMode || props.revision !== undefined);
     const {
       aggregateController,
@@ -1468,7 +1468,7 @@ export default defineComponent({
       <v-col
         data-testid="annotator-main"
         style="position: relative;"
-        class="d-flex flex-column grow"
+        class="d-flex flex-column flex-grow-1 flex-shrink-0"
         dense
       >
         <div
@@ -1478,17 +1478,17 @@ export default defineComponent({
             { bind: 'r', handler: () => aggregateController.resetZoom() },
             { bind: 'esc', handler: handleEscape },
           ]"
-          class="d-flex flex-column grow"
+          class="d-flex flex-column flex-grow-1 flex-shrink-0"
         >
           <div
             data-testid="annotator-camera-panes"
-            class="d-flex grow"
+            class="d-flex flex-grow-1 flex-shrink-0"
           >
             <div
               v-for="camera in multiCamList"
               :key="camera"
               :data-testid="'annotator-camera-pane-' + camera"
-              class="d-flex flex-column grow"
+              class="d-flex flex-column flex-grow-1 flex-shrink-0"
               :style="{ height: `calc(100% - ${controlsHeight}px)` }"
               @mousedown.left="changeCamera(camera, $event)"
               @mouseup.right="changeCamera(camera, $event)"

@@ -409,6 +409,7 @@ export default defineComponent({
               class="ml-2"
               :color="activeSettings ? 'accent' : ''"
               v-bind="props"
+              variant="text"
               @click="toggleActiveSettings()"
             >
               <v-icon size="small">
