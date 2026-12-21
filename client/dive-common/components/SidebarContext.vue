@@ -40,7 +40,7 @@ export default defineComponent({
       data-testid="sidebar-context"
       :width="updatedWidth"
       tile
-      outlined
+      border
       class="d-flex flex-column sidebar"
       style="z-index:1;"
     >
@@ -51,13 +51,13 @@ export default defineComponent({
         <v-select
           v-if="options.length > 1"
           :items="options"
-          :value="context.state.active"
-          dense
-          solo
+          :model-value="context.state.active"
+          density="compact"
+          variant="solo"
           flat
           hide-details
           style="max-width: 240px;"
-          @change="context.toggle($event)"
+          @update:model-value="context.toggle($event)"
         />
         <h2 v-else>
           {{ getOptionText(context.state.active) }}

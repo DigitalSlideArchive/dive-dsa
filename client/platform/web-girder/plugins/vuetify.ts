@@ -1,3 +1,4 @@
+// eslint-disable-next-line import/no-unresolved -- vuetify package exports
 import colors from 'vuetify/util/colors';
 import { merge } from 'lodash';
 import createDiveVuetify, { fromV2VuetifyConfig } from 'dive-common/vuetify/createDiveVuetify';

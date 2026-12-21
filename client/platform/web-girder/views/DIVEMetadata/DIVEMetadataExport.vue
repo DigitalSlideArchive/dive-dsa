@@ -63,24 +63,20 @@ export default defineComponent({
         </v-btn>
       </template>
       <v-card
-        outlined
+        border
         data-testid="metadata-export-menu"
       >
         <v-card-title>Export Format</v-card-title>
-        <v-list dense>
+        <v-list density="compact">
           <v-list-item
             @click="format = 'json'"
           >
-            <v-list-item-content>
-              <v-list-item-title>JSON</v-list-item-title>
-            </v-list-item-content>
+            <v-list-item-title>JSON</v-list-item-title>
           </v-list-item>
           <v-list-item
             @click="format = 'csv'"
           >
-            <v-list-item-content>
-              <v-list-item-title>CSV</v-list-item-title>
-            </v-list-item-content>
+            <v-list-item-title>CSV</v-list-item-title>
           </v-list-item>
         </v-list>
       </v-card>

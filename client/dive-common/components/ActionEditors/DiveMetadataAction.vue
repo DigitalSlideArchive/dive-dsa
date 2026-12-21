@@ -161,18 +161,18 @@ export default defineComponent({
     <v-card>
       <v-card-title>Edit: DIVE Metadata Action</v-card-title>
       <v-card-text>
-        <v-alert v-if="!isConnectedToMetadata" type="info" dense>
+        <v-alert v-if="!isConnectedToMetadata" type="info" density="compact">
           Error: Not connected to DIVE Metadata. You can still create the action, keys won't be automatically populated and errors could occur during execution.
         </v-alert>
         <v-combobox
           v-model="localAction.key"
           :items="unlockedKeyValues"
           label="Metadata Key"
-          outlined
-          dense
+          variant="outlined"
+          density="compact"
         />
 
-        <v-alert v-if="!existingKey" type="warning" class="mt-2" dense>
+        <v-alert v-if="!existingKey" type="warning" class="mt-2" density="compact">
           Warning: The selected key does not exist in the unlocked metadata keys.  If you are the metadata owner you can create the key now.
         </v-alert>
         <div v-if="!existingKey" class="ma-2 action-editor">
@@ -183,16 +183,16 @@ export default defineComponent({
                 v-model="newKeyType"
                 :items="newKeyTypes"
                 label="New Key Type"
-                outlined
-                dense
+                variant="outlined"
+                density="compact"
                 class="mt-2"
               />
               <v-text-field
                 v-model="newKeyInitialValue"
                 :label="`Initial Value (${newKeyType === 'numerical' ? 'number' : 'string'})`"
                 :type="newKeyType === 'numerical' ? 'number' : 'text'"
-                outlined
-                dense
+                variant="outlined"
+                density="compact"
                 class="mt-2"
               />
               <v-btn
@@ -212,8 +212,8 @@ export default defineComponent({
           v-model="keyDataType"
           :items="['string', 'number', 'boolean']"
           label="Key Data Type"
-          outlined
-          dense
+          variant="outlined"
+          density="compact"
           class="mt-2"
         />
 
@@ -221,8 +221,8 @@ export default defineComponent({
           v-model="localAction.actionType"
           :items="actionTypes"
           label="Action Type"
-          outlined
-          dense
+          variant="outlined"
+          density="compact"
           class="mt-2"
         />
         <!-- Value Setting-->
@@ -232,8 +232,8 @@ export default defineComponent({
             v-model="localAction.value"
             :label="`Value (${keyDataType})`"
             :type="keyDataType === 'number' ? 'number' : 'text'"
-            outlined
-            dense
+            variant="outlined"
+            density="compact"
             class="mt-2"
           />
           <v-checkbox
@@ -248,14 +248,14 @@ export default defineComponent({
           v-model="localAction.visibility"
           :items="visibilityTypes"
           label="Visibility"
-          outlined
-          dense
+          variant="outlined"
+          density="compact"
           class="mt-2"
         />
         <p><b>connected:</b> Only show button/icons when coming from Metadata Link</p>
       </v-card-text>
       <v-card-actions>
-        <v-row dense>
+        <v-row density="compact">
           <v-spacer />
           <v-btn class="mx-2" @click="cancel">
             Cancel

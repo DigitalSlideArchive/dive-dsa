@@ -61,10 +61,10 @@ export default defineComponent({
     class="custom-ui-track-list mb-3"
   >
     <v-expansion-panel>
-      <v-expansion-panel-header class="py-2">
+      <v-expansion-panel-title class="py-2">
         <span>{{ resolvedSettings.title }} ({{ filteredTracks.length }})</span>
-      </v-expansion-panel-header>
-      <v-expansion-panel-content>
+      </v-expansion-panel-title>
+      <v-expansion-panel-text>
         <p
           v-if="!resolvedSettings.typeFilter.length"
           class="text-body-small text-grey mb-2"
@@ -117,30 +117,30 @@ export default defineComponent({
               <v-btn
                 v-if="resolvedSettings.actions.edit"
                 icon
-                x-small
+                size="x-small"
                 :disabled="readOnlyMode"
                 @click="editTrack(entry.trackId)"
               >
-                <v-icon small>
+                <v-icon size="small">
                   mdi-pencil
                 </v-icon>
               </v-btn>
               <v-btn
                 v-if="resolvedSettings.actions.delete"
                 icon
-                x-small
+                size="x-small"
                 color="error"
                 :disabled="readOnlyMode"
                 @click="deleteTrack(entry.trackId)"
               >
-                <v-icon small>
+                <v-icon size="small">
                   mdi-delete
                 </v-icon>
               </v-btn>
             </div>
           </div>
         </div>
-      </v-expansion-panel-content>
+      </v-expansion-panel-text>
     </v-expansion-panel>
   </v-expansion-panels>
 </template>

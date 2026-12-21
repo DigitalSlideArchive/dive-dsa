@@ -74,7 +74,7 @@ export default defineComponent({
         />
       </div>
       <div v-else-if="category === 'boolean'">
-        <v-switch v-model="localValue" label="Value" @change="emitUpdate(localValue)" />
+        <v-switch v-model="localValue" label="Value" @update:model-value="emitUpdate(localValue)" />
       </div>
       <div v-else-if="category === 'categorical'">
         <v-combobox

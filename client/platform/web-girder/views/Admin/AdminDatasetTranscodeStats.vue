@@ -101,7 +101,7 @@ export default defineComponent({
   <div>
     <v-btn
       color="primary"
-      outlined
+      variant="outlined"
       @click="openDialog"
     >
       Dataset Transcoding Stats
@@ -122,13 +122,13 @@ export default defineComponent({
           <v-alert
             v-if="transcodeStatsError"
             type="error"
-            dismissible
+            closable
             class="mt-4"
           >
             {{ transcodeStatsError }}
           </v-alert>
           <v-card
-            outlined
+            border
             flat
             class="mt-4"
           >
@@ -143,8 +143,8 @@ export default defineComponent({
                 <v-chip
                   v-if="(item.meta && item.meta.annotate)"
                   color="white"
-                  x-small
-                  outlined
+                  size="x-small"
+                  variant="outlined"
                   class="mx-3"
                 >
                   dataset
@@ -153,7 +153,7 @@ export default defineComponent({
             </GirderFileManager>
           </v-card>
           <v-btn
-            depressed
+            variant="flat"
             block
             color="primary"
             class="mt-4"
@@ -173,7 +173,7 @@ export default defineComponent({
           </v-btn>
           <v-card
             v-if="transcodeStats"
-            outlined
+            border
             flat
             class="mt-4"
           >
@@ -181,7 +181,7 @@ export default defineComponent({
               <div class="text-title-medium mb-2">
                 Results for {{ transcodeStats.resourceName }}
               </div>
-              <v-row dense>
+              <v-row density="compact">
                 <v-col cols="12" sm="4">
                   <div class="text-body-small text-medium-emphasis">
                     Total video folders
@@ -212,7 +212,7 @@ export default defineComponent({
         </v-card-text>
         <v-card-actions>
           <v-spacer />
-          <v-btn text @click="open = false">
+          <v-btn variant="text" @click="open = false">
             Close
           </v-btn>
         </v-card-actions>

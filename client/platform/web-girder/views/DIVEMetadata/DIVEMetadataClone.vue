@@ -69,7 +69,7 @@ export default defineComponent({
       <v-alert
         v-if="cloneError"
         type="error"
-        dismissible
+        closable
       >
         {{ cloneError }}
       </v-alert>
@@ -77,7 +77,7 @@ export default defineComponent({
       to edit annotations and run pipelines on the cloned datasets.  This operation does not
       copy, but instead directly references the source media.
       <v-card
-        outlined
+        border
         flat
       >
         <GirderFileManager
@@ -91,8 +91,8 @@ export default defineComponent({
             <v-chip
               v-if="(item.meta && item.meta.annotate)"
               color="white"
-              x-small
-              outlined
+              size="x-small"
+              variant="outlined"
               class="mx-3"
             >
               dataset
@@ -101,7 +101,7 @@ export default defineComponent({
         </GirderFileManager>
       </v-card>
       <v-btn
-        depressed
+        variant="flat"
         block
         color="primary"
         class="mt-4"

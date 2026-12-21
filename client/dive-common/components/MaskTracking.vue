@@ -180,7 +180,7 @@ export default defineComponent({
     max-width="280"
   >
     <template #activator="{ on: menuOn }">
-      <v-tooltip bottom>
+      <v-tooltip location="bottom">
         <template #activator="{ on: tooltipOn }">
           <v-btn
             data-testid="editbar-mask-tracking-btn"
@@ -212,21 +212,21 @@ export default defineComponent({
       >
         <v-card-title>SAM2 Mask Tracking</v-card-title>
         <v-card-text>
-          <v-row dense>
+          <v-row density="compact">
             <v-select
               v-model="selectedModel"
               :items="models"
               label="Model"
             />
           </v-row>
-          <v-row dense>
+          <v-row density="compact">
             <v-select
               v-model="selectedQueue"
               :items="queues"
               label="Queue"
             />
           </v-row>
-          <v-row dense class="mt-6">
+          <v-row density="compact" class="mt-6">
             <v-slider
               v-model="frameCount"
               label="Track Frames"
@@ -239,13 +239,13 @@ export default defineComponent({
           <v-row>
             <v-expansion-panels>
               <v-expansion-panel class="border">
-                <v-expansion-panel-header>Advanced</v-expansion-panel-header>
-                <v-expansion-panel-content>
-                  <v-row dense>
+                <v-expansion-panel-title>Advanced</v-expansion-panel-title>
+                <v-expansion-panel-text>
+                  <v-row density="compact">
                     <v-select v-model="batchSize" :items="batchSizeOptions" label="Batch Size" style="max-width:150px" />
                     <v-tooltip
                       open-delay="100"
-                      bottom
+                      location="bottom"
                     >
                       <template #activator="{ on }">
                         <v-icon
@@ -258,11 +258,11 @@ export default defineComponent({
                       <span>Limits frame loading to X subframes to prevent running out of GPU Memory</span>
                     </v-tooltip>
                   </v-row>
-                  <v-row dense class="align-center">
+                  <v-row density="compact" class="align-center">
                     <v-slider v-model="notifyPercent" label="Notify %" min="0.01" max="0.5" step="0.01" hide-details /><span class="ml-2"> {{ (notifyPercent * 100).toFixed(0) }}</span>
                     <v-tooltip
                       open-delay="100"
-                      bottom
+                      location="bottom"
                     >
                       <template #activator="{ on }">
                         <v-icon
@@ -275,11 +275,11 @@ export default defineComponent({
                       <span>Updates for every X% of the frame complete</span>
                     </v-tooltip>
                   </v-row>
-                </v-expansion-panel-content>
+                </v-expansion-panel-text>
               </v-expansion-panel>
             </v-expansion-panels>
           </v-row>
-          <v-row dense class="mt-5">
+          <v-row density="compact" class="mt-5">
             <v-btn
               color="success"
               :disabled="!!disabledReason"
@@ -288,7 +288,7 @@ export default defineComponent({
               Start Tracking
             </v-btn>
           </v-row>
-          <v-row v-if="disabledReason" dense>
+          <v-row v-if="disabledReason" density="compact">
             <div style="font-size: 0.85em; color: red">
               {{ disabledReason }}
             </div>
@@ -310,11 +310,11 @@ export default defineComponent({
       <v-card v-else>
         <v-card-title>Tracking Status</v-card-title>
         <v-card-text>
-          <v-row dense>
+          <v-row density="compact">
             <v-progress-linear
               v-if="!cancelling && currentProgress > 0"
               color="primary"
-              :value="currentProgress"
+              :model-value="currentProgress"
               height="15"
             />
             <v-progress-linear
@@ -330,17 +330,17 @@ export default defineComponent({
               height="15"
             />
           </v-row>
-          <v-row v-if="cancelling" dense>
+          <v-row v-if="cancelling" density="compact">
             <h3>Cancelling</h3>
           </v-row>
-          <v-row v-else-if="!cancelling && currentProgress === 0" dense>
+          <v-row v-else-if="!cancelling && currentProgress === 0" density="compact">
             <h3>Loading Frames</h3>
           </v-row>
-          <v-row v-else dense>
+          <v-row v-else density="compact">
             <v-switch v-model="followUpdates" label="Follow Updates" />
             <v-tooltip
               open-delay="100"
-              bottom
+              location="bottom"
             >
               <template #activator="{ on }">
                 <v-icon

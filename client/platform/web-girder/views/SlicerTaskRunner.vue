@@ -269,7 +269,7 @@ export default defineComponent({
           <v-spacer />
           <v-btn
             icon
-            small
+            size="small"
             title="Help"
             @click="dialog = true"
           >
@@ -279,14 +279,14 @@ export default defineComponent({
         <v-alert
           v-if="isJobRunning"
           type="info"
-          dense
-          border="left"
+          density="compact"
+          border="start"
           colored-border
           class="mb-3"
         >
           <div class="d-flex align-center">
             <v-icon
-              left
+              start
               class="rotate"
             >
               mdi-autorenew
@@ -298,8 +298,8 @@ export default defineComponent({
           </div>
           <v-btn
             v-if="jobLink"
-            text
-            small
+            variant="text"
+            size="small"
             color="primary"
             class="mt-2 px-0"
             :href="jobLink"

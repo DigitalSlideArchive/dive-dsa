@@ -2,6 +2,7 @@
  * Gaps in girder_web_components' own typings. The package `exports` publish
  * no types, so tsconfig maps `@girder/components` at `src/index.d.ts`.
  */
+/* eslint-disable import/prefer-default-export */
 import type { AxiosInstance } from 'axios';
 
 declare module '@girder/components' {

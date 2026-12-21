@@ -126,7 +126,7 @@ export default {
     // Only resize when finished dragging the window
     window.addEventListener('resize', this.resizeHandler);
   },
-  beforeDestroy() {
+  beforeUnmount() {
     window.removeEventListener('resize', this.resizeHandler);
     if (this.resizeObserver && this.$refs.workarea) {
       this.resizeObserver.unobserve(this.$refs.workarea);

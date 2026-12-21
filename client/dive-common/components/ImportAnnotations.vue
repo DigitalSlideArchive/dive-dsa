@@ -112,7 +112,7 @@ export default defineComponent({
     max-width="280"
   >
     <template #activator="{ on: menuOn }">
-      <v-tooltip bottom>
+      <v-tooltip location="bottom">
         <template #activator="{ on: tooltipOn }">
           <v-btn
             data-testid="topbar-import-btn"
@@ -150,7 +150,7 @@ export default defineComponent({
       <v-card
         v-else
         data-testid="topbar-import-menu"
-        outlined
+        border
       >
         <v-card-title>
           Import Formats
@@ -174,7 +174,7 @@ export default defineComponent({
             <v-row>
               <v-btn
                 data-testid="topbar-import-menu-upload-btn"
-                depressed
+                variant="flat"
                 block
                 :disabled="!datasetId || processing"
                 @click="openUpload"

@@ -80,7 +80,7 @@ export default defineComponent({
 
 <template>
   <div>
-    <v-row no-gutters dense>
+    <v-row no-gutters density="compact">
       <h4>{{ !timeline ? 'Key' : 'Timeline' }} Filter</h4>
       <v-spacer />
       <tooltip-btn
@@ -103,13 +103,13 @@ export default defineComponent({
       <v-row
         no-gutters
         class="align-center"
-        dense
+        density="compact"
       >
         <v-checkbox
-          :input-value="attributeFilter.active"
+          :model-value="attributeFilter.active"
           label="enabled"
           :disabled="timeline"
-          @change="setActive"
+          @update:model-value="setActive"
         />
         <span class="pl-1"> {{ attributeFilter.appliedTo.join(',') }} </span>
       </v-row>
@@ -118,7 +118,7 @@ export default defineComponent({
       <v-row
         v-for="item in attributeFilter.appliedTo"
         :key="item"
-        dense
+        density="compact"
       >
         <div
           class="type-color-box"
@@ -143,8 +143,7 @@ export default defineComponent({
           <v-card-actions>
             <v-spacer />
             <v-btn
-              depressed
-              text
+              variant="text"
               @click="settingsDialog = false"
             >
               Cancel

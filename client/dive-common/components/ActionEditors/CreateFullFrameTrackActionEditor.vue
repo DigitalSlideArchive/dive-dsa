@@ -45,8 +45,8 @@ export default defineComponent({
           v-model="localAction.geometryType"
           :items="geometryTypes"
           label="Geometry Type"
-          outlined
-          dense
+          variant="outlined"
+          density="compact"
         />
 
         <!-- Editable Type Toggle -->
@@ -55,8 +55,8 @@ export default defineComponent({
         <v-text-field
           v-model="localAction.trackType"
           label="Track Type"
-          outlined
-          dense
+          variant="outlined"
+          density="compact"
         />
         <!-- Select Track After -->
         <v-checkbox
@@ -72,7 +72,7 @@ export default defineComponent({
         />
       </v-card-text>
       <v-card-actions>
-        <v-row dense>
+        <v-row density="compact">
           <v-spacer />
           <v-btn class="mx-2" @click="cancel">
             Cancel

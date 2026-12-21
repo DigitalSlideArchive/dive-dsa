@@ -147,21 +147,21 @@ export default defineComponent({
     data-testid="metadata-search-filter-item"
   >
     <div v-if="filterItem.category === 'categorical' && filterItem.unique || 0 < categoricalLimit && set?.length">
-      <v-row dense>
+      <v-row density="compact">
         <v-select
           v-model="value"
           :items="set"
           multiple
           chips
           clearable
-          deletable-chips
+          closable-chips
           :label="label"
           hide-details
         >
           <template v-if="filterItem.description" #append-outer>
-            <v-tooltip bottom max-width="320" open-delay="200">
+            <v-tooltip location="bottom" max-width="320" open-delay="200">
               <template #activator="{ on }">
-                <v-icon small class="mt-2" color="grey lighten-1" v-on="on">
+                <v-icon size="small" class="mt-2" color="grey-lighten-1" v-on="on">
                   mdi-information
                 </v-icon>
               </template>
@@ -172,12 +172,12 @@ export default defineComponent({
       </v-row>
     </div>
     <div v-else-if="filterItem.category === 'search' || (filterItem.category === 'categorical' && filterItem.unique >= categoricalLimit)">
-      <v-row dense class="pt-3">
+      <v-row density="compact" class="pt-3">
         <v-text-field v-model="value" :label="label" hide-details>
           <template v-if="filterItem.description" #append-outer>
-            <v-tooltip bottom max-width="320" open-delay="200">
+            <v-tooltip location="bottom" max-width="320" open-delay="200">
               <template #activator="{ on }">
-                <v-icon small class="mt-2" color="grey lighten-1" v-on="on">
+                <v-icon size="small" class="mt-2" color="grey-lighten-1" v-on="on">
                   mdi-information
                 </v-icon>
               </template>
@@ -187,7 +187,7 @@ export default defineComponent({
         </v-text-field>
         <v-tooltip
           open-delay="100"
-          bottom
+          location="bottom"
         >
           <template #activator="{ on }">
             <v-btn variant="plain" :ripple="false" icon :color="regEx ? 'blue' : ''" v-on="on" @click="toggleRegex()">
@@ -201,12 +201,12 @@ export default defineComponent({
       </v-row>
     </div>
     <div v-else-if="filterItem.category === 'boolean'">
-      <v-row dense class="pt-1 align-center">
+      <v-row density="compact" class="pt-1 align-center">
         <v-checkbox v-model="value" hide-details class="ma-0 pa-0 shrink" />
         <span class="text-body-medium">{{ label }}</span>
-        <v-tooltip v-if="filterItem.description" bottom max-width="320" open-delay="200">
+        <v-tooltip v-if="filterItem.description" location="bottom" max-width="320" open-delay="200">
           <template #activator="{ on }">
-            <v-icon small class="ml-1" color="grey lighten-1" v-on="on">
+            <v-icon size="small" class="ml-1" color="grey-lighten-1" v-on="on">
               mdi-information
             </v-icon>
           </template>
@@ -215,7 +215,7 @@ export default defineComponent({
       </v-row>
     </div>
     <div v-else-if="filterItem.category === 'numerical' && filterItem.range">
-      <v-row dense class="mt-2 align-center">
+      <v-row density="compact" class="mt-2 align-center">
         <v-menu
           open-on-hover
           location="bottom"
@@ -230,12 +230,12 @@ export default defineComponent({
             <v-btn class="mt-5" v-on="on">
               {{ label }}
             </v-btn>
-            <v-tooltip v-if="filterItem.description" bottom max-width="320" open-delay="200">
+            <v-tooltip v-if="filterItem.description" location="bottom" max-width="320" open-delay="200">
               <template #activator="{ on: tipOn }">
                 <v-icon
-                  small
+                  size="small"
                   class="mt-5 ml-1"
-                  color="grey lighten-1"
+                  color="grey-lighten-1"
                   v-on="tipOn"
                   @click.stop.prevent
                 >

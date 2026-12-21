@@ -148,11 +148,11 @@ export default defineComponent({
     <v-tooltip
       v-if="getUISetting('UIFrameDisplay')"
       open-delay="200"
-      bottom
+      location="bottom"
     >
       <template #activator="{ on }">
         <v-icon
-          small
+          size="small"
           class="mx-2"
           v-on="on"
         >
@@ -188,8 +188,8 @@ export default defineComponent({
                 : 'frame numbers start at zero'"
               :error-messages="jumpError"
               persistent-hint
-              outlined
-              dense
+              variant="outlined"
+              density="compact"
             />
             <div
               v-if="jumpMode === 'time' && targetFrame !== null"
@@ -201,7 +201,7 @@ export default defineComponent({
           <v-card-actions>
             <v-spacer />
             <v-btn
-              text
+              variant="text"
               @click="jumpDialog = false"
             >
               Cancel

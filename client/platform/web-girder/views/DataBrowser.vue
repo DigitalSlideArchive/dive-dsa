@@ -107,7 +107,6 @@ export default defineComponent({
   <GirderFileManager
     ref="fileManager"
     :selected="selected"
-    @update:selected="selected = [...$event]"
     data-testid="girder-data-browser"
     :selectable="!locationIsViameFolder"
     :new-folder-enabled="
@@ -116,6 +115,7 @@ export default defineComponent({
     :location="location"
     :items-per-page.sync="clientSettings.rowsPerPage"
     :items-per-page-options="itemsPerPageOptions"
+    @update:selected="selected = [...$event]"
     @update:location="setLocation($event)"
   >
     <template #headerwidget>
@@ -129,13 +129,13 @@ export default defineComponent({
         <template #activator="{ on }">
           <v-btn
             class="ma-0"
-            text
-            small
+            variant="text"
+            size="small"
             data-testid="girder-upload-btn"
             v-on="on"
           >
             <v-icon
-              left
+              start
               color="accent"
             >
               mdi-file-upload
@@ -167,9 +167,9 @@ export default defineComponent({
       <v-btn
         v-if="isMetadataFolder(item)"
         class="ml-2"
-        x-small
+        size="x-small"
         color="purple"
-        depressed
+        variant="flat"
         :to="{ name: 'metadata', params: { id: item._id } }"
       >
         View Metadata
@@ -177,9 +177,9 @@ export default defineComponent({
       <v-btn
         v-if="isClonedMetadataFolder(item)"
         class="ml-2"
-        x-small
+        size="x-small"
         color="info"
-        depressed
+        variant="flat"
         :to="{ name: 'metadata', params: { id: isClonedMetadataFolder(item).id }, query: { filter: isClonedMetadataFolder(item).filter } }"
       >
         View Metadata Filter
@@ -188,8 +188,8 @@ export default defineComponent({
       <v-chip
         v-if="(item.foreign_media_id)"
         color="white"
-        x-small
-        outlined
+        size="x-small"
+        variant="outlined"
         disabled
         class="my-0 mx-3"
       >
@@ -198,8 +198,8 @@ export default defineComponent({
       <v-chip
         v-if="(item.meta && item.meta.published)"
         color="green"
-        x-small
-        outlined
+        size="x-small"
+        variant="outlined"
         disabled
         class="my-0 mx-3"
       >

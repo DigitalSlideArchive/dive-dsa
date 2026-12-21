@@ -46,7 +46,7 @@ export default defineComponent({
 
 <template>
   <div data-testid="tracklist-settings-content">
-    <v-row dense>
+    <v-row density="compact">
       <v-radio-group
         v-model="displaySettings.display"
         class="pr-2"
@@ -76,7 +76,7 @@ export default defineComponent({
         :items="types"
         multiple
         clearable
-        deletable-chips
+        closable-chips
         chips
         label="Filter Types"
         class="mx-2"
@@ -84,7 +84,7 @@ export default defineComponent({
       >
         <template #selection="{ item }">
           <v-chip
-            close
+            closable
             :color="typeStylingRef.color(item)"
             text-color="gray"
             @click:close="deleteChip(item)"

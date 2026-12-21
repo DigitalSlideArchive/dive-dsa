@@ -129,12 +129,12 @@ export default defineComponent({
         <v-spacer />
         <v-btn
           icon
-          small
+          size="small"
           color="white"
           @click="$emit('close')"
         >
           <v-icon
-            small
+            size="small"
           >
             mdi-close
           </v-icon>
@@ -218,7 +218,7 @@ export default defineComponent({
             </v-col>
           </v-row>
           <v-row
-            dense
+            density="compact"
             class="align-center"
           >
             <v-col class="mx-2" data-testid="typelist-editor-color">
@@ -234,7 +234,7 @@ export default defineComponent({
         <v-tooltip
           v-if="!group"
           open-delay="100"
-          bottom
+          location="bottom"
           :color="usedTypesRef.includes(data.selectedType) ? 'error' : ''"
         >
           <template #activator="{ on }">
@@ -242,7 +242,7 @@ export default defineComponent({
               <v-btn
                 class="hover-show-child"
                 :disabled="usedTypesRef.includes(data.selectedType)"
-                small
+                size="small"
                 color="error"
                 @click="clickDeleteType(data.selectedType)"
               >
@@ -258,15 +258,14 @@ export default defineComponent({
         </v-tooltip>
         <v-spacer />
         <v-btn
-          depressed=""
-          text
+          variant="text"
           @click="$emit('close')"
         >
           Cancel
         </v-btn>
         <v-btn
           color="primary"
-          depressed
+          variant="flat"
           :disabled="!data.valid"
           @click="acceptChanges"
         >

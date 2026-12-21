@@ -324,12 +324,12 @@ export default defineComponent({
           <v-spacer />
           <v-btn
             icon
-            small
+            size="small"
             color="white"
             @click="generalDialog = false"
           >
             <v-icon
-              small
+              size="small"
             >
               mdi-close
             </v-icon>
@@ -348,7 +348,7 @@ export default defineComponent({
             <v-select
               v-model="baseConfiguration"
               :items="hierarchy"
-              item-text="name"
+              item-title="name"
               item-value="id"
               label="Choose Folder"
             />
@@ -392,8 +392,8 @@ export default defineComponent({
               step="1"
               label="Frame Skip Amount"
               hide-details
-              dense
-              outlined
+              density="compact"
+              variant="outlined"
               @blur="normalizeFrameSkipInput"
             />
           </v-row>
@@ -407,7 +407,7 @@ export default defineComponent({
               Transfer <v-icon>{{ transferProgress ? 'mdi-spin mdi-sync' : '' }}</v-icon>
             </v-btn>
             <v-spacer />
-            <v-tooltip bottom>
+            <v-tooltip location="bottom">
               <template #activator="{ on: tooltipOn }">
                 <v-btn
                   class="ma-0"
@@ -439,7 +439,7 @@ export default defineComponent({
               class="mr-2"
               @click="exportUiConfiguration"
             >
-              <v-icon left>
+              <v-icon start>
                 mdi-export
               </v-icon>
               Export
@@ -450,7 +450,7 @@ export default defineComponent({
               :loading="importBusy"
               @click="launchImport"
             >
-              <v-icon left>
+              <v-icon start>
                 mdi-import
               </v-icon>
               Import
@@ -460,8 +460,7 @@ export default defineComponent({
         <v-card-actions>
           <v-spacer />
           <v-btn
-            depressed
-            text
+            variant="text"
             @click="generalDialog = false"
           >
             Cancel
@@ -490,7 +489,7 @@ export default defineComponent({
         <v-card-actions>
           <v-spacer />
           <v-btn
-            text
+            variant="text"
             :disabled="importBusy"
             @click="cancelImport"
           >
@@ -518,7 +517,7 @@ export default defineComponent({
       <template #action="{ attrs }">
         <v-btn
           color="blue"
-          text
+          variant="text"
           v-bind="attrs"
           @click="snackbar = false"
         >
@@ -529,7 +528,7 @@ export default defineComponent({
     <v-dialog v-model="transferFolder" width="600">
       <v-card
         data-testid="dialog-transfer-config"
-        outlined
+        border
         flat
       >
         <v-card-title>Transfer Config to Another Folder</v-card-title>
@@ -545,8 +544,8 @@ export default defineComponent({
               <v-chip
                 v-if="(item.meta && item.meta.annotate)"
                 color="white"
-                x-small
-                outlined
+                size="x-small"
+                variant="outlined"
                 class="mx-3"
               >
                 dataset
@@ -556,7 +555,7 @@ export default defineComponent({
         </v-card-text>
         <v-card-actions>
           <v-btn
-            depressed
+            variant="flat"
             block
             color="primary"
             class="mt-4"

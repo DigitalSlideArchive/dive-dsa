@@ -262,7 +262,7 @@ export default defineComponent({
     max-width="280"
   >
     <template #activator="{ on: menuOn }">
-      <v-tooltip bottom>
+      <v-tooltip location="bottom">
         <template #activator="{ on: tooltipOn }">
           <v-btn
             class="ma-0"
@@ -295,7 +295,7 @@ export default defineComponent({
         @save="doExport({ forceSave: true })"
       />
       <v-card
-        outlined
+        border
         data-testid="girder-download-menu"
       >
         <v-card-title>
@@ -326,7 +326,7 @@ export default defineComponent({
             </v-card-text>
             <v-card-actions>
               <v-btn
-                depressed
+                variant="flat"
                 block
                 target="_blank"
                 rel="noopener"
@@ -385,7 +385,7 @@ export default defineComponent({
               >
                 <template #activator="{ on }">
                   <v-btn
-                    depressed
+                    variant="flat"
                     block
                     :disabled="!exportUrls.exportDetectionsUrl"
                     @click="doExport({ url: exportUrls && exportUrls.exportDetectionsUrlTrackJSON })"
@@ -407,8 +407,8 @@ export default defineComponent({
                     </v-icon>
                   </v-btn>
                 </template>
-                <v-card outlined>
-                  <v-list dense>
+                <v-card border>
+                  <v-list density="compact">
                     <v-list-item
                       style="align-items:center"
                       @click="doExport({
@@ -416,9 +416,7 @@ export default defineComponent({
                           && exportUrls.exportDetectionsUrl,
                       })"
                     >
-                      <v-list-item-content>
-                        <v-list-item-title>ViameCSV</v-list-item-title>
-                      </v-list-item-content>
+                      <v-list-item-title>ViameCSV</v-list-item-title>
                     </v-list-item>
                     <v-list-item
                       v-if="hasMasks"
@@ -428,9 +426,7 @@ export default defineComponent({
                           && exportUrls.exportMasksUrl,
                       })"
                     >
-                      <v-list-item-content>
-                        <v-list-item-title>Masks</v-list-item-title>
-                      </v-list-item-content>
+                      <v-list-item-title>Masks</v-list-item-title>
                     </v-list-item>
                   </v-list>
                 </v-card>
@@ -446,7 +442,7 @@ export default defineComponent({
             <v-card-actions>
               <v-spacer />
               <v-btn
-                depressed
+                variant="flat"
                 block
                 @click="doExport({ url: exportUrls && exportUrls.exportConfigurationUrl })"
               >
@@ -463,7 +459,7 @@ export default defineComponent({
             <v-card-actions>
               <v-spacer />
               <v-btn
-                depressed
+                variant="flat"
                 block
                 @click="doExport({ url: exportUrls && exportUrls.exportAllUrl })"
               >
@@ -480,7 +476,7 @@ export default defineComponent({
           <v-card-actions>
             <v-spacer />
             <v-btn
-              depressed
+              variant="flat"
               block
               @click="doExport({ url: exportUrls && exportUrls.exportAllUrl })"
             >

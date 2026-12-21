@@ -527,17 +527,17 @@ export default defineComponent({
           v-for="(button, index) in editButtons"
           :key="button.id + 'view'"
         >
-          <v-tooltip bottom>
+          <v-tooltip location="bottom">
             <template #activator="{ on }">
               <div v-on="on">
                 <v-btn
                   v-if="getUISetting('UIEditingTypes') === true || getUISetting('UIEditingTypes')[button.uiIndex] !== false"
                   :data-testid="'editbar-btn-' + index"
                   :disabled="button.disabled"
-                  :outlined="!button.active"
+                  :variant="!button.active ? 'outlined' : undefined"
                   :color="button.color || ''"
                   class="mx-1"
-                  small
+                  size="small"
                   @click="button.click"
                 >
                   <pre v-if="button.mousetrap">{{ button.mousetrap[0].bind }}:</pre>
@@ -586,18 +586,18 @@ export default defineComponent({
                 <v-badge
                   v-if="button.id === 'Mask'"
                   overlap
-                  bottom
+                  location="bottom"
                   :color="maskIcon.color"
                   :content="maskIcon.content"
                   :icon="maskIcon.icon"
-                  :value="maskIcon.value"
+                  :model-value="maskIcon.value"
                   :offset-x="maskIcon.offsetX"
                   offset-y="18"
                 >
 
                   <v-menu
                     open-on-hover
-                    bottom
+                    location="bottom"
                     offset-y
                     :close-on-content-click="false"
                   >
@@ -608,7 +608,7 @@ export default defineComponent({
                         :data-testid="'visibility-btn-' + index"
                         :color="isVisible('Mask') ? 'grey darken-2' : ''"
                         class="mx-1 mode-button"
-                        small
+                        size="small"
                         v-on="{ ...tooltipOn, ...menuOn }"
                         @click="button.click"
                       >
@@ -618,12 +618,12 @@ export default defineComponent({
                     <v-card
                       data-testid="visibility-menu-mask-settings"
                       class="pa-4 flex-column d-flex"
-                      outlined
+                      border
                     >
                       <v-card-text>Segementation Masks</v-card-text>
                       <v-alert
                         v-if="maskWarningMessage"
-                        dense
+                        density="compact"
                         text
                         type="warning"
                         class="mb-2"
@@ -632,7 +632,7 @@ export default defineComponent({
                       </v-alert>
                       <v-progress-linear
                         v-if="maskLoadingPercent && maskLoadingPercent < 100"
-                        :value="maskLoadingPercent"
+                        :model-value="maskLoadingPercent"
                         height="10"
                         class="mb-4"
                         color="primary"
@@ -675,7 +675,7 @@ export default defineComponent({
                   :data-testid="'visibility-btn-' + index"
                   :color="button.active ? 'grey darken-2' : ''"
                   class="mx-1 mode-button"
-                  small
+                  size="small"
                   v-on="tooltipOn"
                   @click="button.click"
                 >
@@ -695,7 +695,7 @@ export default defineComponent({
               :data-testid="'visibility-btn-' + index"
               :color="button.active ? 'grey darken-2' : ''"
               class="mx-1 mode-button"
-              small
+              size="small"
               @click="button.click"
             >
               <v-icon>{{ button.icon }}</v-icon>
@@ -704,7 +704,7 @@ export default defineComponent({
         </span>
         <v-menu
           open-on-hover
-          bottom
+          location="bottom"
           offset-y
           :close-on-content-click="false"
         >
@@ -714,7 +714,7 @@ export default defineComponent({
               v-bind="attrs"
               :color="isVisible('TrackTail') ? 'grey darken-2' : ''"
               class="mx-1 mode-button"
-              small
+              size="small"
               v-on="on"
               @click="toggleVisible('TrackTail')"
             >
@@ -724,7 +724,7 @@ export default defineComponent({
           <v-card
             data-testid="visibility-menu-tail-settings"
             class="pa-4 flex-column d-flex"
-            outlined
+            border
           >
             <label for="frames-before">Frames before: {{ tailSettings.before }}</label>
             <input
@@ -755,10 +755,10 @@ export default defineComponent({
         <v-menu
           v-if="overlays.length"
           open-on-hover
-          bottom
+          location="bottom"
           offset-y
           :close-on-content-click="false"
-          :close-on-click="false"
+          persistent
           min-width="400"
           max-width="400"
         >
@@ -767,7 +767,7 @@ export default defineComponent({
               v-bind="attrs"
               :color="isVisible('overlays') ? 'grey darken-2' : ''"
               class="mx-1 mode-button"
-              small
+              size="small"
               v-on="on"
               @click="toggleVisible('overlays')"
             >
@@ -777,7 +777,7 @@ export default defineComponent({
           <v-card
             data-testid="visibility-menu-overlay-settings"
             class="pa-4 flex-column d-flex"
-            outlined
+            border
           >
             <v-expansion-panels>
               <v-expansion-panel
@@ -786,7 +786,7 @@ export default defineComponent({
                 :data-testid="'visibility-overlay-row-' + index"
                 :title="`Video Overlay:${index}`"
               >
-                <v-expansion-panel-header>
+                <v-expansion-panel-title>
                   <span style="max-width:300px; overflow:hidden; white-space: nowrap; text-overflow: ellipsis">
                     <v-icon v-if="overlay.enabled" color="success" class="pr-2">mdi-check</v-icon>
                     <v-icon v-else color="error" class="pr-2">mdi-close</v-icon>
@@ -794,21 +794,21 @@ export default defineComponent({
                       Video: {{ overlay.name }}
                     </span>
                   </span>
-                </v-expansion-panel-header>
-                <v-expansion-panel-content>
-                  <v-row dense>
+                </v-expansion-panel-title>
+                <v-expansion-panel-text>
+                  <v-row density="compact">
                     <v-checkbox
-                      :input-value="overlay.enabled"
+                      :model-value="overlay.enabled"
                       label="Enabled"
-                      @change="updateOverlaySetting(index, 'enabled', $event)"
+                      @update:model-value="updateOverlaySetting(index, 'enabled', $event)"
                     />
                   </v-row>
 
-                  <v-row dense>
+                  <v-row density="compact">
                     <label for="overlay-opacity">Opacity: {{ overlay.opacity }}%</label>
                     <v-tooltip
                       open-delay="100"
-                      bottom
+                      location="bottom"
                     >
                       <template #activator="{ on }">
                         <v-icon
@@ -832,15 +832,15 @@ export default defineComponent({
                     :value="overlay.opacity"
                     @change="updateOverlaySetting(index, 'opacity', Number.parseFloat($event.target.value))"
                   >
-                  <v-row dense>
+                  <v-row density="compact">
                     <v-checkbox
-                      :input-value="overlay.colorTransparency"
+                      :model-value="overlay.colorTransparency"
                       label="Color Transparency"
-                      @change="updateOverlaySetting(index, 'colorTransparency', $event)"
+                      @update:model-value="updateOverlaySetting(index, 'colorTransparency', $event)"
                     />
                     <v-tooltip
                       open-delay="100"
-                      bottom
+                      location="bottom"
                     >
                       <template #activator="{ on }">
                         <v-icon
@@ -854,17 +854,17 @@ export default defineComponent({
                         will replace that color with transparency</span>
                     </v-tooltip>
                   </v-row>
-                  <v-row dense>
+                  <v-row density="compact">
                     <v-checkbox
                       v-if="overlay.colorTransparency"
-                      :input-value="overlay.overrideValue"
+                      :model-value="overlay.overrideValue"
                       label="Override"
-                      @change="updateOverlaySetting(index, 'overrideValue', $event)"
+                      @update:model-value="updateOverlaySetting(index, 'overrideValue', $event)"
                     />
                     <v-tooltip
                       v-if="overlay.colorTransparency"
                       open-delay="100"
-                      bottom
+                      location="bottom"
                     >
                       <template #activator="{ on }">
                         <v-icon
@@ -878,7 +878,7 @@ export default defineComponent({
                         the metadata for testing new values</span>
                     </v-tooltip>
                   </v-row>
-                  <v-row dense>
+                  <v-row density="compact">
                     <label
                       v-if="overlay.colorTransparency && overlay.overrideValue"
                       for="overlay-variance"
@@ -898,7 +898,7 @@ export default defineComponent({
                   >
                   <v-row
                     v-if="overlay.colorTransparency"
-                    dense
+                    density="compact"
                     class="align-center"
                   >
                     <span> Transparency Color:</span>
@@ -913,21 +913,21 @@ export default defineComponent({
                     <v-color-picker
                       v-if="overlay.colorTransparency
                         && overlay.overrideValue && editTransparentcolor"
-                      :value="overlay.overrideColor || 'white'"
+                      :model-value="overlay.overrideColor || 'white'"
                       hide-inputs
-                      @input="updateOverlaySetting(index, 'overrideColor', $event)"
+                      @update:model-value="updateOverlaySetting(index, 'overrideColor', $event)"
                     />
                   </v-row>
-                  <v-row dense>
+                  <v-row density="compact">
                     <v-checkbox
-                      :input-value="overlay.colorScale"
+                      :model-value="overlay.colorScale"
                       label="Color Scaling"
-                      @change="updateOverlaySetting(index, 'colorScale', $event)"
+                      @update:model-value="updateOverlaySetting(index, 'colorScale', $event)"
                     />
                     <v-tooltip
                       v-if="overlay.colorTransparency"
                       open-delay="100"
-                      bottom
+                      location="bottom"
                     >
                       <template #activator="{ on }">
                         <v-icon
@@ -942,7 +942,7 @@ export default defineComponent({
                   </v-row>
                   <v-row
                     v-if="overlay.colorScale"
-                    dense
+                    density="compact"
                     class="align-center"
                   >
                     <span> Black Color Replacement:</span>
@@ -955,15 +955,15 @@ export default defineComponent({
                     />
                     <v-color-picker
                       v-if="editBlackColorScale"
-                      :value="overlay.blackColorScale || '#00FF00'"
+                      :model-value="overlay.blackColorScale || '#00FF00'"
                       hide-inputs
-                      @input="updateOverlaySetting(index, 'blackColorScale', $event)"
+                      @update:model-value="updateOverlaySetting(index, 'blackColorScale', $event)"
                     />
 
                   </v-row>
                   <v-row
                     v-if="overlay.colorScale"
-                    dense
+                    density="compact"
                     class="mt-2 align-center"
                   >
                     <span> White Color Replacement:</span>
@@ -977,9 +977,9 @@ export default defineComponent({
 
                     <v-color-picker
                       v-if="editWhiteColorScale"
-                      :value="overlay.whiteColorScale || '#FF0000'"
+                      :model-value="overlay.whiteColorScale || '#FF0000'"
                       hide-inputs
-                      @input="updateOverlaySetting(index, 'whiteColorScale', $event)"
+                      @update:model-value="updateOverlaySetting(index, 'whiteColorScale', $event)"
                     />
 
                   </v-row>
@@ -987,12 +987,12 @@ export default defineComponent({
                   <v-row
                     v-if="overlay.colorTransparency && overlay.overrideValue
                       || overlay.colorScale"
-                    dense
+                    density="compact"
                   >
                     <v-spacer />
                     <v-tooltip
                       open-delay="100"
-                      bottom
+                      location="bottom"
                     >
                       <template #activator="{ on }">
                         <v-btn
@@ -1011,7 +1011,7 @@ export default defineComponent({
                     <v-spacer />
 
                   </v-row>
-                </v-expansion-panel-content>
+                </v-expansion-panel-text>
               </v-expansion-panel>
             </v-expansion-panels>
           </v-card>

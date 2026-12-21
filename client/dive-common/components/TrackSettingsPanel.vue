@@ -104,16 +104,16 @@ export default defineComponent({
   >
     <v-card
       data-testid="tracklist-settings-section-new-tracks"
-      outlined
+      border
       class="pa-2"
       width="300"
-      color="blue-grey darken-3"
+      color="blue-grey-darken-3"
     >
       <div class="subheading">
         New Annotation Settings
       </div>
       <v-row
-        dense
+        density="compact"
         class="align-end"
       >
         <v-col
@@ -128,7 +128,7 @@ export default defineComponent({
             class="ml-0 pa-0"
             x-small
             :items="modes"
-            dense
+            density="compact"
             hide-details
           />
         </v-col>
@@ -138,12 +138,12 @@ export default defineComponent({
         >
           <v-tooltip
             open-delay="200"
-            bottom
+            location="bottom"
             max-width="200"
           >
             <template #activator="{ on }">
               <v-icon
-                small
+                size="small"
                 v-on="on"
               >
                 mdi-help
@@ -156,7 +156,7 @@ export default defineComponent({
         </v-col>
       </v-row>
       <v-row
-        dense
+        density="compact"
         class="mb-2 align-end"
       >
         <v-col
@@ -171,7 +171,7 @@ export default defineComponent({
             class="ml-0 pa-0"
             x-small
             :items="typeList"
-            dense
+            density="compact"
             hide-details
           />
         </v-col>
@@ -182,11 +182,11 @@ export default defineComponent({
           <v-tooltip
             open-delay="200"
             max-width="200"
-            bottom
+            location="bottom"
           >
             <template #activator="{ on }">
               <v-icon
-                small
+                size="small"
                 v-on="on"
               >
                 mdi-help
@@ -203,7 +203,7 @@ export default defineComponent({
               v-model="
                 clientSettings.trackSettings.newTrackSettings.modeSettings.Track.autoAdvanceFrame"
               class="my-0 ml-1 pt-0"
-              dense
+              density="compact"
               label="Advance Frame"
               hide-details
             />
@@ -215,11 +215,11 @@ export default defineComponent({
             <v-tooltip
               open-delay="200"
               max-width="200"
-              bottom
+              location="bottom"
             >
               <template #activator="{ on }">
                 <v-icon
-                  small
+                  size="small"
                   v-on="on"
                 >
                   mdi-help
@@ -235,7 +235,7 @@ export default defineComponent({
               v-model="
                 clientSettings.trackSettings.newTrackSettings.modeSettings.Track.interpolate"
               class="my-0 ml-1 pt-0"
-              dense
+              density="compact"
               label="Interpolate"
               hide-details
             />
@@ -247,11 +247,11 @@ export default defineComponent({
             <v-tooltip
               open-delay="200"
               max-width="200"
-              bottom
+              location="bottom"
             >
               <template #activator="{ on }">
                 <v-icon
-                  small
+                  size="small"
                   v-on="on"
                 >
                   mdi-help
@@ -270,7 +270,7 @@ export default defineComponent({
             v-model="
               clientSettings.trackSettings.newTrackSettings.modeSettings.Detection.continuous"
             class="my-0 ml-1 pt-0"
-            dense
+            density="compact"
             label="Continuous"
             hide-details
           />
@@ -282,11 +282,11 @@ export default defineComponent({
           <v-tooltip
             open-delay="200"
             max-width="200"
-            bottom
+            location="bottom"
           >
             <template #activator="{ on }">
               <v-icon
-                small
+                size="small"
                 v-on="on"
               >
                 mdi-help
@@ -304,14 +304,14 @@ export default defineComponent({
         Deletion Settings
       </div>
       <v-row
-        dense
+        density="compact"
         class="align-end"
       >
         <v-col class="py-1">
           <v-switch
             v-model="clientSettings.trackSettings.deletionSettings.promptUser"
             class="my-0 ml-1 pt-0"
-            dense
+            density="compact"
             label="Prompt User"
             hide-details
           />
@@ -324,11 +324,11 @@ export default defineComponent({
           <v-tooltip
             open-delay="200"
             max-width="200"
-            bottom
+            location="bottom"
           >
             <template #activator="{ on }">
               <v-icon
-                small
+                size="small"
                 v-on="on"
               >
                 mdi-help
@@ -348,7 +348,7 @@ export default defineComponent({
       <v-row
         v-for="setting in segmentationRows"
         :key="setting.key"
-        dense
+        density="compact"
         class="mb-1 align-end"
       >
         <v-col
@@ -363,7 +363,7 @@ export default defineComponent({
             class="ml-0 pa-0"
             x-small
             :items="setting.items"
-            dense
+            density="compact"
             hide-details
           />
         </v-col>
@@ -374,11 +374,11 @@ export default defineComponent({
           <v-tooltip
             open-delay="200"
             max-width="200"
-            bottom
+            location="bottom"
           >
             <template #activator="{ on }">
               <v-icon
-                small
+                size="small"
                 v-on="on"
               >
                 mdi-help
@@ -390,7 +390,7 @@ export default defineComponent({
       </v-row>
       <v-row
         v-if="clientSettings.segmentationSettings.outputMode === 'polygon'"
-        dense
+        density="compact"
         class="mb-1 align-end"
       >
         <v-col
@@ -407,7 +407,7 @@ export default defineComponent({
             :min="polygonPointsMin"
             :max="polygonPointsMax"
             step="5"
-            dense
+            density="compact"
             hide-details
             @change="clampPolygonPoints"
           />
@@ -419,11 +419,11 @@ export default defineComponent({
           <v-tooltip
             open-delay="200"
             max-width="200"
-            bottom
+            location="bottom"
           >
             <template #activator="{ on }">
               <v-icon
-                small
+                size="small"
                 v-on="on"
               >
                 mdi-help

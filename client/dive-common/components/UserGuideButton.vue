@@ -25,13 +25,13 @@ export default {
       v-if="!annotating"
       data-testid="topbar-user-guide-btn"
       dense
-      depressed
+      variant="flat"
       :href="userGuideLink"
       target="_blank"
-      color="secondary darken-2"
+      color="secondary-darken-2"
       class="mx-3"
     >
-      <v-icon left>
+      <v-icon start>
         mdi-help-circle
       </v-icon>
       User Guide
@@ -45,9 +45,9 @@ export default {
         <v-btn
           data-testid="topbar-help-btn"
           dense
-          depressed
+          variant="flat"
           target="_blank"
-          color="secondary darken-2"
+          color="secondary-darken-2"
           class="mx-1"
           v-on="on"
         >
@@ -67,10 +67,10 @@ export default {
           <v-spacer />
           <v-btn
             dense
-            depressed
+            variant="flat"
             :href="userGuideLink"
             target="_blank"
-            color="secondary darken-2"
+            color="secondary-darken-2"
             class="ma-2"
           >
             User Guide

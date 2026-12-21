@@ -147,13 +147,13 @@ export default defineComponent({
     no-gutters
   >
     <span>
-      <v-tooltip bottom>
+      <v-tooltip location="bottom">
         <template #activator="{ on }">
           <div v-on="on">
             <v-btn
               color="primary"
               class="mx-1"
-              small
+              size="small"
               @click="exitMaskEditing()"
             >
               <v-icon>mdi-exit-to-app</v-icon>
@@ -164,14 +164,14 @@ export default defineComponent({
       </v-tooltip>
     </span>
     <span>
-      <v-tooltip bottom>
+      <v-tooltip location="bottom">
         <template #activator="{ on }">
           <div v-on="on">
             <v-btn
               :color="toolEnabled === 'pointer' ? 'primary' : ''"
-              :outlined="toolEnabled !== 'pointer'"
+              :variant="toolEnabled !== 'pointer' ? 'outlined' : undefined"
               class="mx-1"
-              small
+              size="small"
               @click="setEditingMode('pointer')"
             >
               <pre>1:</pre>
@@ -183,14 +183,14 @@ export default defineComponent({
       </v-tooltip>
     </span>
     <span>
-      <v-tooltip bottom>
+      <v-tooltip location="bottom">
         <template #activator="{ on }">
           <div v-on="on">
             <v-btn
               :color="toolEnabled === 'brush' ? 'primary' : ''"
-              :outlined="toolEnabled !== 'brush'"
+              :variant="toolEnabled !== 'brush' ? 'outlined' : undefined"
               class="mx-1"
-              small
+              size="small"
               @click="setEditingMode('brush')"
             >
               <pre>2:</pre>
@@ -202,14 +202,14 @@ export default defineComponent({
       </v-tooltip>
     </span>
     <span>
-      <v-tooltip bottom>
+      <v-tooltip location="bottom">
         <template #activator="{ on }">
           <div v-on="on">
             <v-btn
               :color="toolEnabled === 'eraser' ? 'primary' : ''"
-              :outlined="toolEnabled !== 'eraser'"
+              :variant="toolEnabled !== 'eraser' ? 'outlined' : undefined"
               class="mx-1"
-              small
+              size="small"
               @click="setEditingMode('eraser')"
             >
               <pre>3:</pre>
@@ -220,14 +220,14 @@ export default defineComponent({
         <span>Eraser for removing data from the image</span>
       </v-tooltip>
     </span>
-    <v-tooltip v-if="['eraser', 'brush'].includes(toolEnabled)" bottom>
+    <v-tooltip v-if="['eraser', 'brush'].includes(toolEnabled)" location="bottom">
       <template #activator="{ on }">
         <span
           v-mousetrap="mouseTrapBrushSize"
           v-on="on"
         >
           <v-slider
-            :value="brushSize"
+            :model-value="brushSize"
             step="1"
             min="1"
             :max="maxBrushSize"
@@ -235,7 +235,7 @@ export default defineComponent({
             thumb-label="always"
             hide-details
             style="min-width: 100px; max-width: 100px; max-height: 5px;"
-            @input="sliderChange"
+            @update:model-value="sliderChange"
           />
         </span>
       </template>
@@ -253,13 +253,13 @@ export default defineComponent({
         </div>
       </div>
     </v-tooltip>
-    <v-tooltip bottom>
+    <v-tooltip location="bottom">
       <template #activator="{ on }">
         <div v-on="on">
           <v-btn
             color="success"
             class="mx-1"
-            small
+            size="small"
             @click="setTriggerAction('save')"
           >
             <v-icon>mdi-content-save</v-icon>
@@ -268,14 +268,14 @@ export default defineComponent({
       </template>
       <span>Save Mask</span>
     </v-tooltip>
-    <v-tooltip bottom>
+    <v-tooltip location="bottom">
       <template #activator="{ on }">
         <div v-on="on">
           <v-btn
             color="error"
             :disabled="!existingMask"
             class="mx-1"
-            small
+            size="small"
             @click="deleteMask()"
           >
             <v-icon>mdi-delete-outline</v-icon>

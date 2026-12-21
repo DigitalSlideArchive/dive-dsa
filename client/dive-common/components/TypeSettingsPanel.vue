@@ -61,13 +61,13 @@ export default defineComponent({
         <v-btn
           data-testid="typelist-settings-btn"
           icon
-          small
+          size="small"
           class="mx-2"
           v-bind="attrs"
           v-on="on"
         >
           <v-icon
-            small
+            size="small"
             :color="active ? 'accent' : 'default'"
           >
             mdi-cog
@@ -77,21 +77,21 @@ export default defineComponent({
 
       <v-card
         data-testid="typelist-settings-menu"
-        outlined
+        border
         class="pa-2 pr-4"
-        color="blue-grey darken-3"
+        color="blue-grey-darken-3"
       >
         Type Settings
         <v-row>
           <v-col class="py-1">
             <v-btn
               dense
-              small
-              outlined
+              size="small"
+              variant="outlined"
               hide-details
               @click="importDialog = true"
             >
-              <v-icon small>
+              <v-icon size="small">
                 mdi-plus
               </v-icon>
               Types
@@ -104,12 +104,12 @@ export default defineComponent({
           >
             <v-tooltip
               open-delay="200"
-              bottom
+              location="bottom"
               max-width="200"
             >
               <template #activator="{ on }">
                 <v-icon
-                  small
+                  size="small"
                   v-on="on"
                 >
                   mdi-help
@@ -124,7 +124,7 @@ export default defineComponent({
             <v-switch
               v-model="clientSettings.typeSettings.showEmptyTypes"
               class="my-0 ml-1 pt-0"
-              dense
+              density="compact"
               label="Show Empty"
               hide-details
             />
@@ -136,12 +136,12 @@ export default defineComponent({
           >
             <v-tooltip
               open-delay="200"
-              bottom
+              location="bottom"
               max-width="200"
             >
               <template #activator="{ on }">
                 <v-icon
-                  small
+                  size="small"
                   v-on="on"
                 >
                   mdi-help
@@ -157,7 +157,7 @@ export default defineComponent({
               v-model="clientSettings.typeSettings.lockTypes"
               label="Lock Types"
               class="my-0 ml-1 pt-0"
-              dense
+              density="compact"
               hide-details
             />
           </v-col>
@@ -168,11 +168,11 @@ export default defineComponent({
           >
             <v-tooltip
               open-delay="200"
-              bottom
+              location="bottom"
             >
               <template #activator="{ on }">
                 <v-icon
-                  small
+                  size="small"
                   v-on="on"
                 >
                   mdi-help
@@ -196,11 +196,11 @@ export default defineComponent({
             <v-spacer />
             <v-btn
               icon
-              small
+              size="small"
               @click="importDialog = false"
             >
               <v-icon
-                small
+                size="small"
               >
                 mdi-close
               </v-icon>
@@ -213,7 +213,7 @@ export default defineComponent({
                 <v-col>
                   <v-textarea
                     v-model="importTypes"
-                    outlined
+                    variant="outlined"
                     no-resize
                     rows="10"
                   />
@@ -230,15 +230,14 @@ export default defineComponent({
           <v-card-actions>
             <v-spacer />
             <v-btn
-              depressed=""
-              text
+              variant="text"
               @click="importDialog = false"
             >
               Cancel
             </v-btn>
             <v-btn
               color="primary"
-              depressed
+              variant="flat"
               @click="confirmImport"
             >
               Add

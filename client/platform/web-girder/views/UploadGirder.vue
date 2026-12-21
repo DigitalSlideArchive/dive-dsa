@@ -19,13 +19,6 @@ const JobStatus = allJobStatuses();
 
 export default defineComponent({
   name: 'GirderUpload',
-  setup(_props, { emit }) {
-    const uploader = usefileUploader({
-      girderRest: useGirderRest(),
-      onError: ({ error, file }) => emit('error', { err: error, name: file?.file?.name ?? 'Upload' }),
-    });
-    return { ...uploader, formatSize };
-  },
   props: {
     location: {
       type: Object,
@@ -39,6 +32,13 @@ export default defineComponent({
       type: String,
       default: null,
     },
+  },
+  setup(_props, { emit }) {
+    const uploader = usefileUploader({
+      girderRest: useGirderRest(),
+      onError: ({ error, file }) => emit('error', { err: error, name: file?.file?.name ?? 'Upload' }),
+    });
+    return { ...uploader, formatSize };
   },
   computed: {
     uploadEnabled() {

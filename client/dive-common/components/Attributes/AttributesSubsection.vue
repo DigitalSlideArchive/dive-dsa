@@ -352,7 +352,7 @@ export default defineComponent({
     :data-testid="'trackdetails-attributes-' + mode.toLowerCase()"
   >
     <template
-      slot="header"
+      #header
     >
       <v-row
         class="align-center"
@@ -378,18 +378,18 @@ export default defineComponent({
         <v-tooltip
           v-if="getUISetting('UIAttributeAdding') && user === ''"
           open-delay="200"
-          bottom
+          location="bottom"
           max-width="200"
         >
           <template #activator="{ on }">
             <v-btn
-              small
+              size="small"
               icon
               :disabled="readOnlyMode"
               v-on="on"
               @click="addAttribute"
             >
-              <v-icon small>
+              <v-icon size="small">
                 mdi-plus
               </v-icon>
             </v-btn>
@@ -399,19 +399,19 @@ export default defineComponent({
         <v-tooltip
           v-if="user === ''"
           open-delay="200"
-          bottom
+          location="bottom"
           max-width="200"
         >
           <template #activator="{ on }">
             <v-btn
-              small
+              size="small"
               icon
               class="ml-2"
               :color="activeSettings ? 'accent' : ''"
               v-on="on"
               @click="toggleActiveSettings()"
             >
-              <v-icon small>
+              <v-icon size="small">
                 mdi-eye
               </v-icon>
             </v-btn>
@@ -454,7 +454,7 @@ export default defineComponent({
         v-if="highlightedAttribute !== null"
         class="selected-section"
         no-gutters
-        dense
+        density="compact"
       >
         <v-col
           cols="12"
@@ -513,7 +513,7 @@ export default defineComponent({
 
     <template
       v-if="hasFeature"
-      slot="scroll-section"
+      #scroll-section
     >
       <v-col
         v-if="
@@ -538,7 +538,7 @@ export default defineComponent({
             :class="{
               'highlighted-row': highlightedAttribute !== null && highlightedAttribute.key === attribute.key,
             }"
-            dense
+            density="compact"
             @click="selectAttributeRow(attribute)"
           >
             <v-col class="attribute-name">
@@ -550,7 +550,7 @@ export default defineComponent({
                   }"
                 />
                 <v-tooltip
-                  bottom
+                  location="bottom"
                   open-delay="200"
                   max-width="300"
                   :disabled="!isAttributeNameTruncated(attribute.key)"
@@ -610,10 +610,10 @@ export default defineComponent({
               <v-btn
                 v-if="getUISetting('UIAttributeSettings') && user === ''"
                 icon
-                x-small
+                size="x-small"
                 @click="editAttribute(attribute)"
               >
-                <v-icon small> mdi-cog </v-icon>
+                <v-icon size="small"> mdi-cog </v-icon>
               </v-btn>
             </v-col>
           </v-row>

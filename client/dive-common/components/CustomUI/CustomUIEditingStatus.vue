@@ -27,7 +27,7 @@ export default defineComponent({
 <template>
   <v-card
     data-testid="customui-editing-status"
-    outlined
+    border
     class="custom-ui-editing-status mb-3"
   >
     <v-card-text class="py-2 px-3">
@@ -36,7 +36,7 @@ export default defineComponent({
       </div>
       <div class="d-flex align-start">
         <v-icon
-          small
+          size="small"
           class="mr-2 mt-1"
           :color="statusHeader.color || undefined"
         >

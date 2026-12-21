@@ -50,19 +50,19 @@ export default defineComponent({
   >
     <v-col class="d-flex flex-row py-0 align-center">
       <v-checkbox
-        :input-value="checked"
+        :model-value="checked"
         :color="color"
         dense
         shrink
         hide-details
         class="my-1 pl-2"
-        @change="$emit('setCheckedTypes', $event)"
+        @update:model-value="$emit('setCheckedTypes', $event)"
       >
         <template #label>
           <div class="text-body-medium text-grey-lighten-1 d-flex flex-row nowrap">
             <v-tooltip
               open-delay="200"
-              bottom
+              location="bottom"
             >
               <template #activator="{ on }">
                 <span
@@ -77,7 +77,7 @@ export default defineComponent({
             <v-tooltip
               v-if="confidenceFilterNum"
               open-delay="200"
-              bottom
+              location="bottom"
               class="align-self-end"
             >
               <template #activator="{ on, attrs }">
@@ -97,18 +97,18 @@ export default defineComponent({
       <v-spacer />
       <v-tooltip
         open-delay="100"
-        bottom
+        location="bottom"
       >
         <template #activator="{ on }">
           <v-btn
             class="hover-show-child"
             icon
-            small
+            size="small"
             v-on="on"
             @click="$emit('clickEdit', type)"
           >
             <v-icon
-              small
+              size="small"
             >
               mdi-pencil
             </v-icon>

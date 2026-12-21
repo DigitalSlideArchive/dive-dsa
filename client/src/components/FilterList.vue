@@ -243,18 +243,18 @@ export default defineComponent({
       <v-row
         :data-testid="`${group ? 'typelist-group' : 'typelist'}-header`"
         class="border-highlight align-center"
-        dense
+        density="compact"
       >
         <v-col id="type-header" class="d-flex flex-row align-center py-0 mr-8">
           <v-checkbox
-            :input-value="headCheckState !== -1 ? headCheckState : false"
+            :model-value="headCheckState !== -1 ? headCheckState : false"
             :indeterminate="headCheckState === -1"
             dense
             shrink
             hide-details
             color="white"
             class="my-1 type-checkbox"
-            @change="headCheckClicked"
+            @update:model-value="headCheckClicked"
           />
           <b>Type Filter</b>
           <v-spacer />
@@ -264,7 +264,7 @@ export default defineComponent({
             @click="clickSortToggle"
           />
           <slot name="settings" />
-          <v-tooltip open-delay="100" bottom>
+          <v-tooltip open-delay="100" location="bottom">
             <template #activator="{ on }">
               <v-btn
                 v-if="getUISetting('UIEditing')"
@@ -272,11 +272,11 @@ export default defineComponent({
                 class="hover-show-child"
                 :disabled="checkedTypesRef.length === 0 || readOnlyMode"
                 icon
-                small
+                size="small"
                 v-on="on"
                 @click="clickDelete()"
               >
-                <v-icon small color="error">
+                <v-icon size="small" color="error">
                   mdi-delete
                 </v-icon>
               </v-btn>
@@ -315,8 +315,8 @@ export default defineComponent({
             :display-text="item.displayText"
             :confidence-filter-num="item.confidenceFilterNum"
             :width="width"
-            @setCheckedTypes="updateCheckedType($event, item.type)"
-            @clickEdit="clickEdit"
+            @set-checked-types="updateCheckedType($event, item.type)"
+            @click-edit="clickEdit"
           />
         </template>
       </v-virtual-scroll>

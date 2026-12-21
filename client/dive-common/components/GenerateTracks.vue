@@ -69,12 +69,12 @@ export default defineComponent({
           <v-spacer />
           <v-btn
             icon
-            small
+            size="small"
             color="white"
             @click="generateSettings = false"
           >
             <v-icon
-              small
+              size="small"
             >
               mdi-close
             </v-icon>
@@ -92,8 +92,8 @@ export default defineComponent({
           <v-row>
             <v-text-field
               v-model.number="trackLength"
-              dense
-              outlined
+              density="compact"
+              variant="outlined"
               step="1"
               type="number"
               label="Length"

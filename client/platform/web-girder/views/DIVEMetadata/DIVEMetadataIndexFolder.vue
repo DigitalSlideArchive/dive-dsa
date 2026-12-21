@@ -100,7 +100,7 @@ export default defineComponent({
     :overlay-opacity="0.95"
   >
     <template #activator="{ on: dialogOn, attrs }">
-      <v-tooltip bottom>
+      <v-tooltip location="bottom">
         <template #activator="{ on: tooltipOn }">
           <v-btn
             v-bind="{ ...attrs, ...buttonOptions }"
@@ -128,7 +128,7 @@ export default defineComponent({
         <v-alert
           v-if="indexError"
           type="error"
-          dismissible
+          closable
         >
           {{ indexError }}
         </v-alert>
@@ -159,7 +159,7 @@ export default defineComponent({
           class="mb-2"
         />
         <v-card
-          outlined
+          border
           flat
           class="mt-2"
         >
@@ -174,8 +174,8 @@ export default defineComponent({
               <v-chip
                 v-if="(item.meta && item.meta.annotate)"
                 color="white"
-                x-small
-                outlined
+                size="x-small"
+                variant="outlined"
                 class="mx-3"
               >
                 dataset
@@ -183,8 +183,8 @@ export default defineComponent({
               <v-chip
                 v-if="(item.meta && item.meta.DIVEMetadata)"
                 color="primary"
-                x-small
-                outlined
+                size="x-small"
+                variant="outlined"
                 class="mx-3"
               >
                 metadata
@@ -193,7 +193,7 @@ export default defineComponent({
           </GirderFileManager>
         </v-card>
         <v-btn
-          depressed
+          variant="flat"
           block
           color="primary"
           class="mt-4"

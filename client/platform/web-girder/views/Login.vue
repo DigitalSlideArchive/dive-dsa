@@ -51,12 +51,12 @@ export default defineComponent({
 <template>
   <v-container data-testid="girder-login">
     <v-dialog
-      :value="userDialog"
+      :model-value="userDialog"
       persistent
       max-width="400px"
     >
       <v-alert
-        border="left"
+        border="start"
         elevation="2"
         colored-border
         color="primary"
@@ -73,7 +73,7 @@ export default defineComponent({
           Log in or register to get started.
         </div>
         <v-alert
-          outlined
+          variant="outlined"
           class="my-4"
           data-testid="girder-login-message"
         >

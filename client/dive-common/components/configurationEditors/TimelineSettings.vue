@@ -309,12 +309,12 @@ export default defineComponent({
           <v-spacer />
           <v-btn
             icon
-            small
+            size="small"
             color="white"
             @click="generalDialog = false"
           >
             <v-icon
-              small
+              size="small"
             >
               mdi-close
             </v-icon>
@@ -346,10 +346,10 @@ export default defineComponent({
                       <v-spacer />
                       <v-btn
                         color="primary"
-                        small
+                        size="small"
                         @click="addNewTimelineConfig"
                       >
-                        <v-icon small class="mr-1">
+                        <v-icon size="small" class="mr-1">
                           mdi-plus
                         </v-icon>
                         Add Config
@@ -365,7 +365,7 @@ export default defineComponent({
                       {{ item.name }}
                       <v-icon
                         v-if="item.isActive"
-                        x-small
+                        size="x-small"
                         class="ml-1"
                         color="primary"
                       >
@@ -381,68 +381,68 @@ export default defineComponent({
                   </template>
                   <template #item.actions="{ item }">
                     <div class="d-flex align-center">
-                      <v-tooltip bottom>
+                      <v-tooltip location="bottom">
                         <template #activator="{ on, attrs }">
                           <v-btn
                             icon
-                            x-small
+                            size="x-small"
                             v-bind="attrs"
                             :color="item.isActive ? 'primary' : ''"
                             v-on="on"
                             @click="switchTimelineConfig(item.index)"
                           >
-                            <v-icon x-small>
+                            <v-icon size="x-small">
                               mdi-pencil
                             </v-icon>
                           </v-btn>
                         </template>
                         <span>Edit</span>
                       </v-tooltip>
-                      <v-tooltip bottom>
+                      <v-tooltip location="bottom">
                         <template #activator="{ on, attrs }">
                           <v-btn
                             icon
-                            x-small
+                            size="x-small"
                             v-bind="attrs"
                             :disabled="item.index === 0"
                             v-on="on"
                             @click="moveConfigUp(item.index)"
                           >
-                            <v-icon x-small>
+                            <v-icon size="x-small">
                               mdi-arrow-up
                             </v-icon>
                           </v-btn>
                         </template>
                         <span>Move Up</span>
                       </v-tooltip>
-                      <v-tooltip bottom>
+                      <v-tooltip location="bottom">
                         <template #activator="{ on, attrs }">
                           <v-btn
                             icon
-                            x-small
+                            size="x-small"
                             v-bind="attrs"
                             :disabled="item.index === timelineConfigsList.length - 1"
                             v-on="on"
                             @click="moveConfigDown(item.index)"
                           >
-                            <v-icon x-small>
+                            <v-icon size="x-small">
                               mdi-arrow-down
                             </v-icon>
                           </v-btn>
                         </template>
                         <span>Move Down</span>
                       </v-tooltip>
-                      <v-tooltip bottom>
+                      <v-tooltip location="bottom">
                         <template #activator="{ on, attrs }">
                           <v-btn
                             icon
-                            x-small
+                            size="x-small"
                             v-bind="attrs"
                             color="error"
                             v-on="on"
                             @click="removeTimelineConfig(item.index)"
                           >
-                            <v-icon x-small>
+                            <v-icon size="x-small">
                               mdi-delete
                             </v-icon>
                           </v-btn>
@@ -456,7 +456,7 @@ export default defineComponent({
               <v-alert
                 v-if="selectedConfigIndex < 0"
                 type="info"
-                outlined
+                variant="outlined"
                 class="mt-4"
               >
                 Please select a timeline configuration from the table above to edit.
@@ -486,8 +486,7 @@ export default defineComponent({
         <v-card-actions>
           <v-spacer />
           <v-btn
-            depressed
-            text
+            variant="text"
             @click="generalDialog = false"
           >
             Cancel

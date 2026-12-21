@@ -170,7 +170,7 @@ export default defineComponent({
       :key="`${item.name}_${index}`"
     >
       <v-row
-        dense
+        density="compact"
         class="align-center justify-center"
       >
         <b>
@@ -178,7 +178,7 @@ export default defineComponent({
         </b>
       </v-row>
       <v-row
-        dense
+        density="compact"
         class="align-center justify-center"
       >
         <span class="mx-2">{{ item.range[0] }}</span>
@@ -196,7 +196,7 @@ export default defineComponent({
       :key="`${item.name}_${index}`"
     >
       <v-row
-        dense
+        density="compact"
         class="align-center justify-center"
       >
         <b>
@@ -206,7 +206,7 @@ export default defineComponent({
       <v-row
         v-for="[value, color] in item.values"
         :key="`${value}_${color}`"
-        dense
+        density="compact"
         class="justify-center"
       >
         <v-col

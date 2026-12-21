@@ -848,7 +848,7 @@ export default defineComponent({
           <CustomUITrackList :settings="trackListSettings" />
           <v-divider class="my-2" />
         </template>
-        <v-row v-if="actionButtons.length" dense>
+        <v-row v-if="actionButtons.length" density="compact">
           Action Buttons
         </v-row>
         <v-row v-if="actionButtons.length" class="my-1">
@@ -857,11 +857,11 @@ export default defineComponent({
             :key="`action_${index}`"
             :data-testid="'customui-action-btn-' + index"
           >
-            <v-tooltip bottom>
+            <v-tooltip location="bottom">
               <template #activator="{ on }">
                 <v-btn
                   :color="button.color"
-                  outlined
+                  variant="outlined"
                   class="mx-2"
                   v-on="button.buttonToolTip && on"
                   @click="button.action"
@@ -965,12 +965,12 @@ export default defineComponent({
             <v-tooltip
               v-for="(button, subIndex) in attribute.buttons"
               :key="`button_${subIndex}`"
-              bottom
+              location="bottom"
             >
               <template #activator="{ on }">
                 <v-btn
                   :color="button.disabled ? 'rgba(255, 255, 255, 0.3)' : button.color"
-                  outlined
+                  variant="outlined"
                   class="custom-ui-attribute-button"
                   v-on="button.buttonToolTip && on"
                   @click="!button.disabled ? button.action() : () => undefined"

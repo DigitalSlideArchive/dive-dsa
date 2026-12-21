@@ -47,14 +47,13 @@ export default defineComponent({
 
 <template>
   <v-tooltip
-    bottom
+    location="bottom"
     :open-delay="delay"
   >
     <template #activator="{ on, attrs }">
       <v-btn
         v-bind="attrs"
-        :small="size === 'small'"
-        :x-small="size === 'x-small'"
+        :size="size === 'small' || size === 'x-small' ? size : undefined"
         icon
         :disabled="disabled"
         :color="color"
