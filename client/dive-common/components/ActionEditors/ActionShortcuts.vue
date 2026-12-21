@@ -85,6 +85,11 @@ export default defineComponent({
       configMan.configuration.value.shortcuts = [...shortcutList.value];
     };
 
+    const shortcutItemKey = (item: DIVEActionShortcut) => {
+      const modifiers = (item.shortcut.modifiers || []).join('+');
+      return `${item.shortcut.key || ''}|${modifiers}|${shortcutList.value.indexOf(item)}`;
+    };
+
     const editShortcut = (index?: number) => {
       addEditShortcut.value = true;
       if (index !== undefined) {
@@ -230,6 +235,7 @@ export default defineComponent({
       hasKeyboardShortcut,
       isIconOnlyButton,
       onShortcutOrderEnd,
+      shortcutItemKey,
       getCreateTrackAfterSelectionLabel,
     };
   },
@@ -296,12 +302,12 @@ export default defineComponent({
             </v-row>
             <draggable
               :list="shortcutList"
+              :item-key="shortcutItemKey"
               handle=".drag-handle"
               @end="onShortcutOrderEnd"
             >
+              <template #item="{ element: item, index }">
               <v-row
-                v-for="(item, index) in shortcutList"
-                :key="`shortcut_${item.shortcut.key}_${index}`"
                 :data-testid="'action-shortcut-row-' + index"
                 density="compact"
                 class="px-2 py-1 action-shortcut-list-row align-center"
@@ -402,6 +408,7 @@ export default defineComponent({
                   </v-btn>
                 </v-col>
               </v-row>
+              </template>
             </draggable>
           </div>
           <div v-else-if="editingShortcut !== null">

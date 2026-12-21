@@ -319,12 +319,12 @@ export default defineComponent({
               <draggable
                 v-else
                 :list="attributeButtonOrderList"
+                item-key="key"
                 handle=".drag-handle"
                 @end="onAttributeButtonOrderEnd"
               >
+                <template #item="{ element: item }">
                 <v-row
-                  v-for="item in attributeButtonOrderList"
-                  :key="item.key"
                   density="compact"
                   class="mb-1 align-center"
                 >
@@ -338,6 +338,7 @@ export default defineComponent({
                     <span class="text-body-small text-grey ml-1">({{ item.key }})</span>
                   </v-col>
                 </v-row>
+                </template>
               </draggable>
             </v-expansion-panel-text>
           </v-expansion-panel>

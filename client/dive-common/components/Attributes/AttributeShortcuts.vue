@@ -279,6 +279,11 @@ export default defineComponent({
       emit('update:modelValue', copy.value);
     };
 
+    const shortcutItemKey = (shortcut: AttributeShortcut) => {
+      const modifiers = (shortcut.modifiers || []).join('+');
+      return `${shortcut.type}|${shortcut.key || ''}|${modifiers}|${copy.value.indexOf(shortcut)}`;
+    };
+
     watch(() => props.modelValue, (val) => {
       copy.value = val;
     });
@@ -309,6 +314,7 @@ export default defineComponent({
       editKeyPress,
       copy,
       onShortcutOrderEnd,
+      shortcutItemKey,
     };
   },
 });
@@ -352,12 +358,12 @@ export default defineComponent({
     </v-row>
     <draggable
       :list="copy"
+      :item-key="shortcutItemKey"
       handle=".drag-handle"
       @end="onShortcutOrderEnd"
     >
+      <template #item="{ element: shortcut, index }">
       <v-row
-        v-for="(shortcut, index) in copy"
-        :key="`${shortcut.type}_shortcut_${index}_${shortcut.key}`"
         :data-testid="'attribute-shortcut-row-' + index"
         density="compact"
         class="px-2 py-1 shortcut-list-row align-center"
@@ -475,6 +481,7 @@ export default defineComponent({
           </v-btn>
         </v-col>
       </v-row>
+      </template>
     </draggable>
     <v-dialog
       v-model="editShortcutDialog"

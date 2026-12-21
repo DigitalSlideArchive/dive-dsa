@@ -566,8 +566,9 @@ export default defineComponent({
           Edit
         </v-col>
       </v-row>
-      <draggable :list="ungroupedKeys" :group="{ name: 'metadata-keys' }" handle=".drag-handle" @end="onDragEnd">
-        <v-card v-for="item in ungroupedKeys" :key="item.name" border class="mb-2 pa-2">
+      <draggable :list="ungroupedKeys" item-key="name" :group="{ name: 'metadata-keys' }" handle=".drag-handle" @end="onDragEnd">
+        <template #item="{ element: item }">
+        <v-card border class="mb-2 pa-2">
           <v-row density="compact" class="align-center">
             <v-col cols="1">
               <v-icon class="drag-handle" :disabled="processing">
@@ -641,6 +642,7 @@ export default defineComponent({
             </v-col>
           </v-row>
         </v-card>
+        </template>
       </draggable>
     </v-card>
 
@@ -678,8 +680,9 @@ export default defineComponent({
           Edit
         </v-col>
       </v-row>
-      <draggable :list="group.keys" :group="{ name: 'metadata-keys' }" handle=".drag-handle" @end="onDragEnd">
-        <v-card v-for="item in group.keys" :key="item.name" border class="mb-2 pa-2">
+      <draggable :list="group.keys" item-key="name" :group="{ name: 'metadata-keys' }" handle=".drag-handle" @end="onDragEnd">
+        <template #item="{ element: item }">
+        <v-card border class="mb-2 pa-2">
           <v-row density="compact" class="align-center">
             <v-col cols="1">
               <v-icon class="drag-handle" :disabled="processing">
@@ -753,6 +756,7 @@ export default defineComponent({
             </v-col>
           </v-row>
         </v-card>
+        </template>
       </draggable>
     </v-card>
     <v-dialog v-model="deleteDialog" width="600">
