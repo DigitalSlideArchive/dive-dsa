@@ -150,11 +150,11 @@ export default defineComponent({
       open-delay="200"
       location="bottom"
     >
-      <template #activator="{ on }">
+      <template #activator="{ props }">
         <v-icon
           size="small"
           class="mx-2"
-          v-on="on"
+          v-bind="props"
         >
           mdi-information
         </v-icon>

@@ -158,8 +158,8 @@ export default defineComponent({
         open-delay="250"
         rounded="lg"
       >
-        <template #activator="{ on }">
-          <v-btn variant="outlined" size="x-small" class="mr-1" v-on="on">
+        <template #activator="{ props }">
+          <v-btn variant="outlined" size="x-small" class="mr-1" v-bind="props">
             {{ activeTimelineConfig?.name || `${activeConfigIndex}` }}
             <v-icon class="pa-0 pl-2" size="x-small">mdi-chevron-down-box</v-icon>
           </v-btn>
@@ -199,8 +199,8 @@ export default defineComponent({
           open-delay="250"
           rounded="lg"
         >
-          <template #activator="{ on }">
-            <v-btn variant="outlined" size="x-small" class="mr-1" v-on="on">
+          <template #activator="{ props }">
+            <v-btn variant="outlined" size="x-small" class="mr-1" v-bind="props">
               Timelines
               <v-icon class="pa-0 pl-2" size="x-small">mdi-chevron-down-box</v-icon>
             </v-btn>
@@ -258,12 +258,12 @@ export default defineComponent({
           open-delay="250"
           rounded="lg"
         >
-          <template #activator="{ on }">
+          <template #activator="{ props }">
             <v-btn
               :variant="timelineBtns.map((item) => item.name).includes(currentView) ? 'outlined' : 'flat'"
               size="x-small"
               class="mr-1"
-              v-on="on"
+              v-bind="props"
             >
               <v-icon v-if="iconMap[currentViewType]" size="x-small">{{
                 iconMap[currentViewType]

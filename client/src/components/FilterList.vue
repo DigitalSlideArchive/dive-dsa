@@ -265,7 +265,7 @@ export default defineComponent({
           />
           <slot name="settings" />
           <v-tooltip open-delay="100" location="bottom">
-            <template #activator="{ on }">
+            <template #activator="{ props }">
               <v-btn
                 v-if="getUISetting('UIEditing')"
                 :data-testid="`${group ? 'typelist-group' : 'typelist'}-delete-btn`"
@@ -273,7 +273,7 @@ export default defineComponent({
                 :disabled="checkedTypesRef.length === 0 || readOnlyMode"
                 icon
                 size="small"
-                v-on="on"
+                v-bind="props"
                 @click="clickDelete()"
               >
                 <v-icon size="small" color="error">

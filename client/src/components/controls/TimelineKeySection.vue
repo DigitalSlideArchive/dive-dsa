@@ -180,10 +180,10 @@ export default defineComponent({
           max-width="220"
           content-class="customTooltip"
         >
-          <template #activator="{ on }">
+          <template #activator="{ props }">
             <span
               class="key-centered-title-row"
-              v-on="on"
+              v-bind="props"
             >
               <span>{{ timeline.name }}</span>
               <v-icon
@@ -221,10 +221,10 @@ export default defineComponent({
           max-width="220"
           content-class="customTooltip"
         >
-          <template #activator="{ on }">
+          <template #activator="{ props }">
             <span
               class="key-centered-title-row"
-              v-on="on"
+              v-bind="props"
             >
               <span>{{ timeline.name }}</span>
               <v-icon
@@ -254,10 +254,10 @@ export default defineComponent({
           location="top"
           content-class="customTooltip"
         >
-          <template #activator="{ on }">
+          <template #activator="{ props }">
             <span
               class="key-centered-title"
-              v-on="on"
+              v-bind="props"
             >{{ timeline.name }}</span>
           </template>
           <span>{{ timeline.name }}</span>
@@ -275,10 +275,10 @@ export default defineComponent({
           max-width="220"
           content-class="customTooltip"
         >
-          <template #activator="{ on }">
+          <template #activator="{ props }">
             <span
               class="key-centered-title"
-              v-on="on"
+              v-bind="props"
             >{{ timeline.name }}</span>
           </template>
           <div class="key-tooltip-title">
@@ -310,10 +310,10 @@ export default defineComponent({
           max-width="220"
           content-class="customTooltip"
         >
-          <template #activator="{ on }">
+          <template #activator="{ props }">
             <span
               class="key-centered-title-row"
-              v-on="on"
+              v-bind="props"
             >
               <span>{{ timeline.name }}</span>
               <v-icon
@@ -343,10 +343,10 @@ export default defineComponent({
           location="top"
           content-class="customTooltip"
         >
-          <template #activator="{ on }">
+          <template #activator="{ props }">
             <span
               class="key-centered-title"
-              v-on="on"
+              v-bind="props"
             >{{ timeline.name }}</span>
           </template>
           <span>{{ timeline.name }}</span>
@@ -375,10 +375,10 @@ export default defineComponent({
             max-width="200"
             content-class="customTooltip"
           >
-            <template #activator="{ on }">
+            <template #activator="{ props }">
               <div
                 class="key-row key-swimlane-row"
-                v-on="on"
+                v-bind="props"
               >
                 <div
                   class="key-item"
@@ -419,10 +419,10 @@ export default defineComponent({
           location="top"
           content-class="customTooltip"
         >
-          <template #activator="{ on }">
+          <template #activator="{ props }">
             <span
               class="key-centered-title"
-              v-on="on"
+              v-bind="props"
             >{{ timeline.name }}</span>
           </template>
           <span>{{ timeline.name }}</span>
@@ -443,10 +443,10 @@ export default defineComponent({
           max-width="220"
           content-class="customTooltip"
         >
-          <template #activator="{ on }">
+          <template #activator="{ props }">
             <span
               class="key-centered-title"
-              v-on="on"
+              v-bind="props"
             >Detections</span>
           </template>
           <div class="key-tooltip-title">
@@ -476,10 +476,10 @@ export default defineComponent({
           max-width="220"
           content-class="customTooltip"
         >
-          <template #activator="{ on }">
+          <template #activator="{ props }">
             <span
               class="key-centered-title"
-              v-on="on"
+              v-bind="props"
             >Events</span>
           </template>
           <div class="key-tooltip-title">
@@ -509,10 +509,10 @@ export default defineComponent({
           max-width="220"
           content-class="customTooltip"
         >
-          <template #activator="{ on }">
+          <template #activator="{ props }">
             <span
               class="key-centered-title"
-              v-on="on"
+              v-bind="props"
             >Groups</span>
           </template>
           <div class="key-tooltip-title">
@@ -543,10 +543,10 @@ export default defineComponent({
           max-width="220"
           content-class="customTooltip"
         >
-          <template #activator="{ on }">
+          <template #activator="{ props }">
             <span
               class="key-centered-title-row"
-              v-on="on"
+              v-bind="props"
             >
               <span>{{ legacyView }}</span>
               <v-icon
@@ -576,10 +576,10 @@ export default defineComponent({
           location="top"
           content-class="customTooltip"
         >
-          <template #activator="{ on }">
+          <template #activator="{ props }">
             <span
               class="key-centered-title"
-              v-on="on"
+              v-bind="props"
             >{{ legacyView }}</span>
           </template>
           <span>{{ legacyView }}</span>
@@ -597,10 +597,10 @@ export default defineComponent({
           max-width="220"
           content-class="customTooltip"
         >
-          <template #activator="{ on }">
+          <template #activator="{ props }">
             <span
               class="key-centered-title-row"
-              v-on="on"
+              v-bind="props"
             >
               <span>{{ legacyView }}</span>
               <v-icon
@@ -630,10 +630,10 @@ export default defineComponent({
           location="top"
           content-class="customTooltip"
         >
-          <template #activator="{ on }">
+          <template #activator="{ props }">
             <span
               class="key-centered-title"
-              v-on="on"
+              v-bind="props"
             >{{ legacyView }}</span>
           </template>
           <span>{{ legacyView }}</span>
@@ -661,10 +661,10 @@ export default defineComponent({
             max-width="200"
             content-class="customTooltip"
           >
-            <template #activator="{ on }">
+            <template #activator="{ props }">
               <div
                 class="key-row key-swimlane-row"
-                v-on="on"
+                v-bind="props"
               >
                 <div
                   class="key-item"
@@ -705,10 +705,10 @@ export default defineComponent({
           location="top"
           content-class="customTooltip"
         >
-          <template #activator="{ on }">
+          <template #activator="{ props }">
             <span
               class="key-centered-title"
-              v-on="on"
+              v-bind="props"
             >{{ legacyView }}</span>
           </template>
           <span>{{ legacyView }}</span>

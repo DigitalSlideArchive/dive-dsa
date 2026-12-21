@@ -179,7 +179,7 @@ export default defineComponent({
     v-bind="menuOptions"
     max-width="280"
   >
-    <template #activator="{ on: menuOn }">
+    <template #activator="{ props }">
       <v-tooltip location="bottom">
         <template #activator="{ on: tooltipOn }">
           <v-btn
@@ -187,7 +187,7 @@ export default defineComponent({
             class="ma-0"
             :color="trackingJob ? 'warning' : ''"
             v-bind="buttonOptions"
-            v-on="{ ...tooltipOn, ...menuOn }"
+            props""v-on="v-bind="
           >
             <div>
               <v-icon>
@@ -247,10 +247,10 @@ export default defineComponent({
                       open-delay="100"
                       location="bottom"
                     >
-                      <template #activator="{ on }">
+                      <template #activator="{ props }">
                         <v-icon
                           class="ml-2"
-                          v-on="on"
+                          v-bind="props"
                         >
                           mdi-information
                         </v-icon>
@@ -264,10 +264,10 @@ export default defineComponent({
                       open-delay="100"
                       location="bottom"
                     >
-                      <template #activator="{ on }">
+                      <template #activator="{ props }">
                         <v-icon
                           class="ml-2"
-                          v-on="on"
+                          v-bind="props"
                         >
                           mdi-information
                         </v-icon>
@@ -342,10 +342,10 @@ export default defineComponent({
               open-delay="100"
               location="bottom"
             >
-              <template #activator="{ on }">
+              <template #activator="{ props }">
                 <v-icon
                   class="ml-2"
-                  v-on="on"
+                  v-bind="props"
                 >
                   mdi-information
                 </v-icon>

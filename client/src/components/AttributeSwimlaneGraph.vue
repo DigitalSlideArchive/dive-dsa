@@ -317,12 +317,12 @@ export default defineComponent({
               location="top"
               max-width="340"
             >
-              <template #activator="{ on }">
+              <template #activator="{ props }">
                 <v-btn
                   icon
                   size="small"
                   class="ml-1"
-                  v-on="on"
+                  v-bind="props"
                 >
                   <v-icon>mdi-help-circle-outline</v-icon>
                 </v-btn>
@@ -366,8 +366,8 @@ export default defineComponent({
               location="top"
               max-width="200"
             >
-              <template #activator="{ on }">
-                <v-icon class="ml-2" v-on="on">
+              <template #activator="{ props }">
+                <v-icon class="ml-2" v-bind="props">
                   mdi-information-outline
                 </v-icon>
               </template>
@@ -387,11 +387,11 @@ export default defineComponent({
                   location="top"
                   max-width="320"
                 >
-                  <template #activator="{ on }">
+                  <template #activator="{ props }">
                     <v-btn
                       icon
                       size="x-small"
-                      v-on="on"
+                      v-bind="props"
                     >
                       <v-icon size="small">
                         mdi-information-outline

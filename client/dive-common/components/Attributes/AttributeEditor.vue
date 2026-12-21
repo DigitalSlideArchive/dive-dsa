@@ -606,8 +606,8 @@ export default defineComponent({
               open-delay="100"
               location="bottom"
             >
-              <template #activator="{ on }">
-                <div v-on="on">
+              <template #activator="{ props }">
+                <div v-bind="props">
                   <v-btn
                     class="hover-show-child"
                     color="error"

@@ -858,12 +858,12 @@ export default defineComponent({
             :data-testid="'customui-action-btn-' + index"
           >
             <v-tooltip location="bottom">
-              <template #activator="{ on }">
+              <template #activator="{ props }">
                 <v-btn
                   :color="button.color"
                   variant="outlined"
                   class="mx-2"
-                  v-on="button.buttonToolTip && on"
+                  v-on="v-bind=&quot;props&quot;"
                   @click="button.action"
                 >
                   <template v-if="button.prependIcon !== undefined">
@@ -967,12 +967,12 @@ export default defineComponent({
               :key="`button_${subIndex}`"
               location="bottom"
             >
-              <template #activator="{ on }">
+              <template #activator="{ props }">
                 <v-btn
                   :color="button.disabled ? 'rgba(255, 255, 255, 0.3)' : button.color"
                   variant="outlined"
                   class="custom-ui-attribute-button"
-                  v-on="button.buttonToolTip && on"
+                  v-on="v-bind=&quot;props&quot;"
                   @click="!button.disabled ? button.action() : () => undefined"
                 >
                   <template v-if="button.prependIcon !== undefined">

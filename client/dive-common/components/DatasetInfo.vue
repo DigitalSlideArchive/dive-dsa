@@ -261,8 +261,8 @@ export default defineComponent({
                     <span class="d-inline-flex align-center">
                       {{ group.name }}
                       <v-tooltip v-if="group.description" location="bottom" max-width="320" open-delay="200">
-                        <template #activator="{ on }">
-                          <v-icon size="small" class="ml-1" color="grey-lighten-1" v-on="on">
+                        <template #activator="{ props }">
+                          <v-icon size="small" class="ml-1" color="grey-lighten-1" v-bind="props">
                             mdi-information
                           </v-icon>
                         </template>
@@ -332,8 +332,8 @@ export default defineComponent({
                           <span class="d-inline-flex align-center">
                             {{ group.name }}
                             <v-tooltip v-if="group.description" location="bottom" max-width="320" open-delay="200">
-                              <template #activator="{ on }">
-                                <v-icon size="small" class="ml-1" color="grey-lighten-1" v-on="on">
+                              <template #activator="{ props }">
+                                <v-icon size="small" class="ml-1" color="grey-lighten-1" v-bind="props">
                                   mdi-information
                                 </v-icon>
                               </template>

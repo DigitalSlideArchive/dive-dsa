@@ -111,7 +111,7 @@ export default defineComponent({
     v-bind="menuOptions"
     max-width="280"
   >
-    <template #activator="{ on: menuOn }">
+    <template #activator="{ props }">
       <v-tooltip location="bottom">
         <template #activator="{ on: tooltipOn }">
           <v-btn
@@ -119,7 +119,7 @@ export default defineComponent({
             class="ma-0"
             v-bind="buttonOptions"
             :disabled="!datasetId || processing"
-            v-on="{ ...tooltipOn, ...menuOn }"
+            props""v-on="v-bind="
           >
             <div>
               <v-icon>

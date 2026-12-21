@@ -220,8 +220,8 @@ export default defineComponent({
               open-delay="100"
               location="bottom"
             >
-              <template #activator="{ on }">
-                <v-icon v-on="on">
+              <template #activator="{ props }">
+                <v-icon v-bind="props">
                   mdi-information
                 </v-icon>
               </template>
@@ -255,7 +255,7 @@ export default defineComponent({
               class="mx-2"
               style="max-width:250px"
             >
-              <template #selection="{ item }">
+              <template #chip="{ item }">
                 <v-chip
                   closable
                   :color="typeStylingRef.color(item)"
@@ -289,8 +289,8 @@ export default defineComponent({
               open-delay="100"
               location="bottom"
             >
-              <template #activator="{ on }">
-                <v-icon v-on="on">
+              <template #activator="{ props }">
+                <v-icon v-bind="props">
                   mdi-information
                 </v-icon>
               </template>
@@ -339,8 +339,8 @@ export default defineComponent({
               open-delay="100"
               location="bottom"
             >
-              <template #activator="{ on }">
-                <v-icon v-on="on">
+              <template #activator="{ props }">
+                <v-icon v-bind="props">
                   mdi-information
                 </v-icon>
               </template>
@@ -392,8 +392,8 @@ export default defineComponent({
               open-delay="100"
               location="bottom"
             >
-              <template #activator="{ on }">
-                <v-icon v-on="on">
+              <template #activator="{ props }">
+                <v-icon v-bind="props">
                   mdi-information
                 </v-icon>
               </template>
@@ -439,8 +439,8 @@ export default defineComponent({
               open-delay="100"
               location="bottom"
             >
-              <template #activator="{ on }">
-                <v-icon v-on="on">
+              <template #activator="{ props }">
+                <v-icon v-bind="props">
                   mdi-information
                 </v-icon>
               </template>
@@ -498,8 +498,8 @@ export default defineComponent({
               open-delay="100"
               location="bottom"
             >
-              <template #activator="{ on }">
-                <v-icon v-on="on">
+              <template #activator="{ props }">
+                <v-icon v-bind="props">
                   mdi-information
                 </v-icon>
               </template>

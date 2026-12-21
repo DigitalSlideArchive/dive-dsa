@@ -576,16 +576,16 @@ export default defineComponent({
             </v-col>
             <v-col cols="2">
               <v-tooltip location="bottom" open-delay="200">
-                <template #activator="{ on }">
-                  <v-icon :color="item.visible ? 'primary' : ''" v-on="on" @click="toggleListVisibility(item)">
+                <template #activator="{ props }">
+                  <v-icon :color="item.visible ? 'primary' : ''" v-bind="props" @click="toggleListVisibility(item)">
                     {{ getListEyeState(item).icon }}
                   </v-icon>
                 </template>
                 <span>{{ getListEyeState(item).tooltip }}</span>
               </v-tooltip>
               <v-tooltip location="bottom" open-delay="200">
-                <template #activator="{ on }">
-                  <v-icon :color="item.filterVisible ? 'primary' : ''" class="ml-2" v-on="on" @click="toggleFilterVisibility(item)">
+                <template #activator="{ props }">
+                  <v-icon :color="item.filterVisible ? 'primary' : ''" class="ml-2" v-bind="props" @click="toggleFilterVisibility(item)">
                     {{ getFilterEyeState(item).icon }}
                   </v-icon>
                 </template>
@@ -604,34 +604,34 @@ export default defineComponent({
             <v-col cols="3">
               <v-row density="compact" no-gutters class="edit-actions-row align-center">
                 <v-tooltip location="bottom" open-delay="200">
-                  <template #activator="{ on }">
-                    <v-icon class="mr-1" size="small" v-on="on" @click="openDescriptionDialog(item)">
+                  <template #activator="{ props }">
+                    <v-icon class="mr-1" size="small" v-bind="props" @click="openDescriptionDialog(item)">
                       mdi-text-box-outline
                     </v-icon>
                   </template>
                   <span>Edit metadata key description</span>
                 </v-tooltip>
                 <v-tooltip location="bottom" open-delay="200">
-                  <template v-if="getUnlockRestrictionReason(item.name)" #activator="{ on }">
-                    <v-icon color="error" v-on="on">
+                  <template v-if="getUnlockRestrictionReason(item.name)" #activator="{ props }">
+                    <v-icon color="error" v-bind="props">
                       mdi-lock-alert
                     </v-icon>
                   </template>
-                  <template v-else #activator="{ on }">
-                    <v-icon :color="!item.unlocked ? '' : 'warning'" v-on="on" @click="toggleUnlock(item)">
+                  <template v-else #activator="{ props }">
+                    <v-icon :color="!item.unlocked ? '' : 'warning'" v-bind="props" @click="toggleUnlock(item)">
                       {{ item.unlocked ? 'mdi-lock-open' : 'mdi-lock' }}
                     </v-icon>
                   </template>
                   <span>{{ getUnlockRestrictionReason(item.name) || (item.unlocked ? 'Field is unlocked for editing' : 'Field is locked from editing') }}</span>
                 </v-tooltip>
                 <v-tooltip location="bottom" open-delay="200">
-                  <template v-if="getDeleteRestrictionReason(item.name)" #activator="{ on }">
-                    <v-icon color="error" v-on="on">
+                  <template v-if="getDeleteRestrictionReason(item.name)" #activator="{ props }">
+                    <v-icon color="error" v-bind="props">
                       mdi-delete-off
                     </v-icon>
                   </template>
-                  <template v-else #activator="{ on }">
-                    <v-icon color="error" v-on="on" @click="prepDeleteMetadata(item)">
+                  <template v-else #activator="{ props }">
+                    <v-icon color="error" v-bind="props" @click="prepDeleteMetadata(item)">
                       mdi-delete
                     </v-icon>
                   </template>
@@ -688,16 +688,16 @@ export default defineComponent({
             </v-col>
             <v-col cols="2">
               <v-tooltip location="bottom" open-delay="200">
-                <template #activator="{ on }">
-                  <v-icon :color="item.visible ? 'primary' : ''" v-on="on" @click="toggleListVisibility(item)">
+                <template #activator="{ props }">
+                  <v-icon :color="item.visible ? 'primary' : ''" v-bind="props" @click="toggleListVisibility(item)">
                     {{ getListEyeState(item).icon }}
                   </v-icon>
                 </template>
                 <span>{{ getListEyeState(item).tooltip }}</span>
               </v-tooltip>
               <v-tooltip location="bottom" open-delay="200">
-                <template #activator="{ on }">
-                  <v-icon :color="item.filterVisible ? 'primary' : ''" class="ml-2" v-on="on" @click="toggleFilterVisibility(item)">
+                <template #activator="{ props }">
+                  <v-icon :color="item.filterVisible ? 'primary' : ''" class="ml-2" v-bind="props" @click="toggleFilterVisibility(item)">
                     {{ getFilterEyeState(item).icon }}
                   </v-icon>
                 </template>
@@ -716,34 +716,34 @@ export default defineComponent({
             <v-col cols="3">
               <v-row density="compact" no-gutters class="edit-actions-row align-center">
                 <v-tooltip location="bottom" open-delay="200">
-                  <template #activator="{ on }">
-                    <v-icon class="mr-1" size="small" v-on="on" @click="openDescriptionDialog(item)">
+                  <template #activator="{ props }">
+                    <v-icon class="mr-1" size="small" v-bind="props" @click="openDescriptionDialog(item)">
                       mdi-text-box-outline
                     </v-icon>
                   </template>
                   <span>Edit metadata key description</span>
                 </v-tooltip>
                 <v-tooltip location="bottom" open-delay="200">
-                  <template v-if="getUnlockRestrictionReason(item.name)" #activator="{ on }">
-                    <v-icon color="error" v-on="on">
+                  <template v-if="getUnlockRestrictionReason(item.name)" #activator="{ props }">
+                    <v-icon color="error" v-bind="props">
                       mdi-lock-alert
                     </v-icon>
                   </template>
-                  <template v-else #activator="{ on }">
-                    <v-icon :color="!item.unlocked ? '' : 'warning'" v-on="on" @click="toggleUnlock(item)">
+                  <template v-else #activator="{ props }">
+                    <v-icon :color="!item.unlocked ? '' : 'warning'" v-bind="props" @click="toggleUnlock(item)">
                       {{ item.unlocked ? 'mdi-lock-open' : 'mdi-lock' }}
                     </v-icon>
                   </template>
                   <span>{{ getUnlockRestrictionReason(item.name) || (item.unlocked ? 'Field is unlocked for editing' : 'Field is locked from editing') }}</span>
                 </v-tooltip>
                 <v-tooltip location="bottom" open-delay="200">
-                  <template v-if="getDeleteRestrictionReason(item.name)" #activator="{ on }">
-                    <v-icon color="error" v-on="on">
+                  <template v-if="getDeleteRestrictionReason(item.name)" #activator="{ props }">
+                    <v-icon color="error" v-bind="props">
                       mdi-delete-off
                     </v-icon>
                   </template>
-                  <template v-else #activator="{ on }">
-                    <v-icon color="error" v-on="on" @click="prepDeleteMetadata(item)">
+                  <template v-else #activator="{ props }">
+                    <v-icon color="error" v-bind="props" @click="prepDeleteMetadata(item)">
                       mdi-delete
                     </v-icon>
                   </template>

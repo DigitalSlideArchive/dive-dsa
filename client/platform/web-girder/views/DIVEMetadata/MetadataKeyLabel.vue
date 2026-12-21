@@ -25,12 +25,12 @@ export default defineComponent({
       max-width="360"
       open-delay="200"
     >
-      <template #activator="{ on }">
+      <template #activator="{ props }">
         <v-icon
           size="small"
           class="ml-1 metadata-key-label__icon"
           color="grey-lighten-1"
-          v-on="on"
+          v-bind="props"
         >
           mdi-information
         </v-icon>

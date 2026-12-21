@@ -367,11 +367,11 @@ export default defineComponent({
       open-delay="100"
       location="top"
     >
-      <template #activator="{ on }">
+      <template #activator="{ props }">
         <div
           class="yaxisclick"
           :style="`height: ${clientHeight}px; top:${chartTop}px`"
-          v-on="on"
+          v-bind="props"
           @dblclick="doubleClick"
         />
       </template>

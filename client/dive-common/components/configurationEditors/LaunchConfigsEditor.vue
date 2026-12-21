@@ -89,13 +89,13 @@ export default defineComponent({
                 offset-y
                 location="bottom start"
               >
-                <template #activator="{ on, attrs }">
+                <template #activator="{ props }">
                   <v-btn
-                    v-bind="attrs"
+
                     icon
                     size="small"
                     class="mr-1"
-                    v-on="on"
+                    v-bind="props"
                   >
                     <span
                       class="color-swatch"

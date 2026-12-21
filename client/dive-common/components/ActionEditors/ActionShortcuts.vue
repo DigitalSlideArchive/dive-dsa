@@ -314,8 +314,8 @@ export default defineComponent({
                 <v-col cols="2">
                   <template v-if="hasKeyboardShortcut(item)">
                     <v-tooltip open-delay="200" location="bottom">
-                      <template #activator="{ on }">
-                        <v-icon size="small" class="mr-1" color="primary" v-on="on">
+                      <template #activator="{ props }">
+                        <v-icon size="small" class="mr-1" color="primary" v-bind="props">
                           mdi-keyboard-outline
                         </v-icon>
                       </template>
@@ -330,8 +330,8 @@ export default defineComponent({
                     open-delay="200"
                     location="bottom"
                   >
-                    <template #activator="{ on }">
-                      <v-icon size="small" v-on="on">
+                    <template #activator="{ props }">
+                      <v-icon size="small" v-bind="props">
                         mdi-keyboard-off-outline
                       </v-icon>
                     </template>
@@ -344,13 +344,13 @@ export default defineComponent({
                     open-delay="200"
                     location="bottom"
                   >
-                    <template #activator="{ on }">
+                    <template #activator="{ props }">
                       <v-btn
                         size="x-small"
                         variant="outlined"
                         :class="{ 'shortcut-button-preview--icon-only': isIconOnlyButton(item.button) }"
                         :color="item.button.buttonColor || 'primary'"
-                        v-on="on"
+                        v-bind="props"
                         @click.stop.prevent
                       >
                         <v-icon

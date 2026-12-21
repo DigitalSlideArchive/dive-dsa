@@ -370,8 +370,8 @@ export default defineComponent({
         <v-col cols="2">
           <template v-if="hasKeyboardShortcut(shortcut)">
             <v-tooltip open-delay="200" location="bottom">
-              <template #activator="{ on }">
-                <v-icon size="small" class="mr-1" color="primary" v-on="on">
+              <template #activator="{ props }">
+                <v-icon size="small" class="mr-1" color="primary" v-bind="props">
                   mdi-keyboard-outline
                 </v-icon>
               </template>
@@ -386,8 +386,8 @@ export default defineComponent({
             open-delay="200"
             location="bottom"
           >
-            <template #activator="{ on }">
-              <v-icon size="small" v-on="on">
+            <template #activator="{ props }">
+              <v-icon size="small" v-bind="props">
                 mdi-keyboard-off-outline
               </v-icon>
             </template>
@@ -411,8 +411,8 @@ export default defineComponent({
             open-delay="200"
             location="bottom"
           >
-            <template #activator="{ on }">
-              <div class="shortcut-button-preview-wrapper" v-on="on">
+            <template #activator="{ props }">
+              <div class="shortcut-button-preview-wrapper" v-bind="props">
                 <v-btn
                   size="x-small"
                   variant="outlined"
@@ -454,8 +454,8 @@ export default defineComponent({
             location="bottom"
             max-width="200"
           >
-            <template #activator="{ on }">
-              <v-icon size="small" v-on="on">
+            <template #activator="{ props }">
+              <v-icon size="small" v-bind="props">
                 mdi-card-text-outline
               </v-icon>
             </template>
@@ -577,8 +577,8 @@ export default defineComponent({
               location="bottom"
               max-width="200"
             >
-              <template #activator="{ on }">
-                <v-icon class="ml-2" v-on="on">
+              <template #activator="{ props }">
+                <v-icon class="ml-2" v-bind="props">
                   mdi-information-outline
                 </v-icon>
               </template>
@@ -594,8 +594,8 @@ export default defineComponent({
               location="bottom"
               max-width="200"
             >
-              <template #activator="{ on }">
-                <v-icon class="ml-2" v-on="on">
+              <template #activator="{ props }">
+                <v-icon class="ml-2" v-bind="props">
                   mdi-information-outline
                 </v-icon>
               </template>

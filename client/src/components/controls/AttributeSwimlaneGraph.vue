@@ -807,11 +807,11 @@ export default defineComponent({
       @mouseout="mouseout"
     >
       <v-tooltip open-delay="100" location="top">
-        <template #activator="{ on }">
+        <template #activator="{ props }">
           <div
             class="yaxisclick"
             :style="`height: ${clientHeight - 10}px !important; top:${chartTop}px`"
-            v-on="on"
+            v-bind="props"
             @click="showSymbols = !showSymbols; update()"
           />
         </template>

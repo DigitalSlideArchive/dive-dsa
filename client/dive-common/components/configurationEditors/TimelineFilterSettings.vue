@@ -161,7 +161,7 @@ export default defineComponent({
               chips
               label="Filter Types"
             >
-              <template #selection="{ item }">
+              <template #chip="{ item }">
                 <v-chip
                   closable
                   :color="typeStylingRef.color(item)"

@@ -237,8 +237,8 @@ export default defineComponent({
           location="bottom"
           :color="usedTypesRef.includes(data.selectedType) ? 'error' : ''"
         >
-          <template #activator="{ on }">
-            <div v-on="on">
+          <template #activator="{ props }">
+            <div v-bind="props">
               <v-btn
                 class="hover-show-child"
                 :disabled="usedTypesRef.includes(data.selectedType)"

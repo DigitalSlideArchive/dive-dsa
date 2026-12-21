@@ -119,13 +119,13 @@ export default defineComponent({
 <template>
   <span>
     <v-tooltip location="bottom" open-delay="400">
-      <template #activator="{ on }">
+      <template #activator="{ props }">
         <v-btn
           class="ma-1 pa-0"
           variant="outlined"
           color="primary"
           size="x-small"
-          v-on="on"
+          v-bind="props"
           @click="launchEditor"
         >
           <v-icon

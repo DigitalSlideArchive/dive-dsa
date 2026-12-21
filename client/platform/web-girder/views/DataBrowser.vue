@@ -106,6 +106,7 @@ export default defineComponent({
 <template>
   <GirderFileManager
     ref="fileManager"
+    v-model:items-per-page="clientSettings.rowsPerPage"
     :selected="selected"
     data-testid="girder-data-browser"
     :selectable="!locationIsViameFolder"
@@ -113,7 +114,6 @@ export default defineComponent({
       !selected.length && !locationIsViameFolder
     "
     :location="location"
-    v-model:items-per-page="clientSettings.rowsPerPage"
     :items-per-page-options="itemsPerPageOptions"
     @update:selected="selected = [...$event]"
     @update:location="setLocation($event)"
@@ -126,13 +126,13 @@ export default defineComponent({
         :persistent="uploading"
         data-testid="dialog-upload-host"
       >
-        <template #activator="{ on }">
+        <template #activator="{ props }">
           <v-btn
             class="ma-0"
             variant="text"
             size="small"
             data-testid="girder-upload-btn"
-            v-on="on"
+            v-bind="props"
           >
             <v-icon
               start

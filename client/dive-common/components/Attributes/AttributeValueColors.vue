@@ -375,7 +375,7 @@ export default defineComponent({
           class="mx-2"
           style="max-width:250px"
         >
-          <template #selection="{ item }">
+          <template #chip="{ item }">
             <v-chip
               closable
               :color="typeStylingRef.color(item)"

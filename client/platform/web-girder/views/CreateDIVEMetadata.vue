@@ -192,19 +192,21 @@ export default defineComponent({
     :max-width="800"
     :overlay-opacity="0.95"
   >
-    <template #activator="{ attrs, on }">
+    <template #activator="{ props }">
       <v-tooltip
-        v-bind="attrs"
+
         location="bottom"
         open-delay="400"
-        v-on="on"
+        v-bind="props"
       >
-        <template #activator="{ on: ton, attrs: tattrs }">
+        <template #activator="{ props }">
           <v-btn
-            v-bind="{ ...tattrs, ...buttonOptions }"
-            :disabled="datasetId === null"
+            v-bind="
+            :disabled="
+            dataset-id="=="
+            null"
             data-testid="girder-create-metadata-btn"
-            v-on="{ ...ton, click }"
+            props""v-on="v-bind="
           >
             <v-icon>
               mdi-format-list-bulleted

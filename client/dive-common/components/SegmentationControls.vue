@@ -108,13 +108,13 @@ export default defineComponent({
     class="d-flex align-center segmentation-controls"
   >
     <v-tooltip location="bottom">
-      <template #activator="{ on }">
+      <template #activator="{ props }">
         <v-btn
           size="small"
           variant="outlined"
           class="mx-1"
           :disabled="!canReset"
-          v-on="on"
+          v-bind="props"
           @click="recipe.resetPoints()"
         >
           <v-icon size="small">mdi-undo</v-icon>
@@ -124,14 +124,14 @@ export default defineComponent({
       <span>Clear the points and the displayed polygon, and restore the detection (Esc)</span>
     </v-tooltip>
     <v-tooltip location="bottom">
-      <template #activator="{ on }">
+      <template #activator="{ props }">
         <v-btn
           size="small"
           variant="outlined"
           color="success"
           class="mx-1"
           :disabled="!recipe.active.value || recipe.predictionCount.value === 0"
-          v-on="on"
+          v-bind="props"
           @click="recipe.confirmPrediction()"
         >
           <v-icon size="small">mdi-check</v-icon>
@@ -141,12 +141,12 @@ export default defineComponent({
       <span>Keep the segmentation (Enter or right click)</span>
     </v-tooltip>
     <v-tooltip location="bottom">
-      <template #activator="{ on }">
+      <template #activator="{ props }">
         <v-btn
           size="small"
           variant="outlined"
           class="mx-1"
-          v-on="on"
+          v-bind="props"
           @click="openSettings"
         >
           <v-icon size="small">mdi-cog</v-icon>

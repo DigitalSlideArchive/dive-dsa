@@ -261,7 +261,7 @@ export default defineComponent({
     v-bind="menuOptions"
     max-width="280"
   >
-    <template #activator="{ on: menuOn }">
+    <template #activator="{ props }">
       <v-tooltip location="bottom">
         <template #activator="{ on: tooltipOn }">
           <v-btn
@@ -269,7 +269,7 @@ export default defineComponent({
             v-bind="buttonOptions"
             :disabled="!datasetIds.length"
             data-testid="girder-download-btn"
-            v-on="{ ...tooltipOn, ...menuOn }"
+            props""v-on="v-bind="
           >
             <v-icon>
               mdi-download
@@ -383,7 +383,7 @@ export default defineComponent({
                 nudge-left="180"
                 max-width="180"
               >
-                <template #activator="{ on }">
+                <template #activator="{ props }">
                   <v-btn
                     variant="flat"
                     block
@@ -401,7 +401,7 @@ export default defineComponent({
                     <v-icon
                       v-if="exportUrls.exportDetectionsUrl"
                       class="button-dropdown col-1"
-                      v-on="on"
+                      v-bind="props"
                     >
                       mdi-chevron-down
                     </v-icon>

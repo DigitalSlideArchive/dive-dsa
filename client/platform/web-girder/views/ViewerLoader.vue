@@ -263,13 +263,13 @@ export default defineComponent({
         v-if="enabledFeatures['slicerCLI']"
         location="bottom"
       >
-        <template #activator="{ on: tooltipOn }">
+        <template #activator="{ props }">
           <v-btn
             class="ma-0"
             v-bind="buttonOptions"
             data-testid="slicer-task-runner-btn"
+            props""v-on="v-bind="
             @click="context.toggle('SlicerTaskRunner')"
-            v-on="{ ...tooltipOn }"
           >
             <div>
               <v-icon>

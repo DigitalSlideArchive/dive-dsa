@@ -99,13 +99,14 @@ export default defineComponent({
     :max-width="720"
     :overlay-opacity="0.95"
   >
-    <template #activator="{ on: dialogOn, attrs }">
+    <template #activator="{ props }">
       <v-tooltip location="bottom">
         <template #activator="{ on: tooltipOn }">
           <v-btn
-            v-bind="{ ...attrs, ...buttonOptions }"
-            :disabled="readOnlyMode"
-            v-on="{ ...tooltipOn, ...dialogOn }"
+            v-bind="
+            :disabled="
+            readOnlyMode"
+            props""v-on="v-bind="
           >
             <v-icon>mdi-folder-sync</v-icon>
             <span

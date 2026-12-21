@@ -312,11 +312,11 @@ export default defineComponent({
       location="left"
       max-width="200"
     >
-      <template #activator="{ on }">
+      <template #activator="{ props }">
         <v-icon
           v-mousetrap=" shortcutsOn ? mouseTrap : []"
           :color="shortcutsOn ? 'primary' : 'default'"
-          v-on="on"
+          v-bind="props"
           @click="shortcutsOn = !shortcutsOn"
         >
           mdi-keyboard
@@ -329,9 +329,9 @@ export default defineComponent({
       location="bottom"
       max-width="200"
     >
-      <template #activator="{ on }">
+      <template #activator="{ props }">
         <v-icon
-          v-on="on"
+          v-bind="props"
           @click="showShortcuts = !showShortcuts"
         >
           mdi-information-variant

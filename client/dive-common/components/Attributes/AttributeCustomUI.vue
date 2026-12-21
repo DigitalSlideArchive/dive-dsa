@@ -399,13 +399,13 @@ export default defineComponent({
         location="bottom"
         max-width="280"
       >
-        <template #activator="{ on, attrs }">
+        <template #activator="{ props }">
           <v-icon
             size="small"
             color="grey"
             class="custom-ui-option__info ml-1"
-            v-bind="attrs"
-            v-on="on"
+
+            v-bind="props"
           >
             mdi-information-outline
           </v-icon>
@@ -424,13 +424,13 @@ export default defineComponent({
         location="bottom"
         max-width="280"
       >
-        <template #activator="{ on, attrs }">
+        <template #activator="{ props }">
           <v-icon
             size="small"
             color="grey"
             class="custom-ui-option__info ml-1"
-            v-bind="attrs"
-            v-on="on"
+
+            v-bind="props"
           >
             mdi-information-outline
           </v-icon>
@@ -455,13 +455,13 @@ export default defineComponent({
         location="bottom"
         max-width="280"
       >
-        <template #activator="{ on, attrs }">
+        <template #activator="{ props }">
           <v-icon
             size="small"
             color="grey"
             class="custom-ui-option__info ml-1"
-            v-bind="attrs"
-            v-on="on"
+
+            v-bind="props"
           >
             mdi-information-outline
           </v-icon>
@@ -488,13 +488,13 @@ export default defineComponent({
             location="bottom"
             max-width="280"
           >
-            <template #activator="{ on, attrs }">
+            <template #activator="{ props }">
               <v-icon
                 size="small"
                 color="grey"
                 class="custom-ui-option__info ml-1"
-                v-bind="attrs"
-                v-on="on"
+
+                v-bind="props"
               >
                 mdi-information-outline
               </v-icon>
@@ -724,13 +724,13 @@ export default defineComponent({
                   location="bottom"
                   max-width="280"
                 >
-                  <template #activator="{ on, attrs }">
+                  <template #activator="{ props }">
                     <v-icon
                       size="small"
                       color="grey"
                       class="custom-ui-option__info"
-                      v-bind="attrs"
-                      v-on="on"
+
+                      v-bind="props"
                     >
                       mdi-information-outline
                     </v-icon>
@@ -766,13 +766,13 @@ export default defineComponent({
               location="bottom"
               max-width="280"
             >
-              <template #activator="{ on, attrs }">
+              <template #activator="{ props }">
                 <v-icon
                   size="small"
                   color="grey"
                   class="custom-ui-option__info ml-1"
-                  v-bind="attrs"
-                  v-on="on"
+
+                  v-bind="props"
                 >
                   mdi-information-outline
                 </v-icon>
@@ -797,13 +797,13 @@ export default defineComponent({
               location="bottom"
               max-width="280"
             >
-              <template #activator="{ on, attrs }">
+              <template #activator="{ props }">
                 <v-icon
                   size="small"
                   color="grey"
                   class="custom-ui-option__info ml-1"
-                  v-bind="attrs"
-                  v-on="on"
+
+                  v-bind="props"
                 >
                   mdi-information-outline
                 </v-icon>

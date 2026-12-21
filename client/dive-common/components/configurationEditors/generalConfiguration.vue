@@ -408,11 +408,11 @@ export default defineComponent({
             </v-btn>
             <v-spacer />
             <v-tooltip location="bottom">
-              <template #activator="{ on: tooltipOn }">
+              <template #activator="{ props }">
                 <v-btn
                   class="ma-0"
                   color="primary"
-                  v-on="tooltipOn"
+                  v-bind="props"
                   @click="transferFolder = true"
                 >
                   <v-icon>

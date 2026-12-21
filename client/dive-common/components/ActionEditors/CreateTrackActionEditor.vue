@@ -87,8 +87,8 @@ export default defineComponent({
             open-delay="200"
             location="bottom"
           >
-            <template #activator="{ on }">
-              <v-icon class="mb-3" v-on="on">
+            <template #activator="{ props }">
+              <v-icon class="mb-3" v-bind="props">
                 mdi-help-circle
               </v-icon>
             </template>
@@ -124,8 +124,8 @@ export default defineComponent({
             open-delay="200"
             location="bottom"
           >
-            <template #activator="{ on }">
-              <v-icon class="mb-3" v-on="on">
+            <template #activator="{ props }">
+              <v-icon class="mb-3" v-bind="props">
                 mdi-help-circle
               </v-icon>
             </template>
