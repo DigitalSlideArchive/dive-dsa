@@ -127,7 +127,7 @@ export default defineComponent({
             <v-col cols="2">
               <v-icon>{{ item.icon }}</v-icon>
             </v-col>
-            <v-col col="6">
+            <v-col cols="6">
               <div
                 v-for="action in item.actions"
                 :key="action"

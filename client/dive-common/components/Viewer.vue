@@ -116,6 +116,10 @@ export default defineComponent({
       type: Boolean,
       default: false,
     },
+    readOnlyReason: {
+      type: String,
+      default: '',
+    },
   },
   setup(props, ctx) {
     const { prompt } = usePrompt();
@@ -1007,9 +1011,9 @@ export default defineComponent({
     /* On a reload this will watch the controls element and add on observer
      * so that once done loading the or if the controlsRef is collapsed it will resize all cameras
     */
-    watch(controlsRef, (previous) => {
+    watch(controlsRef, (next, previous) => {
       if (previous) observer.unobserve(previous.$el);
-      if (controlsRef.value) observer.observe(controlsRef.value.$el);
+      if (next) observer.observe(next.$el);
     });
     watch([controlsCollapsed, sideBarCollapsed], async () => {
       await nextTick();
@@ -1118,6 +1122,7 @@ export default defineComponent({
         trackStyleManager,
         visibleModes,
         readOnlyMode: readonlyState,
+        readOnlyReason: toRef(props, 'readOnlyReason'),
         imageEnhancements,
         masks: {
           getMask, getRLEMask, getCroppedMask, setMaskColorResolver, editorFunctions, editorOptions,
@@ -1264,7 +1269,6 @@ export default defineComponent({
   >
     <v-app-bar
       data-testid="annotator-appbar"
-      app
       class="flex-nowrap"
     >
       <slot name="title" />
@@ -1303,7 +1307,10 @@ export default defineComponent({
                 >mdi-information-outline</v-icon>
               </v-chip>
             </template>
-            <span>Read Only Mode: Editing, Deleting and Importing actions are disabled</span>
+            <span>
+              Read Only Mode<template v-if="readOnlyReason"> ({{ readOnlyReason }})</template>:
+              Editing, Deleting and Importing actions are disabled
+            </span>
           </v-tooltip>
         </div>
       </span>
@@ -1370,15 +1377,18 @@ export default defineComponent({
           :model-value="selectedCamera"
           :items="multiCamList"
           label="Camera"
-          class="shrink"
+          class="flex-grow-0"
           style="width: 180px;"
           variant="outlined"
           hide-details
           density="compact"
           @update:model-value="changeCamera"
         >
-          <template #item="{ item }">
-            {{ item }} {{ item === defaultCamera ? '(Default)' : '' }}
+          <template #item="{ props: itemProps, item }">
+            <v-list-item
+              v-bind="itemProps"
+              :title="`${item} ${item === defaultCamera ? '(Default)' : ''}`"
+            />
           </template>
         </v-select>
         <v-divider
@@ -1411,7 +1421,6 @@ export default defineComponent({
       >
         <template #activator="{ props }">
           <v-badge
-            overlap
             location="bottom end"
             :color="readonlyState ? 'warning' : undefined"
             :icon="readonlyState ? 'mdi-exclamation-thick' : undefined"
@@ -1448,7 +1457,7 @@ export default defineComponent({
         @track-seek="aggregateController.seek($event)"
       >
         <template v-if="context.state.active !== 'TypeThreshold'">
-          <v-divider />
+          <v-divider class="flex-0-0" />
           <ConfidenceFilter
             v-if="getUISetting('UIConfidenceThreshold')"
             v-model:confidence="confidenceFilters.default"
@@ -1469,7 +1478,6 @@ export default defineComponent({
         data-testid="annotator-main"
         style="position: relative;"
         class="d-flex flex-column flex-grow-1 flex-shrink-0"
-        dense
       >
         <div
           v-if="progress.loaded"
