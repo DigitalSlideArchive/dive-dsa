@@ -11,12 +11,13 @@ import { Label } from '../api/annotation.service';
 export default defineComponent({
   setup() {
     const summaryList = ref<Array<Label>>();
-    const expanded = ref<Array<Label>>();
-    const headers: DataTableHeader[] = [
-      { text: 'Type', value: '_id' },
-      { text: 'Number of Datasets', value: 'datasets.length' },
-      { text: 'Number of Tracks', value: 'count' },
-      { text: '', value: 'data-table-expand' },
+    /** Expanded rows, by `_id`. */
+    const expanded = ref<string[]>([]);
+    const tableHeaders: DataTableHeader[] = [
+      { title: 'Type', key: '_id' },
+      { title: 'Number of Datasets', key: 'datasets.length' },
+      { title: 'Number of Tracks', key: 'count' },
+      { title: '', key: 'data-table-expand' },
     ];
 
     const labelColors = generateColors(10);
@@ -41,7 +42,7 @@ export default defineComponent({
     return {
       expanded,
       summaryList,
-      headers,
+      tableHeaders,
       clientSettings,
       itemsPerPageOptions,
     };
@@ -53,32 +54,34 @@ export default defineComponent({
   <v-data-table
     v-model:expanded="expanded"
     v-model:items-per-page="clientSettings.rowsPerPage"
-    :headers="headers"
+    :headers="tableHeaders"
     :items="summaryList"
-    :footer-props="{ itemsPerPageOptions }"
-    item-key="_id"
+    :items-per-page-options="itemsPerPageOptions"
+    item-value="_id"
     show-expand
     data-testid="girder-summary-table"
   >
     <template
-      #expanded-item="{ headers: itemHeaders, item }"
+      #expanded-row="{ columns, item }"
     >
-      <td :colspan="itemHeaders.length">
-        <v-chip
-          v-for="dataset in item.datasets"
-          :key="`${dataset.id}-${item._id}`"
-          class="ma-1 float-left"
-          size="small"
-          :color="dataset.color"
-          text-color="#000000"
-          depressed
-          :to="{ name: 'viewer', params: { id: dataset.id } }"
-        >
-          {{
-            dataset.name
-          }}
-        </v-chip>
-      </td>
+      <tr>
+        <td :colspan="columns.length">
+          <v-chip
+            v-for="dataset in item.datasets"
+            :key="`${dataset.id}-${item._id}`"
+            class="ma-1 float-left"
+            size="small"
+            :color="dataset.color"
+            variant="flat"
+            :style="{ color: '#000000' }"
+            :to="{ name: 'viewer', params: { id: dataset.id } }"
+          >
+            {{
+              dataset.name
+            }}
+          </v-chip>
+        </td>
+      </tr>
     </template>
   </v-data-table>
 </template>

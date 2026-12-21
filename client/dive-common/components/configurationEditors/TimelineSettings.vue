@@ -228,16 +228,19 @@ export default defineComponent({
     };
 
     const headers = computed(() => ([
-      { text: 'Name', value: 'name', sortable: false },
-      { text: 'Timelines', value: 'timelineCount', sortable: false },
-      { text: 'Max Height', value: 'maxHeight', sortable: false },
+      { title: 'Name', key: 'name', sortable: false },
+      { title: 'Timelines', key: 'timelineCount', sortable: false },
+      { title: 'Max Height', key: 'maxHeight', sortable: false },
       {
-        text: 'Actions',
-        value: 'actions',
+        title: 'Actions',
+        key: 'actions',
         sortable: false,
-        align: 'end',
+        align: 'end' as const,
       },
     ]));
+    const timelineRowProps = ({ item }: { item: { isActive: boolean } }) => ({
+      class: item.isActive ? 'active-timeline-row' : '',
+    });
 
     const tableTimelineConfigList = computed(() => (timelineConfigsList.value.map((config, index) => ({
       index,
@@ -273,6 +276,7 @@ export default defineComponent({
       saveChanges,
       configMan,
       headers,
+      timelineRowProps,
 
     };
   },
@@ -336,7 +340,7 @@ export default defineComponent({
                 <v-data-table
                   :headers="headers"
                   :items="tableTimelineConfigList"
-                  :item-class="(item) => item.isActive ? 'active-timeline-row' : ''"
+                  :row-props="timelineRowProps"
                   :items-per-page="-1"
                   hide-default-footer
                   class="elevation-1"
@@ -357,7 +361,7 @@ export default defineComponent({
                       </v-btn>
                     </v-toolbar>
                   </template>
-                  <template #item.name="{ item }">
+                  <template #[`item.name`]="{ item }">
                     <span
                       :class="{ 'font-weight-bold': item.isActive }"
                       style="cursor: pointer; user-select: none;"
@@ -374,13 +378,13 @@ export default defineComponent({
                       </v-icon>
                     </span>
                   </template>
-                  <template #item.timelineCount="{ item }">
+                  <template #[`item.timelineCount`]="{ item }">
                     {{ item.timelineCount }}
                   </template>
-                  <template #item.maxHeight="{ item }">
+                  <template #[`item.maxHeight`]="{ item }">
                     {{ item.maxHeight }}px
                   </template>
-                  <template #item.actions="{ item }">
+                  <template #[`item.actions`]="{ item }">
                     <div class="d-flex align-center">
                       <v-tooltip location="bottom">
                         <template #activator="{ props }">

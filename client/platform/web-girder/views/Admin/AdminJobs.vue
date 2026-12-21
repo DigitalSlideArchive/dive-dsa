@@ -3,6 +3,7 @@ import {
   computed,
   defineComponent, onMounted, ref, Ref, watch,
 } from 'vue';
+import type { DataTableHeader } from 'vuetify';
 import {
   cancelJob, deleteJob, getJobTypesStatus, getRecentJobs,
 } from 'platform/web-girder/api/admin.service';
@@ -41,16 +42,16 @@ export default defineComponent({
     const filterTypes: Ref<string[]> = ref([]);
     const trainingInputList: Ref<[string, number][]> = ref([]);
     const trainingListDialog = ref(false);
-    const headers: Ref<{text: string; value: string}[]> = ref([
-      { text: 'Title', value: 'title' },
-      { text: 'Type', value: 'type' },
-      { text: 'Login', value: 'login' },
-      { text: 'User Dir', value: 'userDir' },
-      { text: 'Created', value: 'created' },
-      { text: 'Updated', value: 'modified' },
-      { text: 'Status', value: 'status' },
-      { text: 'Info', value: 'params' },
-      { text: 'Actions', value: 'actions' },
+    const headers: Ref<DataTableHeader[]> = ref([
+      { title: 'Title', key: 'title' },
+      { title: 'Type', key: 'type' },
+      { title: 'Login', key: 'login' },
+      { title: 'User Dir', key: 'userDir' },
+      { title: 'Created', key: 'created' },
+      { title: 'Updated', key: 'modified' },
+      { title: 'Status', key: 'status' },
+      { title: 'Info', key: 'params' },
+      { title: 'Actions', key: 'actions' },
     ]);
     const initTypes = async () => {
       const typesAndStatus = (await getJobTypesStatus());
@@ -118,16 +119,6 @@ export default defineComponent({
       };
     };
     const getJobStatusColor = (status: string) => JobStatusMap[status]?.color || 'default';
-    const removeTypeChip = (item: string) => {
-      filterTypes.value.splice(filterTypes.value.indexOf(item), 1);
-      filterTypes.value = [...filterTypes.value];
-      getData();
-    };
-    const removeStatusChip = (item: string) => {
-      filterStatus.value.splice(filterStatus.value.indexOf(item), 1);
-      filterStatus.value = [...filterStatus.value];
-      getData();
-    };
 
     const modifyJob = async (state: 'Delete' | 'Cancel', jobId: string, title: string) => {
       const result = await prompt({
@@ -161,8 +152,6 @@ export default defineComponent({
       jobStatusList,
       filterTypes,
       filterStatus,
-      removeTypeChip,
-      removeStatusChip,
       getJobStatusColor,
       modifyJob,
       // View Training Datasets
@@ -185,22 +174,14 @@ export default defineComponent({
             v-model="filterTypes"
             :items="jobTypes"
             chips
+            closable-chips
             label="Job Types"
             multiple
             variant="outlined"
-            @change="getData"
+            @update:model-value="getData"
           >
-            <template
-              #chip="{
-                attrs, item, select,
-              }"
-            >
-              <v-chip
-                v-bind="attrs"
-                closable
-                @click="select"
-                @click:close="removeTypeChip(item)"
-              >
+            <template #chip="{ props, item }">
+              <v-chip v-bind="props">
                 <strong>{{ item }}</strong>&nbsp;
               </v-chip>
             </template>
@@ -211,22 +192,17 @@ export default defineComponent({
             v-model="filterStatus"
             :items="jobStatusList"
             chips
+            closable-chips
             label="Job Statuses"
             multiple
             variant="outlined"
-            @change="getData"
+            @update:model-value="getData"
           >
-            <template
-              #chip="{
-                attrs, item, select,
-              }"
-            >
+            <template #chip="{ props, item }">
               <v-chip
-                v-bind="attrs"
+                v-bind="props"
                 :color="getJobStatusColor(item)"
-                closable
-                @click="select"
-                @click:close="removeStatusChip(item)"
+                variant="flat"
               >
                 <strong>{{ item }}</strong>&nbsp;
               </v-chip>
@@ -236,13 +212,12 @@ export default defineComponent({
         <v-data-table
           :headers="headers"
           :items="data"
-          item-key="Title"
           :items-per-page="-1"
           hide-default-footer
           class="elevation-1"
           data-testid="girder-admin-jobs-table"
         >
-          <template #item.userDir="{ item }">
+          <template #[`item.userDir`]="{ item }">
             <div v-if="item.userDir === 'Unknown'">
               Unknown
             </div>
@@ -268,13 +243,13 @@ export default defineComponent({
               <span>Launch User Directory</span>
             </v-tooltip>
           </template>
-          <template #item.type="{ item }">
+          <template #[`item.type`]="{ item }">
             {{ item.type }}
           </template>
-          <template #item.status="{ item }">
+          <template #[`item.status`]="{ item }">
             <JobProgress :formatted-job="formatStatus(item.status)" />
           </template>
-          <template #item.params="{ item }">
+          <template #[`item.params`]="{ item }">
             <div v-if="item.type === 'pipelines'">
               <div v-if="item.params.input_folder">
                 <v-tooltip
@@ -324,7 +299,7 @@ export default defineComponent({
               </div>
             </div>
           </template>
-          <template #item.actions="{ item }">
+          <template #[`item.actions`]="{ item }">
             <v-tooltip location="bottom">
               <template #activator="{ props }">
                 <v-btn
