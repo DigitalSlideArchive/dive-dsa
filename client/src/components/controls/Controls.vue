@@ -132,17 +132,17 @@ export default defineComponent({
         />
       </div>
       <v-row
+        class="align-center"
         data-testid="controls-row"
         no-gutters
-        align="center"
       >
         <v-col
           data-testid="controls-left"
           class="pl-1 py-1 flex-grow-1"
         >
           <v-row
+            class="align-center"
             no-gutters
-            align="center"
           >
             <slot
               justify="start"

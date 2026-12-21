@@ -324,20 +324,20 @@ export default defineComponent({
                 @end="onAttributeButtonOrderEnd"
               >
                 <template #item="{ element: item }">
-                <v-row
-                  density="compact"
-                  class="mb-1 align-center"
-                >
-                  <v-col cols="auto">
-                    <v-icon class="drag-handle">
-                      mdi-drag
-                    </v-icon>
-                  </v-col>
-                  <v-col>
-                    {{ item.label }}
-                    <span class="text-body-small text-grey ml-1">({{ item.key }})</span>
-                  </v-col>
-                </v-row>
+                  <v-row
+                    density="compact"
+                    class="mb-1 align-center"
+                  >
+                    <v-col cols="auto">
+                      <v-icon class="drag-handle">
+                        mdi-drag
+                      </v-icon>
+                    </v-col>
+                    <v-col>
+                      {{ item.label }}
+                      <span class="text-body-small text-grey ml-1">({{ item.key }})</span>
+                    </v-col>
+                  </v-row>
                 </template>
               </draggable>
             </v-expansion-panel-text>
