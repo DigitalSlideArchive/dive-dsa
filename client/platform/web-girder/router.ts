@@ -1,5 +1,6 @@
-import Vue from 'vue';
-import Router, { Route } from 'vue-router';
+import {
+  createRouter, createWebHashHistory, type NavigationGuardReturn, type RouteLocationNormalized,
+} from 'vue-router';
 
 import girderRest from './plugins/girder';
 import Home from './views/Home.vue';
@@ -14,34 +15,37 @@ import Summary from './views/Summary.vue';
 import DIVEMetadataSearchVue from './views/DIVEMetadata/DIVEMetadataSearch.vue';
 import DiveMetadataEditVue from './views/DIVEMetadata/DIVEMetadataEdit.vue';
 
-Vue.use(Router);
 let previousViewerRoute = '';
 
 export function getPreviousViewerRoute() {
   return previousViewerRoute;
 }
-// eslint-disable-next-line @typescript-eslint/ban-types
-function beforeEnter(to: Route, from: Route, next: Function) {
+
+function beforeEnter(
+  to: RouteLocationNormalized,
+  from: RouteLocationNormalized,
+): NavigationGuardReturn {
   if (to.fullPath.includes('/viewer') && !from.fullPath.includes('/viewer')) {
     previousViewerRoute = from.fullPath;
   }
   if (!girderRest.user) {
-    next('/login');
-  } else {
-    next();
+    return { name: 'login' };
   }
+  return true;
 }
 
-// eslint-disable-next-line @typescript-eslint/ban-types
-function adminGuard(to: Route, from: Route, next: Function) {
+function adminGuard(): NavigationGuardReturn {
+  if (!girderRest.user) {
+    return { name: 'login' };
+  }
   if (!girderRest.user.admin) {
-    next('/');
-  } else {
-    next();
+    return '/';
   }
+  return true;
 }
 
-const router = new Router({
+const router = createRouter({
+  history: createWebHashHistory(),
   routes: [
     {
       path: '/login',

@@ -8,19 +8,30 @@ import cookies from 'js-cookie';
  * Vue 2 client behaviour templates and the notification bus still use.
  *
  * `$on` / `$off` / `$emit` alias GWC's mitt events so existing callers keep
- * working until P1-3 rewires them.
+ * working. Vue 2 GWC emitted `login` / `logout`; Vue 3 GWC emits
+ * `userLoggedIn` / `userLoggedOut`.
  */
+function restEvent(event: string) {
+  if (event === 'login') {
+    return 'userLoggedIn';
+  }
+  if (event === 'logout') {
+    return 'userLoggedOut';
+  }
+  return event;
+}
+
 class DiveRestClient extends RestClient {
   getUri(config?: AxiosRequestConfig): string {
     return this._axios.getUri(config);
   }
 
   $on(event: string, handler: (payload?: unknown) => void) {
-    this.on(event, handler);
+    this.on(restEvent(event), handler);
   }
 
   $off(event: string, handler: (payload?: unknown) => void) {
-    this.off(event, handler);
+    this.off(restEvent(event), handler);
   }
 
   $emit(event: string, payload?: unknown) {

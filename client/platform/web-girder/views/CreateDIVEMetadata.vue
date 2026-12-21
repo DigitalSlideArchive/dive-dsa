@@ -7,7 +7,7 @@ import useRequest from 'dive-common/use/useRequest';
 import { RootlessLocationType } from 'platform/web-girder/store/types';
 import { useGirderRest } from 'platform/web-girder/plugins/girder';
 import { getFolder } from 'platform/web-girder/api';
-import { useRouter } from 'vue-router/composables';
+import { useRouter } from 'vue-router';
 import {
   createDiveMetadataFolder,
   createDiveMetadataRecursive,

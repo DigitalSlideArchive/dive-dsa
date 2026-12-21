@@ -4,7 +4,7 @@ import {
 } from 'vue';
 import TooltipButton from 'vue-media-annotator/components/TooltipButton.vue';
 import { useConfiguration, useHandler } from 'vue-media-annotator/provides';
-import { useRouter } from 'vue-router/composables';
+import { useRouter } from 'vue-router';
 import { readConfigFolderIdFromUrl } from 'vue-media-annotator/use/configFolderParam';
 
 export default defineComponent({

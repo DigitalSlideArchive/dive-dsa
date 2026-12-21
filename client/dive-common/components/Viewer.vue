@@ -68,7 +68,7 @@ import { getDiveConfiguration } from 'platform/web-girder/api/dataset.service';
 import { readConfigFolderIdFromUrl } from 'vue-media-annotator/use/configFolderParam';
 import { putDiveMetadataLastModified } from 'platform/web-girder/api/divemetadata.service';
 import { OverlayPreferences } from 'vue-media-annotator/types';
-import { useRoute } from 'vue-router/composables';
+import { useRoute } from 'vue-router';
 import AttributeShortcutToggle from './Attributes/AttributeShortcutToggle.vue';
 import GroupSidebarVue from './GroupSidebar.vue';
 import MultiCamToolsVue from './MultiCamTools.vue';

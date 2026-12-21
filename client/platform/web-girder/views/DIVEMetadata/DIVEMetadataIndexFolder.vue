@@ -9,7 +9,7 @@ import { useGirderRest } from 'platform/web-girder/plugins/girder';
 import { indexDiveMetadataFromFolder } from 'platform/web-girder/api/divemetadata.service';
 import { usePrompt } from 'dive-common/vue-utilities/prompt-service';
 import { notifyAndWatchMetadataIngestJob } from 'platform/web-girder/utils/metadataIngestJobUi';
-import { useRouter } from 'vue-router/composables';
+import { useRouter } from 'vue-router';
 
 export default defineComponent({
   name: 'DIVEMetadataIndexFolder',

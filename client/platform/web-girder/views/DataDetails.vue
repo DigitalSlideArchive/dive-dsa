@@ -25,7 +25,7 @@
   </v-card>
 </template>
 
-<script>
+<script lang="ts">
 import { defineComponent } from 'vue';
 import { diveIconValues } from 'vue-media-annotator/use/useDiveVuetify';
 import {

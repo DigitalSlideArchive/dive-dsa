@@ -12,7 +12,7 @@ import {
 import { DiveConfiguration } from 'vue-media-annotator/ConfigurationManager';
 import { useDataset } from 'platform/web-girder/store/useDataset';
 import { useLocation } from 'platform/web-girder/store/useLocation';
-import { useRoute } from 'vue-router/composables';
+import { useRoute } from 'vue-router';
 import {
   saveMetadata,
   saveAttributes,
