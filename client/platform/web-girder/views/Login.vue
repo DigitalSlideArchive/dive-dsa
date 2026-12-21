@@ -54,12 +54,13 @@ export default defineComponent({
       :model-value="userDialog"
       persistent
       max-width="400px"
+      content-class="dive-login-dialog"
     >
       <v-alert
         border="start"
+        border-color="primary"
         elevation="1"
-        colored-border
-        color="primary"
+        color="surface"
         class="pl-8"
         data-testid="dialog-login"
       >
@@ -95,3 +96,15 @@ export default defineComponent({
     </v-dialog>
   </v-container>
 </template>
+
+<style lang="scss">
+/* v2 `colored-border` drew the border at full strength. */
+.dive-login-dialog .v-alert__border {
+  opacity: 1;
+}
+
+/* GWC's Vuetify 4 build hardcodes `rounded` on its buttons; v2 was square. */
+.dive-login-dialog .v-btn {
+  border-radius: 4px;
+}
+</style>

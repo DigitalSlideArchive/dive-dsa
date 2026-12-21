@@ -194,8 +194,6 @@ export default defineComponent({
     <!-- errorMessage is provided by the fileUploader mixin -->
     <div v-if="errorMessage || preUploadErrorMessage">
       <v-alert
-        :value="true"
-        dark="dark"
         type="error"
         class="my-3"
       >
@@ -203,9 +201,8 @@ export default defineComponent({
         <v-btn
           v-if="preUploadErrorMessage || pendingUploads[0].uploading"
           class="ml-3"
-          dark="dark"
-          small="small"
-          outlined="outlined"
+          size="small"
+          variant="outlined"
           @click="abort(pendingUploads[0])"
         >
           Abort

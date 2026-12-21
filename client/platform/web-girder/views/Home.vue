@@ -20,18 +20,20 @@ import { useJobs } from '../store/useJobs';
 import eventBus from '../eventBus';
 import CreateDIVEMetadata from './CreateDIVEMetadata.vue';
 
+// v2 `depressed` -> `flat`; `left` (icon side) has no v4 counterpart.
 const buttonOptions = {
   block: true,
-  left: true,
-  depressed: true,
+  variant: 'flat',
   color: 'primary',
   class: ['my-2', 'd-flex', 'justify-start'],
 };
 
+// v2 `offsetX` + `right` + `nudgeRight: 8` -> open to the end side, top-aligned, 8px away.
+// `right` stays as a flag: Clone and Export read it to show the chevron.
 const menuOptions = {
-  offsetX: true,
+  location: 'end top',
+  offset: 8,
   right: true,
-  nudgeRight: 8,
 };
 
 export default defineComponent({
@@ -152,9 +154,7 @@ export default defineComponent({
       height="6"
       :style="{ visibility: loading ? 'visible' : 'hidden' }"
     />
-    <v-container
-      fill-height
-    >
+    <v-container class="fill-height">
       <v-row
         class="fill-height nowraptable"
       >
