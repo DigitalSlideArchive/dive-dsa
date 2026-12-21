@@ -36,31 +36,25 @@ export default defineComponent({
       default: false,
     },
   },
-  setup() {
-    return {
-    };
-  },
+  emits: ['open', 'multi-cam'],
 });
 </script>
 
 <template>
   <div>
     <v-menu
-      offset-y
-      offset-x
-      nudge-left="180"
+      location="bottom end"
       max-width="180"
     >
       <template #activator="{ props }">
         <v-btn
           v-bind="buttonAttrs"
           :data-testid="'import-btn-' + openType"
-          :size="!small ? 'large' : undefined"
-          :small="small"
-          class="px-0"
+          :size="small ? 'small' : 'large'"
+          class="px-0 import-button"
           @click="$emit('open', openType)"
         >
-          <div class="col-11">
+          <div class="import-button-label">
             {{ name }}
             <v-icon class="ml-2">
               {{ icon }}
@@ -68,7 +62,7 @@ export default defineComponent({
           </div>
           <v-icon
             v-if="multiCamImport"
-            class="button-dropdown col-1"
+            class="button-dropdown"
             v-bind="props"
           >
             mdi-chevron-down
@@ -82,55 +76,35 @@ export default defineComponent({
         <v-list density="compact">
           <v-list-item
             v-if="openType === 'image-sequence'"
-            style="align-items':'center"
+            prepend-icon="mdi-folder-open"
             @click="$emit('open', openType)"
           >
-            <v-list-item-icon>
-              <v-icon>mdi-folder-open</v-icon>
-            </v-list-item-icon>
-
             <v-list-item-title>Directory</v-list-item-title>
           </v-list-item>
           <v-list-item
             v-else-if="openType === 'video'"
-            style="align-items':'center"
+            prepend-icon="mdi-file-video"
             @click="$emit('open', openType)"
           >
-            <v-list-item-icon>
-              <v-icon>mdi-file-video</v-icon>
-            </v-list-item-icon>
-
             <v-list-item-title>From File</v-list-item-title>
           </v-list-item>
           <v-list-item
             v-if="openType === 'image-sequence'"
-            style="align-items':'center"
+            prepend-icon="mdi-view-list-outline"
             @click="$emit('open', 'text')"
           >
-            <v-list-item-icon>
-              <v-icon>mdi-view-list-outline</v-icon>
-            </v-list-item-icon>
-
             <v-list-item-title>Image List</v-list-item-title>
           </v-list-item>
           <v-list-item
-            style="align-items':'center"
+            prepend-icon="mdi-binoculars"
             @click="$emit('multi-cam', { stereo: true, openType })"
           >
-            <v-list-item-icon>
-              <v-icon>mdi-binoculars</v-icon>
-            </v-list-item-icon>
-
             <v-list-item-title>Stereoscopic</v-list-item-title>
           </v-list-item>
           <v-list-item
-            style="align-items':'center"
+            prepend-icon="mdi-camera-burst"
             @click="$emit('multi-cam', { stereo: false, openType })"
           >
-            <v-list-item-icon>
-              <v-icon>mdi-camera-burst</v-icon>
-            </v-list-item-icon>
-
             <v-list-item-title>MultiCam</v-list-item-title>
           </v-list-item>
         </v-list>
@@ -140,7 +114,14 @@ export default defineComponent({
 </template>
 
 <style scoped lang="scss">
+.import-button :deep(.v-btn__content) {
+  width: 100%;
+}
+.import-button-label {
+  flex: 1 1 auto;
+}
 .button-dropdown {
+  flex: 0 0 auto;
   height: 44px;
   border-left: 1px solid white;
 }

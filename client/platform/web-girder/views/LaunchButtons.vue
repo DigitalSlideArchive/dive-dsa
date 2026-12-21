@@ -93,7 +93,7 @@ export default defineComponent({
       </v-tooltip>
       <v-menu
         v-if="parts.overflow.length"
-        offset-y
+        location="bottom"
       >
         <template #activator="{ props }">
           <v-btn
@@ -126,17 +126,21 @@ export default defineComponent({
               </v-icon>
               {{ config.label }}
             </v-list-item-title>
-            <v-list-item-action v-if="showOpenInNew">
+            <template
+              v-if="showOpenInNew"
+              #append
+            >
               <v-btn
                 icon
                 size="x-small"
+                variant="text"
                 @click.stop.prevent="openInNewTab(config)"
               >
                 <v-icon size="small">
                   mdi-open-in-new
                 </v-icon>
               </v-btn>
-            </v-list-item-action>
+            </template>
           </v-list-item>
         </v-list>
       </v-menu>
