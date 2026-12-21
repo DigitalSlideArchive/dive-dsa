@@ -113,7 +113,7 @@ export default defineComponent({
       !selected.length && !locationIsViameFolder
     "
     :location="location"
-    :items-per-page.sync="clientSettings.rowsPerPage"
+    v-model:items-per-page="clientSettings.rowsPerPage"
     :items-per-page-options="itemsPerPageOptions"
     @update:selected="selected = [...$event]"
     @update:location="setLocation($event)"

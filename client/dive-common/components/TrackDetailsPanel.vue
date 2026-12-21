@@ -325,8 +325,8 @@ export default defineComponent({
         </div>
         <RangeEditor
           :frame="frameRef"
-          :begin.sync="editingGroup.begin"
-          :end.sync="editingGroup.end"
+          v-model:begin="editingGroup.begin"
+          v-model:end="editingGroup.end"
           disabled
           class="my-2 input-box px-0"
         />

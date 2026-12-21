@@ -139,7 +139,7 @@ export default defineComponent({
             v-if="location !== null"
             ref="fileManager"
             :location="location"
-            :items-per-page.sync="clientSettings.rowsPerPage"
+            v-model:items-per-page="clientSettings.rowsPerPage"
             :items-per-page-options="itemsPerPageOptions"
             @update:location="setLocation($event)"
           >
