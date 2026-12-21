@@ -5,7 +5,7 @@ import { GirderMetadataStatic } from 'platform/web-girder/constants';
 import { useGirderRest } from 'platform/web-girder/plugins/girder';
 import { getDiveConfiguration, importUiConfiguration } from 'platform/web-girder/api/dataset.service';
 import { getUri } from 'platform/web-girder/api';
-import { GirderFileManager, GirderModelType } from '@girder/components/src';
+import { GirderFileManager, GirderModelType } from '@girder/components';
 
 import {
   defineComponent, computed, ref, Ref,

@@ -16,6 +16,7 @@ import { useGirderConfig } from './store/useGirderConfig';
 import { useUser } from './store/useUser';
 import { useJobs } from './store/useJobs';
 import 'vue-girder-slicer-cli-ui/dist/vue-girder-slicer-cli-ui.css';
+import '@girder/components/style.css';
 
 bindWebGirderRouter(router);
 

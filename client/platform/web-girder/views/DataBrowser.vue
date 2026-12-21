@@ -4,7 +4,7 @@ import {
 } from 'vue';
 import {
   GirderFileManager, getLocationType, GirderModel,
-} from '@girder/components/src';
+} from '@girder/components';
 import { itemsPerPageOptions } from 'dive-common/constants';
 import { clientSettings } from 'dive-common/store/settings';
 import { LocationType } from '../store/types';
@@ -106,7 +106,8 @@ export default defineComponent({
 <template>
   <GirderFileManager
     ref="fileManager"
-    v-model="selected"
+    :selected="selected"
+    @update:selected="selected = [...$event]"
     data-testid="girder-data-browser"
     :selectable="!locationIsViameFolder"
     :new-folder-enabled="

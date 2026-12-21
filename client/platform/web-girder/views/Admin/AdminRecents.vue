@@ -4,7 +4,7 @@ import {
   defineComponent, ref, Ref,
 } from 'vue';
 import { getRecentDatasets } from 'platform/web-girder/api/admin.service';
-import type { GirderModel } from '@girder/components/src';
+import type { GirderModel } from '@girder/components';
 import moment from 'moment';
 
 export default defineComponent({

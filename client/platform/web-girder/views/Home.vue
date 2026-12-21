@@ -5,7 +5,7 @@ import {
 } from 'vue';
 import {
   GirderFileManager, GirderMarkdown,
-} from '@girder/components/src';
+} from '@girder/components';
 import { usePrompt } from 'dive-common/vue-utilities/prompt-service';
 
 import { deleteResources } from '../api';

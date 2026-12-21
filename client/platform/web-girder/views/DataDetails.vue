@@ -30,14 +30,10 @@ import { defineComponent } from 'vue';
 import { diveIconValues } from 'vue-media-annotator/use/useDiveVuetify';
 import {
   GirderDetailList,
-  mixins,
-} from '@girder/components/src';
-
-const {
-  dateFormatter,
-  sizeFormatter,
-  usernameFormatter,
-} = mixins;
+  formatDate,
+  formatSize,
+  formatUsername,
+} from '@girder/components';
 
 /**
  * @type {Array<{
@@ -50,12 +46,12 @@ export const DefaultInfoKeys = [
   {
     value: 'size',
     name: 'Contents: ',
-    transform: sizeFormatter.methods.formatSize,
+    transform: formatSize,
   },
   {
     value: 'created',
     name: 'Created on ',
-    transform: dateFormatter.methods.formatDate,
+    transform: formatDate,
   },
   {
     value: 'public',
@@ -82,7 +78,6 @@ export default defineComponent({
   components: {
     GirderDetailList,
   },
-  mixins: [sizeFormatter, usernameFormatter],
   inject: ['girderRest'],
   props: {
     value: {
@@ -97,23 +92,13 @@ export default defineComponent({
   data() {
     return {
       showUpsert: false,
+      details: null as Record<string, unknown> | null,
     };
-  },
-  asyncComputed: {
-    async details() {
-      if (this.datum && this.datum.created) {
-        return this.datum;
-      } if (this.datum && this.datum._id && this.datum._modelType) {
-        const { data } = await this.girderRest.get(`${this.datum._modelType}/${this.datum._id}`);
-        return data;
-      }
-      return null;
-    },
   },
   computed: {
     title() {
       if (this.details) {
-        return this.details.name || this.formatUsername(this.details);
+        return this.details.name || formatUsername(this.details);
       }
       if (this.datum) {
         if (this.datum._modelType) {
@@ -166,10 +151,32 @@ export default defineComponent({
         const countMessages = ['item', 'folder']
           .filter((k) => typeCounts[k] > 0)
           .map((k) => `${typeCounts[k]} ${k}(s) selected`);
-        const sizeMessage = `Total size: ${this.formatSize(typeCounts.size)}`;
+        const sizeMessage = `Total size: ${formatSize(typeCounts.size)}`;
         return [...countMessages, sizeMessage];
       }
       return [];
+    },
+  },
+  watch: {
+    datum: {
+      async handler(datum) {
+        const details = await this.fetchDetails(datum);
+        if (datum === this.datum) {
+          this.details = details;
+        }
+      },
+      immediate: true,
+    },
+  },
+  methods: {
+    async fetchDetails(datum) {
+      if (datum && datum.created) {
+        return datum;
+      } if (datum && datum._id && datum._modelType) {
+        const { data } = await this.girderRest.get(`${datum._modelType}/${datum._id}`);
+        return data;
+      }
+      return null;
     },
   },
 });

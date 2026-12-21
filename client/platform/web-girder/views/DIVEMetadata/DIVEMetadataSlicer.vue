@@ -10,9 +10,9 @@ import type { XMLBaseValue } from 'vue-girder-slicer-cli-ui/dist/parser/parserTy
 import { useJobs } from 'platform/web-girder/store/useJobs';
 import { usePrompt } from 'dive-common/vue-utilities/prompt-service';
 import type { SlicerTask } from 'vue-girder-slicer-cli-ui/dist/api/girderSlicerApi';
-import { GirderJob } from '@girder/components/src';
+import type { GirderJob } from 'platform/web-girder/components/job/status';
 import { useGirderRest } from 'platform/web-girder/plugins/girder';
-import { all, Status } from '@girder/components/src/components/Job/status';
+import { all, Status } from 'platform/web-girder/components/job/status';
 import {
   runSlicerMetadataTask,
   DIVEMetadataFilter,

@@ -1,6 +1,7 @@
 <script>
 import { defineComponent } from 'vue';
-import { mixins } from '@girder/components/src';
+import { formatSize, usefileUploader } from '@girder/components';
+import { useGirderRest } from 'platform/web-girder/plugins/girder';
 import { clone } from 'lodash';
 import { getResponseError } from 'vue-media-annotator/utils';
 import {
@@ -10,7 +11,7 @@ import {
   fileSuffixRegex,
 } from 'platform/web-girder/constants';
 import { makeViameFolder, postProcess } from 'platform/web-girder/api';
-import { all as allJobStatuses } from '@girder/components/src/components/Job/status';
+import { all as allJobStatuses } from 'platform/web-girder/components/job/status';
 import eventBus from 'platform/web-girder/eventBus';
 import { useJobs } from 'platform/web-girder/store/useJobs';
 
@@ -18,8 +19,13 @@ const JobStatus = allJobStatuses();
 
 export default defineComponent({
   name: 'GirderUpload',
-  mixins: [mixins.fileUploader, mixins.sizeFormatter, mixins.progressReporter],
-  inject: ['girderRest'],
+  setup(_props, { emit }) {
+    const uploader = usefileUploader({
+      girderRest: useGirderRest(),
+      onError: ({ error, file }) => emit('error', { err: error, name: file?.file?.name ?? 'Upload' }),
+    });
+    return { ...uploader, formatSize };
+  },
   props: {
     location: {
       type: Object,

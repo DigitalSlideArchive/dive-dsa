@@ -5,7 +5,7 @@ import {
   ref,
   Ref,
 } from 'vue';
-import { GirderFileManager, GirderModelType } from '@girder/components/src';
+import { GirderFileManager, GirderModelType } from '@girder/components';
 import {
   getDatasetTranscodeStats,
   DatasetTranscodeStats,
