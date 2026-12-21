@@ -103,11 +103,10 @@ export default defineComponent({
                 open-delay="200"
                 location="bottom"
               >
-                <template #activator="{ bind, props }">
+                <template #activator="{ props }">
                   <v-btn
                     size="x-small"
                     icon
-                    v-bind="bind"
                     v-bind="props"
                     @click="$emit('set-type', pair[0])"
                   >

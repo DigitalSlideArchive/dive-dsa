@@ -1,6 +1,6 @@
 <script lang="ts">
 import {
-  computed, defineComponent, Ref, ref, PropType,
+  computed, defineComponent, Ref, ref, PropType, mergeProps,
 } from 'vue';
 import { GirderFileManager, GirderModelType } from '@girder/components';
 import useRequest from 'dive-common/use/useRequest';
@@ -89,6 +89,7 @@ export default defineComponent({
       click,
       doClone,
       setLocation,
+      mergeProps,
     };
   },
 });
@@ -100,21 +101,18 @@ export default defineComponent({
     :max-width="800"
     :overlay-opacity="0.95"
   >
-    <template #activator="{ props }">
+    <!-- click() loads the clone data and then opens the dialog, so the
+         dialog's activator props are not bound to the button. -->
+    <template #activator>
       <v-tooltip
-
         location="bottom"
         open-delay="400"
-        v-bind="props"
       >
-        <template #activator="{ props }">
+        <template #activator="{ props: tooltipProps }">
           <v-btn
-            v-bind="
-            :disabled="
-            dataset-id="=="
-            null"
+            v-bind="mergeProps(tooltipProps, buttonOptions, { onClick: click })"
+            :disabled="datasetId === null"
             data-testid="girder-clone-btn"
-            props""v-on="v-bind="
           >
             <v-icon>
               mdi-content-copy

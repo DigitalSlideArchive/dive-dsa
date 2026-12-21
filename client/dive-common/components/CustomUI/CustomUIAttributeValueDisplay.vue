@@ -124,7 +124,7 @@ export default defineComponent({
                   class="custom-ui-attribute-value-display__text"
                   :class="{ 'custom-ui-attribute-value-display__text--empty': isEmptyDisplayValue }"
                   :style="getValueTextStyle(entry)"
-                  v-on="v-bind=&quot;props&quot;"
+                  v-bind="showValueTooltip(entry) ? props : {}"
                 >
                   {{ displayValueText }}
                 </span>
@@ -145,7 +145,7 @@ export default defineComponent({
             class="custom-ui-attribute-value-display__text"
             :class="{ 'custom-ui-attribute-value-display__text--empty': isEmptyDisplayValue }"
             :style="getValueTextStyle(entry)"
-            v-on="v-bind=&quot;props&quot;"
+            v-bind="showValueTooltip(entry) ? props : {}"
           >
             {{ displayValueText }}
           </span>
@@ -159,7 +159,7 @@ export default defineComponent({
           class="custom-ui-attribute-value-display__text"
           :class="{ 'custom-ui-attribute-value-display__text--empty': isEmptyDisplayValue }"
           :style="getValueTextStyle(entry)"
-          v-on="v-bind=&quot;props&quot;"
+          v-bind="showValueTooltip(entry) ? props : {}"
         >
           {{ truncatedDisplayValueText }}
         </span>

@@ -8,6 +8,7 @@ import {
   watch,
   PropType,
   Ref,
+  mergeProps,
 } from 'vue';
 import {
   usePendingSaveCount, useHandler, useTrackFilters, useRevisionId, useMasks,
@@ -243,6 +244,7 @@ export default defineComponent({
       doExport,
       hasMasks,
       downloadsAllowed,
+      mergeProps,
       canExportMedia,
       canExportTracks,
       canExportConfig,
@@ -261,15 +263,14 @@ export default defineComponent({
     v-bind="menuOptions"
     max-width="280"
   >
-    <template #activator="{ props }">
+    <template #activator="{ props: menuProps }">
       <v-tooltip location="bottom">
-        <template #activator="{ on: tooltipOn }">
+        <template #activator="{ props: tooltipProps }">
           <v-btn
             class="ma-0"
-            v-bind="buttonOptions"
+            v-bind="mergeProps(buttonOptions, tooltipProps, menuProps)"
             :disabled="!datasetIds.length"
             data-testid="girder-download-btn"
-            props""v-on="v-bind="
           >
             <v-icon>
               mdi-download

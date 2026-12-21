@@ -3,7 +3,7 @@ import { maskTracking } from 'platform/web-girder/api/rpc.service';
 import { cancelJob } from 'platform/web-girder/api/admin.service';
 import { useGirderConfig } from 'platform/web-girder/store/useGirderConfig';
 import {
-  computed, defineComponent, Ref, ref,
+  computed, defineComponent, Ref, ref, mergeProps,
 } from 'vue';
 import {
   useDatasetId, usePendingSaveCount, useSelectedTrackId, useTime, useMasks,
@@ -165,6 +165,7 @@ export default defineComponent({
       // functions
       startTracking,
       cancelTrackingJob,
+      mergeProps,
     };
   },
 });
@@ -179,15 +180,14 @@ export default defineComponent({
     v-bind="menuOptions"
     max-width="280"
   >
-    <template #activator="{ props }">
+    <template #activator="{ props: menuProps }">
       <v-tooltip location="bottom">
-        <template #activator="{ on: tooltipOn }">
+        <template #activator="{ props: tooltipProps }">
           <v-btn
             data-testid="editbar-mask-tracking-btn"
             class="ma-0"
             :color="trackingJob ? 'warning' : ''"
-            v-bind="buttonOptions"
-            props""v-on="v-bind="
+            v-bind="mergeProps(buttonOptions, tooltipProps, menuProps)"
           >
             <div>
               <v-icon>

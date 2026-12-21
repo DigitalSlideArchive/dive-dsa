@@ -863,7 +863,7 @@ export default defineComponent({
                   :color="button.color"
                   variant="outlined"
                   class="mx-2"
-                  v-on="v-bind=&quot;props&quot;"
+                  v-bind="button.buttonToolTip ? props : {}"
                   @click="button.action"
                 >
                   <template v-if="button.prependIcon !== undefined">
@@ -972,7 +972,7 @@ export default defineComponent({
                   :color="button.disabled ? 'rgba(255, 255, 255, 0.3)' : button.color"
                   variant="outlined"
                   class="custom-ui-attribute-button"
-                  v-on="v-bind=&quot;props&quot;"
+                  v-bind="button.buttonToolTip ? props : {}"
                   @click="!button.disabled ? button.action() : () => undefined"
                 >
                   <template v-if="button.prependIcon !== undefined">

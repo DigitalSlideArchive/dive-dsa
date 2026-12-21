@@ -1,6 +1,6 @@
 <script lang="ts">
 import {
-  defineComponent, ref, computed, watch, PropType,
+  defineComponent, ref, computed, watch, PropType, mergeProps,
 } from 'vue';
 import { cloneDeep, flatten } from 'lodash';
 import { Mousetrap, OverlayPreferences } from 'vue-media-annotator/types';
@@ -450,6 +450,7 @@ export default defineComponent({
       };
     });
     return {
+      mergeProps,
       toolTipForce,
       editButtons,
       viewButtons,
@@ -583,9 +584,10 @@ export default defineComponent({
               v-if="button.tooltip
                 && (getUISetting('UIVisibility') === true || getUISetting('UIVisibility')[index])"
             >
-              <template #activator="{ props }">
+              <template #activator="{ props: tooltipProps }">
                 <v-badge
                   v-if="button.id === 'Mask'"
+                  v-bind="tooltipProps"
                   overlap
                   location="bottom end"
                   :color="maskIcon.color"
@@ -602,15 +604,14 @@ export default defineComponent({
                     offset-y
                     :close-on-content-click="false"
                   >
-                    <template #activator="{ props }">
+                    <template #activator="{ props: menuProps }">
                       <v-btn
                         v-if="getUISetting('Masks')"
-
+                        v-bind="mergeProps(menuProps, tooltipProps)"
                         :data-testid="'visibility-btn-' + index"
                         :color="isVisible('Mask') ? 'grey darken-2' : ''"
                         class="mx-1 mode-button"
                         size="small"
-                        props""v-on="v-bind="
                         @click="button.click"
                       >
                         <v-icon>{{ button.icon }}</v-icon>

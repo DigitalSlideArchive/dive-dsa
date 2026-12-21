@@ -514,11 +514,10 @@ export default defineComponent({
         {{ snackbarMessage }}
       </v-alert>
 
-      <template #action="{ attrs }">
+      <template #actions>
         <v-btn
           color="blue"
           variant="text"
-          v-bind="attrs"
           @click="snackbar = false"
         >
           Close
