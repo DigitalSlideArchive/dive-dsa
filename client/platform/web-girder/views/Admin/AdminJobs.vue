@@ -366,7 +366,6 @@ export default defineComponent({
     <v-dialog
       v-model="trainingListDialog"
       width="250"
-      color="blue-grey-darken-4"
     >
       <v-card data-testid="dialog-admin-training">
         <v-card-title> Training Datasets </v-card-title>
