@@ -321,7 +321,7 @@ export default defineComponent({
           </v-btn>
         </v-card-title>
         <v-card-text>
-          <v-card-title class="text-h6">
+          <v-card-title class="text-title-large">
             <v-tabs v-model="currentTab">
               <v-tab> Main </v-tab>
               <v-tab>

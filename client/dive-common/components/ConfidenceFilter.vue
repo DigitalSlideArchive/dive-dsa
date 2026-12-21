@@ -40,7 +40,7 @@ export default defineComponent({
 
 <template>
   <div data-testid="sidebar-confidence-filter">
-    <div class="text-body-2 grey--text text--lighten-1 d-flex flex-row py-0">
+    <div class="text-body-medium text-grey-lighten-1 d-flex flex-row py-0">
       <span
         v-if="color"
         :style="{ color }"

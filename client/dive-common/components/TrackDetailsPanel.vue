@@ -280,7 +280,7 @@ export default defineComponent({
     <div
       v-if="!selectedTrackList.length"
       data-testid="trackdetails-empty"
-      class="ml-4 body-2 text-caption "
+      class="ml-4 text-body-medium text-body-small "
     >
       <p>No track or group selected.</p>
       <p>

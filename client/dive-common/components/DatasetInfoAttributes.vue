@@ -169,7 +169,7 @@ export default defineComponent({
           v-if="trackAttributes.length"
           class="attribute-section-panel border"
         >
-          <v-expansion-panel-header class="subtitle-2 py-2 attribute-section-header">
+          <v-expansion-panel-header class="text-title-small py-2 attribute-section-header">
             Track Attributes
           </v-expansion-panel-header>
           <v-expansion-panel-content class="pa-0 track-attributes-content">
@@ -225,7 +225,7 @@ export default defineComponent({
           v-if="detectionAttributes.length"
           class="attribute-section-panel border"
         >
-          <v-expansion-panel-header class="subtitle-2 py-2 attribute-section-header">
+          <v-expansion-panel-header class="text-title-small py-2 attribute-section-header">
             <span>Detection Attributes</span>
             <v-menu left offset-y @click.stop>
               <template #activator="{ on, attrs }">

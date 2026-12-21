@@ -435,7 +435,7 @@ export default defineComponent({
       </v-row>
       <div
         v-if="!gpuAvailable"
-        class="text-caption mt-1"
+        class="text-body-small mt-1"
       >
         No hardware GPU was found in this browser, so segmentation runs on the CPU.
       </div>

@@ -121,7 +121,7 @@ export default defineComponent({
           />
         </v-row>
         <v-divider class="my-3" />
-        <div class="text-subtitle-2 mb-2">
+        <div class="text-title-small mb-2">
           Legend / Key
         </div>
         <v-row dense>

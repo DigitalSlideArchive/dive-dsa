@@ -1277,7 +1277,7 @@ export default defineComponent({
         </template>
       </prev-next>
       <span
-        class="title pl-3 flex-row"
+        class="text-title-large pl-3 flex-row"
         style="white-space:nowrap;overflow:hidden;text-overflow: ellipsis;"
       >
         {{ datasetName }}
@@ -1291,7 +1291,7 @@ export default defineComponent({
           >
             <template #activator="{ on }">
               <v-chip
-                class="warning pr-1"
+                class="bg-warning pr-1"
                 style="white-space:nowrap;display:inline"
                 small
                 v-on="on"
