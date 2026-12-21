@@ -290,7 +290,7 @@ export default defineComponent({
             >
               <v-menu
                 :close-on-content-click="false"
-                location="top"
+                location="top start"
                 offset-y
                 nudge-left="3"
                 open-on-hover
@@ -326,7 +326,7 @@ export default defineComponent({
             >
               <v-menu
                 :close-on-content-click="false"
-                location="top"
+                location="top start"
                 offset-y
                 nudge-left="3"
                 open-on-hover

@@ -586,7 +586,7 @@ export default defineComponent({
                 <v-badge
                   v-if="button.id === 'Mask'"
                   overlap
-                  location="bottom"
+                  location="bottom end"
                   :color="maskIcon.color"
                   :content="maskIcon.content"
                   :icon="maskIcon.icon"

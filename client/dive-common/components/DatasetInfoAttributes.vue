@@ -225,7 +225,7 @@ export default defineComponent({
         >
           <v-expansion-panel-title class="text-title-small py-2 attribute-section-header">
             <span>Detection Attributes</span>
-            <v-menu location="left" offset-y @click.stop>
+            <v-menu location="bottom start" offset-y @click.stop>
               <template #activator="{ on, attrs }">
                 <v-btn
                   icon

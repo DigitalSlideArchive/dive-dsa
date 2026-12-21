@@ -87,7 +87,7 @@ export default defineComponent({
               <v-menu
                 :close-on-content-click="false"
                 offset-y
-                location="left"
+                location="bottom start"
               >
                 <template #activator="{ on, attrs }">
                   <v-btn

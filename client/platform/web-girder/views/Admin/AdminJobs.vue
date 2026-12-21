@@ -197,7 +197,6 @@ export default defineComponent({
             >
               <v-chip
                 v-bind="attrs"
-                :model-value="selected"
                 closable
                 @click="select"
                 @click:close="removeTypeChip(item)"
@@ -224,7 +223,6 @@ export default defineComponent({
             >
               <v-chip
                 v-bind="attrs"
-                :model-value="selected"
                 :color="getJobStatusColor(item)"
                 closable
                 @click="select"

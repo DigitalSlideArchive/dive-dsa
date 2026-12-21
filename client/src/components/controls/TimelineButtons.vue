@@ -150,7 +150,7 @@ export default defineComponent({
       <v-menu
         v-if="timelineConfigsList.length > 1"
         :close-on-content-click="true"
-        location="top"
+        location="top start"
         offset-y
         nudge-left="3"
         open-on-hover
@@ -191,7 +191,7 @@ export default defineComponent({
       <span v-if="timelineListBtns.length > 3">
         <v-menu
           :close-on-content-click="true"
-          location="top"
+          location="top start"
           offset-y
           nudge-left="3"
           open-on-hover
@@ -250,7 +250,7 @@ export default defineComponent({
       <span v-else-if="timelineBtns.length > 3">
         <v-menu
           :close-on-content-click="true"
-          location="top"
+          location="top start"
           offset-y
           nudge-left="3"
           open-on-hover
