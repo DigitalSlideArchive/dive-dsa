@@ -119,12 +119,12 @@ export default defineComponent({
           <v-expansion-panel-title>{{ attributeName }} Value</v-expansion-panel-title>
           <v-expansion-panel-text>
             <v-tooltip location="bottom" :disabled="!showValueTooltip(entry)">
-              <template #activator="{ on }">
+              <template #activator="{ props }">
                 <span
                   class="custom-ui-attribute-value-display__text"
                   :class="{ 'custom-ui-attribute-value-display__text--empty': isEmptyDisplayValue }"
                   :style="getValueTextStyle(entry)"
-                  v-on="showValueTooltip(entry) ? on : undefined"
+                  v-bind="showValueTooltip(entry) ? props : {}"
                 >
                   {{ displayValueText }}
                 </span>
@@ -140,12 +140,12 @@ export default defineComponent({
       class="custom-ui-attribute-value--scroll"
     >
       <v-tooltip location="bottom" :disabled="!showValueTooltip(entry)">
-        <template #activator="{ on }">
+        <template #activator="{ props }">
           <span
             class="custom-ui-attribute-value-display__text"
             :class="{ 'custom-ui-attribute-value-display__text--empty': isEmptyDisplayValue }"
             :style="getValueTextStyle(entry)"
-            v-on="showValueTooltip(entry) ? on : undefined"
+            v-bind="showValueTooltip(entry) ? props : {}"
           >
             {{ displayValueText }}
           </span>
@@ -154,12 +154,12 @@ export default defineComponent({
       </v-tooltip>
     </span>
     <v-tooltip v-else location="bottom" :disabled="!showValueTooltip(entry)">
-      <template #activator="{ on }">
+      <template #activator="{ props }">
         <span
           class="custom-ui-attribute-value-display__text"
           :class="{ 'custom-ui-attribute-value-display__text--empty': isEmptyDisplayValue }"
           :style="getValueTextStyle(entry)"
-          v-on="showValueTooltip(entry) ? on : undefined"
+          v-bind="showValueTooltip(entry) ? props : {}"
         >
           {{ truncatedDisplayValueText }}
         </span>

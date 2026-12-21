@@ -1,6 +1,6 @@
 <script lang="ts">
 import {
-  defineComponent, ref, computed, watch, PropType,
+  defineComponent, ref, computed, watch, PropType, mergeProps,
 } from 'vue';
 import { cloneDeep, flatten } from 'lodash';
 import { Mousetrap, OverlayPreferences } from 'vue-media-annotator/types';
@@ -450,6 +450,7 @@ export default defineComponent({
       };
     });
     return {
+      mergeProps,
       toolTipForce,
       editButtons,
       viewButtons,
@@ -529,8 +530,8 @@ export default defineComponent({
           :key="button.id + 'view'"
         >
           <v-tooltip location="bottom">
-            <template #activator="{ on }">
-              <div v-on="on">
+            <template #activator="{ props }">
+              <div v-bind="props">
                 <v-btn
                   v-if="getUISetting('UIEditingTypes') === true || getUISetting('UIEditingTypes')[button.uiIndex] !== false"
                   :data-testid="'editbar-btn-' + index"
@@ -583,9 +584,10 @@ export default defineComponent({
               v-if="button.tooltip
                 && (getUISetting('UIVisibility') === true || getUISetting('UIVisibility')[index])"
             >
-              <template #activator="{ on: tooltipOn }">
+              <template #activator="{ props: tooltipProps }">
                 <v-badge
                   v-if="button.id === 'Mask'"
+                  v-bind="tooltipProps"
                   overlap
                   location="bottom end"
                   :color="maskIcon.color"
@@ -602,15 +604,14 @@ export default defineComponent({
                     offset-y
                     :close-on-content-click="false"
                   >
-                    <template #activator="{ on: menuOn, attrs }">
+                    <template #activator="{ props: menuProps }">
                       <v-btn
                         v-if="getUISetting('Masks')"
-                        v-bind="attrs"
+                        v-bind="mergeProps(menuProps, tooltipProps)"
                         :data-testid="'visibility-btn-' + index"
                         :color="isVisible('Mask') ? 'grey darken-2' : ''"
                         class="mx-1 mode-button"
                         size="small"
-                        v-on="{ ...tooltipOn, ...menuOn }"
                         @click="button.click"
                       >
                         <v-icon>{{ button.icon }}</v-icon>
@@ -677,7 +678,7 @@ export default defineComponent({
                   :color="button.active ? 'grey darken-2' : ''"
                   class="mx-1 mode-button"
                   size="small"
-                  v-on="tooltipOn"
+                  v-bind="props"
                   @click="button.click"
                 >
                   <v-icon>{{ button.icon }}</v-icon>
@@ -709,14 +710,14 @@ export default defineComponent({
           offset-y
           :close-on-content-click="false"
         >
-          <template #activator="{ on, attrs }">
+          <template #activator="{ props }">
             <v-btn
               v-if="getUISetting('UITrackTrails')"
-              v-bind="attrs"
+
               :color="isVisible('TrackTail') ? 'grey darken-2' : ''"
               class="mx-1 mode-button"
               size="small"
-              v-on="on"
+              v-bind="props"
               @click="toggleVisible('TrackTail')"
             >
               <v-icon>mdi-navigation</v-icon>
@@ -763,13 +764,13 @@ export default defineComponent({
           min-width="400"
           max-width="400"
         >
-          <template #activator="{ on, attrs }">
+          <template #activator="{ props }">
             <v-btn
-              v-bind="attrs"
+
               :color="isVisible('overlays') ? 'grey darken-2' : ''"
               class="mx-1 mode-button"
               size="small"
-              v-on="on"
+              v-bind="props"
               @click="toggleVisible('overlays')"
             >
               <v-icon>mdi-layers</v-icon>
@@ -811,10 +812,10 @@ export default defineComponent({
                       open-delay="100"
                       location="bottom"
                     >
-                      <template #activator="{ on }">
+                      <template #activator="{ props }">
                         <v-icon
                           class="ml-2"
-                          v-on="on"
+                          v-bind="props"
                         >
                           mdi-information
                         </v-icon>
@@ -843,10 +844,10 @@ export default defineComponent({
                       open-delay="100"
                       location="bottom"
                     >
-                      <template #activator="{ on }">
+                      <template #activator="{ props }">
                         <v-icon
                           class="ml-2"
-                          v-on="on"
+                          v-bind="props"
                         >
                           mdi-information
                         </v-icon>
@@ -867,10 +868,10 @@ export default defineComponent({
                       open-delay="100"
                       location="bottom"
                     >
-                      <template #activator="{ on }">
+                      <template #activator="{ props }">
                         <v-icon
                           class="ml-2"
-                          v-on="on"
+                          v-bind="props"
                         >
                           mdi-information
                         </v-icon>
@@ -930,10 +931,10 @@ export default defineComponent({
                       open-delay="100"
                       location="bottom"
                     >
-                      <template #activator="{ on }">
+                      <template #activator="{ props }">
                         <v-icon
                           class="ml-2"
-                          v-on="on"
+                          v-bind="props"
                         >
                           mdi-information
                         </v-icon>
@@ -995,10 +996,10 @@ export default defineComponent({
                       open-delay="100"
                       location="bottom"
                     >
-                      <template #activator="{ on }">
+                      <template #activator="{ props }">
                         <v-btn
                           class="ml-2"
-                          v-on="on"
+                          v-bind="props"
                           @click="copyJSON"
                         >
                           Copy:

@@ -282,8 +282,8 @@ export default defineComponent({
     >
       <template #leftOptions>
         <v-tooltip location="bottom" open-delay="400">
-          <template #activator="{ on }">
-            <v-btn :disabled="id === null" class="ml-2" v-on="on" @click="openClone = true">
+          <template #activator="{ props }">
+            <v-btn :disabled="id === null" class="ml-2" v-bind="props" @click="openClone = true">
               <v-icon>
                 mdi-content-copy
               </v-icon>
@@ -373,8 +373,8 @@ export default defineComponent({
               <span class="font-weight-bold d-inline-flex align-center">
                 {{ group.name }}
                 <v-tooltip v-if="group.description" location="bottom" max-width="360" open-delay="200">
-                  <template #activator="{ on }">
-                    <v-icon size="small" class="ml-1" color="grey-lighten-1" v-on="on">
+                  <template #activator="{ props }">
+                    <v-icon size="small" class="ml-1" color="grey-lighten-1" v-bind="props">
                       mdi-information
                     </v-icon>
                   </template>
@@ -440,8 +440,8 @@ export default defineComponent({
                     <span class="font-weight-bold d-inline-flex align-center">
                       {{ group.name }}
                       <v-tooltip v-if="group.description" location="bottom" max-width="360" open-delay="200">
-                        <template #activator="{ on }">
-                          <v-icon size="small" class="ml-1" color="grey-lighten-1" v-on="on">
+                        <template #activator="{ props }">
+                          <v-icon size="small" class="ml-1" color="grey-lighten-1" v-bind="props">
                             mdi-information
                           </v-icon>
                         </template>

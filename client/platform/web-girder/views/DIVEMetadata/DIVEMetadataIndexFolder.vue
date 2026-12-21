@@ -1,6 +1,6 @@
 <script lang="ts">
 import {
-  computed, defineComponent, Ref, ref,
+  computed, defineComponent, Ref, ref, mergeProps,
 } from 'vue';
 import { GirderFileManager, GirderModelType } from '@girder/components';
 import useRequest from 'dive-common/use/useRequest';
@@ -88,6 +88,7 @@ export default defineComponent({
       indexError,
       setLocation,
       doIndex,
+      mergeProps,
     };
   },
 });
@@ -99,13 +100,12 @@ export default defineComponent({
     :max-width="720"
     :overlay-opacity="0.95"
   >
-    <template #activator="{ on: dialogOn, attrs }">
+    <template #activator="{ props: dialogProps }">
       <v-tooltip location="bottom">
-        <template #activator="{ on: tooltipOn }">
+        <template #activator="{ props: tooltipProps }">
           <v-btn
-            v-bind="{ ...attrs, ...buttonOptions }"
+            v-bind="mergeProps(dialogProps, buttonOptions, tooltipProps)"
             :disabled="readOnlyMode"
-            v-on="{ ...tooltipOn, ...dialogOn }"
           >
             <v-icon>mdi-folder-sync</v-icon>
             <span

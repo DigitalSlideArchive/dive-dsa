@@ -425,8 +425,8 @@ export default defineComponent({
           open-delay="100"
           location="bottom"
         >
-          <template #activator="{ on }">
-            <v-btn variant="plain" :ripple="false" icon :color="regEx ? 'blue' : ''" v-on="on" @click="toggleRegex()">
+          <template #activator="{ props }">
+            <v-btn variant="plain" :ripple="false" icon :color="regEx ? 'blue' : ''" v-bind="props" @click="toggleRegex()">
               <v-icon>
                 mdi-regex
               </v-icon>

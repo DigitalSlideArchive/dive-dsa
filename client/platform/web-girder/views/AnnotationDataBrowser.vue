@@ -138,8 +138,8 @@ export default defineComponent({
           <GirderFileManager
             v-if="location !== null"
             ref="fileManager"
-            :location="location"
             v-model:items-per-page="clientSettings.rowsPerPage"
+            :location="location"
             :items-per-page-options="itemsPerPageOptions"
             @update:location="setLocation($event)"
           >

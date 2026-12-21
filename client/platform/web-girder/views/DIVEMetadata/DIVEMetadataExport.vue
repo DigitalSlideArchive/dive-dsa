@@ -49,10 +49,10 @@ export default defineComponent({
       open-delay="250"
       close-delay="500"
     >
-      <template #activator="{ on, attrs }">
+      <template #activator="{ props }">
         <v-btn
-          v-bind="attrs"
-          v-on="on"
+
+          v-bind="props"
 
           @click="exportMetadata"
         >

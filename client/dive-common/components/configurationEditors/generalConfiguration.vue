@@ -408,11 +408,11 @@ export default defineComponent({
             </v-btn>
             <v-spacer />
             <v-tooltip location="bottom">
-              <template #activator="{ on: tooltipOn }">
+              <template #activator="{ props }">
                 <v-btn
                   class="ma-0"
                   color="primary"
-                  v-on="tooltipOn"
+                  v-bind="props"
                   @click="transferFolder = true"
                 >
                   <v-icon>
@@ -514,11 +514,10 @@ export default defineComponent({
         {{ snackbarMessage }}
       </v-alert>
 
-      <template #action="{ attrs }">
+      <template #actions>
         <v-btn
           color="blue"
           variant="text"
-          v-bind="attrs"
           @click="snackbar = false"
         >
           Close

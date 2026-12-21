@@ -51,7 +51,7 @@ export default defineComponent({
       nudge-left="180"
       max-width="180"
     >
-      <template #activator="{ on }">
+      <template #activator="{ props }">
         <v-btn
           v-bind="buttonAttrs"
           :data-testid="'import-btn-' + openType"
@@ -69,7 +69,7 @@ export default defineComponent({
           <v-icon
             v-if="multiCamImport"
             class="button-dropdown col-1"
-            v-on="on"
+            v-bind="props"
           >
             mdi-chevron-down
           </v-icon>

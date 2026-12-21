@@ -64,14 +64,14 @@ export default defineComponent({
         location="bottom"
         :disabled="!config.tooltip"
       >
-        <template #activator="{ on }">
+        <template #activator="{ props }">
           <v-btn
             class="ml-2"
             :size="xSmall ? 'x-small' : undefined"
             :color="config.color || 'primary'"
             variant="flat"
             :to="linkFor(config)"
-            v-on="on"
+            v-bind="props"
           >
             {{ config.label }}
             <template v-if="showOpenInNew">
@@ -93,12 +93,12 @@ export default defineComponent({
         v-if="parts.overflow.length"
         offset-y
       >
-        <template #activator="{ on }">
+        <template #activator="{ props }">
           <v-btn
             class="ml-2"
             :size="xSmall ? 'x-small' : undefined"
             variant="flat"
-            v-on="on"
+            v-bind="props"
           >
             <v-icon size="small">
               mdi-dots-horizontal

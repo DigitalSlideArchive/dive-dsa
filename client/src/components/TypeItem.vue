@@ -64,10 +64,10 @@ export default defineComponent({
               open-delay="200"
               location="bottom"
             >
-              <template #activator="{ on }">
+              <template #activator="{ props }">
                 <span
                   class="nowrap"
-                  v-on="on"
+                  v-bind="props"
                 >
                   {{ displayText }}
                 </span>
@@ -80,11 +80,11 @@ export default defineComponent({
               location="bottom"
               class="align-self-end"
             >
-              <template #activator="{ on, attrs }">
+              <template #activator="{ props }">
                 <span
                   class="outlined"
-                  v-bind="attrs"
-                  v-on="on"
+
+                  v-bind="props"
                 >
                   {{ `>${confidenceFilterNum}` }}
                 </span>
@@ -99,12 +99,12 @@ export default defineComponent({
         open-delay="100"
         location="bottom"
       >
-        <template #activator="{ on }">
+        <template #activator="{ props }">
           <v-btn
             class="hover-show-child"
             icon
             size="small"
-            v-on="on"
+            v-bind="props"
             @click="$emit('clickEdit', type)"
           >
             <v-icon

@@ -8,6 +8,7 @@ import {
   watch,
   PropType,
   Ref,
+  mergeProps,
 } from 'vue';
 import {
   usePendingSaveCount, useHandler, useTrackFilters, useRevisionId, useMasks,
@@ -243,6 +244,7 @@ export default defineComponent({
       doExport,
       hasMasks,
       downloadsAllowed,
+      mergeProps,
       canExportMedia,
       canExportTracks,
       canExportConfig,
@@ -261,15 +263,14 @@ export default defineComponent({
     v-bind="menuOptions"
     max-width="280"
   >
-    <template #activator="{ on: menuOn }">
+    <template #activator="{ props: menuProps }">
       <v-tooltip location="bottom">
-        <template #activator="{ on: tooltipOn }">
+        <template #activator="{ props: tooltipProps }">
           <v-btn
             class="ma-0"
-            v-bind="buttonOptions"
+            v-bind="mergeProps(buttonOptions, tooltipProps, menuProps)"
             :disabled="!datasetIds.length"
             data-testid="girder-download-btn"
-            v-on="{ ...tooltipOn, ...menuOn }"
           >
             <v-icon>
               mdi-download
@@ -383,7 +384,7 @@ export default defineComponent({
                 nudge-left="180"
                 max-width="180"
               >
-                <template #activator="{ on }">
+                <template #activator="{ props }">
                   <v-btn
                     variant="flat"
                     block
@@ -401,7 +402,7 @@ export default defineComponent({
                     <v-icon
                       v-if="exportUrls.exportDetectionsUrl"
                       class="button-dropdown col-1"
-                      v-on="on"
+                      v-bind="props"
                     >
                       mdi-chevron-down
                     </v-icon>

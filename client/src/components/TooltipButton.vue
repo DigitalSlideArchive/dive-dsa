@@ -50,9 +50,9 @@ export default defineComponent({
     location="bottom"
     :open-delay="delay"
   >
-    <template #activator="{ on, attrs }">
+    <template #activator="{ props }">
       <v-btn
-        v-bind="attrs"
+
         :size="size === 'small' || size === 'x-small' ? size : undefined"
         icon
         :disabled="disabled"
@@ -61,7 +61,7 @@ export default defineComponent({
         :tile="tile"
         class="ma-0"
         :to="to !== '' ? to : undefined"
-        v-on="on"
+        v-bind="props"
         @click="$emit('click')"
       >
         <v-icon>

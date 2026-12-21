@@ -382,13 +382,13 @@ export default defineComponent({
                   <template #item.actions="{ item }">
                     <div class="d-flex align-center">
                       <v-tooltip location="bottom">
-                        <template #activator="{ on, attrs }">
+                        <template #activator="{ props }">
                           <v-btn
                             icon
                             size="x-small"
-                            v-bind="attrs"
+
                             :color="item.isActive ? 'primary' : ''"
-                            v-on="on"
+                            v-bind="props"
                             @click="switchTimelineConfig(item.index)"
                           >
                             <v-icon size="x-small">
@@ -399,13 +399,13 @@ export default defineComponent({
                         <span>Edit</span>
                       </v-tooltip>
                       <v-tooltip location="bottom">
-                        <template #activator="{ on, attrs }">
+                        <template #activator="{ props }">
                           <v-btn
                             icon
                             size="x-small"
-                            v-bind="attrs"
+
                             :disabled="item.index === 0"
-                            v-on="on"
+                            v-bind="props"
                             @click="moveConfigUp(item.index)"
                           >
                             <v-icon size="x-small">
@@ -416,13 +416,13 @@ export default defineComponent({
                         <span>Move Up</span>
                       </v-tooltip>
                       <v-tooltip location="bottom">
-                        <template #activator="{ on, attrs }">
+                        <template #activator="{ props }">
                           <v-btn
                             icon
                             size="x-small"
-                            v-bind="attrs"
+
                             :disabled="item.index === timelineConfigsList.length - 1"
-                            v-on="on"
+                            v-bind="props"
                             @click="moveConfigDown(item.index)"
                           >
                             <v-icon size="x-small">
@@ -433,13 +433,13 @@ export default defineComponent({
                         <span>Move Down</span>
                       </v-tooltip>
                       <v-tooltip location="bottom">
-                        <template #activator="{ on, attrs }">
+                        <template #activator="{ props }">
                           <v-btn
                             icon
                             size="x-small"
-                            v-bind="attrs"
+
                             color="error"
-                            v-on="on"
+                            v-bind="props"
                             @click="removeTimelineConfig(item.index)"
                           >
                             <v-icon size="x-small">

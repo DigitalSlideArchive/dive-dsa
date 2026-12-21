@@ -1,5 +1,5 @@
 <script lang="ts">
-import { defineComponent, ref } from 'vue';
+import { defineComponent, ref, mergeProps } from 'vue';
 import GenerateTracks from './GenerateTracks.vue';
 
 export default defineComponent({
@@ -29,7 +29,7 @@ export default defineComponent({
       menuOpen,
       additive,
       additivePrepend,
-
+      mergeProps,
     };
   },
 });
@@ -43,14 +43,13 @@ export default defineComponent({
     v-bind="menuOptions"
     max-width="280"
   >
-    <template #activator="{ on: menuOn }">
+    <template #activator="{ props: menuProps }">
       <v-tooltip location="bottom">
-        <template #activator="{ on: tooltipOn }">
+        <template #activator="{ props: tooltipProps }">
           <v-btn
             data-testid="topbar-tools-btn"
             class="ma-0"
-            v-bind="buttonOptions"
-            v-on="{ ...tooltipOn, ...menuOn }"
+            v-bind="mergeProps(buttonOptions, tooltipProps, menuProps)"
           >
             <div>
               <v-icon>

@@ -1,6 +1,6 @@
 <script lang="ts">
 import {
-  computed, defineComponent, onBeforeUnmount, onMounted, ref, watch, Ref,
+  computed, defineComponent, onBeforeUnmount, onMounted, ref, watch, Ref, mergeProps,
 } from 'vue';
 
 import Viewer from 'dive-common/components/Viewer.vue';
@@ -204,6 +204,7 @@ export default defineComponent({
     });
 
     return {
+      mergeProps,
       buttonOptions,
       brandData,
       context,
@@ -263,13 +264,12 @@ export default defineComponent({
         v-if="enabledFeatures['slicerCLI']"
         location="bottom"
       >
-        <template #activator="{ on: tooltipOn }">
+        <template #activator="{ props }">
           <v-btn
             class="ma-0"
-            v-bind="buttonOptions"
+            v-bind="mergeProps(buttonOptions, props)"
             data-testid="slicer-task-runner-btn"
             @click="context.toggle('SlicerTaskRunner')"
-            v-on="{ ...tooltipOn }"
           >
             <div>
               <v-icon>

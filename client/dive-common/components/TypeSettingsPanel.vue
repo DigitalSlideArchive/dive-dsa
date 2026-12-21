@@ -57,14 +57,14 @@ export default defineComponent({
       :nudge-bottom="28"
       :close-on-content-click="false"
     >
-      <template #activator="{ on, attrs }">
+      <template #activator="{ props }">
         <v-btn
           data-testid="typelist-settings-btn"
           icon
           size="small"
           class="mx-2"
-          v-bind="attrs"
-          v-on="on"
+
+          v-bind="props"
         >
           <v-icon
             size="small"
@@ -107,10 +107,10 @@ export default defineComponent({
               location="bottom"
               max-width="200"
             >
-              <template #activator="{ on }">
+              <template #activator="{ props }">
                 <v-icon
                   size="small"
-                  v-on="on"
+                  v-bind="props"
                 >
                   mdi-help
                 </v-icon>
@@ -139,10 +139,10 @@ export default defineComponent({
               location="bottom"
               max-width="200"
             >
-              <template #activator="{ on }">
+              <template #activator="{ props }">
                 <v-icon
                   size="small"
-                  v-on="on"
+                  v-bind="props"
                 >
                   mdi-help
                 </v-icon>
@@ -170,10 +170,10 @@ export default defineComponent({
               open-delay="200"
               location="bottom"
             >
-              <template #activator="{ on }">
+              <template #activator="{ props }">
                 <v-icon
                   size="small"
-                  v-on="on"
+                  v-bind="props"
                 >
                   mdi-help
                 </v-icon>

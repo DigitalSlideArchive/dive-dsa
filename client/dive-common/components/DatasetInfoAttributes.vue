@@ -182,8 +182,8 @@ export default defineComponent({
                 <div class="attribute-name d-flex align-center">
                   <span>{{ attribute.name }}</span>
                   <v-tooltip location="bottom" max-width="320" open-delay="200">
-                    <template #activator="{ on }">
-                      <v-icon size="small" class="ml-1" color="grey-lighten-1" v-on="on">
+                    <template #activator="{ props }">
+                      <v-icon size="small" class="ml-1" color="grey-lighten-1" v-bind="props">
                         mdi-information
                       </v-icon>
                     </template>
@@ -205,8 +205,8 @@ export default defineComponent({
                   </v-tooltip>
                 </div>
                 <v-tooltip location="bottom" max-width="420" open-delay="200">
-                  <template #activator="{ on }">
-                    <div class="attribute-value d-inline-flex align-center" v-on="on">
+                  <template #activator="{ props }">
+                    <div class="attribute-value d-inline-flex align-center" v-bind="props">
                       <span class="attribute-value-text">
                         {{ getDisplayString(attribute) }}
                       </span>
@@ -226,14 +226,14 @@ export default defineComponent({
           <v-expansion-panel-title class="text-title-small py-2 attribute-section-header">
             <span>Detection Attributes</span>
             <v-menu location="bottom start" offset-y @click.stop>
-              <template #activator="{ on, attrs }">
+              <template #activator="{ props }">
                 <v-btn
                   icon
                   size="small"
                   class="ml-2"
-                  v-bind="attrs"
+
                   aria-label="Detection attribute settings"
-                  v-on="on"
+                  v-bind="props"
                   @click.stop
                 >
                   <v-icon size="small">
@@ -246,13 +246,13 @@ export default defineComponent({
                   <v-list-item-title class="d-flex align-center">
                     <span>Stickiness</span>
                     <v-tooltip location="bottom" max-width="320" open-delay="200">
-                      <template #activator="{ on: infoOn }">
+                      <template #activator="{ props }">
                         <v-icon
                           size="small"
                           class="ml-1"
                           color="grey-lighten-1"
                           aria-label="Stickiness information"
-                          v-on="infoOn"
+                          v-bind="props"
                         >
                           mdi-information
                         </v-icon>
@@ -285,8 +285,8 @@ export default defineComponent({
                 <div class="attribute-name d-flex align-center">
                   <span>{{ attribute.name }}</span>
                   <v-tooltip location="bottom" max-width="320" open-delay="200">
-                    <template #activator="{ on }">
-                      <v-icon size="small" class="ml-1" color="grey-lighten-1" v-on="on">
+                    <template #activator="{ props }">
+                      <v-icon size="small" class="ml-1" color="grey-lighten-1" v-bind="props">
                         mdi-information
                       </v-icon>
                     </template>
@@ -308,8 +308,8 @@ export default defineComponent({
                   </v-tooltip>
                 </div>
                 <v-tooltip location="bottom" max-width="420" open-delay="200">
-                  <template #activator="{ on }">
-                    <div class="attribute-value d-inline-flex align-center" v-on="on">
+                  <template #activator="{ props }">
+                    <div class="attribute-value d-inline-flex align-center" v-bind="props">
                       <span class="attribute-value-text">
                         {{ getDisplayString(attribute) }}
                       </span>

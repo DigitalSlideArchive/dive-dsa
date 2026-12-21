@@ -1,5 +1,7 @@
 <script lang="ts">
-import { defineComponent, Ref, ref } from 'vue';
+import {
+  defineComponent, Ref, ref, mergeProps,
+} from 'vue';
 import { useApi } from 'dive-common/apispec';
 import { usePrompt } from 'dive-common/vue-utilities/prompt-service';
 import { useHandler } from 'vue-media-annotator/provides';
@@ -97,7 +99,7 @@ export default defineComponent({
       additivePrepend,
       maskActionSelection,
       maskActions,
-
+      mergeProps,
     };
   },
 });
@@ -111,15 +113,14 @@ export default defineComponent({
     v-bind="menuOptions"
     max-width="280"
   >
-    <template #activator="{ on: menuOn }">
+    <template #activator="{ props: menuProps }">
       <v-tooltip location="bottom">
-        <template #activator="{ on: tooltipOn }">
+        <template #activator="{ props: tooltipProps }">
           <v-btn
             data-testid="topbar-import-btn"
             class="ma-0"
-            v-bind="buttonOptions"
+            v-bind="mergeProps(buttonOptions, tooltipProps, menuProps)"
             :disabled="!datasetId || processing"
-            v-on="{ ...tooltipOn, ...menuOn }"
           >
             <div>
               <v-icon>

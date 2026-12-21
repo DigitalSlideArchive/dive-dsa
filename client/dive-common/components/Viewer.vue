@@ -1289,12 +1289,12 @@ export default defineComponent({
           <v-tooltip
             location="bottom"
           >
-            <template #activator="{ on }">
+            <template #activator="{ props }">
               <v-chip
                 class="bg-warning pr-1"
                 style="white-space:nowrap;display:inline"
                 size="small"
-                v-on="on"
+                v-bind="props"
               >
                 Read Only Mode
                 <v-icon
@@ -1313,10 +1313,10 @@ export default defineComponent({
           v-if="getUISetting('UISideBar')"
           location="bottom"
         >
-          <template #activator="{ on }">
+          <template #activator="{ props }">
             <v-icon
               data-testid="annotator-sidebar-mode-btn"
-              v-on="on"
+              v-bind="props"
               @click="sideBarCollapsed = !sideBarCollapsed"
             >
               {{ sideBarCollapsed ? 'mdi-chevron-right-box' : 'mdi-chevron-left-box' }}
@@ -1336,9 +1336,9 @@ export default defineComponent({
             overlays: overlays ? [...overlays] : [],
             groupEditActive: editingGroupId !== null,
           }"
-          :get-u-i-setting="getUISetting"
           v-model:tail-settings="clientSettings.annotatorPreferences.trackTails"
           v-model:overlay-settings="clientSettings.annotatorPreferences.overlays"
+          :get-u-i-setting="getUISetting"
           :attribute-key="attributeKeyVisible"
           @set-annotation-state="handler.setAnnotationState"
           @exit-edit="handler.trackAbort"
@@ -1409,7 +1409,7 @@ export default defineComponent({
         location="bottom"
         :disabled="!readonlyState"
       >
-        <template #activator="{ on }">
+        <template #activator="{ props }">
           <v-badge
             overlap
             location="bottom end"
@@ -1420,7 +1420,7 @@ export default defineComponent({
             offset-x="14"
             offset-y="18"
           >
-            <div v-on="on">
+            <div v-bind="props">
               <v-btn
                 icon
                 :disabled="readonlyState || pendingSaveCount === 0 || saveInProgress"
@@ -1451,8 +1451,8 @@ export default defineComponent({
           <v-divider />
           <ConfidenceFilter
             v-if="getUISetting('UIConfidenceThreshold')"
-            class="ma-2 mb-0"
             v-model:confidence="confidenceFilters.default"
+            class="ma-2 mb-0"
             @end="saveThreshold"
           >
             <a

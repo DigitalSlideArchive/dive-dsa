@@ -148,8 +148,8 @@ export default defineComponent({
   >
     <span>
       <v-tooltip location="bottom">
-        <template #activator="{ on }">
-          <div v-on="on">
+        <template #activator="{ props }">
+          <div v-bind="props">
             <v-btn
               color="primary"
               class="mx-1"
@@ -165,8 +165,8 @@ export default defineComponent({
     </span>
     <span>
       <v-tooltip location="bottom">
-        <template #activator="{ on }">
-          <div v-on="on">
+        <template #activator="{ props }">
+          <div v-bind="props">
             <v-btn
               :color="toolEnabled === 'pointer' ? 'primary' : ''"
               :variant="toolEnabled !== 'pointer' ? 'outlined' : undefined"
@@ -184,8 +184,8 @@ export default defineComponent({
     </span>
     <span>
       <v-tooltip location="bottom">
-        <template #activator="{ on }">
-          <div v-on="on">
+        <template #activator="{ props }">
+          <div v-bind="props">
             <v-btn
               :color="toolEnabled === 'brush' ? 'primary' : ''"
               :variant="toolEnabled !== 'brush' ? 'outlined' : undefined"
@@ -203,8 +203,8 @@ export default defineComponent({
     </span>
     <span>
       <v-tooltip location="bottom">
-        <template #activator="{ on }">
-          <div v-on="on">
+        <template #activator="{ props }">
+          <div v-bind="props">
             <v-btn
               :color="toolEnabled === 'eraser' ? 'primary' : ''"
               :variant="toolEnabled !== 'eraser' ? 'outlined' : undefined"
@@ -221,10 +221,10 @@ export default defineComponent({
       </v-tooltip>
     </span>
     <v-tooltip v-if="['eraser', 'brush'].includes(toolEnabled)" location="bottom">
-      <template #activator="{ on }">
+      <template #activator="{ props }">
         <span
           v-mousetrap="mouseTrapBrushSize"
-          v-on="on"
+          v-bind="props"
         >
           <v-slider
             :model-value="brushSize"
@@ -254,8 +254,8 @@ export default defineComponent({
       </div>
     </v-tooltip>
     <v-tooltip location="bottom">
-      <template #activator="{ on }">
-        <div v-on="on">
+      <template #activator="{ props }">
+        <div v-bind="props">
           <v-btn
             color="success"
             class="mx-1"
@@ -269,8 +269,8 @@ export default defineComponent({
       <span>Save Mask</span>
     </v-tooltip>
     <v-tooltip location="bottom">
-      <template #activator="{ on }">
-        <div v-on="on">
+      <template #activator="{ props }">
+        <div v-bind="props">
           <v-btn
             color="error"
             :disabled="!existingMask"

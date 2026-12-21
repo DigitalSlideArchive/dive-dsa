@@ -215,11 +215,11 @@ export default defineComponent({
                 v-if="isOwnerAdmin"
                 location="top"
               >
-                <template #activator="{ on, attrs }">
+                <template #activator="{ props }">
                   <div
                     class="d-flex align-center mr-1"
-                    v-bind="attrs"
-                    v-on="on"
+
+                    v-bind="props"
                     @click.stop
                   >
                     <v-checkbox

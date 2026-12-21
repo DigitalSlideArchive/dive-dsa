@@ -48,13 +48,13 @@ export default defineComponent({
           location="bottom"
           max-width="200"
         >
-          <template #activator="{ on }">
+          <template #activator="{ props }">
             <v-btn
               disabled
               variant="outlined"
               size="x-small"
               class="my-1"
-              v-on="on"
+              v-bind="props"
             >
               <v-icon size="small">
                 mdi-plus
@@ -103,12 +103,11 @@ export default defineComponent({
                 open-delay="200"
                 location="bottom"
               >
-                <template #activator="{ bind, on }">
+                <template #activator="{ props }">
                   <v-btn
                     size="x-small"
                     icon
-                    v-bind="bind"
-                    v-on="on"
+                    v-bind="props"
                     @click="$emit('set-type', pair[0])"
                   >
                     <v-icon>mdi-check</v-icon>

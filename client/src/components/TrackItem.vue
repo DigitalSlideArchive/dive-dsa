@@ -211,10 +211,10 @@ export default defineComponent({
         max-width="200"
         :disabled="track.trackId.toString().length < 8"
       >
-        <template #activator="{ on }">
+        <template #activator="{ props }">
           <div
             class="trackNumber pl-0 pr-2"
-            v-on="on"
+            v-bind="props"
             @click.self="getUISetting('UISelection') && handler.trackSeek(track.trackId)"
           >
             {{ track.trackId }}

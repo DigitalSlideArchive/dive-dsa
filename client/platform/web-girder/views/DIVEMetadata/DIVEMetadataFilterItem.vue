@@ -160,8 +160,8 @@ export default defineComponent({
         >
           <template v-if="filterItem.description" #append-outer>
             <v-tooltip location="bottom" max-width="320" open-delay="200">
-              <template #activator="{ on }">
-                <v-icon size="small" class="mt-2" color="grey-lighten-1" v-on="on">
+              <template #activator="{ props }">
+                <v-icon size="small" class="mt-2" color="grey-lighten-1" v-bind="props">
                   mdi-information
                 </v-icon>
               </template>
@@ -176,8 +176,8 @@ export default defineComponent({
         <v-text-field v-model="value" :label="label" hide-details>
           <template v-if="filterItem.description" #append-outer>
             <v-tooltip location="bottom" max-width="320" open-delay="200">
-              <template #activator="{ on }">
-                <v-icon size="small" class="mt-2" color="grey-lighten-1" v-on="on">
+              <template #activator="{ props }">
+                <v-icon size="small" class="mt-2" color="grey-lighten-1" v-bind="props">
                   mdi-information
                 </v-icon>
               </template>
@@ -189,8 +189,8 @@ export default defineComponent({
           open-delay="100"
           location="bottom"
         >
-          <template #activator="{ on }">
-            <v-btn variant="plain" :ripple="false" icon :color="regEx ? 'blue' : ''" v-on="on" @click="toggleRegex()">
+          <template #activator="{ props }">
+            <v-btn variant="plain" :ripple="false" icon :color="regEx ? 'blue' : ''" v-bind="props" @click="toggleRegex()">
               <v-icon>
                 mdi-regex
               </v-icon>
@@ -205,8 +205,8 @@ export default defineComponent({
         <v-checkbox v-model="value" hide-details class="ma-0 pa-0 shrink" />
         <span class="text-body-medium">{{ label }}</span>
         <v-tooltip v-if="filterItem.description" location="bottom" max-width="320" open-delay="200">
-          <template #activator="{ on }">
-            <v-icon size="small" class="ml-1" color="grey-lighten-1" v-on="on">
+          <template #activator="{ props }">
+            <v-icon size="small" class="ml-1" color="grey-lighten-1" v-bind="props">
               mdi-information
             </v-icon>
           </template>
@@ -222,21 +222,21 @@ export default defineComponent({
           open-delay="250"
           nudge-bottom="30"
         >
-          <template #activator="{ on }">
+          <template #activator="{ props }">
             <v-checkbox
               v-model="enabled"
               hide-details
             />
-            <v-btn class="mt-5" v-on="on">
+            <v-btn class="mt-5" v-bind="props">
               {{ label }}
             </v-btn>
             <v-tooltip v-if="filterItem.description" location="bottom" max-width="320" open-delay="200">
-              <template #activator="{ on: tipOn }">
+              <template #activator="{ props }">
                 <v-icon
                   size="small"
                   class="mt-5 ml-1"
                   color="grey-lighten-1"
-                  v-on="tipOn"
+                  v-bind="props"
                   @click.stop.prevent
                 >
                   mdi-information

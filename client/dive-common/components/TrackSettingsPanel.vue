@@ -141,10 +141,10 @@ export default defineComponent({
             location="bottom"
             max-width="200"
           >
-            <template #activator="{ on }">
+            <template #activator="{ props }">
               <v-icon
                 size="small"
-                v-on="on"
+                v-bind="props"
               >
                 mdi-help
               </v-icon>
@@ -184,10 +184,10 @@ export default defineComponent({
             max-width="200"
             location="bottom"
           >
-            <template #activator="{ on }">
+            <template #activator="{ props }">
               <v-icon
                 size="small"
-                v-on="on"
+                v-bind="props"
               >
                 mdi-help
               </v-icon>
@@ -217,10 +217,10 @@ export default defineComponent({
               max-width="200"
               location="bottom"
             >
-              <template #activator="{ on }">
+              <template #activator="{ props }">
                 <v-icon
                   size="small"
-                  v-on="on"
+                  v-bind="props"
                 >
                   mdi-help
                 </v-icon>
@@ -249,10 +249,10 @@ export default defineComponent({
               max-width="200"
               location="bottom"
             >
-              <template #activator="{ on }">
+              <template #activator="{ props }">
                 <v-icon
                   size="small"
-                  v-on="on"
+                  v-bind="props"
                 >
                   mdi-help
                 </v-icon>
@@ -284,10 +284,10 @@ export default defineComponent({
             max-width="200"
             location="bottom"
           >
-            <template #activator="{ on }">
+            <template #activator="{ props }">
               <v-icon
                 size="small"
-                v-on="on"
+                v-bind="props"
               >
                 mdi-help
               </v-icon>
@@ -326,10 +326,10 @@ export default defineComponent({
             max-width="200"
             location="bottom"
           >
-            <template #activator="{ on }">
+            <template #activator="{ props }">
               <v-icon
                 size="small"
-                v-on="on"
+                v-bind="props"
               >
                 mdi-help
               </v-icon>
@@ -376,10 +376,10 @@ export default defineComponent({
             max-width="200"
             location="bottom"
           >
-            <template #activator="{ on }">
+            <template #activator="{ props }">
               <v-icon
                 size="small"
-                v-on="on"
+                v-bind="props"
               >
                 mdi-help
               </v-icon>
@@ -421,10 +421,10 @@ export default defineComponent({
             max-width="200"
             location="bottom"
           >
-            <template #activator="{ on }">
+            <template #activator="{ props }">
               <v-icon
                 size="small"
-                v-on="on"
+                v-bind="props"
               >
                 mdi-help
               </v-icon>
