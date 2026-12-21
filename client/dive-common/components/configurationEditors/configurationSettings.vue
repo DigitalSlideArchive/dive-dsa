@@ -107,12 +107,12 @@ export default defineComponent({
           <v-spacer />
           <v-btn
             icon
-            small
+            size="small"
             color="white"
             @click="generalDialog = false"
           >
             <v-icon
-              small
+              size="small"
             >
               mdi-close
             </v-icon>
@@ -165,8 +165,7 @@ export default defineComponent({
         <v-card-actions>
           <v-spacer />
           <v-btn
-            depressed
-            text
+            variant="text"
             @click="generalDialog = false"
           >
             Cancel

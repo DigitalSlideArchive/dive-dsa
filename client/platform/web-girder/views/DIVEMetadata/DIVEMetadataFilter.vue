@@ -338,15 +338,13 @@ export default defineComponent({
       <v-row class="pt-2">
         <v-btn
           class="ma-1 pa-0"
-          :depressed="filtersOn"
-          outlined
+          :variant="filtersOn ? 'flat' : 'outlined'"
           :color="filtersOn ? 'success' : ''"
-          text
-          x-small
+          size="x-small"
           @click.stop.prevent="filtersOn = !filtersOn"
         >
           <v-icon
-            left
+            start
             class="mx-1"
           >
             mdi-filter
@@ -356,14 +354,13 @@ export default defineComponent({
         <v-btn
           v-if="ownerAdmin"
           class="ma-1 pa-0"
-          outlined
+          variant="outlined"
           color="warning"
-          text
-          x-small
+          size="x-small"
           :to="`/metadata-edit/${id}`"
         >
           <v-icon
-            left
+            start
             class="mx-1"
           >
             mdi-pencil
@@ -397,7 +394,7 @@ export default defineComponent({
             style="max-width: 150px"
             x-small
             :items="sortParams"
-            dense
+            density="compact"
             label="Sort"
             hide-details
           />
@@ -426,7 +423,7 @@ export default defineComponent({
         </div>
         <v-tooltip
           open-delay="100"
-          bottom
+          location="bottom"
         >
           <template #activator="{ on }">
             <v-btn variant="plain" :ripple="false" icon :color="regEx ? 'blue' : ''" v-on="on" @click="toggleRegex()">
@@ -486,11 +483,11 @@ export default defineComponent({
           style="max-width: 50px"
           x-small
           :items="pageList"
-          :value="currentPage + 1"
-          dense
+          :model-value="currentPage + 1"
+          density="compact"
           label="Page"
           hide-details
-          @change="changePage"
+          @update:model-value="changePage"
         />
       </v-row>
       <slot name="additionalOptions" />

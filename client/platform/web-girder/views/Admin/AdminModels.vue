@@ -191,16 +191,16 @@ export default defineComponent({
         <v-alert
           v-if="loadError"
           type="error"
-          dense
-          outlined
+          density="compact"
+          variant="outlined"
         >
           {{ loadError }}
         </v-alert>
         <v-alert
           v-if="buildHost"
           type="info"
-          dense
-          outlined
+          density="compact"
+          variant="outlined"
         >
           This client was built with <code>VUE_APP_SAM_MODEL_HOST={{ buildHost }}</code>,
           which overrides the setting below.
@@ -238,15 +238,15 @@ export default defineComponent({
             label="Custom server URL"
             placeholder="https://models.example.org/"
             :error-messages="customHostError"
-            outlined
-            dense
+            variant="outlined"
+            density="compact"
           />
         </div>
         <v-alert
           v-if="config.source === 'local' && samRows.some((row) => !row.stored)"
           type="warning"
-          dense
-          outlined
+          density="compact"
+          variant="outlined"
         >
           Some SAM2 models are not stored in DIVE-DSA, so they will not load.
           Import them with <code>dive-hf-models sync</code>.
@@ -254,26 +254,26 @@ export default defineComponent({
         <v-alert
           v-if="saveError"
           type="error"
-          dense
-          outlined
+          density="compact"
+          variant="outlined"
         >
           {{ saveError }}
         </v-alert>
       </v-card-text>
       <v-card-actions>
         <v-btn
-          text
+          variant="text"
           :disabled="!!loadError"
           @click="check"
         >
-          <v-icon left>
+          <v-icon start>
             mdi-lan-connect
           </v-icon>
           Test
         </v-btn>
         <v-spacer />
         <v-btn
-          text
+          variant="text"
           :disabled="!dirty || saving"
           @click="load"
         >
@@ -293,7 +293,7 @@ export default defineComponent({
     <v-card class="mt-4">
       <v-card-title>Segment Tool Models</v-card-title>
       <v-card-text>
-        <v-simple-table dense>
+        <v-table density="compact">
           <thead>
             <tr>
               <th>Model</th>
@@ -315,7 +315,7 @@ export default defineComponent({
               </td>
               <td>
                 <v-icon
-                  small
+                  size="small"
                   :color="row.stored ? 'success' : 'grey'"
                 >
                   {{ row.stored ? 'mdi-check' : 'mdi-minus' }}
@@ -334,7 +334,7 @@ export default defineComponent({
                   :class="`text-${checkIcons[checks[row.kind]].color}`"
                 >
                   <v-icon
-                    small
+                    size="small"
                     :color="checkIcons[checks[row.kind]].color"
                   >
                     {{ checkIcons[checks[row.kind]].icon }}
@@ -344,7 +344,7 @@ export default defineComponent({
               </td>
             </tr>
           </tbody>
-        </v-simple-table>
+        </v-table>
         <div
           v-if="otherRepos.length"
           class="mt-4"
@@ -355,7 +355,7 @@ export default defineComponent({
           <v-chip
             v-for="repo in otherRepos"
             :key="repo.repoId"
-            small
+            size="small"
             class="mr-2 mt-1"
           >
             {{ repo.repoId }}

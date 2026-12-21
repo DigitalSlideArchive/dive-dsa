@@ -1287,19 +1287,19 @@ export default defineComponent({
           style="line-height:0.2em;"
         >
           <v-tooltip
-            bottom
+            location="bottom"
           >
             <template #activator="{ on }">
               <v-chip
                 class="bg-warning pr-1"
                 style="white-space:nowrap;display:inline"
-                small
+                size="small"
                 v-on="on"
               >
                 Read Only Mode
                 <v-icon
                   class="pl-1"
-                  small
+                  size="small"
                 >mdi-information-outline</v-icon>
               </v-chip>
             </template>
@@ -1311,7 +1311,7 @@ export default defineComponent({
       <template #extension>
         <v-tooltip
           v-if="getUISetting('UISideBar')"
-          bottom
+          location="bottom"
         >
           <template #activator="{ on }">
             <v-icon
@@ -1343,7 +1343,7 @@ export default defineComponent({
           @set-annotation-state="handler.setAnnotationState"
           @exit-edit="handler.trackAbort"
         >
-          <template slot="delete-controls">
+          <template #delete-controls>
             <delete-controls
               v-bind="{ editingMode, selectedFeatureHandle }"
               class="mr-2"
@@ -1352,7 +1352,7 @@ export default defineComponent({
               @toggle-time="handler.toggleKeyFrame"
             />
           </template>
-          <template slot="additional-controls">
+          <template #additional-controls>
             <MaskEditor
               v-if="editingMode === 'Mask'"
               @set-annotation-state="handler.setAnnotationState"
@@ -1367,15 +1367,15 @@ export default defineComponent({
         <v-spacer v-else />
         <v-select
           v-if="multiCamList.length > 1"
-          :value="selectedCamera"
+          :model-value="selectedCamera"
           :items="multiCamList"
           label="Camera"
           class="shrink"
           style="width: 180px;"
-          outlined
+          variant="outlined"
           hide-details
-          dense
-          @change="changeCamera"
+          density="compact"
+          @update:model-value="changeCamera"
         >
           <template #item="{ item }">
             {{ item }} {{ item === defaultCamera ? '(Default)' : '' }}
@@ -1406,17 +1406,17 @@ export default defineComponent({
 
       <v-tooltip
         v-if="getUISetting('UISave')"
-        bottom
+        location="bottom"
         :disabled="!readonlyState"
       >
         <template #activator="{ on }">
           <v-badge
             overlap
-            bottom
+            location="bottom end"
             :color="readonlyState ? 'warning' : undefined"
             :icon="readonlyState ? 'mdi-exclamation-thick' : undefined"
             :content="!readonlyState ? pendingSaveCount : undefined"
-            :value="readonlyState || pendingSaveCount > 0"
+            :model-value="readonlyState || pendingSaveCount > 0"
             offset-x="14"
             offset-y="18"
           >
@@ -1547,7 +1547,7 @@ export default defineComponent({
           <v-progress-circular
             v-else
             :indeterminate="progressValue === 0"
-            :value="progressValue"
+            :model-value="progressValue"
             size="100"
             width="15"
             color="light-blue"

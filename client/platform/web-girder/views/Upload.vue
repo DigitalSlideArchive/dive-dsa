@@ -353,7 +353,7 @@ export default defineComponent({
     data-testid="girder-upload"
   >
     <v-dialog
-      :value="importMultiCamDialog"
+      :model-value="importMultiCamDialog"
       persistent
       overlay-opacity="0.95"
       max-width="80%"
@@ -369,7 +369,7 @@ export default defineComponent({
       />
     </v-dialog>
     <v-card
-      outlined
+      border
       color="default"
       data-testid="dialog-upload"
     >
@@ -390,7 +390,7 @@ export default defineComponent({
       </v-toolbar>
       <v-progress-linear
         v-show="girderUpload && girderUpload.totalProgressPercent"
-        :value="girderUpload && girderUpload.totalProgressPercent"
+        :model-value="girderUpload && girderUpload.totalProgressPercent"
         absolute
         height="6px"
       />
@@ -409,7 +409,7 @@ export default defineComponent({
           <v-card
             v-for="(pendingUpload, i) of pendingUploads"
             :key="i"
-            outlined
+            border
             class="pa-4 my-4"
             :data-testid="'girder-upload-row-' + i"
           >
@@ -419,7 +419,7 @@ export default defineComponent({
                 data-testid="girder-upload-name"
               >
                 <v-text-field
-                  :value="getFilenameInputValue(pendingUpload)"
+                  :model-value="getFilenameInputValue(pendingUpload)"
                   class="upload-name"
                   :rules="[val => (val || '').length > 0 || 'This field is required']"
                   required
@@ -427,7 +427,7 @@ export default defineComponent({
                   :disabled="getFilenameInputStateDisabled(pendingUpload)"
                   :hint="getFilenameInputStateHint(pendingUpload)"
                   persistent-hint
-                  @input="pendingUpload.name = $event"
+                  @update:model-value="pendingUpload.name = $event"
                 />
               </v-col>
               <v-col
@@ -447,7 +447,7 @@ export default defineComponent({
                   :hint="pendingUpload.annotationFile
                     ? 'should match annotation fps' : 'annotation fps'"
                   persistent-hint
-                  @change="clientSettings.annotationFPS = $event"
+                  @update:model-value="clientSettings.annotationFPS = $event"
                 />
               </v-col>
               <v-col
@@ -456,7 +456,7 @@ export default defineComponent({
               >
                 <v-btn
                   icon
-                  outlined
+                  variant="outlined"
                   :disabled="pendingUpload.uploading"
                   @click="remove(pendingUpload)"
                 >
@@ -521,12 +521,12 @@ export default defineComponent({
               </div>
               <v-tooltip
                 open-delay="200"
-                right
+                location="right"
                 max-width="200"
               >
                 <template #activator="{ on }">
                   <v-icon
-                    small
+                    size="small"
                     v-on="on"
                   >
                     mdi-help
@@ -595,7 +595,7 @@ export default defineComponent({
             v-if="pendingUploads.length"
             :disabled="uploading"
             block
-            large
+            size="large"
             color="primary"
             class="my-6"
             data-testid="girder-upload-start-btn"

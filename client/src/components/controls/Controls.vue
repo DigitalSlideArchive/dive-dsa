@@ -125,10 +125,10 @@ export default defineComponent({
           hide-details
           :min="0"
           :max="mediaController.maxFrame.value"
-          :value="data.frame"
+          :model-value="data.frame"
           @start="dragHandler.start"
           @end="dragHandler.end"
-          @input="input"
+          @update:model-value="input"
         />
       </div>
       <v-row data-testid="controls-row" no-gutters>
@@ -149,7 +149,7 @@ export default defineComponent({
           <v-btn
             v-if="getUISetting('UIFrameSkipControls')"
             icon
-            small
+            size="small"
             :title="`(shift+d, shift+left-arrow) back ${skipAmount} frames`"
             @click="skipBack"
           >
@@ -157,7 +157,7 @@ export default defineComponent({
           </v-btn>
           <v-btn
             icon
-            small
+            size="small"
             title="(d, left-arrow) previous frame"
             @click="mediaController.prevFrame"
           >
@@ -166,7 +166,7 @@ export default defineComponent({
           <v-btn
             v-if="!mediaController.playing.value"
             icon
-            small
+            size="small"
             title="(space) Play"
             @click="mediaController.play"
           >
@@ -175,7 +175,7 @@ export default defineComponent({
           <v-btn
             v-else
             icon
-            small
+            size="small"
             title="(space) Pause"
             @click="mediaController.pause"
           >
@@ -183,7 +183,7 @@ export default defineComponent({
           </v-btn>
           <v-btn
             icon
-            small
+            size="small"
             title="(f, right-arrow) next frame"
             @click="mediaController.nextFrame"
           >
@@ -192,7 +192,7 @@ export default defineComponent({
           <v-btn
             v-if="getUISetting('UIFrameSkipControls')"
             icon
-            small
+            size="small"
             :title="`(shift+f, shift+right-arrow) forward ${skipAmount} frames`"
             @click="skipForward"
           >
@@ -214,7 +214,7 @@ export default defineComponent({
             v-if="getUISetting('UILockCamera')"
             data-testid="controls-lock-camera-btn"
             icon
-            small
+            size="small"
             :color="mediaController.lockedCamera.value ? 'primary' : 'default'"
             title="center camera on selected track"
             @click="mediaController.toggleLockedCamera"
@@ -226,7 +226,7 @@ export default defineComponent({
           <v-btn
             v-if="getUISetting('UIResetCamera')"
             icon
-            small
+            size="small"
             title="(r)eset pan and zoom"
             @click="mediaController.resetZoom"
           >
@@ -236,7 +236,7 @@ export default defineComponent({
             v-if="getUISetting('UIImageEnhancements')"
             data-testid="controls-image-adjust-btn"
             icon
-            small
+            size="small"
             title="Image Enhancements"
             @click="toggleEnhancements"
           >
@@ -246,7 +246,7 @@ export default defineComponent({
           <v-btn
             v-if="mediaController.cameras.value.length > 1"
             icon
-            small
+            size="small"
             :color="mediaController.cameraSync.value ? 'primary' : 'default'"
             title="Synchronize camera controls"
 

@@ -201,13 +201,13 @@ export default defineComponent({
         class="my-0 ml-1 pt-0"
         dense
         hide-details
-        :input-value="inputValue"
+        :model-value="inputValue"
         :color="color"
-        @change="trackFilters.updateCheckedId(track.trackId, $event)"
+        @update:model-value="trackFilters.updateCheckedId(track.trackId, $event)"
       />
       <v-tooltip
         open-delay="200"
-        bottom
+        location="bottom"
         max-width="200"
         :disabled="track.trackId.toString().length < 8"
       >

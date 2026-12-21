@@ -309,7 +309,7 @@ export default defineComponent({
   <div data-testid="topbar-attribute-shortcuts">
     <v-tooltip
       open-delay="200"
-      left
+      location="left"
       max-width="200"
     >
       <template #activator="{ on }">
@@ -326,7 +326,7 @@ export default defineComponent({
     </v-tooltip>
     <v-tooltip
       open-delay="200"
-      bottom
+      location="bottom"
       max-width="200"
     >
       <template #activator="{ on }">
@@ -349,7 +349,7 @@ export default defineComponent({
         </v-card-title>
         <v-card-text>
           <v-row
-            dense
+            density="compact"
             class="helpContextRow ma-0 align-center"
           >
             <v-col cols="2">
@@ -367,7 +367,7 @@ export default defineComponent({
               <span>Description</span>
             </v-col>
           </v-row>
-          <v-row dense class="pl-2">
+          <v-row density="compact" class="pl-2">
             <b>Action Shortcuts</b>
           </v-row>
           <v-row
@@ -375,7 +375,7 @@ export default defineComponent({
             :key="`${shortcut.shortcut}_Action`"
             class="helpContextRow ma-0 align-cente py-2"
             style="border: 1px solid gray;"
-            dense
+            density="compact"
           >
             <v-col cols="2">
               <v-chip>{{ shortcut.shortcut }}</v-chip>
@@ -390,7 +390,7 @@ export default defineComponent({
               <v-chip>{{ shortcut.description }}</v-chip>
             </v-col>
           </v-row>
-          <v-row v-if="diveActionShortcuts.length" dense class="pl-2">
+          <v-row v-if="diveActionShortcuts.length" density="compact" class="pl-2">
             <b>UI Notification Shortcuts</b>
           </v-row>
           <v-row
@@ -398,7 +398,7 @@ export default defineComponent({
             :key="`${getDiveActionShortcutString(shortcut)}_DIVEAction`"
             class="helpContextRow ma-0 align-cente py-2"
             style="border: 1px solid gray;"
-            dense
+            density="compact"
           >
             <v-col cols="2">
               <v-chip>{{ getDiveActionShortcutString(shortcut) }}</v-chip>
@@ -413,7 +413,7 @@ export default defineComponent({
               <v-chip>{{ shortcut.description }}</v-chip>
             </v-col>
           </v-row>
-          <v-row v-if="shortcutList.length" dense class="pl-2">
+          <v-row v-if="shortcutList.length" density="compact" class="pl-2">
             <b>Attribute Shortcuts</b>
           </v-row>
           <v-row
@@ -421,7 +421,7 @@ export default defineComponent({
             :key="`${shortcut.shortcut}`"
             class="helpContextRow ma-0 align-center py-2"
             style="border: 1px solid gray;"
-            dense
+            density="compact"
           >
             <v-col cols="2">
               <v-chip>{{ shortcut.shortcut }}</v-chip>

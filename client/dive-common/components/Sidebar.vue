@@ -131,7 +131,7 @@ export default defineComponent({
         v-if="getUISetting('UITrackDetails') && !hideAttributeSwap"
         v-mousetrap="mouseTrap"
         data-testid="sidebar-swap-btn"
-        small
+        size="small"
         icon
         title="press `a`"
         class="swap-button pb-3"
@@ -174,7 +174,7 @@ export default defineComponent({
             :height="bottomHeight"
             @track-seek="$emit('track-seek', $event)"
           >
-            <template slot="settings">
+            <template #settings>
               <TrackSettingsPanel
                 :all-types="allTypesRef"
               />

@@ -147,7 +147,7 @@ export default defineComponent({
             v-model="addEditActionType"
             :items="['GoToFrame', 'TrackSelection', 'CreateTrackAction', 'CreateFullFrameTrackAction', 'Metadata']"
             label="Action Type"
-            @change="changeType"
+            @update:model-value="changeType"
           />
         </v-row>
         <v-row v-if="addEditActionType === 'TrackSelection'">

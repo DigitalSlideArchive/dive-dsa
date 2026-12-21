@@ -410,21 +410,21 @@ export default defineComponent({
                 label="Description"
               />
               <v-select
-                :value="datatype"
+                :model-value="datatype"
                 :items="[
                   { text: 'Boolean', value: 'boolean' },
                   { text: 'Number', value: 'number' },
                   { text: 'Text', value: 'text' },
                 ]"
                 label="Datatype"
-                @change="typeChange"
+                @update:model-value="typeChange"
               />
               <div v-if="datatype === 'number'">
                 <v-radio-group
-                  :value="(editor && editor.type) || 'combo'"
-                  row
+                  :model-value="(editor && editor.type) || 'combo'"
+                  inline
                   label="Display Type:"
-                  @change="numericChange"
+                  @update:model-value="numericChange"
                 >
                   <v-radio
                     label="Input Box"
@@ -436,7 +436,7 @@ export default defineComponent({
                   />
                 </v-radio-group>
               </div>
-              <v-row dense>
+              <v-row density="compact">
                 <v-checkbox
                   v-model="user"
                   label="User Attribute"
@@ -458,8 +458,8 @@ export default defineComponent({
                 <v-row class="pt-2">
                   <v-text-field
                     v-model.number="editor.range[0]"
-                    dense
-                    outlined
+                    density="compact"
+                    variant="outlined"
                     :step="editor.range[0] > 1 ? 1 : 0.01"
                     type="number"
                     label="Min"
@@ -472,8 +472,8 @@ export default defineComponent({
                   />
                   <v-text-field
                     v-model.number="editor.range[1]"
-                    dense
-                    outlined
+                    density="compact"
+                    variant="outlined"
                     :step="editor.range[1] > 1 ? 1 : 0.01"
                     type="number"
                     label="Max"
@@ -488,8 +488,8 @@ export default defineComponent({
                 <v-row class="pt-2">
                   <v-text-field
                     v-model.number="editor.steps"
-                    dense
-                    outlined
+                    density="compact"
+                    variant="outlined"
                     :step="editor.steps > 1 ? 1 : 0.01"
                     type="number"
                     :rules="[
@@ -508,7 +508,7 @@ export default defineComponent({
                 v-model="textValues"
                 label="Predefined values"
                 hint="Line separated values"
-                outlined
+                variant="outlined"
                 auto-grow
                 row-height="30"
               />
@@ -604,7 +604,7 @@ export default defineComponent({
           <v-row>
             <v-tooltip
               open-delay="100"
-              bottom
+              location="bottom"
             >
               <template #activator="{ on }">
                 <div v-on="on">
@@ -626,7 +626,7 @@ export default defineComponent({
             </v-tooltip>
             <v-spacer />
             <v-btn
-              text
+              variant="text"
               class="mr-2"
               @click="$emit('close')"
             >

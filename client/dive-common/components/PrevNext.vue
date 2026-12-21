@@ -74,7 +74,7 @@ export default defineComponent({
 
 <template>
   <v-row
-    dense
+    density="compact"
     class="flex-nowrap"
   >
     <span class="mr-4">

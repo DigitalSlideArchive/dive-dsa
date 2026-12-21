@@ -261,18 +261,18 @@ export default defineComponent({
   <v-card data-testid="uisettings-custom-ui">
     <v-card-title>Custom UI Settings</v-card-title>
     <v-card-text>
-      <v-row dense>
+      <v-row density="compact">
         <v-switch
           v-model="CustomUIEnabled"
           label="Custom UI Enabled"
         />
       </v-row>
       <template v-if="CustomUIEnabled">
-        <v-row dense>
+        <v-row density="compact">
           <v-text-field v-model="customUITitle" label="Title" />
           <v-text-field v-model.number="customUIWidth" label="Width" />
         </v-row>
-        <v-row dense>
+        <v-row density="compact">
           <v-text-field
             v-model.number="customUIAttributeGroupSpacing"
             label="Attribute group spacing (px)"
@@ -306,10 +306,10 @@ export default defineComponent({
         </v-row>
         <v-expansion-panels class="mt-3" flat>
           <v-expansion-panel>
-            <v-expansion-panel-header>
+            <v-expansion-panel-title>
               Attribute button order
-            </v-expansion-panel-header>
-            <v-expansion-panel-content>
+            </v-expansion-panel-title>
+            <v-expansion-panel-text>
               <p
                 v-if="!attributeButtonOrderList.length"
                 class="text-body-small text-grey"
@@ -325,7 +325,7 @@ export default defineComponent({
                 <v-row
                   v-for="item in attributeButtonOrderList"
                   :key="item.key"
-                  dense
+                  density="compact"
                   class="mb-1 align-center"
                 >
                   <v-col cols="auto">
@@ -339,15 +339,15 @@ export default defineComponent({
                   </v-col>
                 </v-row>
               </draggable>
-            </v-expansion-panel-content>
+            </v-expansion-panel-text>
           </v-expansion-panel>
         </v-expansion-panels>
         <v-expansion-panels class="mt-3" flat>
           <v-expansion-panel>
-            <v-expansion-panel-header>
+            <v-expansion-panel-title>
               Track list
-            </v-expansion-panel-header>
-            <v-expansion-panel-content>
+            </v-expansion-panel-title>
+            <v-expansion-panel-text>
               <v-switch
                 v-model="trackListEnabled"
                 label="Enable track list"
@@ -357,8 +357,8 @@ export default defineComponent({
                 <v-text-field
                   v-model="trackListTitle"
                   label="Panel title"
-                  dense
-                  outlined
+                  density="compact"
+                  variant="outlined"
                 />
                 <v-switch
                   v-model="trackListDefaultExpanded"
@@ -370,11 +370,11 @@ export default defineComponent({
                     { text: 'Above action buttons', value: 'above' },
                     { text: 'Below action buttons', value: 'below' },
                   ]"
-                  item-text="text"
+                  item-title="text"
                   item-value="value"
                   label="Position relative to action buttons"
-                  dense
-                  outlined
+                  density="compact"
+                  variant="outlined"
                 />
                 <v-combobox
                   v-model="trackListTypeFilter"
@@ -382,36 +382,36 @@ export default defineComponent({
                   label="Track types"
                   multiple
                   chips
-                  deletable-chips
+                  closable-chips
                   small-chips
-                  dense
-                  outlined
+                  density="compact"
+                  variant="outlined"
                   hint="Select existing types or type a new name and press Enter"
                   persistent-hint
                 />
                 <v-switch
                   v-model="trackListFilterCurrentFrame"
                   label="Filter to current frame by default"
-                  dense
+                  density="compact"
                   hide-details
                 />
                 <v-text-field
                   v-model.number="trackListMaxHeight"
                   label="Max list height (px)"
                   type="number"
-                  dense
-                  outlined
+                  density="compact"
+                  variant="outlined"
                   class="mt-2"
                 />
                 <p class="text-body-small mb-1">
                   Row actions
                 </p>
-                <v-row dense>
+                <v-row density="compact">
                   <v-col cols="4">
                     <v-switch
                       v-model="trackListActionSelect"
                       label="Select"
-                      dense
+                      density="compact"
                       hide-details
                     />
                   </v-col>
@@ -419,7 +419,7 @@ export default defineComponent({
                     <v-switch
                       v-model="trackListActionEdit"
                       label="Edit"
-                      dense
+                      density="compact"
                       hide-details
                     />
                   </v-col>
@@ -427,7 +427,7 @@ export default defineComponent({
                     <v-switch
                       v-model="trackListActionDelete"
                       label="Delete"
-                      dense
+                      density="compact"
                       hide-details
                     />
                   </v-col>
@@ -435,12 +435,12 @@ export default defineComponent({
                 <p class="text-body-small mb-1">
                   Row display
                 </p>
-                <v-row dense>
+                <v-row density="compact">
                   <v-col cols="4">
                     <v-switch
                       v-model="trackListShowTrackId"
                       label="Track ID"
-                      dense
+                      density="compact"
                       hide-details
                     />
                   </v-col>
@@ -448,7 +448,7 @@ export default defineComponent({
                     <v-switch
                       v-model="trackListShowType"
                       label="Type"
-                      dense
+                      density="compact"
                       hide-details
                     />
                   </v-col>
@@ -456,7 +456,7 @@ export default defineComponent({
                     <v-switch
                       v-model="trackListShowFrameRange"
                       label="Frame range"
-                      dense
+                      density="compact"
                       hide-details
                     />
                   </v-col>
@@ -464,12 +464,12 @@ export default defineComponent({
                 <p class="text-body-small mb-1 mt-2">
                   Editing behavior
                 </p>
-                <v-row dense>
+                <v-row density="compact">
                   <v-col cols="12">
                     <v-switch
                       v-model="trackListShowEditingStatus"
                       label="Show editing status / instructions"
-                      dense
+                      density="compact"
                       hide-details
                       class="mt-0"
                     />
@@ -482,8 +482,8 @@ export default defineComponent({
                     <v-text-field
                       v-model="trackListEditingStatusTitle"
                       label="Editing status title"
-                      dense
-                      outlined
+                      density="compact"
+                      variant="outlined"
                       hide-details
                       class="mt-0"
                     />
@@ -493,8 +493,8 @@ export default defineComponent({
                   v-model.number="trackListReturnToTrackId"
                   label="Return to track ID after edit/create/delete"
                   type="number"
-                  dense
-                  outlined
+                  density="compact"
+                  variant="outlined"
                   clearable
                   hide-details
                   class="mt-2"
@@ -502,7 +502,7 @@ export default defineComponent({
                   persistent-hint
                 />
               </template>
-            </v-expansion-panel-content>
+            </v-expansion-panel-text>
           </v-expansion-panel>
         </v-expansion-panels>
       </template>

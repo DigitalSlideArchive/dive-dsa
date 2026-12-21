@@ -182,7 +182,7 @@ export default defineComponent({
       </v-icon>
     </v-btn>
     <v-card v-else class="pl-4">
-      <v-row dense class="align-center">
+      <v-row density="compact" class="align-center">
         <v-icon>
           mdi-docker
         </v-icon>
@@ -195,14 +195,13 @@ export default defineComponent({
         <span v-if="jobTotal > 0">Task Running: {{ jobCurrent + 1 }} of {{ jobTotal }}</span>
         <v-btn
           class="ma-1 ml-2"
-          outlined
+          variant="outlined"
           color="warning"
-          text
-          x-small
+          size="x-small"
           @click="cancelSlicerJob"
         >
           <v-icon
-            left
+            start
             class="mx-1"
           >
             mdi-cancel
@@ -210,7 +209,7 @@ export default defineComponent({
           Cancel Job
         </v-btn>
 
-        <v-progress-linear v-if="jobProgress >= 0" color="success" :value="jobProgress" height="15px" striped width="200px" style="min-width: 100px; display: inline;" />
+        <v-progress-linear v-if="jobProgress >= 0" color="success" :model-value="jobProgress" height="15px" striped width="200px" style="min-width: 100px; display: inline;" />
       </v-row>
     </v-card>
     <v-dialog v-model="mainDialog" width="800">

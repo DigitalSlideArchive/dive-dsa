@@ -62,8 +62,8 @@ export default defineComponent({
     <v-btn
       v-if="!disabled"
       color="error"
-      depressed
-      small
+      variant="flat"
+      size="small"
       @click="deleteSelected"
     >
       <pre class="mr-1 text-body-medium">del</pre>
@@ -75,7 +75,7 @@ export default defineComponent({
       </span>
       <span v-else>unselected</span>
       <v-icon
-        small
+        size="small"
         class="ml-2"
       >
         mdi-delete
@@ -84,8 +84,8 @@ export default defineComponent({
     <v-btn
       v-if="editingMode === 'Time'"
       color="primary"
-      depressed
-      small
+      variant="flat"
+      size="small"
       class="mx-1"
       @click="toggleTime"
     >

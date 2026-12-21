@@ -150,7 +150,7 @@ export default defineComponent({
     <div v-if="buttonShortcutEnabled">
       <v-text-field v-model="buttonShortcut.buttonText" label="Button Text" />
       <v-text-field v-model="buttonShortcut.buttonToolTip" label="Button Tooltip" />
-      <v-row dense class="align-center">
+      <v-row density="compact" class="align-center">
         <v-col>
           <v-text-field
             v-model="buttonShortcut.iconPrepend"
@@ -168,7 +168,7 @@ export default defineComponent({
           </v-icon>
         </v-col>
       </v-row>
-      <v-row dense class="align-center">
+      <v-row density="compact" class="align-center">
         <v-col>
           <v-text-field
             v-model="buttonShortcut.iconAppend"

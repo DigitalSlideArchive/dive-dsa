@@ -162,172 +162,167 @@ export default defineComponent({
     data-testid="dataset-info-attributes"
     class="border"
   >
-    <v-expansion-panel-header>Attributes</v-expansion-panel-header>
-    <v-expansion-panel-content class="pa-0">
+    <v-expansion-panel-title>Attributes</v-expansion-panel-title>
+    <v-expansion-panel-text class="pa-0">
       <v-expansion-panels multiple flat class="attribute-sections pa-0">
         <v-expansion-panel
           v-if="trackAttributes.length"
           class="attribute-section-panel border"
         >
-          <v-expansion-panel-header class="text-title-small py-2 attribute-section-header">
+          <v-expansion-panel-title class="text-title-small py-2 attribute-section-header">
             Track Attributes
-          </v-expansion-panel-header>
-          <v-expansion-panel-content class="pa-0 track-attributes-content">
+          </v-expansion-panel-title>
+          <v-expansion-panel-text class="pa-0 track-attributes-content">
             <v-list-item
               v-for="attribute in trackAttributes"
               :key="`datasetInfo_track_attribute_${attribute.key}`"
-              dense
+              density="compact"
             >
-              <v-list-item-content>
-                <div class="attribute-row">
-                  <div class="attribute-name d-flex align-center">
-                    <span>{{ attribute.name }}</span>
-                    <v-tooltip bottom max-width="320" open-delay="200">
-                      <template #activator="{ on }">
-                        <v-icon small class="ml-1" color="grey lighten-1" v-on="on">
-                          mdi-information
-                        </v-icon>
-                      </template>
-                      <div class="attribute-info-tooltip">
-                        <div>
-                          <strong>Type:</strong> {{ attribute.datatype }}
-                        </div>
-                        <template v-if="shouldShowPredefinedValues(attribute)">
-                          <div class="mt-1">
-                            <strong>Predefined values:</strong>
-                          </div>
-                          <ul class="ma-0 pl-4">
-                            <li v-for="value in attribute.values" :key="`${attribute.key}_${value}`">
-                              {{ value }}
-                            </li>
-                          </ul>
-                        </template>
-                      </div>
-                    </v-tooltip>
-                  </div>
-                  <v-tooltip bottom max-width="420" open-delay="200">
+              <div class="attribute-row">
+                <div class="attribute-name d-flex align-center">
+                  <span>{{ attribute.name }}</span>
+                  <v-tooltip location="bottom" max-width="320" open-delay="200">
                     <template #activator="{ on }">
-                      <div class="attribute-value d-inline-flex align-center" v-on="on">
-                        <span class="attribute-value-text">
-                          {{ getDisplayString(attribute) }}
-                        </span>
-                      </div>
+                      <v-icon size="small" class="ml-1" color="grey-lighten-1" v-on="on">
+                        mdi-information
+                      </v-icon>
                     </template>
-                    <span>{{ getDisplayValueTooltip(attribute) }}</span>
+                    <div class="attribute-info-tooltip">
+                      <div>
+                        <strong>Type:</strong> {{ attribute.datatype }}
+                      </div>
+                      <template v-if="shouldShowPredefinedValues(attribute)">
+                        <div class="mt-1">
+                          <strong>Predefined values:</strong>
+                        </div>
+                        <ul class="ma-0 pl-4">
+                          <li v-for="value in attribute.values" :key="`${attribute.key}_${value}`">
+                            {{ value }}
+                          </li>
+                        </ul>
+                      </template>
+                    </div>
                   </v-tooltip>
                 </div>
-              </v-list-item-content>
+                <v-tooltip location="bottom" max-width="420" open-delay="200">
+                  <template #activator="{ on }">
+                    <div class="attribute-value d-inline-flex align-center" v-on="on">
+                      <span class="attribute-value-text">
+                        {{ getDisplayString(attribute) }}
+                      </span>
+                    </div>
+                  </template>
+                  <span>{{ getDisplayValueTooltip(attribute) }}</span>
+                </v-tooltip>
+              </div>
             </v-list-item>
-          </v-expansion-panel-content>
+          </v-expansion-panel-text>
         </v-expansion-panel>
 
         <v-expansion-panel
           v-if="detectionAttributes.length"
           class="attribute-section-panel border"
         >
-          <v-expansion-panel-header class="text-title-small py-2 attribute-section-header">
+          <v-expansion-panel-title class="text-title-small py-2 attribute-section-header">
             <span>Detection Attributes</span>
-            <v-menu left offset-y @click.stop>
+            <v-menu location="bottom start" offset-y @click.stop>
               <template #activator="{ on, attrs }">
                 <v-btn
                   icon
-                  small
+                  size="small"
                   class="ml-2"
                   v-bind="attrs"
                   aria-label="Detection attribute settings"
                   v-on="on"
                   @click.stop
                 >
-                  <v-icon small>
+                  <v-icon size="small">
                     mdi-cog
                   </v-icon>
                 </v-btn>
               </template>
-              <v-list dense>
+              <v-list density="compact">
                 <v-list-item>
-                  <v-list-item-content>
-                    <v-list-item-title class="d-flex align-center">
-                      <span>Stickiness</span>
-                      <v-tooltip bottom max-width="320" open-delay="200">
-                        <template #activator="{ on: infoOn }">
-                          <v-icon
-                            small
-                            class="ml-1"
-                            color="grey lighten-1"
-                            aria-label="Stickiness information"
-                            v-on="infoOn"
-                          >
-                            mdi-information
-                          </v-icon>
-                        </template>
-                        <span>
-                          When enabled, empty detection attribute values reuse the most recent non-empty value from earlier keyframes.
-                        </span>
-                      </v-tooltip>
-                    </v-list-item-title>
-                  </v-list-item-content>
+                  <v-list-item-title class="d-flex align-center">
+                    <span>Stickiness</span>
+                    <v-tooltip location="bottom" max-width="320" open-delay="200">
+                      <template #activator="{ on: infoOn }">
+                        <v-icon
+                          size="small"
+                          class="ml-1"
+                          color="grey-lighten-1"
+                          aria-label="Stickiness information"
+                          v-on="infoOn"
+                        >
+                          mdi-information
+                        </v-icon>
+                      </template>
+                      <span>
+                        When enabled, empty detection attribute values reuse the most recent non-empty value from earlier keyframes.
+                      </span>
+                    </v-tooltip>
+                  </v-list-item-title>
+
                   <v-list-item-action>
                     <v-switch
                       v-model="stickyDetectionEnabled"
                       hide-details
-                      dense
+                      density="compact"
                       inset
                     />
                   </v-list-item-action>
                 </v-list-item>
               </v-list>
             </v-menu>
-          </v-expansion-panel-header>
-          <v-expansion-panel-content class="pa-0">
+          </v-expansion-panel-title>
+          <v-expansion-panel-text class="pa-0">
             <v-list-item
               v-for="attribute in detectionAttributes"
               :key="`datasetInfo_detection_attribute_${attribute.key}`"
-              dense
+              density="compact"
             >
-              <v-list-item-content>
-                <div class="attribute-row">
-                  <div class="attribute-name d-flex align-center">
-                    <span>{{ attribute.name }}</span>
-                    <v-tooltip bottom max-width="320" open-delay="200">
-                      <template #activator="{ on }">
-                        <v-icon small class="ml-1" color="grey lighten-1" v-on="on">
-                          mdi-information
-                        </v-icon>
-                      </template>
-                      <div class="attribute-info-tooltip">
-                        <div>
-                          <strong>Type:</strong> {{ attribute.datatype }}
-                        </div>
-                        <template v-if="shouldShowPredefinedValues(attribute)">
-                          <div class="mt-1">
-                            <strong>Predefined values:</strong>
-                          </div>
-                          <ul class="ma-0 pl-4">
-                            <li v-for="value in attribute.values" :key="`${attribute.key}_${value}`">
-                              {{ value }}
-                            </li>
-                          </ul>
-                        </template>
-                      </div>
-                    </v-tooltip>
-                  </div>
-                  <v-tooltip bottom max-width="420" open-delay="200">
+              <div class="attribute-row">
+                <div class="attribute-name d-flex align-center">
+                  <span>{{ attribute.name }}</span>
+                  <v-tooltip location="bottom" max-width="320" open-delay="200">
                     <template #activator="{ on }">
-                      <div class="attribute-value d-inline-flex align-center" v-on="on">
-                        <span class="attribute-value-text">
-                          {{ getDisplayString(attribute) }}
-                        </span>
-                      </div>
+                      <v-icon size="small" class="ml-1" color="grey-lighten-1" v-on="on">
+                        mdi-information
+                      </v-icon>
                     </template>
-                    <span>{{ getDisplayValueTooltip(attribute) }}</span>
+                    <div class="attribute-info-tooltip">
+                      <div>
+                        <strong>Type:</strong> {{ attribute.datatype }}
+                      </div>
+                      <template v-if="shouldShowPredefinedValues(attribute)">
+                        <div class="mt-1">
+                          <strong>Predefined values:</strong>
+                        </div>
+                        <ul class="ma-0 pl-4">
+                          <li v-for="value in attribute.values" :key="`${attribute.key}_${value}`">
+                            {{ value }}
+                          </li>
+                        </ul>
+                      </template>
+                    </div>
                   </v-tooltip>
                 </div>
-              </v-list-item-content>
+                <v-tooltip location="bottom" max-width="420" open-delay="200">
+                  <template #activator="{ on }">
+                    <div class="attribute-value d-inline-flex align-center" v-on="on">
+                      <span class="attribute-value-text">
+                        {{ getDisplayString(attribute) }}
+                      </span>
+                    </div>
+                  </template>
+                  <span>{{ getDisplayValueTooltip(attribute) }}</span>
+                </v-tooltip>
+              </div>
             </v-list-item>
-          </v-expansion-panel-content>
+          </v-expansion-panel-text>
         </v-expansion-panel>
       </v-expansion-panels>
-    </v-expansion-panel-content>
+    </v-expansion-panel-text>
   </v-expansion-panel>
 </template>
 

@@ -165,33 +165,33 @@ export default defineComponent({
           multiple
         >
           <v-expansion-panel>
-            <v-expansion-panel-header>
+            <v-expansion-panel-title>
               Enabled Features
-            </v-expansion-panel-header>
-            <v-expansion-panel-content>
-              <v-row dense>
+            </v-expansion-panel-title>
+            <v-expansion-panel-text>
+              <v-row density="compact">
                 <v-switch
                   v-model="sam2MaskTracking"
                   hide-details
                   label="SAM2 Mask Tracking"
                 />
               </v-row>
-            </v-expansion-panel-content>
+            </v-expansion-panel-text>
           </v-expansion-panel>
 
           <v-expansion-panel>
-            <v-expansion-panel-header>
+            <v-expansion-panel-title>
               Assetstore Import
-            </v-expansion-panel-header>
-            <v-expansion-panel-content>
-              <v-row dense>
+            </v-expansion-panel-title>
+            <v-expansion-panel-text>
+              <v-row density="compact">
                 <v-switch
                   v-model="preventAssetstoreTranscoding"
                   hide-details
                   label="Prevent Assetstore Import Transcoding"
                 />
               </v-row>
-              <v-row dense>
+              <v-row density="compact">
                 <span class="text-body-small text-medium-emphasis">
                   When enabled, assetstore imports will not transcode videos. Compatible h264 mp4 files
                   will still become DIVE datasets. Incompatible videos are marked PreventTranscoding and
@@ -199,33 +199,33 @@ export default defineComponent({
                 </span>
               </v-row>
               <v-row
-                dense
+                density="compact"
                 class="mt-2"
               >
                 <AdminDatasetTranscodeStats />
               </v-row>
-            </v-expansion-panel-content>
+            </v-expansion-panel-text>
           </v-expansion-panel>
 
           <v-expansion-panel>
-            <v-expansion-panel-header>
+            <v-expansion-panel-title>
               Download Restrictions
-            </v-expansion-panel-header>
-            <v-expansion-panel-content>
-              <v-row dense>
+            </v-expansion-panel-title>
+            <v-expansion-panel-text>
+              <v-row density="compact">
                 <span class="text-body-small text-medium-emphasis mb-2">
                   Globally control what users can download from the Export / Download menu.
                   By default, media downloads (including media in zip exports) are disabled.
                 </span>
               </v-row>
-              <v-row dense>
+              <v-row density="compact">
                 <v-switch
                   v-model="preventAllDownloads"
                   hide-details
                   label="Prevent all downloads"
                 />
               </v-row>
-              <v-row dense>
+              <v-row density="compact">
                 <v-switch
                   v-model="preventMediaDownloads"
                   hide-details
@@ -233,12 +233,12 @@ export default defineComponent({
                   label="Prevent media downloads"
                 />
               </v-row>
-              <v-row dense>
+              <v-row density="compact">
                 <span class="text-body-small text-medium-emphasis ml-8 mb-2">
                   Blocks video/image downloads and media included in zip exports (Everything / media-only).
                 </span>
               </v-row>
-              <v-row dense>
+              <v-row density="compact">
                 <v-switch
                   v-model="preventTrackDownloads"
                   hide-details
@@ -246,12 +246,12 @@ export default defineComponent({
                   label="Prevent track / annotation downloads"
                 />
               </v-row>
-              <v-row dense>
+              <v-row density="compact">
                 <span class="text-body-small text-medium-emphasis ml-8 mb-2">
                   Blocks annotation CSV/JSON and mask exports, and annotations inside zip exports.
                 </span>
               </v-row>
-              <v-row dense>
+              <v-row density="compact">
                 <v-switch
                   v-model="preventConfigDownloads"
                   hide-details
@@ -259,13 +259,13 @@ export default defineComponent({
                   label="Prevent configuration downloads"
                 />
               </v-row>
-              <v-row dense>
+              <v-row density="compact">
                 <span class="text-body-small text-medium-emphasis ml-8">
                   Blocks standalone configuration export and strips config fields
                   (attributes, styles, filters, timelines, etc.) from zip meta.json.
                 </span>
               </v-row>
-            </v-expansion-panel-content>
+            </v-expansion-panel-text>
           </v-expansion-panel>
         </v-expansion-panels>
       </v-card-text>
@@ -289,15 +289,15 @@ export default defineComponent({
           multiple
         >
           <v-expansion-panel>
-            <v-expansion-panel-header>
+            <v-expansion-panel-title>
               Models &amp; Queue
-            </v-expansion-panel-header>
-            <v-expansion-panel-content>
+            </v-expansion-panel-title>
+            <v-expansion-panel-text>
               <v-row>
                 <v-text-field
                   v-model="sam2Config.celeryQueue"
                   label="Celery Queue"
-                  outlined
+                  variant="outlined"
                 />
               </v-row>
               <v-row
@@ -319,7 +319,7 @@ export default defineComponent({
                   <v-text-field
                     v-model="model.config"
                     :label="`${key} Config`"
-                    outlined
+                    variant="outlined"
                     hide-details
                   />
                 </v-col>
@@ -330,7 +330,7 @@ export default defineComponent({
                   <v-text-field
                     v-model="model.checkpoint"
                     :label="`${key} Checkpoint`"
-                    outlined
+                    variant="outlined"
                     hide-details
                   />
                 </v-col>
@@ -354,7 +354,7 @@ export default defineComponent({
                   <v-text-field
                     v-model="newModelKey"
                     label="New Model Key"
-                    outlined
+                    variant="outlined"
                   />
                 </v-col>
                 <v-col
@@ -364,7 +364,7 @@ export default defineComponent({
                   <v-text-field
                     v-model="newModelConfig"
                     label="New Model Config Path"
-                    outlined
+                    variant="outlined"
                   />
                 </v-col>
                 <v-col
@@ -374,7 +374,7 @@ export default defineComponent({
                   <v-text-field
                     v-model="newModelCheckpoint"
                     label="New Model Checkpoint Path"
-                    outlined
+                    variant="outlined"
                   />
                 </v-col>
                 <v-col
@@ -397,7 +397,7 @@ export default defineComponent({
                   </v-btn>
                 </v-col>
               </v-row>
-            </v-expansion-panel-content>
+            </v-expansion-panel-text>
           </v-expansion-panel>
         </v-expansion-panels>
       </v-card-text>

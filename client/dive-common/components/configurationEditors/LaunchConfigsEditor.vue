@@ -31,7 +31,7 @@ export default defineComponent({
     >
       {{ description }}
     </div>
-    <v-simple-table dense class="launch-configs-table">
+    <v-table density="compact" class="launch-configs-table">
       <thead>
         <tr>
           <th class="text-left">
@@ -58,7 +58,7 @@ export default defineComponent({
           <td class="align-top py-2">
             <v-text-field
               v-model="row.label"
-              dense
+              density="compact"
               hide-details
               placeholder="Label"
               class="mt-0 pt-0"
@@ -67,7 +67,7 @@ export default defineComponent({
           <td class="align-top py-2 folder-id-cell">
             <v-text-field
               v-model="row.configurationFolderId"
-              dense
+              density="compact"
               hide-details
               placeholder="Folder id"
               :error="!!row.error"
@@ -87,13 +87,13 @@ export default defineComponent({
               <v-menu
                 :close-on-content-click="false"
                 offset-y
-                left
+                location="bottom start"
               >
                 <template #activator="{ on, attrs }">
                   <v-btn
                     v-bind="attrs"
                     icon
-                    small
+                    size="small"
                     class="mr-1"
                     v-on="on"
                   >
@@ -113,7 +113,7 @@ export default defineComponent({
               </v-menu>
               <v-text-field
                 v-model="row.color"
-                dense
+                density="compact"
                 hide-details
                 placeholder="#1976D2"
                 class="mt-0 pt-0 hex-field"
@@ -123,7 +123,7 @@ export default defineComponent({
           <td class="align-top py-2">
             <v-text-field
               v-model="row.tooltip"
-              dense
+              density="compact"
               hide-details
               placeholder="Optional"
               class="mt-0 pt-0"
@@ -132,10 +132,10 @@ export default defineComponent({
           <td class="align-top py-2 text-center">
             <v-btn
               icon
-              small
+              size="small"
               @click="removeRow(index)"
             >
-              <v-icon small>
+              <v-icon size="small">
                 mdi-delete
               </v-icon>
             </v-btn>
@@ -150,15 +150,15 @@ export default defineComponent({
           </td>
         </tr>
       </tbody>
-    </v-simple-table>
+    </v-table>
     <v-btn
-      small
+      size="small"
       class="mt-3"
       @click="addRow"
     >
       <v-icon
-        small
-        left
+        size="small"
+        start
       >
         mdi-plus
       </v-icon>

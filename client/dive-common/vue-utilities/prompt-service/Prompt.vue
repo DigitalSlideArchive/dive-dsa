@@ -173,7 +173,7 @@ export default defineComponent({
             ref="input"
             v-model="value"
             :items="valueList"
-            outlined
+            variant="outlined"
             autofocus
           />
           <v-textarea
@@ -194,7 +194,7 @@ export default defineComponent({
             ref="input"
             v-model="value"
             :items="valueList"
-            outlined
+            variant="outlined"
             autofocus
           />
           <v-text-field
@@ -217,7 +217,7 @@ export default defineComponent({
         <v-btn
           v-if="confirm && negativeButton && negativeButton.length"
           ref="negative"
-          text
+          variant="text"
           @click="clickNegative"
         >
           {{ negativeButton }}
@@ -225,7 +225,7 @@ export default defineComponent({
         <v-btn
           ref="positive"
           color="primary"
-          text
+          variant="text"
           @click="clickPositive"
         >
           {{ positiveButton }}

@@ -211,7 +211,7 @@ export default defineComponent({
               v-for="(item, index) in actionList"
               :key="`ActionItem_${index}`"
               :data-testid="'action-editor-row-' + index"
-              dense
+              density="compact"
               style="border: 1px gray solid; margin:2px"
               class="align-center justify-center"
             >
@@ -222,7 +222,7 @@ export default defineComponent({
                 <v-row
                   v-for="trackType in item.action.typeFilter"
                   :key="`type_${trackType}`"
-                  dense
+                  density="compact"
                 >
                   <div
                     class="type-color-box"
@@ -234,7 +234,7 @@ export default defineComponent({
                 </v-row>
               </v-col>
               <v-col v-if="item.action.type === 'CreateFullFrameTrackAction'">
-                <v-row dense>
+                <v-row density="compact">
                   <span class="mr-2">{{ item.action.trackType }}:</span>
                   <div
                     class="type-color-box"
@@ -243,7 +243,7 @@ export default defineComponent({
                     }"
                   />
                 </v-row>
-                <v-row dense>
+                <v-row density="compact">
                   <span>Geometry: {{ item.action.geometryType }}</span>
                 </v-row>
               </v-col>
@@ -257,7 +257,7 @@ export default defineComponent({
                 <v-row
                   v-for="trackType in item.action.track.typeFilter"
                   :key="`frameType_${trackType}`"
-                  dense
+                  density="compact"
                 >
                   <div
                     class="type-color-box"
@@ -272,7 +272,7 @@ export default defineComponent({
                 <v-row
                   v-for="data in getAttributeList(item.action.track)"
                   :key="`attribute_type${data.name}`"
-                  dense
+                  density="compact"
                 >
                   <div
                     class="type-color-box"
@@ -314,7 +314,7 @@ export default defineComponent({
         </v-card-text>
         <v-card-actions>
           <v-btn
-            x-small
+            size="x-small"
             @click="generalDialog = false"
           >
             Cancel

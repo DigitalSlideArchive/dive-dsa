@@ -154,7 +154,7 @@ export default defineComponent({
       v-model="tempVal"
       :items="values"
       class="input-box"
-      dense
+      density="compact"
     />
     <input
       v-else-if="datatype === 'number' && (!typeSettings || typeSettings.type === 'combo')"
@@ -175,12 +175,12 @@ export default defineComponent({
         {{ value }}
       </div>
       <v-slider
-        :value="value"
+        :model-value="value"
         :step="typeSettings.steps ? typeSettings.steps
           : (typeSettings.range[1] - typeSettings.range[0]) / 2.0"
         :min="typeSettings.range[0]"
         :max="typeSettings.range[1]"
-        dense
+        density="compact"
         class="attribute-slider"
         @change="sliderChange"
       />

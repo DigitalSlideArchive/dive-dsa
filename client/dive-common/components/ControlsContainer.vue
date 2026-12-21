@@ -223,7 +223,7 @@ export default defineComponent({
     <Controls ref="controlsRef">
       <template
         v-if="!timelineDisabled && getUISetting('UITimeline')"
-        slot="timelineControls"
+        #timelineControls
       >
         <div
           data-testid="timeline-view-buttons"
@@ -231,13 +231,13 @@ export default defineComponent({
         >
           <v-tooltip
             open-delay="200"
-            bottom
+            location="bottom"
           >
             <template #activator="{ on }">
               <v-icon
                 v-mousetrap="{ bind: 'shift+t', handler: () => $emit('update:collapsed', !collapsed) }"
                 data-testid="timeline-collapse-toggle"
-                small
+                size="small"
                 v-on="on"
                 @click="$emit('update:collapsed', !collapsed)"
               >
@@ -249,11 +249,11 @@ export default defineComponent({
           <v-tooltip
             v-if="showLegendToggle"
             open-delay="200"
-            bottom
+            location="bottom"
           >
             <template #activator="{ on }">
               <v-icon
-                small
+                size="small"
                 :color="enabledKey ? 'primary' : ''"
                 class="ml-2"
                 v-on="on"
@@ -290,7 +290,7 @@ export default defineComponent({
             >
               <v-menu
                 :close-on-content-click="false"
-                top
+                location="top start"
                 offset-y
                 nudge-left="3"
                 open-on-hover
@@ -310,11 +310,11 @@ export default defineComponent({
                   style="overflow:hidden; width:30px"
                 >
                   <v-slider
-                    :value="volume"
+                    :model-value="volume"
                     min="0"
                     max="1.0"
                     step="0.05"
-                    vertical
+                    direction="vertical"
                     @change="setVolume"
                   />
                 </v-card>
@@ -326,7 +326,7 @@ export default defineComponent({
             >
               <v-menu
                 :close-on-content-click="false"
-                top
+                location="top start"
                 offset-y
                 nudge-left="3"
                 open-on-hover
@@ -336,7 +336,7 @@ export default defineComponent({
               >
                 <template #activator="{ on }">
                   <v-badge
-                    :value="speed != 1.0"
+                    :model-value="speed != 1.0"
                     color="#0277bd88"
                     :content="`${speed}X`"
                     offset-y="5px"
@@ -354,15 +354,15 @@ export default defineComponent({
                   style="overflow:hidden; width:90px;"
                 >
                   <v-slider
-                    :value="ticks.indexOf(speed)"
+                    :model-value="ticks.indexOf(speed)"
                     min="0"
                     max="6"
                     step="1"
-                    :tick-labels="ticks"
-                    ticks="always"
+                    :ticks="ticks"
+                    show-ticks="always"
                     :tick-size="4"
                     style="font-size:0.75em;"
-                    vertical
+                    direction="vertical"
                     @change="setSpeed(ticks[$event])"
                   />
 

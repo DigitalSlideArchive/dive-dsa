@@ -284,7 +284,7 @@ export default defineComponent({
         </v-col>
         <v-col>
           <v-text-field
-            :value="item.val"
+            :model-value="item.val"
             label="Hex Color"
             @change="saveColorHex(index, $event)"
           />
@@ -302,7 +302,7 @@ export default defineComponent({
         </v-col>
       </v-row>
       <v-row
-        dense
+        density="compact"
         class="align-center"
       >
         <v-btn
@@ -320,7 +320,7 @@ export default defineComponent({
           class="ml-3"
         />
       </v-row>
-      <v-row dense>
+      <v-row density="compact">
         <v-checkbox
           v-model="colorKey"
           label="Color Key"
@@ -345,7 +345,7 @@ export default defineComponent({
           dense
         />
         <v-checkbox
-          :input-value="!!noneColor"
+          :model-value="!!noneColor"
           label="None Color"
           hint="Set None Color"
           dense
@@ -362,7 +362,7 @@ export default defineComponent({
       </v-row>
       <v-row
         v-if="toggleKeySettings && colorKeySettings"
-        dense
+        density="compact"
       >
         <v-radio-group
           v-model="colorKeySettings.display"
@@ -387,7 +387,7 @@ export default defineComponent({
           :items="types"
           multiple
           clearable
-          deletable-chips
+          closable-chips
           chips
           label="Filter Types"
           class="mx-2"
@@ -395,7 +395,7 @@ export default defineComponent({
         >
           <template #selection="{ item }">
             <v-chip
-              close
+              closable
               :color="typeStylingRef.color(item)"
               text-color="gray"
               @click:close="deleteChip(item)"
@@ -427,8 +427,7 @@ export default defineComponent({
         <v-card-actions>
           <v-spacer />
           <v-btn
-            depressed
-            text
+            variant="text"
             @click="editNoneColor = false"
           >
             Close
@@ -447,7 +446,7 @@ export default defineComponent({
         </v-card-title>
         <v-card-text>
           <v-form v-model="validForm">
-            <v-row dense>
+            <v-row density="compact">
               <v-text-field
                 v-model="currentEditKey"
                 :rules="[
@@ -469,8 +468,7 @@ export default defineComponent({
         <v-card-actions>
           <v-spacer />
           <v-btn
-            depressed
-            text
+            variant="text"
             @click="editingColor = false"
           >
             Cancel

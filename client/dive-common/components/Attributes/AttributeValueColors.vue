@@ -277,7 +277,7 @@ export default defineComponent({
         </v-col>
         <v-col>
           <v-text-field
-            :value="val"
+            :model-value="val"
             label="Hex Color"
             @change="saveColorHex(key, $event)"
           />
@@ -302,7 +302,7 @@ export default defineComponent({
 
         <v-spacer />
       </v-row>
-      <v-row dense>
+      <v-row density="compact">
         <v-checkbox
           v-model="colorKey"
           label="Color Key"
@@ -327,7 +327,7 @@ export default defineComponent({
           dense
         />
         <v-checkbox
-          :input-value="!!noneColor"
+          :model-value="!!noneColor"
           label="None Color"
           hint="Set None Color"
           dense
@@ -344,7 +344,7 @@ export default defineComponent({
       </v-row>
       <v-row
         v-if="toggleKeySettings && colorKeySettings"
-        dense
+        density="compact"
         class="align-center"
       >
         <v-radio-group
@@ -369,7 +369,7 @@ export default defineComponent({
           :items="types"
           multiple
           clearable
-          deletable-chips
+          closable-chips
           chips
           label="Filter Types"
           class="mx-2"
@@ -377,7 +377,7 @@ export default defineComponent({
         >
           <template #selection="{ item }">
             <v-chip
-              close
+              closable
               :color="typeStylingRef.color(item)"
               text-color="gray"
               @click:close="deleteChip(item)"
@@ -408,8 +408,7 @@ export default defineComponent({
         <v-card-actions>
           <v-spacer />
           <v-btn
-            depressed
-            text
+            variant="text"
             @click="editNoneColor = false"
           >
             Close
@@ -435,8 +434,7 @@ export default defineComponent({
         <v-card-actions>
           <v-spacer />
           <v-btn
-            depressed
-            text
+            variant="text"
             @click="editingColor = false"
           >
             Cancel

@@ -376,7 +376,7 @@ export default defineComponent({
         >
           <v-row
             v-if="timelineList.length > 0 && shouldShowTimelineHeader(timeline)"
-            dense
+            density="compact"
             style="max-height: 20px;"
             class="justify-center"
           >

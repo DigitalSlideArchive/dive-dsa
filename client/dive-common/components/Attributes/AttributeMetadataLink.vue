@@ -499,7 +499,7 @@ export default defineComponent({
     <v-alert
       v-if="belongs !== 'detection'"
       type="info"
-      dense
+      density="compact"
     >
       Metadata links are only applied for Detection attributes.
     </v-alert>
@@ -512,22 +512,22 @@ export default defineComponent({
       <v-alert
         v-if="showUnlinkedWarning"
         type="warning"
-        dense
+        density="compact"
         class="mb-2"
       >
         No DIVEMetadata link in this session — key suggestions would appear here if the viewer were opened with a metadata root (for example <code>diveMetadataRootId</code> in the URL).
       </v-alert>
       <v-switch
         v-model="useDynamicKeyModel"
-        dense
+        density="compact"
         class="mt-2"
         label="Use another detection attribute's value as the DIVEMetadata key name"
       />
       <template v-if="useDynamicKeyModel">
         <v-alert
           type="info"
-          dense
-          outlined
+          density="compact"
+          variant="outlined"
           class="mt-2 mb-0"
         >
           Only <strong>text</strong> detection attributes with <strong>locked predefined values</strong> are listed. Each predefined value should be the exact name of a DIVEMetadata field to update.
@@ -536,20 +536,20 @@ export default defineComponent({
           v-model="dynamicKeyAttributeKeyModel"
           class="mt-3"
           :items="dynamicKeyPickerItems"
-          item-text="text"
+          item-title="text"
           item-value="value"
           label="Key source attribute"
           hint="The current value of this attribute on the detection picks which metadata field receives updates."
           persistent-hint
-          outlined
-          dense
+          variant="outlined"
+          density="compact"
           clearable
           hide-details="auto"
         />
         <v-alert
           v-if="useDynamicKeyModel && !dynamicKeyPickerItems.length"
           type="warning"
-          dense
+          density="compact"
           class="mt-2"
         >
           No qualifying attributes found. Add another detection attribute that is text with locked values, or turn off this option and enter a fixed key.
@@ -557,7 +557,7 @@ export default defineComponent({
         <v-alert
           v-else-if="useDynamicKeyModel && !dynamicKeyAttributeKeyModel"
           type="info"
-          dense
+          density="compact"
           class="mt-2"
         >
           Select which attribute supplies the metadata key name.
@@ -565,7 +565,7 @@ export default defineComponent({
         <v-alert
           v-else-if="selectedDynamicKeySource && !uniqueCandidateMetadataKeys.length"
           type="warning"
-          dense
+          density="compact"
           class="mt-2"
         >
           The selected attribute has no predefined values. Add values to that attribute so each can name a metadata key.
@@ -573,7 +573,7 @@ export default defineComponent({
         <v-alert
           v-if="dynamicUnknownKeys.length"
           type="warning"
-          dense
+          density="compact"
           class="mt-2"
         >
           These metadata keys are not in the linked DIVEMetadata yet:
@@ -582,7 +582,7 @@ export default defineComponent({
         <v-alert
           v-if="dynamicLockedKeys.length"
           type="warning"
-          dense
+          density="compact"
           class="mt-2"
         >
           These keys exist but are not editable:
@@ -594,14 +594,14 @@ export default defineComponent({
         >
           <v-switch
             v-model="makeKeyVisible"
-            dense
+            density="compact"
             hide-details
             class="mt-0 pt-0"
             label="Add keys to default visible columns"
           />
           <v-btn
             color="primary"
-            small
+            size="small"
             class="mt-1"
             :loading="creatingOrUnlocking"
             @click="fixAllDynamicMetadataKeys"
@@ -611,7 +611,7 @@ export default defineComponent({
           <v-alert
             v-if="operationError"
             type="error"
-            dense
+            density="compact"
             class="mt-2 mb-0"
           >
             {{ operationError }}
@@ -626,15 +626,15 @@ export default defineComponent({
           label="DIVEMetadata key name"
           hint="Suggestions list editable (unlocked) keys only; you can still type another key name."
           persistent-hint
-          outlined
-          dense
+          variant="outlined"
+          density="compact"
           clearable
           hide-no-data
         />
         <v-alert
           v-if="showUnknownKeyWarning"
           type="warning"
-          dense
+          density="compact"
           class="mt-2"
         >
           This key is not present in the linked DIVEMetadata yet. Create it in DIVEMetadata before relying on updates to succeed.
@@ -642,7 +642,7 @@ export default defineComponent({
         <v-alert
           v-if="showLockedKeyWarning"
           type="warning"
-          dense
+          density="compact"
           class="mt-2"
         >
           This key exists in DIVEMetadata but is not editable (locked). Ask a metadata owner to unlock it or choose an unlocked key.
@@ -653,14 +653,14 @@ export default defineComponent({
         >
           <v-switch
             v-model="makeKeyVisible"
-            dense
+            density="compact"
             hide-details
             class="mt-0 pt-0"
             label="Add key to default visible columns"
           />
           <v-btn
             color="primary"
-            small
+            size="small"
             class="mt-1"
             :loading="creatingOrUnlocking"
             @click="fixMetadataKey"
@@ -670,7 +670,7 @@ export default defineComponent({
           <v-alert
             v-if="operationError"
             type="error"
-            dense
+            density="compact"
             class="mt-2 mb-0"
           >
             {{ operationError }}
@@ -680,7 +680,7 @@ export default defineComponent({
       <v-alert
         v-if="keysLoadState === 'error' && isMetadataConnected"
         type="info"
-        dense
+        density="compact"
         class="mt-2"
       >
         Could not load metadata keys for the linked root. You can still enter a key name manually but make sure it is unlocked and available in the MetadataRoot as an editable key.
@@ -693,14 +693,14 @@ export default defineComponent({
         </div>
         <v-switch
           v-model="useConditionalsModel"
-          dense
+          density="compact"
           label="Only update metadata when conditions are met"
         />
         <v-alert
           v-if="!useConditionalsModel"
           type="info"
-          dense
-          outlined
+          density="compact"
+          variant="outlined"
           class="mb-0"
         >
           The linked metadata key is updated on every change to this attribute.
@@ -710,19 +710,19 @@ export default defineComponent({
             <v-select
               v-model="numberModeModel"
               :items="numberModeItems"
-              item-text="text"
+              item-title="text"
               item-value="value"
               label="When to update"
-              outlined
-              dense
+              variant="outlined"
+              density="compact"
               hide-details="auto"
               class="mb-2"
             />
             <v-alert
               v-if="numberModeModel === 'min'"
               type="info"
-              dense
-              outlined
+              density="compact"
+              variant="outlined"
               class="mb-2"
             >
               Updates only when the new attribute value is <strong>less than</strong> the value currently stored in the linked metadata key for this dataset. If the key has no numeric value yet, the next change is written.
@@ -730,8 +730,8 @@ export default defineComponent({
             <v-alert
               v-if="numberModeModel === 'max'"
               type="info"
-              dense
-              outlined
+              density="compact"
+              variant="outlined"
               class="mb-2"
             >
               Updates only when the new attribute value is <strong>greater than</strong> the value currently stored in the linked metadata key for this dataset. If the key has no numeric value yet, the next change is written.
@@ -745,8 +745,8 @@ export default defineComponent({
                 ? 'Update runs when the value is greater than this number.'
                 : 'Update runs when the value is less than this number.'"
               persistent-hint
-              outlined
-              dense
+              variant="outlined"
+              density="compact"
             />
           </template>
           <template v-else-if="datatype === 'text'">
@@ -755,8 +755,8 @@ export default defineComponent({
               label="Contains"
               hint="Update runs only when the attribute text includes this substring."
               persistent-hint
-              outlined
-              dense
+              variant="outlined"
+              density="compact"
             />
           </template>
         </template>
@@ -764,8 +764,8 @@ export default defineComponent({
       <v-alert
         v-else-if="showMetadataLinkFields && datatype === 'boolean'"
         type="info"
-        dense
-        outlined
+        density="compact"
+        variant="outlined"
         class="mt-4 mb-0"
       >
         Boolean attributes always push every value change to the linked metadata key (no conditional rules).

@@ -64,10 +64,10 @@ export default defineComponent({
       }"
     >
       <v-text-field
-        :value="begin"
+        :model-value="begin"
         :disabled="disabled"
         single-line
-        dense
+        density="compact"
         class="px-2 mt-0"
         style="width: 100%"
         type="number"
@@ -79,7 +79,7 @@ export default defineComponent({
           (v) => v <= Math.min(end, max) || 'Begin must be less than end and max',
           (v) => v >= min || 'Begin must be >= min',
         ]"
-        @input="updateBegin"
+        @update:model-value="updateBegin"
       >
         <template
           v-if="!disabled"
@@ -96,11 +96,11 @@ export default defineComponent({
         </template>
       </v-text-field>
       <v-text-field
-        :value="end"
+        :model-value="end"
         :disabled="disabled"
         hide-details
         single-line
-        dense
+        density="compact"
         class="px-2 mt-0"
         style="width: 100%"
         type="number"
@@ -111,7 +111,7 @@ export default defineComponent({
           (v) => v >= Math.max(begin, min) || 'End must be >= begin and min',
           (v) => v <= max || 'End must be <= max',
         ]"
-        @input="updateEnd"
+        @update:model-value="updateEnd"
       >
         <template
           v-if="!disabled"

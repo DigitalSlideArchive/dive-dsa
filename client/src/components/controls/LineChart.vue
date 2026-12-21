@@ -117,7 +117,7 @@ export default defineComponent({
       this.chartTop = this.$refs.chart.offsetTop;
     }
   },
-  beforeDestroy() {
+  beforeUnmount() {
     if (this.lineChartTooltip) {
       this.lineChartTooltip.remove();
       this.lineChartTooltip = null;
@@ -365,7 +365,7 @@ export default defineComponent({
     <v-tooltip
       v-if="atrributesChart"
       open-delay="100"
-      top
+      location="top"
     >
       <template #activator="{ on }">
         <div
@@ -416,8 +416,7 @@ export default defineComponent({
         </v-card-text>
         <v-card-actions>
           <v-btn
-            depressed
-            text
+            variant="text"
             @click="cancelRange"
           >
             Cancel

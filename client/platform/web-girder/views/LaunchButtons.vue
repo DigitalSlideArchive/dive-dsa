@@ -39,16 +39,16 @@ export default defineComponent({
     <v-btn
       v-if="launchConfigs.length === 0"
       class="ml-2"
-      :x-small="xSmall"
+      :size="xSmall ? 'x-small' : undefined"
       color="primary"
-      depressed
+      variant="flat"
       :to="linkFor()"
     >
       Launch Annotator
       <template v-if="showOpenInNew">
         <span class="ml-1">|</span>
         <v-icon
-          small
+          size="small"
           class="ml-1"
           style="cursor:pointer;"
           @click.stop.prevent="openInNewTab()"
@@ -61,15 +61,15 @@ export default defineComponent({
       <v-tooltip
         v-for="config in parts.inline"
         :key="config.id"
-        bottom
+        location="bottom"
         :disabled="!config.tooltip"
       >
         <template #activator="{ on }">
           <v-btn
             class="ml-2"
-            :x-small="xSmall"
+            :size="xSmall ? 'x-small' : undefined"
             :color="config.color || 'primary'"
-            depressed
+            variant="flat"
             :to="linkFor(config)"
             v-on="on"
           >
@@ -77,7 +77,7 @@ export default defineComponent({
             <template v-if="showOpenInNew">
               <span class="ml-1">|</span>
               <v-icon
-                small
+                size="small"
                 class="ml-1"
                 style="cursor:pointer;"
                 @click.stop.prevent="openInNewTab(config)"
@@ -96,16 +96,16 @@ export default defineComponent({
         <template #activator="{ on }">
           <v-btn
             class="ml-2"
-            :x-small="xSmall"
-            depressed
+            :size="xSmall ? 'x-small' : undefined"
+            variant="flat"
             v-on="on"
           >
-            <v-icon small>
+            <v-icon size="small">
               mdi-dots-horizontal
             </v-icon>
           </v-btn>
         </template>
-        <v-list dense>
+        <v-list density="compact">
           <v-list-item
             v-for="config in parts.overflow"
             :key="config.id"
@@ -114,7 +114,7 @@ export default defineComponent({
           >
             <v-list-item-title>
               <v-icon
-                small
+                size="small"
                 :color="config.color || 'primary'"
                 class="mr-1"
               >
@@ -125,10 +125,10 @@ export default defineComponent({
             <v-list-item-action v-if="showOpenInNew">
               <v-btn
                 icon
-                x-small
+                size="x-small"
                 @click.stop.prevent="openInNewTab(config)"
               >
-                <v-icon small>
+                <v-icon size="small">
                   mdi-open-in-new
                 </v-icon>
               </v-btn>

@@ -39,11 +39,11 @@ export default defineComponent({
       thumb-label="always"
       label="Contrast:"
       class="my-4"
-      @input="modifyValue"
+      @update:model-value="modifyValue"
     />
     <v-btn
       block
-      depressed
+      variant="flat"
       color="warning"
       class="my-2"
       @click="range = [0, 255]; modifyValue()"

@@ -123,12 +123,12 @@ export default defineComponent({
           <v-spacer />
           <v-btn
             icon
-            small
+            size="small"
             color="white"
             @click="showDialog = false"
           >
             <v-icon
-              small
+              size="small"
             >
               mdi-close
             </v-icon>
@@ -162,8 +162,8 @@ export default defineComponent({
               <v-chip
                 v-if="(item.foreign_media_id)"
                 color="white"
-                x-small
-                outlined
+                size="x-small"
+                variant="outlined"
                 disabled
                 class="my-0 mx-3"
               >
@@ -172,8 +172,8 @@ export default defineComponent({
               <v-chip
                 v-if="(item.meta && item.meta.published)"
                 color="green"
-                x-small
-                outlined
+                size="x-small"
+                variant="outlined"
                 disabled
                 class="my-0 mx-3"
               >

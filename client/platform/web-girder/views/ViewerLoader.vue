@@ -236,7 +236,7 @@ export default defineComponent({
       <ViewerAlert />
       <NavigationTitle :name="brandData.name" />
       <v-tabs
-        icons-and-text
+        stacked
         hide-slider
         class="mx-2"
         style="flex-basis:0; flex-grow:0;"
@@ -261,7 +261,7 @@ export default defineComponent({
     <template #title-right>
       <v-tooltip
         v-if="enabledFeatures['slicerCLI']"
-        bottom
+        location="bottom"
       >
         <template #activator="{ on: tooltipOn }">
           <v-btn

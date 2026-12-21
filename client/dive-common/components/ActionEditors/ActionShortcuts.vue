@@ -265,14 +265,14 @@ export default defineComponent({
         <v-card-title>Action Shortcut Editor</v-card-title>
         <v-card-text>
           <div v-if="!addEditShortcut">
-            <v-row dense class="pb-3">
+            <v-row density="compact" class="pb-3">
               <v-btn @click="editShortcut()">
                 Add Shortcut
               </v-btn>
             </v-row>
             <v-row
               v-if="shortcutList.length"
-              dense
+              density="compact"
               class="px-2 pb-1 font-weight-bold text-body-small text-grey-darken-1 align-center"
             >
               <v-col cols="1">
@@ -303,7 +303,7 @@ export default defineComponent({
                 v-for="(item, index) in shortcutList"
                 :key="`shortcut_${item.shortcut.key}_${index}`"
                 :data-testid="'action-shortcut-row-' + index"
-                dense
+                density="compact"
                 class="px-2 py-1 action-shortcut-list-row align-center"
               >
                 <v-col cols="1">
@@ -313,25 +313,25 @@ export default defineComponent({
                 </v-col>
                 <v-col cols="2">
                   <template v-if="hasKeyboardShortcut(item)">
-                    <v-tooltip open-delay="200" bottom>
+                    <v-tooltip open-delay="200" location="bottom">
                       <template #activator="{ on }">
-                        <v-icon small class="mr-1" color="primary" v-on="on">
+                        <v-icon size="small" class="mr-1" color="primary" v-on="on">
                           mdi-keyboard-outline
                         </v-icon>
                       </template>
                       <span>Keyboard shortcut in use</span>
                     </v-tooltip>
-                    <v-chip small>
+                    <v-chip size="small">
                       {{ getShortcutDisplay(item) }}
                     </v-chip>
                   </template>
                   <v-tooltip
                     v-else
                     open-delay="200"
-                    bottom
+                    location="bottom"
                   >
                     <template #activator="{ on }">
-                      <v-icon small v-on="on">
+                      <v-icon size="small" v-on="on">
                         mdi-keyboard-off-outline
                       </v-icon>
                     </template>
@@ -342,12 +342,12 @@ export default defineComponent({
                   <v-tooltip
                     v-if="item.button"
                     open-delay="200"
-                    bottom
+                    location="bottom"
                   >
                     <template #activator="{ on }">
                       <v-btn
-                        x-small
-                        outlined
+                        size="x-small"
+                        variant="outlined"
                         :class="{ 'shortcut-button-preview--icon-only': isIconOnlyButton(item.button) }"
                         :color="item.button.buttonColor || 'primary'"
                         v-on="on"
@@ -355,8 +355,8 @@ export default defineComponent({
                       >
                         <v-icon
                           v-if="item.button.iconPrepend"
-                          x-small
-                          :left="!!item.button.buttonText"
+                          size="x-small"
+                          :start="!!item.button.buttonText"
                         >
                           {{ item.button.iconPrepend }}
                         </v-icon>
@@ -365,8 +365,8 @@ export default defineComponent({
                         </template>
                         <v-icon
                           v-if="item.button.iconAppend"
-                          x-small
-                          :right="!!item.button.buttonText"
+                          size="x-small"
+                          :end="!!item.button.buttonText"
                         >
                           {{ item.button.iconAppend }}
                         </v-icon>
@@ -383,20 +383,20 @@ export default defineComponent({
                   <v-chip
                     v-for="action in item.actions"
                     :key="`shortcut_action-${item.shortcut.key}-${action.action.type}`"
-                    small
+                    size="small"
                     class="ma-1"
                   >
                     {{ action.action.type }}
                   </v-chip>
                 </v-col>
                 <v-col cols="2" class="text-right">
-                  <v-btn icon x-small class="ma-0" @click="editShortcut(index)">
-                    <v-icon small>
+                  <v-btn icon size="x-small" class="ma-0" @click="editShortcut(index)">
+                    <v-icon size="small">
                       mdi-pencil
                     </v-icon>
                   </v-btn>
-                  <v-btn icon x-small class="ma-0" color="error" @click="removeShortcut(index)">
-                    <v-icon small>
+                  <v-btn icon size="x-small" class="ma-0" color="error" @click="removeShortcut(index)">
+                    <v-icon size="small">
                       mdi-delete
                     </v-icon>
                   </v-btn>
@@ -405,21 +405,21 @@ export default defineComponent({
             </draggable>
           </div>
           <div v-else-if="editingShortcut !== null">
-            <v-row dense>
+            <v-row density="compact">
               <get-shortcut
                 v-if="editingShortcut"
                 :value="editingShortcut.shortcut"
                 @input="saveShortcutKey($event)"
               />
             </v-row>
-            <v-row dense>
+            <v-row density="compact">
               <v-text-field v-model="editingShortcut.description" />
             </v-row>
             <div v-if="!addEditAction">
               <v-row
                 v-for="(item, index) in actionList"
                 :key="`ActionItem_${index}`"
-                dense
+                density="compact"
                 style="border: 1px gray solid; margin:2px"
               >
                 <v-col cols="3">
@@ -429,7 +429,7 @@ export default defineComponent({
                   <v-row
                     v-for="trackType in item.action.typeFilter"
                     :key="`type_${trackType}`"
-                    dense
+                    density="compact"
                   >
                     <div
                       class="type-color-box"
@@ -444,7 +444,7 @@ export default defineComponent({
                   <v-row
                     v-for="trackType in item.action.track.typeFilter"
                     :key="`frameType_${trackType}`"
-                    dense
+                    density="compact"
                   >
                     <div
                       class="type-color-box"
@@ -459,7 +459,7 @@ export default defineComponent({
                   <v-row
                     v-for="data in getAttributeList(item.action.track)"
                     :key="`attribute_type${data.name}`"
-                    dense
+                    density="compact"
                   >
                     <div
                       class="type-color-box"
@@ -509,7 +509,7 @@ export default defineComponent({
               <v-row>
                 <v-spacer />
                 <v-btn
-                  x-small
+                  size="x-small"
                   @click="editAction()"
                 >
                   Add Action
@@ -533,18 +533,18 @@ export default defineComponent({
           </div>
           <v-row
             v-if="editingShortcut !== null"
-            dense
+            density="compact"
             class="mt-4"
           >
             <v-spacer />
             <v-btn
-              x-small
+              size="x-small"
               @click="editingShortcut = null; addEditShortcut = false"
             >
               Cancel
             </v-btn>
             <v-btn
-              x-small
+              size="x-small"
               color="primary"
               :disabled="saveShortcutDisabled"
               @click="saveShortcut()"
@@ -554,7 +554,7 @@ export default defineComponent({
           </v-row>
         </v-card-text>
         <v-card-actions>
-          <v-row dense>
+          <v-row density="compact">
             <v-spacer />
             <v-btn
               class="mx-2"

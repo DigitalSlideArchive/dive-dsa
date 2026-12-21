@@ -806,7 +806,7 @@ export default defineComponent({
       @mouseleave="mouseout"
       @mouseout="mouseout"
     >
-      <v-tooltip open-delay="100" top>
+      <v-tooltip open-delay="100" location="top">
         <template #activator="{ on }">
           <div
             class="yaxisclick"

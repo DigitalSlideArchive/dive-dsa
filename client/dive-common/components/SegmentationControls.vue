@@ -107,49 +107,49 @@ export default defineComponent({
     data-testid="editbar-segmentation-controls"
     class="d-flex align-center segmentation-controls"
   >
-    <v-tooltip bottom>
+    <v-tooltip location="bottom">
       <template #activator="{ on }">
         <v-btn
-          small
-          outlined
+          size="small"
+          variant="outlined"
           class="mx-1"
           :disabled="!canReset"
           v-on="on"
           @click="recipe.resetPoints()"
         >
-          <v-icon small>mdi-undo</v-icon>
+          <v-icon size="small">mdi-undo</v-icon>
           <span class="ml-1">Reset</span>
         </v-btn>
       </template>
       <span>Clear the points and the displayed polygon, and restore the detection (Esc)</span>
     </v-tooltip>
-    <v-tooltip bottom>
+    <v-tooltip location="bottom">
       <template #activator="{ on }">
         <v-btn
-          small
-          outlined
+          size="small"
+          variant="outlined"
           color="success"
           class="mx-1"
           :disabled="!recipe.active.value || recipe.predictionCount.value === 0"
           v-on="on"
           @click="recipe.confirmPrediction()"
         >
-          <v-icon small>mdi-check</v-icon>
+          <v-icon size="small">mdi-check</v-icon>
           <span class="ml-1">Confirm</span>
         </v-btn>
       </template>
       <span>Keep the segmentation (Enter or right click)</span>
     </v-tooltip>
-    <v-tooltip bottom>
+    <v-tooltip location="bottom">
       <template #activator="{ on }">
         <v-btn
-          small
-          outlined
+          size="small"
+          variant="outlined"
           class="mx-1"
           v-on="on"
           @click="openSettings"
         >
-          <v-icon small>mdi-cog</v-icon>
+          <v-icon size="small">mdi-cog</v-icon>
         </v-btn>
       </template>
       <span>Segment settings</span>
@@ -165,7 +165,7 @@ export default defineComponent({
             v-model="draftOutputMode"
             :items="outputModes"
             label="Creates"
-            dense
+            density="compact"
             hide-details
             class="mb-3"
           />
@@ -180,7 +180,7 @@ export default defineComponent({
           </div>
           <v-row
             v-if="draftOutputMode === 'polygon'"
-            dense
+            density="compact"
             class="align-center"
           >
             <v-col>
@@ -200,7 +200,7 @@ export default defineComponent({
                 :min="polygonPointsMin"
                 :max="polygonPointsMax"
                 step="5"
-                dense
+                density="compact"
                 hide-details
               />
             </v-col>
@@ -223,21 +223,21 @@ export default defineComponent({
         <v-card-actions>
           <v-btn
             v-if="draftOutputMode === 'polygon'"
-            text
+            variant="text"
             @click="resetDraftPolygonPoints"
           >
             Reset to {{ polygonPointsDefault }}
           </v-btn>
           <v-spacer />
           <v-btn
-            text
+            variant="text"
             @click="settingsOpen = false"
           >
             Cancel
           </v-btn>
           <v-btn
             color="primary"
-            text
+            variant="text"
             @click="applySettings"
           >
             Apply
@@ -260,7 +260,7 @@ export default defineComponent({
       <span class="text-body-small">{{ statusText }}</span>
       <v-progress-linear
         v-if="downloading"
-        :value="progress.percent"
+        :model-value="progress.percent"
         height="6"
         rounded
         class="ml-2 download"

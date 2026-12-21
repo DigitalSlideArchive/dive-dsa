@@ -208,7 +208,7 @@ export default defineComponent({
           data-testid="girder-home-browser-col"
         >
           <v-toolbar
-            dense
+            density="compact"
             class="mb-4"
             rounded
             data-testid="girder-share-toolbar"

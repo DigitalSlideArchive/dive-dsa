@@ -111,7 +111,7 @@ export default defineComponent({
       v-for="(timeline, index) in filterTimelines"
       :key="timeline.name"
       :data-testid="'timeline-filter-row-' + index"
-      dense
+      density="compact"
     >
       <v-col>
         {{ timeline.name }}
@@ -134,7 +134,7 @@ export default defineComponent({
         class="pa-3"
         style="border: 2px solid white"
       >
-        <v-row dense>
+        <v-row density="compact">
           <v-text-field
             v-model="currentEditName"
             label="Name"
@@ -144,26 +144,26 @@ export default defineComponent({
             label="Enabled"
           />
         </v-row>
-        <v-row dense>
+        <v-row density="compact">
           <v-text-field
             v-model.number="currentEditConfidenceFilter"
             label="Confidence Filter"
           />
         </v-row>
-        <v-row dense>
+        <v-row density="compact">
           <v-col class="mx-3">
             <v-select
               v-model="currentEditTypeFilter"
               :items="types"
               multiple
               clearable
-              deletable-chips
+              closable-chips
               chips
               label="Filter Types"
             >
               <template #selection="{ item }">
                 <v-chip
-                  close
+                  closable
                   :color="typeStylingRef.color(item)"
                   text-color="gray"
                   @click:close="deleteChip(item)"
@@ -176,7 +176,7 @@ export default defineComponent({
         </v-row>
         <v-row
           v-if="currentEditAttributes"
-          dense
+          density="compact"
         >
           <attribute-filter
             :data="currentEditAttributes"
@@ -187,8 +187,7 @@ export default defineComponent({
         <v-card-actions>
           <v-spacer />
           <v-btn
-            depressed
-            text
+            variant="text"
             @click="cancel()"
           >
             Cancel

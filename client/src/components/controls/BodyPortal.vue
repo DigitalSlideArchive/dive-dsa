@@ -6,7 +6,7 @@ export default defineComponent({
   mounted() {
     document.body.appendChild(this.$el);
   },
-  beforeDestroy() {
+  beforeUnmount() {
     if (this.$el.parentNode) {
       this.$el.parentNode.removeChild(this.$el);
     }

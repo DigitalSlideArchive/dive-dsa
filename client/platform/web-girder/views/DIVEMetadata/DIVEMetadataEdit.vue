@@ -509,7 +509,7 @@ export default defineComponent({
     data-testid="metadata-edit"
   >
     <v-row
-      dense
+      density="compact"
       class="pb-4 align-center"
       data-testid="metadata-edit-toolbar"
     >
@@ -526,7 +526,7 @@ export default defineComponent({
           label="Slicer CLI:"
           variant="outlined"
           :items="['Disabled', 'Owner', 'All Users']"
-          dense
+          density="compact"
           hide-details
           style="max-width:200px"
         />
@@ -546,7 +546,7 @@ export default defineComponent({
       <div class="text-title-medium mb-2">
         Ungrouped Metadata Keys
       </div>
-      <v-row dense class="px-2 pb-2 font-weight-bold text-body-small">
+      <v-row density="compact" class="px-2 pb-2 font-weight-bold text-body-small">
         <v-col cols="1">
           Drag
         </v-col>
@@ -567,15 +567,15 @@ export default defineComponent({
         </v-col>
       </v-row>
       <draggable :list="ungroupedKeys" :group="{ name: 'metadata-keys' }" handle=".drag-handle" @end="onDragEnd">
-        <v-card v-for="item in ungroupedKeys" :key="item.name" outlined class="mb-2 pa-2">
-          <v-row dense class="align-center">
+        <v-card v-for="item in ungroupedKeys" :key="item.name" border class="mb-2 pa-2">
+          <v-row density="compact" class="align-center">
             <v-col cols="1">
               <v-icon class="drag-handle" :disabled="processing">
                 mdi-drag
               </v-icon>
             </v-col>
             <v-col cols="2">
-              <v-tooltip bottom open-delay="200">
+              <v-tooltip location="bottom" open-delay="200">
                 <template #activator="{ on }">
                   <v-icon :color="item.visible ? 'primary' : ''" v-on="on" @click="toggleListVisibility(item)">
                     {{ getListEyeState(item).icon }}
@@ -583,7 +583,7 @@ export default defineComponent({
                 </template>
                 <span>{{ getListEyeState(item).tooltip }}</span>
               </v-tooltip>
-              <v-tooltip bottom open-delay="200">
+              <v-tooltip location="bottom" open-delay="200">
                 <template #activator="{ on }">
                   <v-icon :color="item.filterVisible ? 'primary' : ''" class="ml-2" v-on="on" @click="toggleFilterVisibility(item)">
                     {{ getFilterEyeState(item).icon }}
@@ -602,16 +602,16 @@ export default defineComponent({
               {{ getDetailsText(item) }}
             </v-col>
             <v-col cols="3">
-              <v-row dense no-gutters class="edit-actions-row align-center">
-                <v-tooltip bottom open-delay="200">
+              <v-row density="compact" no-gutters class="edit-actions-row align-center">
+                <v-tooltip location="bottom" open-delay="200">
                   <template #activator="{ on }">
-                    <v-icon class="mr-1" small v-on="on" @click="openDescriptionDialog(item)">
+                    <v-icon class="mr-1" size="small" v-on="on" @click="openDescriptionDialog(item)">
                       mdi-text-box-outline
                     </v-icon>
                   </template>
                   <span>Edit metadata key description</span>
                 </v-tooltip>
-                <v-tooltip bottom open-delay="200">
+                <v-tooltip location="bottom" open-delay="200">
                   <template v-if="getUnlockRestrictionReason(item.name)" #activator="{ on }">
                     <v-icon color="error" v-on="on">
                       mdi-lock-alert
@@ -624,7 +624,7 @@ export default defineComponent({
                   </template>
                   <span>{{ getUnlockRestrictionReason(item.name) || (item.unlocked ? 'Field is unlocked for editing' : 'Field is locked from editing') }}</span>
                 </v-tooltip>
-                <v-tooltip bottom open-delay="200">
+                <v-tooltip location="bottom" open-delay="200">
                   <template v-if="getDeleteRestrictionReason(item.name)" #activator="{ on }">
                     <v-icon color="error" v-on="on">
                       mdi-delete-off
@@ -645,20 +645,20 @@ export default defineComponent({
     </v-card>
 
     <v-card v-for="group in groupedKeys" :key="group.id" class="pa-3 mb-4">
-      <v-row dense class="align-center">
+      <v-row density="compact" class="align-center">
         <v-col cols="8">
           <MetadataKeyLabel :key-name="group.name" :description="group.description" />
         </v-col>
         <v-col cols="4" class="text-right">
-          <v-btn icon small @click="editGroup(group)">
+          <v-btn icon size="small" @click="editGroup(group)">
             <v-icon>mdi-pencil</v-icon>
           </v-btn>
-          <v-btn icon small color="error" @click="removeGroup(group)">
+          <v-btn icon size="small" color="error" @click="removeGroup(group)">
             <v-icon>mdi-delete</v-icon>
           </v-btn>
         </v-col>
       </v-row>
-      <v-row dense class="px-2 pb-2 font-weight-bold text-body-small">
+      <v-row density="compact" class="px-2 pb-2 font-weight-bold text-body-small">
         <v-col cols="1">
           Drag
         </v-col>
@@ -679,15 +679,15 @@ export default defineComponent({
         </v-col>
       </v-row>
       <draggable :list="group.keys" :group="{ name: 'metadata-keys' }" handle=".drag-handle" @end="onDragEnd">
-        <v-card v-for="item in group.keys" :key="item.name" outlined class="mb-2 pa-2">
-          <v-row dense class="align-center">
+        <v-card v-for="item in group.keys" :key="item.name" border class="mb-2 pa-2">
+          <v-row density="compact" class="align-center">
             <v-col cols="1">
               <v-icon class="drag-handle" :disabled="processing">
                 mdi-drag
               </v-icon>
             </v-col>
             <v-col cols="2">
-              <v-tooltip bottom open-delay="200">
+              <v-tooltip location="bottom" open-delay="200">
                 <template #activator="{ on }">
                   <v-icon :color="item.visible ? 'primary' : ''" v-on="on" @click="toggleListVisibility(item)">
                     {{ getListEyeState(item).icon }}
@@ -695,7 +695,7 @@ export default defineComponent({
                 </template>
                 <span>{{ getListEyeState(item).tooltip }}</span>
               </v-tooltip>
-              <v-tooltip bottom open-delay="200">
+              <v-tooltip location="bottom" open-delay="200">
                 <template #activator="{ on }">
                   <v-icon :color="item.filterVisible ? 'primary' : ''" class="ml-2" v-on="on" @click="toggleFilterVisibility(item)">
                     {{ getFilterEyeState(item).icon }}
@@ -714,16 +714,16 @@ export default defineComponent({
               {{ getDetailsText(item) }}
             </v-col>
             <v-col cols="3">
-              <v-row dense no-gutters class="edit-actions-row align-center">
-                <v-tooltip bottom open-delay="200">
+              <v-row density="compact" no-gutters class="edit-actions-row align-center">
+                <v-tooltip location="bottom" open-delay="200">
                   <template #activator="{ on }">
-                    <v-icon class="mr-1" small v-on="on" @click="openDescriptionDialog(item)">
+                    <v-icon class="mr-1" size="small" v-on="on" @click="openDescriptionDialog(item)">
                       mdi-text-box-outline
                     </v-icon>
                   </template>
                   <span>Edit metadata key description</span>
                 </v-tooltip>
-                <v-tooltip bottom open-delay="200">
+                <v-tooltip location="bottom" open-delay="200">
                   <template v-if="getUnlockRestrictionReason(item.name)" #activator="{ on }">
                     <v-icon color="error" v-on="on">
                       mdi-lock-alert
@@ -736,7 +736,7 @@ export default defineComponent({
                   </template>
                   <span>{{ getUnlockRestrictionReason(item.name) || (item.unlocked ? 'Field is unlocked for editing' : 'Field is locked from editing') }}</span>
                 </v-tooltip>
-                <v-tooltip bottom open-delay="200">
+                <v-tooltip location="bottom" open-delay="200">
                   <template v-if="getDeleteRestrictionReason(item.name)" #activator="{ on }">
                     <v-icon color="error" v-on="on">
                       mdi-delete-off
@@ -771,7 +771,7 @@ export default defineComponent({
           </v-row>
         </v-card-text>
         <v-card-actions>
-          <v-row dense>
+          <v-row density="compact">
             <v-spacer />
             <v-btn color="" :disabled="processing" class="mx-2" @click="deleteDialog = false; deleteKey = ''">
               Cancel
@@ -791,12 +791,12 @@ export default defineComponent({
         <v-card-title>Add New Metadata Key</v-card-title>
         <v-card-text v-if="!processing">
           <v-row
-            dense
+            density="compact"
             data-testid="metadata-add-key-name"
           >
             <v-text-field v-model="addKeyData.key" label="Name" />
           </v-row>
-          <v-row dense>
+          <v-row density="compact">
             <v-textarea
               v-model="addKeyData.description"
               auto-grow
@@ -807,21 +807,21 @@ export default defineComponent({
             />
           </v-row>
           <v-row
-            dense
+            density="compact"
             data-testid="metadata-add-key-category"
           >
             <v-select v-model="addKeyData.category" :items="['numerical', 'categorical', 'search', 'boolean']" label="Category" />
           </v-row>
           <v-row
-            dense
+            density="compact"
             data-testid="metadata-add-key-unlocked"
           >
             <v-switch v-model="addKeyData.unlocked" label="Unlocked" />
           </v-row>
-          <v-row v-if="addKeyData.category === 'categorical'" dense>
+          <v-row v-if="addKeyData.category === 'categorical'" density="compact">
             <v-text-field v-model="addKeyData.values" label="Categorical Values" hint="comma separated list of values" persistent-hint />
           </v-row>
-          <v-row dense>
+          <v-row density="compact">
             <v-switch v-if="addKeyData.category === 'boolean'" v-model="addKeyData.defaultValue" label="Default Value" />
             <v-text-field v-else v-model="addKeyData.defaultValue" label="Default Value" />
           </v-row>
@@ -858,12 +858,12 @@ export default defineComponent({
             label="Description"
             hint="Leave empty to remove the description. Shown on hover next to the key name."
             persistent-hint
-            outlined
+            variant="outlined"
           />
         </v-card-text>
         <v-card-actions>
           <v-spacer />
-          <v-btn text :disabled="processing" @click="closeDescriptionDialog">
+          <v-btn variant="text" :disabled="processing" @click="closeDescriptionDialog">
             Cancel
           </v-btn>
           <v-btn color="primary" :disabled="processing" @click="saveDescriptionDialog">
@@ -892,7 +892,7 @@ export default defineComponent({
         </v-card-text>
         <v-card-actions>
           <v-spacer />
-          <v-btn text @click="groupDialog = false">
+          <v-btn variant="text" @click="groupDialog = false">
             Cancel
           </v-btn>
           <v-btn color="primary" :disabled="!groupName.trim()" @click="saveGroup">

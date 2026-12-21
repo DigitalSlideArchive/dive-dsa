@@ -195,7 +195,7 @@ export default defineComponent({
     <template #activator="{ attrs, on }">
       <v-tooltip
         v-bind="attrs"
-        bottom
+        location="bottom"
         open-delay="400"
         v-on="on"
       >
@@ -253,8 +253,8 @@ export default defineComponent({
             <v-text-field
               v-model="newName"
               label="Metadata folder name"
-              outlined
-              dense
+              variant="outlined"
+              density="compact"
               block
             />
           </div>
@@ -305,7 +305,7 @@ export default defineComponent({
 
           <v-card
             v-if="!useRecursiveApi"
-            outlined
+            border
             flat
             class="mt-2"
           >
@@ -321,8 +321,8 @@ export default defineComponent({
                 <v-chip
                   v-if="(item.meta && item.meta.annotate)"
                   color="white"
-                  x-small
-                  outlined
+                  size="x-small"
+                  variant="outlined"
                   class="mx-3"
                 >
                   dataset
@@ -330,8 +330,8 @@ export default defineComponent({
                 <v-chip
                   v-if="(item.meta && item.meta.DIVEMetadata)"
                   color="primary"
-                  x-small
-                  outlined
+                  size="x-small"
+                  variant="outlined"
                   class="mx-3"
                 >
                   metadata
@@ -340,7 +340,7 @@ export default defineComponent({
             </GirderFileManager>
           </v-card>
           <v-btn
-            depressed
+            variant="flat"
             block
             color="primary"
             class="mt-4"

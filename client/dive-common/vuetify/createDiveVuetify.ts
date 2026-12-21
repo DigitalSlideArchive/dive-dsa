@@ -9,11 +9,14 @@
  * `./settings.scss`, which vite-plugin-vuetify compiles Vuetify's styles with.
  */
 import { createVuetify, type ThemeDefinition, type VuetifyOptions } from 'vuetify';
+// eslint-disable-next-line import/no-unresolved -- vuetify package exports
 import { aliases as mdiAliases, mdi } from 'vuetify/iconsets/mdi';
+// eslint-disable-next-line import/no-unresolved -- vuetify package exports
 import colors from 'vuetify/util/colors';
 import { merge } from 'lodash';
 
 import '@mdi/font/css/materialdesignicons.css';
+// eslint-disable-next-line import/no-unresolved -- vuetify package exports
 import 'vuetify/styles';
 import './v2-compat.scss';
 

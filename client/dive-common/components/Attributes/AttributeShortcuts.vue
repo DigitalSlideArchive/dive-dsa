@@ -324,7 +324,7 @@ export default defineComponent({
     </v-btn>
     <v-row
       v-if="copy.length"
-      dense
+      density="compact"
       class="px-2 pb-1 font-weight-bold text-body-small text-grey-darken-1 align-center"
     >
       <v-col cols="1">
@@ -358,7 +358,7 @@ export default defineComponent({
         v-for="(shortcut, index) in copy"
         :key="`${shortcut.type}_shortcut_${index}_${shortcut.key}`"
         :data-testid="'attribute-shortcut-row-' + index"
-        dense
+        density="compact"
         class="px-2 py-1 shortcut-list-row align-center"
       >
         <v-col cols="1">
@@ -368,25 +368,25 @@ export default defineComponent({
         </v-col>
         <v-col cols="2">
           <template v-if="hasKeyboardShortcut(shortcut)">
-            <v-tooltip open-delay="200" bottom>
+            <v-tooltip open-delay="200" location="bottom">
               <template #activator="{ on }">
-                <v-icon small class="mr-1" color="primary" v-on="on">
+                <v-icon size="small" class="mr-1" color="primary" v-on="on">
                   mdi-keyboard-outline
                 </v-icon>
               </template>
               <span>Keyboard shortcut in use</span>
             </v-tooltip>
-            <v-chip small>
+            <v-chip size="small">
               {{ getShortcutDisplay(shortcut) }}
             </v-chip>
           </template>
           <v-tooltip
             v-else
             open-delay="200"
-            bottom
+            location="bottom"
           >
             <template #activator="{ on }">
-              <v-icon small v-on="on">
+              <v-icon size="small" v-on="on">
                 mdi-keyboard-off-outline
               </v-icon>
             </template>
@@ -394,12 +394,12 @@ export default defineComponent({
           </v-tooltip>
         </v-col>
         <v-col cols="2">
-          <v-chip small>
+          <v-chip size="small">
             {{ shortcut.type }}
           </v-chip>
         </v-col>
         <v-col cols="2">
-          <v-chip v-if="shortcut.type === 'set'" small>
+          <v-chip v-if="shortcut.type === 'set'" size="small">
             {{ shortcut.value }}
           </v-chip>
           <span v-else class="text-body-small text-grey">—</span>
@@ -408,13 +408,13 @@ export default defineComponent({
           <v-tooltip
             v-if="shortcut.button"
             open-delay="200"
-            bottom
+            location="bottom"
           >
             <template #activator="{ on }">
               <div class="shortcut-button-preview-wrapper" v-on="on">
                 <v-btn
-                  x-small
-                  outlined
+                  size="x-small"
+                  variant="outlined"
                   class="shortcut-button-preview"
                   :class="{ 'shortcut-button-preview--icon-only': isIconOnlyButton(shortcut.button) }"
                   :color="shortcut.button.buttonColor || 'primary'"
@@ -422,8 +422,8 @@ export default defineComponent({
                 >
                   <v-icon
                     v-if="shortcut.button.iconPrepend"
-                    x-small
-                    :left="!!shortcut.button.buttonText"
+                    size="x-small"
+                    :start="!!shortcut.button.buttonText"
                   >
                     {{ shortcut.button.iconPrepend }}
                   </v-icon>
@@ -435,8 +435,8 @@ export default defineComponent({
                   </span>
                   <v-icon
                     v-if="shortcut.button.iconAppend"
-                    x-small
-                    :right="!!shortcut.button.buttonText"
+                    size="x-small"
+                    :end="!!shortcut.button.buttonText"
                   >
                     {{ shortcut.button.iconAppend }}
                   </v-icon>
@@ -450,11 +450,11 @@ export default defineComponent({
         <v-col cols="1">
           <v-tooltip
             open-delay="200"
-            bottom
+            location="bottom"
             max-width="200"
           >
             <template #activator="{ on }">
-              <v-icon small v-on="on">
+              <v-icon size="small" v-on="on">
                 mdi-card-text-outline
               </v-icon>
             </template>
@@ -462,13 +462,13 @@ export default defineComponent({
           </v-tooltip>
         </v-col>
         <v-col cols="2" class="text-right">
-          <v-btn icon x-small class="ma-0" @click="editShortcut(shortcut, index)">
-            <v-icon small>
+          <v-btn icon size="x-small" class="ma-0" @click="editShortcut(shortcut, index)">
+            <v-icon size="small">
               mdi-pencil
             </v-icon>
           </v-btn>
-          <v-btn icon x-small class="ma-0" color="error" @click="deleteShortcut(index)">
-            <v-icon small>
+          <v-btn icon size="x-small" class="ma-0" color="error" @click="deleteShortcut(index)">
+            <v-icon size="small">
               mdi-delete
             </v-icon>
           </v-btn>
@@ -485,12 +485,12 @@ export default defineComponent({
           <v-spacer />
           <v-btn
             icon
-            small
+            size="small"
             color="white"
             @click="cancel"
           >
             <v-icon
-              small
+              size="small"
             >
               mdi-close
             </v-icon>
@@ -573,7 +573,7 @@ export default defineComponent({
             />
             <v-tooltip
               open-delay="200"
-              bottom
+              location="bottom"
               max-width="200"
             >
               <template #activator="{ on }">
@@ -590,7 +590,7 @@ export default defineComponent({
             />
             <v-tooltip
               open-delay="200"
-              bottom
+              location="bottom"
               max-width="200"
             >
               <template #activator="{ on }">
@@ -630,8 +630,7 @@ export default defineComponent({
           <v-row>
             <v-spacer />
             <v-btn
-              depressed
-              text
+              variant="text"
               @click="cancel"
             >
               Cancel

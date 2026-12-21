@@ -187,18 +187,17 @@ export default defineComponent({
             chips
             label="Job Types"
             multiple
-            outlined
+            variant="outlined"
             @change="getData"
           >
             <template
               #selection="{
-                attrs, item, select, selected,
+                attrs, item, select,
               }"
             >
               <v-chip
                 v-bind="attrs"
-                :input-value="selected"
-                close
+                closable
                 @click="select"
                 @click:close="removeTypeChip(item)"
               >
@@ -214,19 +213,18 @@ export default defineComponent({
             chips
             label="Job Statuses"
             multiple
-            outlined
+            variant="outlined"
             @change="getData"
           >
             <template
               #selection="{
-                attrs, item, select, selected,
+                attrs, item, select,
               }"
             >
               <v-chip
                 v-bind="attrs"
-                :input-value="selected"
                 :color="getJobStatusColor(item)"
-                close
+                closable
                 @click="select"
                 @click:close="removeStatusChip(item)"
               >
@@ -250,19 +248,19 @@ export default defineComponent({
             </div>
             <v-tooltip
               v-else
-              bottom
+              location="bottom"
             >
               <template #activator="{ on, attrs }">
                 <v-btn
                   v-bind="attrs"
-                  small
-                  depressed
+                  size="small"
+                  variant="flat"
                   :to="`/user/${item.userDir}`"
                   color="info"
                   class="ma-1"
                   v-on="on"
                 >
-                  <v-icon small>
+                  <v-icon size="small">
                     mdi-account
                   </v-icon>
                 </v-btn>
@@ -280,19 +278,19 @@ export default defineComponent({
             <div v-if="item.type === 'pipelines'">
               <div v-if="item.params.input_folder">
                 <v-tooltip
-                  bottom
+                  location="bottom"
                 >
                   <template #activator="{ on, attrs }">
                     <v-btn
                       v-bind="attrs"
-                      x-small
-                      depressed
+                      size="x-small"
+                      variant="flat"
                       :to="{ name: 'viewer', params: { id: item.params.input_folder } }"
                       color="info"
                       class="ml-0"
                       v-on="on"
                     >
-                      <v-icon small>
+                      <v-icon size="small">
                         mdi-eye
                       </v-icon>
                     </v-btn>
@@ -304,19 +302,19 @@ export default defineComponent({
             <div v-if="item.type === 'training'">
               <div v-if="item.params.dataset_input_list">
                 <v-tooltip
-                  bottom
+                  location="bottom"
                 >
                   <template #activator="{ on, attrs }">
                     <v-btn
                       v-bind="attrs"
-                      x-small
-                      depressed
+                      size="x-small"
+                      variant="flat"
                       color="info"
                       class="ml-0"
                       v-on="on"
                       @click="viewTrainingList(item.params.dataset_input_list)"
                     >
-                      <v-icon small>
+                      <v-icon size="small">
                         mdi-eye
                       </v-icon>
                     </v-btn>
@@ -327,18 +325,18 @@ export default defineComponent({
             </div>
           </template>
           <template #item.actions="{ item }">
-            <v-tooltip bottom>
+            <v-tooltip location="bottom">
               <template #activator="{ on, attrs }">
                 <v-btn
                   v-bind="attrs"
-                  x-small
-                  depressed
+                  size="x-small"
+                  variant="flat"
                   :href="`/#job/${item.actions}`"
                   color="info"
                   class="ma-2"
                   v-on="on"
                 >
-                  <v-icon small>
+                  <v-icon size="small">
                     mdi-text-box-outline
                   </v-icon>
                 </v-btn>
@@ -347,19 +345,19 @@ export default defineComponent({
             </v-tooltip>
             <v-tooltip
               v-if="item.status < 3 "
-              bottom
+              location="bottom"
             >
               <template #activator="{ on, attrs }">
                 <v-btn
                   v-bind="attrs"
-                  x-small
-                  depressed
+                  size="x-small"
+                  variant="flat"
                   color="warning"
                   class="ma-2"
                   v-on="on"
                   @click="modifyJob('Cancel', item.actions, item.title)"
                 >
-                  <v-icon small>
+                  <v-icon size="small">
                     mdi-close-circle-outline
                   </v-icon>
                 </v-btn>
@@ -367,19 +365,19 @@ export default defineComponent({
               <span>Cancel Job</span>
             </v-tooltip>
             <v-tooltip
-              bottom
+              location="bottom"
             >
               <template #activator="{ on, attrs }">
                 <v-btn
                   v-bind="attrs"
-                  x-small
-                  depressed
+                  size="x-small"
+                  variant="flat"
                   color="error"
                   class="ma-2"
                   v-on="on"
                   @click="modifyJob('Delete', item.actions, item.title)"
                 >
-                  <v-icon small>
+                  <v-icon size="small">
                     mdi-delete
                   </v-icon>
                 </v-btn>
@@ -393,7 +391,7 @@ export default defineComponent({
     <v-dialog
       v-model="trainingListDialog"
       width="250"
-      color="blue-grey darken-4"
+      color="blue-grey-darken-4"
     >
       <v-card data-testid="dialog-admin-training">
         <v-card-title> Training Datasets </v-card-title>
@@ -408,19 +406,19 @@ export default defineComponent({
             </v-col>
             <v-col>
               <v-tooltip
-                bottom
+                location="bottom"
               >
                 <template #activator="{ on, attrs }">
                   <v-btn
                     v-bind="attrs"
-                    depressed
-                    small
+                    variant="flat"
+                    size="small"
                     :to="{ name: 'viewer', params: { id: item[0] } }"
                     color="info"
                     class="mx-3"
                     v-on="on"
                   >
-                    <v-icon small>
+                    <v-icon size="small">
                       mdi-eye
                     </v-icon>
                   </v-btn>
@@ -434,7 +432,7 @@ export default defineComponent({
           <v-spacer />
           <v-btn
             color="default"
-            depressed
+            variant="flat"
             @click="trainingListDialog = false"
           >
             Dismiss

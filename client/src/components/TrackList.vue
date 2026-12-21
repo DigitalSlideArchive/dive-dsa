@@ -236,13 +236,13 @@ export default defineComponent({
               <v-btn
                 data-testid="tracklist-settings-btn"
                 icon
-                small
+                size="small"
                 class="mr-2"
                 v-bind="attrs"
                 v-on="on"
               >
                 <v-icon
-                  small
+                  size="small"
                   :color="data.settingsActive ? 'accent' : 'default'"
                 >
                   mdi-cog
@@ -257,20 +257,20 @@ export default defineComponent({
           <v-tooltip
             v-if="getUISetting('UIEditing')"
             open-delay="100"
-            bottom
+            location="bottom"
           >
             <template #activator="{ on }">
               <v-btn
                 data-testid="tracklist-delete-btn"
                 :disabled="filteredTracks.length === 0 || readOnlyMode"
                 icon
-                small
+                size="small"
                 class="mr-2"
                 v-on="on"
                 @click="multiDelete()"
               >
                 <v-icon
-                  small
+                  size="small"
                   color="error"
                 >
                   mdi-delete
@@ -282,21 +282,21 @@ export default defineComponent({
           <v-tooltip
             v-if="getUISetting('UIEditing')"
             open-delay="200"
-            bottom
+            location="bottom"
             max-width="200"
           >
             <template #activator="{ on }">
               <v-btn
                 data-testid="tracklist-add-btn"
                 :disabled="readOnlyMode"
-                outlined
-                x-small
+                variant="outlined"
+                size="x-small"
                 class="mr-2"
                 :color="newTrackColor"
                 v-on="on"
                 @click="trackAdd()"
               >
-                <v-icon small>
+                <v-icon size="small">
                   mdi-plus
                 </v-icon>
                 {{ newTrackMode }}

@@ -103,7 +103,7 @@ export default defineComponent({
     max-width="280"
   >
     <template #activator="{ on: menuOn }">
-      <v-tooltip bottom>
+      <v-tooltip location="bottom">
         <template #activator="{ on: tooltipOn }">
           <v-btn
             class="ma-0 mx-2"
@@ -130,7 +130,7 @@ export default defineComponent({
     </template>
     <template>
       <v-card
-        outlined
+        border
         data-testid="metadata-import-menu"
       >
         <v-card-title>
@@ -156,7 +156,7 @@ export default defineComponent({
           <v-col>
             <v-row>
               <v-btn
-                depressed
+                variant="flat"
                 block
                 :disabled="processing"
                 @click="openUpload"

@@ -55,7 +55,7 @@ export default defineComponent({
         <v-btn
           v-bind="buttonAttrs"
           :data-testid="'import-btn-' + openType"
-          :large="!small"
+          :size="!small ? 'large' : undefined"
           :small="small"
           class="px-0"
           @click="$emit('open', openType)"
@@ -77,9 +77,9 @@ export default defineComponent({
       </template>
       <v-card
         :data-testid="'import-menu-' + openType"
-        outlined
+        border
       >
-        <v-list dense>
+        <v-list density="compact">
           <v-list-item
             v-if="openType === 'image-sequence'"
             style="align-items':'center"
@@ -88,9 +88,8 @@ export default defineComponent({
             <v-list-item-icon>
               <v-icon>mdi-folder-open</v-icon>
             </v-list-item-icon>
-            <v-list-item-content>
-              <v-list-item-title>Directory</v-list-item-title>
-            </v-list-item-content>
+
+            <v-list-item-title>Directory</v-list-item-title>
           </v-list-item>
           <v-list-item
             v-else-if="openType === 'video'"
@@ -100,9 +99,8 @@ export default defineComponent({
             <v-list-item-icon>
               <v-icon>mdi-file-video</v-icon>
             </v-list-item-icon>
-            <v-list-item-content>
-              <v-list-item-title>From File</v-list-item-title>
-            </v-list-item-content>
+
+            <v-list-item-title>From File</v-list-item-title>
           </v-list-item>
           <v-list-item
             v-if="openType === 'image-sequence'"
@@ -112,9 +110,8 @@ export default defineComponent({
             <v-list-item-icon>
               <v-icon>mdi-view-list-outline</v-icon>
             </v-list-item-icon>
-            <v-list-item-content>
-              <v-list-item-title>Image List</v-list-item-title>
-            </v-list-item-content>
+
+            <v-list-item-title>Image List</v-list-item-title>
           </v-list-item>
           <v-list-item
             style="align-items':'center"
@@ -123,9 +120,8 @@ export default defineComponent({
             <v-list-item-icon>
               <v-icon>mdi-binoculars</v-icon>
             </v-list-item-icon>
-            <v-list-item-content>
-              <v-list-item-title>Stereoscopic</v-list-item-title>
-            </v-list-item-content>
+
+            <v-list-item-title>Stereoscopic</v-list-item-title>
           </v-list-item>
           <v-list-item
             style="align-items':'center"
@@ -134,9 +130,8 @@ export default defineComponent({
             <v-list-item-icon>
               <v-icon>mdi-camera-burst</v-icon>
             </v-list-item-icon>
-            <v-list-item-content>
-              <v-list-item-title>MultiCam</v-list-item-title>
-            </v-list-item-content>
+
+            <v-list-item-title>MultiCam</v-list-item-title>
           </v-list-item>
         </v-list>
       </v-card>
