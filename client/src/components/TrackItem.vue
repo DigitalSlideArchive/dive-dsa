@@ -4,7 +4,7 @@ import {
 } from 'vue';
 import context from 'dive-common/store/context';
 import { UISettingsKey } from 'vue-media-annotator/ConfigurationManager';
-import { useVuetify } from 'platform/web-girder/plugins/vuetify';
+import { useDiveTheme } from 'vue-media-annotator/use/useDiveVuetify';
 import TooltipBtn from './TooltipButton.vue';
 import TypePicker from './TypePicker.vue';
 import {
@@ -61,7 +61,7 @@ export default defineComponent({
   },
 
   setup(props, { emit }) {
-    const vuetify = useVuetify();
+    const vuetify = useDiveTheme();
     const { frame: frameRef } = useTime();
     const handler = useHandler();
     const trackFilters = useTrackFilters();
@@ -106,7 +106,7 @@ export default defineComponent({
     const style = computed(() => {
       if (props.selected) {
         return {
-          'background-color': `${vuetify?.theme.themes.dark.accentBackground}`,
+          'background-color': `${vuetify.themes.value.dark.accentBackground}`,
         };
       }
       if (props.secondarySelected) {

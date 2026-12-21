@@ -15,7 +15,6 @@ import { useBrand } from './store/useBrand';
 import { useGirderConfig } from './store/useGirderConfig';
 import { useUser } from './store/useUser';
 import { useJobs } from './store/useJobs';
-import 'vuetify/dist/vuetify.min.css';
 import 'vue-girder-slicer-cli-ui/dist/vue-girder-slicer-cli-ui.css';
 
 bindWebGirderRouter(router);

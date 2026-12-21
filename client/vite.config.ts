@@ -50,7 +50,10 @@ export default defineConfig(({ mode }) => {
   };
 
   return {
-    plugins: [vue(), vuetify({ autoImport: true })],
+    plugins: [vue(), vuetify({
+      autoImport: true,
+      styles: { configFile: 'dive-common/vuetify/settings.scss' },
+    })],
     base: getBase(mode, env),
     resolve: {
       dedupe: ['axios', 'vue', 'vuetify'],
