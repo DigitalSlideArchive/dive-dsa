@@ -3,6 +3,7 @@ import {
 } from 'vue-router';
 
 import girderRest from './plugins/girder';
+import defaultHomeRoute from './defaultHomeRoute';
 import Home from './views/Home.vue';
 import Jobs from './views/Jobs.vue';
 import Login from './views/Login.vue';
@@ -121,6 +122,10 @@ const router = createRouter({
           component: Home,
           children: [
             {
+              path: '',
+              redirect: defaultHomeRoute,
+            },
+            {
               path: 'shared',
               name: 'shared',
               component: DataShared,
@@ -133,7 +138,8 @@ const router = createRouter({
               beforeEnter,
             },
             {
-              path: ':routeType?/:routeId?',
+              // routeType is required: bare `/` is handled by the redirect above.
+              path: ':routeType/:routeId?',
               name: 'home',
               component: DataBrowser,
               beforeEnter,
