@@ -91,13 +91,13 @@ export default defineComponent({
             <v-spacer />
             <v-col
               cols="2"
-              class="type-score shrink mr-1"
+              class="type-score flex-grow-0 flex-shrink-1 mr-1"
             >
               {{ pair[1].toFixed(4) }}
             </v-col>
             <v-col
               v-if="pair[1] !== 1 && !disabled"
-              class="shrink"
+              class="flex-grow-0 flex-shrink-1"
             >
               <v-tooltip
                 open-delay="200"

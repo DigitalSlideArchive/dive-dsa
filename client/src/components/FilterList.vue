@@ -291,7 +291,7 @@ export default defineComponent({
       :data-testid="`${group ? 'typelist-group' : 'typelist'}-search`"
       type="text"
       placeholder="Search types"
-      class="mx-2 mt-2 mb-1 shrink input-box"
+      class="mx-2 mt-2 mb-1 flex-grow-0 flex-shrink-1 input-box"
     >
     <div
       :data-testid="`${group ? 'typelist-group' : 'typelist'}-viewport`"
