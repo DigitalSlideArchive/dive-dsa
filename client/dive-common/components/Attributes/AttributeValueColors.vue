@@ -164,7 +164,10 @@ export default defineComponent({
 
     const deleteChip = (item: string) => {
       if (colorKeySettings.value) {
-        colorKeySettings.value.trackFilter.splice(colorKeySettings.value.trackFilter.findIndex((data) => data === item));
+        const index = colorKeySettings.value.trackFilter.indexOf(item);
+        if (index >= 0) {
+          colorKeySettings.value.trackFilter.splice(index, 1);
+        }
       }
     };
 
@@ -280,7 +283,7 @@ export default defineComponent({
           <v-text-field
             :model-value="val"
             label="Hex Color"
-            @change="saveColorHex(key, $event)"
+            @update:model-value="saveColorHex(key, $event)"
           />
         </v-col>
         <v-col>
@@ -289,7 +292,7 @@ export default defineComponent({
             :model-value="attributeOrder[key] !== undefined ? attributeOrder[key] : -1"
             :rules="[v => v >= -1 || 'Value must be greater than -1']"
             label="Order"
-            @change="setOrder(key, $event)"
+            @update:model-value="setOrder(key, Number($event))"
           />
         </v-col>
         <v-col cols="1">
@@ -309,7 +312,7 @@ export default defineComponent({
           label="Color Key"
           hint="Render a key for the color values"
           persistent-hint
-          dense
+          density="compact"
         />
         <v-btn
           icon
@@ -326,13 +329,13 @@ export default defineComponent({
           label="Static Color"
           hint="All values are the Attribute Color"
           persistent-hint
-          dense
+          density="compact"
         />
         <v-checkbox
           :model-value="!!noneColor"
           label="None Color"
           hint="Set None Color"
-          dense
+          density="compact"
           @click="toggleEditNoneColor()"
         />
         <div
@@ -381,7 +384,8 @@ export default defineComponent({
             <v-chip
               closable
               :color="typeStylingRef.color(item)"
-              text-color="gray"
+              variant="flat"
+              :style="{ color: 'gray' }"
               @click:close="deleteChip(item)"
             >
               {{ item }}

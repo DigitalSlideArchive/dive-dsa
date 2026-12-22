@@ -139,7 +139,7 @@ export default defineComponent({
         data-testid="dialog-attribute-key-filter"
         :filter-names="filterNames"
       >
-        <template>
+        <template #default>
           <v-card-actions>
             <v-spacer />
             <v-btn

@@ -52,13 +52,14 @@ export default class AttributeBoxLayer extends BaseLayer<RectGeoJSData> {
         // So we need to go through the renderAttr and create a bounds for each renderAttr based on the settings
         const renderFiltered = this.renderAttributes.filter((item) => {
           if (item.render) {
-            if (!item.render.typeFilter.includes('all')) {
-              return item.render.typeFilter.includes(track.styleType[0]);
+            const typeFilter = item.render.typeFilter || [];
+            if (typeFilter.length && !typeFilter.includes('all')) {
+              return typeFilter.includes(track.styleType[0]);
             }
             if (item.render.selected && !track.selected) {
               return false;
             }
-            if (item.render.typeFilter.includes('all')) {
+            if (!typeFilter.length || typeFilter.includes('all')) {
               return true;
             }
           }
@@ -90,7 +91,8 @@ export default class AttributeBoxLayer extends BaseLayer<RectGeoJSData> {
               // eslint-disable-next-line no-continue
               continue;
             }
-            if (!currentRender.typeFilter.includes('all') && !currentRender.typeFilter.includes(track.track.getType()[0])) {
+            const currentTypeFilter = currentRender.typeFilter || [];
+            if (currentTypeFilter.length && !currentTypeFilter.includes('all') && !currentTypeFilter.includes(track.track.getType()[0])) {
               // eslint-disable-next-line no-continue
               continue;
             }
