@@ -15,6 +15,7 @@ export default defineComponent({
       required: true,
     },
   },
+  emits: ['delete-point', 'delete-annotation', 'toggle-time'],
 
   setup(props, { emit }) {
     const disabled = computed(() => {

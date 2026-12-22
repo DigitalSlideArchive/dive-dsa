@@ -259,7 +259,6 @@ export default defineComponent({
     v-if="downloadsAllowed"
     v-model="menuOpen"
     :close-on-content-click="false"
-    :nudge-width="120"
     v-bind="menuOptions"
     max-width="280"
   >
@@ -305,7 +304,7 @@ export default defineComponent({
         <v-alert
           v-if="revisionId"
           type="info"
-          tile
+          rounded="0"
         >
           Revision {{ revisionId }} selected
         </v-alert>
@@ -347,7 +346,7 @@ export default defineComponent({
                   <v-checkbox
                     v-model="excludeBelowThreshold"
                     label="exclude tracks below confidence threshold"
-                    dense
+                    density="compact"
                     hide-details
                   />
                 </div>
@@ -368,7 +367,7 @@ export default defineComponent({
                   <v-checkbox
                     v-model="excludeUncheckedTypes"
                     label="export checked types only"
-                    dense
+                    density="compact"
                     hint="Export only the track types currently enabled in the type filter"
                     persistent-hint
                     class="pt-0"
@@ -379,29 +378,28 @@ export default defineComponent({
 
             <v-card-actions>
               <v-menu
-                offset-y
-                offset-x
-                nudge-left="180"
+                location="bottom end"
                 max-width="180"
               >
                 <template #activator="{ props }">
                   <v-btn
                     variant="flat"
                     block
+                    class="export-split"
                     :disabled="!exportUrls.exportDetectionsUrl"
                     @click="doExport({ url: exportUrls && exportUrls.exportDetectionsUrlTrackJSON })"
                   >
                     <span
                       v-if="exportUrls.exportDetectionsUrl"
-                      class="col-11"
+                      class="export-split-label"
                     >annotations</span>
                     <span
                       v-else
-                      class="col-11"
+                      class="export-split-label"
                     >detections unavailable</span>
                     <v-icon
                       v-if="exportUrls.exportDetectionsUrl"
-                      class="button-dropdown col-1"
+                      class="button-dropdown"
                       v-bind="props"
                     >
                       mdi-chevron-down
@@ -489,3 +487,18 @@ export default defineComponent({
     </template>
   </v-menu>
 </template>
+
+<style scoped>
+.export-split :deep(.v-btn__content) {
+  width: 100%;
+}
+.export-split-label {
+  flex: 1 1 auto;
+}
+.button-dropdown {
+  flex: 0 0 auto;
+  border-left: 1px solid currentColor;
+  padding-left: 8px;
+  margin-left: 8px;
+}
+</style>

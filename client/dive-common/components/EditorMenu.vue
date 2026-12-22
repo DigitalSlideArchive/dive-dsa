@@ -589,20 +589,17 @@ export default defineComponent({
                 <v-badge
                   v-if="button.id === 'Mask'"
                   v-bind="tooltipProps"
-                  overlap
+                  floating
                   location="bottom end"
                   :color="maskIcon.color"
                   :content="maskIcon.content"
                   :icon="maskIcon.icon"
                   :model-value="maskIcon.value"
-                  :offset-x="maskIcon.offsetX"
-                  offset-y="18"
                 >
 
                   <v-menu
                     open-on-hover
                     location="bottom"
-                    offset-y
                     :close-on-content-click="false"
                   >
                     <template #activator="{ props: menuProps }">
@@ -628,7 +625,7 @@ export default defineComponent({
                       <v-alert
                         v-if="maskWarningMessage"
                         density="compact"
-                        text
+                        variant="text"
                         type="warning"
                         class="mb-2"
                       >
@@ -711,7 +708,6 @@ export default defineComponent({
         <v-menu
           open-on-hover
           location="bottom"
-          offset-y
           :close-on-content-click="false"
         >
           <template #activator="{ props }">
@@ -763,7 +759,6 @@ export default defineComponent({
           v-if="overlays.length"
           open-on-hover
           location="bottom"
-          offset-y
           :close-on-content-click="false"
           persistent
           min-width="400"

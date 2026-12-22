@@ -328,26 +328,24 @@ export default defineComponent({
           class="mb-3"
           @delete="deleteSet(key)"
         >
-          <template>
-            <ImportMultiCamChooseSource
-              :camera-name="key"
-              :data-type="dataType"
-              :stereo="stereo"
-              :show-delete="!stereo"
-              :value="folderList[key].sourcePath"
-              @open="open(dataType, key)"
-              @open-text="open('text', key)"
-              @delete="deleteSet(key)"
-            />
-            <ImportMultiCamChooseAnnotation
-              v-if="item.sourcePath && importAnnotationFilesCheck"
-              :camera-name="key"
-              :track-file="item.trackFile"
-              class="my-3"
-              @clear="item.trackFile = ''"
-              @open="openAnnotationFile(key)"
-            />
-          </template>
+          <ImportMultiCamChooseSource
+            :camera-name="key"
+            :data-type="dataType"
+            :stereo="stereo"
+            :show-delete="!stereo"
+            :value="folderList[key].sourcePath"
+            @open="open(dataType, key)"
+            @open-text="open('text', key)"
+            @delete="deleteSet(key)"
+          />
+          <ImportMultiCamChooseAnnotation
+            v-if="item.sourcePath && importAnnotationFilesCheck"
+            :camera-name="key"
+            :track-file="item.trackFile"
+            class="my-3"
+            @clear="item.trackFile = ''"
+            @open="openAnnotationFile(key)"
+          />
         </ImportMultiCamCameraGroup>
         <ImportMultiCamAddType
           v-if="!stereo"
@@ -485,7 +483,7 @@ export default defineComponent({
           v-if="importType"
           v-model="importAnnotationFilesCheck"
           label="Import Annotations"
-          dense
+          density="compact"
           persistent-hint
         />
         <v-spacer />
