@@ -164,6 +164,8 @@ export default defineComponent({
           <v-select
             v-model="draftOutputMode"
             :items="outputModes"
+            item-title="text"
+            item-value="value"
             label="Creates"
             density="compact"
             hide-details

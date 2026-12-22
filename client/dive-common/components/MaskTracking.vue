@@ -176,7 +176,6 @@ export default defineComponent({
     v-if="maskTrackingEnabled"
     v-model="menuOpen"
     :close-on-content-click="false"
-    :nudge-width="120"
     v-bind="menuOptions"
     max-width="280"
   >
@@ -205,7 +204,7 @@ export default defineComponent({
         <span> {{ trackingJob ? 'Running Tracking Job' : 'Using SAM2 for Segment Tracking' }}</span>
       </v-tooltip>
     </template>
-    <template>
+    <template #default>
       <v-card
         v-if="!trackingJob"
         data-testid="editbar-mask-tracking-menu"

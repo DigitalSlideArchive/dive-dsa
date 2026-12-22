@@ -200,7 +200,7 @@ export default defineComponent({
             v-for="(mask, index) in cameraMasks"
             :key="mask.id"
             :data-testid="'visualmasks-row-' + index"
-            :input-value="selectedMask && selectedMask.id === mask.id"
+            :active="!!(selectedMask && selectedMask.id === mask.id)"
             @click="selectMask(mask.id)"
           >
             <v-list-item-title>
@@ -210,62 +210,64 @@ export default defineComponent({
               {{ mask.type }} · {{ mask.enabled ? 'enabled' : 'disabled' }}
             </v-list-item-subtitle>
 
-            <v-list-item-action class="d-flex flex-row align-center">
-              <v-tooltip
-                v-if="isOwnerAdmin"
-                location="top"
-              >
-                <template #activator="{ props }">
-                  <div
-                    class="d-flex align-center mr-1"
+            <template #append>
+              <div class="d-flex flex-row align-center">
+                <v-tooltip
+                  v-if="isOwnerAdmin"
+                  location="top"
+                >
+                  <template #activator="{ props }">
+                    <div
+                      class="d-flex align-center mr-1"
 
-                    v-bind="props"
-                    @click.stop
-                  >
-                    <v-checkbox
-                      :model-value="mask.enabled"
-                      dense
-                      class="mask-visibility-checkbox mt-0 pt-0"
-                      hide-details
-                      :disabled="readOnlyMode"
-                      @update:model-value="visualMaskManager.setMaskEnabled(selectedCamera, mask.id, $event)"
+                      v-bind="props"
                       @click.stop
-                    />
-                  </div>
-                </template>
-                <span>Visibility</span>
-              </v-tooltip>
-              <v-btn
-                icon
-                size="small"
-                :color="editingMaskId === mask.id ? 'primary' : undefined"
-                :disabled="!canEditMasks"
-                variant="text"
-                @click.stop="toggleEditing(mask.id)"
-              >
-                <v-icon size="small">
-                  {{ editingMaskId === mask.id ? 'mdi-pencil' : 'mdi-pencil-outline' }}
-                </v-icon>
-              </v-btn>
-              <v-btn
-                icon
-                size="small"
-                color="error"
-                :disabled="!canEditMasks"
-                variant="text"
-                @click.stop="visualMaskManager.removeMask(selectedCamera, mask.id)"
-              >
-                <v-icon size="small">
-                  mdi-delete
-                </v-icon>
-              </v-btn>
-            </v-list-item-action>
+                    >
+                      <v-checkbox
+                        :model-value="mask.enabled"
+                        density="compact"
+                        class="mask-visibility-checkbox mt-0 pt-0"
+                        hide-details
+                        :disabled="readOnlyMode"
+                        @update:model-value="visualMaskManager.setMaskEnabled(selectedCamera, mask.id, $event)"
+                        @click.stop
+                      />
+                    </div>
+                  </template>
+                  <span>Visibility</span>
+                </v-tooltip>
+                <v-btn
+                  icon
+                  size="small"
+                  :color="editingMaskId === mask.id ? 'primary' : undefined"
+                  :disabled="!canEditMasks"
+                  variant="text"
+                  @click.stop="toggleEditing(mask.id)"
+                >
+                  <v-icon size="small">
+                    {{ editingMaskId === mask.id ? 'mdi-pencil' : 'mdi-pencil-outline' }}
+                  </v-icon>
+                </v-btn>
+                <v-btn
+                  icon
+                  size="small"
+                  color="error"
+                  :disabled="!canEditMasks"
+                  variant="text"
+                  @click.stop="visualMaskManager.removeMask(selectedCamera, mask.id)"
+                >
+                  <v-icon size="small">
+                    mdi-delete
+                  </v-icon>
+                </v-btn>
+              </div>
+            </template>
           </v-list-item>
         </v-list>
         <v-alert
           v-if="cameraMasks.length === 0"
           density="compact"
-          text
+          variant="text"
           type="info"
           class="mt-3"
         >
@@ -289,7 +291,7 @@ export default defineComponent({
           hide-details
           class="mb-3"
           :disabled="!canEditMasks"
-          @change="visualMaskManager.renameMask(selectedCamera, selectedMask.id, $event)"
+          @update:model-value="visualMaskManager.renameMask(selectedCamera, selectedMask.id, $event)"
         />
         <v-switch
           :model-value="selectedMask.useRelativePositioning"
