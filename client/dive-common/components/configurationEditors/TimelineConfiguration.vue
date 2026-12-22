@@ -134,10 +134,14 @@ export default defineComponent({
           v-model="addTimeline"
           :items="availableTimelines"
           item-title="name"
+          item-value="name"
           label="Timeline"
         >
-          <template #item="{ item }">
-            <span>Name: {{ item.name }} Type: {{ item.type }} </span>
+          <template #item="{ props, item }">
+            <v-list-item
+              v-bind="props"
+              :title="`Name: ${item.name} Type: ${item.type}`"
+            />
           </template>
         </v-select>
         <v-btn
@@ -154,7 +158,7 @@ export default defineComponent({
           label="Max Timeline Area Height"
           style="max-width: 150px;"
           :rules="[v => (v >= 50) || 'Value needs to be 50 or higher']"
-          @change="$emit('update-height', $event)"
+          @update:model-value="$emit('update-height', Number($event))"
         />
       </v-row>
       <v-row

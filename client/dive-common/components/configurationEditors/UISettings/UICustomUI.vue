@@ -384,7 +384,6 @@ export default defineComponent({
                   multiple
                   chips
                   closable-chips
-                  small-chips
                   density="compact"
                   variant="outlined"
                   hint="Select existing types or type a new name and press Enter"

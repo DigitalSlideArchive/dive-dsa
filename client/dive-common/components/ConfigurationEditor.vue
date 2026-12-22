@@ -71,7 +71,6 @@ export default defineComponent({
     v-if="isAdminOwner"
     v-model="menuOpen"
     :close-on-content-click="false"
-    :nudge-width="120"
     v-bind="menuOptions"
     max-width="280"
   >

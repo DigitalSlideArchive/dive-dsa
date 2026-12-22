@@ -86,7 +86,6 @@ export default defineComponent({
             <div class="d-flex align-center">
               <v-menu
                 :close-on-content-click="false"
-                offset-y
                 location="bottom start"
               >
                 <template #activator="{ props }">
@@ -107,7 +106,7 @@ export default defineComponent({
                   <v-color-picker
                     v-model="row.color"
                     mode="hexa"
-                    hide-mode-switch
+                    :modes="['hexa']"
                   />
                 </v-card>
               </v-menu>
