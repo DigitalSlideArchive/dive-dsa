@@ -2,7 +2,7 @@ import { defineConfig } from 'vite'
 import { resolve } from 'path'
 import dts from 'vite-plugin-dts'
 import * as path from "path";
-import createVuePlugin from '@vitejs/plugin-vue2'
+import vue from '@vitejs/plugin-vue'
 
 // https://vitejs.dev/config/
 export default defineConfig(() =>{
@@ -23,7 +23,7 @@ export default defineConfig(() =>{
         },
       },
     },
-    plugins: [dts(), createVuePlugin()],
+    plugins: [dts(), vue()],
     resolve: {
       alias: {
         "@": path.resolve(__dirname, "src")
