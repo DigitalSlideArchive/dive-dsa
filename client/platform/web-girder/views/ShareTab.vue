@@ -27,7 +27,7 @@ export default defineComponent({
 
 <template>
   <v-tabs
-    dense
+    density="compact"
     align-tabs="end"
     class="px-4"
     data-testid="girder-share-tabs"

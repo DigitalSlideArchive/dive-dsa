@@ -19,14 +19,13 @@ export default defineComponent({
     Jobs
     <v-badge
       :model-value="runningJobIds"
-      overlap
+      floating
       location="bottom end"
       offset-x="-6"
       offset-y="16"
     >
       <template #badge>
         <v-icon
-          dark
           class="rotate"
         >
           mdi-autorenew

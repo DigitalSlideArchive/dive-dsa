@@ -4,8 +4,7 @@
     data-testid="girder-data-details"
   >
     <v-toolbar
-      flat="flat"
-      dark="dark"
+      flat
       density="compact"
       color="primary"
       data-testid="girder-data-details-toolbar"

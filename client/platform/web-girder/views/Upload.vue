@@ -300,8 +300,8 @@ export default defineComponent({
       }
       return {
         block: true,
-        color: 'grey darken-3',
-        depressed: true,
+        color: 'grey-darken-3',
+        variant: 'flat',
         disabled: uploading.value,
       };
     });
@@ -355,7 +355,7 @@ export default defineComponent({
     <v-dialog
       :model-value="importMultiCamDialog"
       persistent
-      overlay-opacity="0.95"
+      opacity="0.95"
       max-width="80%"
       data-testid="dialog-girder-multicam-import"
     >
@@ -375,7 +375,6 @@ export default defineComponent({
     >
       <v-toolbar
         flat
-        dark
         data-testid="girder-upload-toolbar"
       >
         <v-toolbar-title>Upload datasets</v-toolbar-title>
@@ -438,6 +437,8 @@ export default defineComponent({
                 <v-select
                   v-model="pendingUpload.fps"
                   :items="FPSOptions"
+                  item-title="text"
+                  item-value="value"
                   :disabled="pendingUpload.uploading"
                   type="number"
                   required
@@ -485,9 +486,14 @@ export default defineComponent({
                     "
                     :rules="[val => (val || '').length > 0 || 'Media Files are required']"
                     :accept="filterFileUpload(pendingUpload.type)"
-                  />
+                  >
+                    <template #selection="{ fileNames }">
+                      <span v-if="fileNames.length > 3">{{ fileNames.length }} files selected</span>
+                      <span v-else>{{ fileNames.join(', ') }}</span>
+                    </template>
+                  </v-file-input>
                 </v-row>
-                <v-row>
+                <v-row class="mt-2">
                   <v-file-input
                     v-model="pendingUpload.annotationFile"
                     show-size
@@ -552,7 +558,7 @@ export default defineComponent({
               :name="`Add ${pendingUploads.length ? 'Another ' : ''}Image Sequence`"
               icon="mdi-folder-open"
               open-type="image-sequence"
-              class="grow"
+              class="flex-grow-1"
               :small="!!pendingUploads.length"
               :class="[pendingUploads.length ? 'mr-3' : 'my-3']"
               :button-attrs="buttonAttrs"
@@ -562,7 +568,7 @@ export default defineComponent({
             <import-button
               :name="`Add ${pendingUploads.length ? 'Another ' : ''}Video`"
               icon="mdi-file-video"
-              class="grow"
+              class="flex-grow-1"
               :small="!!pendingUploads.length"
               :class="[pendingUploads.length ? 'ml-3' : 'my-3']"
               open-type="video"
@@ -573,7 +579,7 @@ export default defineComponent({
             <import-button
               :name="`Add ${pendingUploads.length ? 'Another ' : ''}Zip File`"
               icon="mdi-zip-box"
-              class="grow"
+              class="flex-grow-1"
               :small="!!pendingUploads.length"
               :class="[pendingUploads.length ? 'ml-3' : 'my-3']"
               open-type="zip"
