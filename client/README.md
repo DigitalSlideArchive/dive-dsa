@@ -2,12 +2,11 @@
 
 This directory contains the code for:
 
-* The DIVE web client deployed to [viame.kitware.com](https://viame.kitware.com)
-* The DIVE desktop electron app.
+* The DIVE-DSA web client, built with Vue 3, Vuetify 4, and Vite.
 
 ## Development
 
-Requires Node 16 due to [this webpack issue](https://github.com/webpack/webpack/issues/14532) and the fact that we are on vue cli service v4.  Should be resolved by upgrading to v5, which is not yet released.
+Requires Node 24.
 
 ``` bash
 # install dependencies
@@ -19,13 +18,10 @@ npm run serve
 # build for production
 npm run build:web
 
-# Electron
-npm run serve:electron
-npm run build:electron
-
-# lint and test
+# lint, typecheck, and test
 npm run lint
 npm run lint:templates
+npm run typecheck
 npm test
 
 # Local verification of all tests, linting, builds
@@ -58,11 +54,7 @@ Configuration abnormalities:
 
 > **Note** tsconfig.cli.json is used to build the cli.  It's necessary to specify the exact files along the import path of the cli.js entrypoint, and if new files are added, they will need to be added manually.  Build errors should alert you to this.
 
-* `tsconfig.json`: `{ target: 'es2018' }` used because renderer/web uses babel but background does not, and [webpack doesn't support esnext](https://stackoverflow.com/questions/58813176/webpack-cant-compile-ts-3-7-optional-chaining-nullish-coalescing)
-* [acorn unexpected token webpack issue (unused, just useful)](https://github.com/webpack/webpack/issues/10227)
-* [Why our npm run serve is weird](https://github.com/vuejs/vue-cli/issues/3065)
 * [Typescript Absolute -> Relative Paths](https://github.com/microsoft/TypeScript/issues/15479)
-* [electron-builder on MacOS arm64](https://github.com/electron-userland/electron-builder/issues/6726)
 
 ## Publishing
 
@@ -215,7 +207,7 @@ Recipes (`./dive-common/recipes/`) allow for custom workflows when creating anno
 
 ## Tests
 
-Note that `tsconfig.spec.json` is an exact copy of `tsconfig.json` but the `target` and `module` are changed such that babel is not required for jest to execute tests.
+Client unit tests run with Vitest. `npm test` executes the specs under `src/`, `dive-common/`, and `platform/`.
 
 ## Typescript vue-media-annotator library
 

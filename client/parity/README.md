@@ -1,7 +1,7 @@
 # Visual parity harness
 
 Checks that the DIVE-DSA web UI on a branch looks and lines up like a reference branch. It was
-ported from DIVE's harness for the Vue 2 / Vuetify 2 → Vue 3 / Vuetify 3 migration, and works
+ported from DIVE's harness for the Vue 2 / Vuetify 2 → Vue 3 / Vuetify 4 migration, and works
 for any UI-affecting change. DSA is web only: desktop fixtures and scenarios are not included.
 
 For each scenario state it records:
@@ -124,7 +124,7 @@ Helpers (`lib/helpers.ts`):
 - `iconButton(scope, 'mdi-cog')`: visible buttons containing that Material Design icon.
 - `clickAndPark(locator)`: click, then move the mouse to a corner so hover tooltips don't leak.
 
-- Interact with **selectors that work in both Vuetify 2 and 3**: roles, visible text and
+- Interact with **selectors that work in both Vuetify 2 and 4**: roles, visible text and
   Material icons. Avoid `.v-*` classes in scenarios.
 - Missing fixture? Unanswered requests get a 404 and show up as unmocked API requests.
 - **Prefer hiding over masking.** Hide GeoJS layers with CSS, as `openAnnotator` does.
