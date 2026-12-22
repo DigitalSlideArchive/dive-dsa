@@ -218,7 +218,6 @@ export default defineComponent({
 <template>
   <v-col
     data-testid="controls-container"
-    dense
     style="position:absolute; bottom: 0px; padding: 0px; margin:0px; width: 100%;"
   >
     <Controls ref="controlsRef">
@@ -292,12 +291,10 @@ export default defineComponent({
               <v-menu
                 :close-on-content-click="false"
                 location="top start"
-                offset-y
-                nudge-left="3"
+                :offset="8"
                 open-on-hover
                 close-delay="500"
                 open-delay="250"
-                rounded="pill"
               >
                 <template #activator="{ props }">
                   <v-icon
@@ -308,6 +305,7 @@ export default defineComponent({
                 </template>
                 <v-card
                   data-testid="controls-volume-menu"
+                  rounded="pill"
                   style="overflow:hidden; width:30px"
                 >
                   <v-slider
@@ -316,7 +314,7 @@ export default defineComponent({
                     max="1.0"
                     step="0.05"
                     direction="vertical"
-                    @change="setVolume"
+                    @update:model-value="setVolume"
                   />
                 </v-card>
               </v-menu>
@@ -328,20 +326,18 @@ export default defineComponent({
               <v-menu
                 :close-on-content-click="false"
                 location="top start"
-                offset-y
-                nudge-left="3"
+                :offset="8"
                 open-on-hover
                 close-delay="500"
                 open-delay="250"
-                rounded="lg"
               >
                 <template #activator="{ props }">
                   <v-badge
                     :model-value="speed != 1.0"
                     color="#0277bd88"
                     :content="`${speed}X`"
-                    offset-y="5px"
-                    overlap
+                    location="top end"
+                    floating
                   >
                     <v-icon
                       v-bind="props"
@@ -352,6 +348,7 @@ export default defineComponent({
                 </template>
                 <v-card
                   data-testid="controls-speed-menu"
+                  rounded="lg"
                   style="overflow:hidden; width:90px;"
                 >
                   <v-slider
@@ -364,7 +361,7 @@ export default defineComponent({
                     :tick-size="4"
                     style="font-size:0.75em;"
                     direction="vertical"
-                    @change="setSpeed(ticks[$event])"
+                    @update:model-value="setSpeed(ticks[$event])"
                   />
 
                 </v-card>

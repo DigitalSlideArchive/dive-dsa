@@ -116,7 +116,7 @@ export default defineComponent({
   >
     <v-card
       class="px-4 py-1 controller"
-      tile
+      rounded="0"
     >
       <!-- Plain wrapper so the test id sits on the slider's box in Vuetify 2 and 3
         (Vuetify 2's VSlider forwards $attrs to its inner <input>). -->
