@@ -19,6 +19,7 @@ import VisualMaskSidebar from 'dive-common/components/VisualMaskSidebar.vue';
 import { UISettingsKey } from 'vue-media-annotator/ConfigurationManager';
 
 import { useRouter } from 'vue-router';
+import { getFolder } from 'platform/web-girder/api';
 import JobsTab from './JobsTab.vue';
 import Export from './Export.vue';
 import Clone from './Clone.vue';
@@ -112,6 +113,39 @@ export default defineComponent({
       return results;
     });
     const datasetRunning = computed(() => jobs.datasetRunningState(props.id));
+
+    // Girder AccessType.WRITE. Users below it can't save, so open the dataset
+    // read-only. Defaults to writable if the lookup fails. null while the
+    // lookup is in flight: read-only until the answer arrives.
+    const GIRDER_ACCESS_WRITE = 1;
+    const canWrite = ref<boolean | null>(null);
+    let accessRequest = 0;
+    async function loadAccessLevel(datasetId: string) {
+      // Ignore a late answer for a dataset the user has since left.
+      accessRequest += 1;
+      const request = accessRequest;
+      canWrite.value = null;
+      let writable = true;
+      try {
+        const { data } = await getFolder(datasetId);
+        writable = ((data as { _accessLevel?: number })?._accessLevel ?? GIRDER_ACCESS_WRITE)
+          >= GIRDER_ACCESS_WRITE;
+      } catch {
+        writable = true;
+      }
+      if (request === accessRequest) {
+        canWrite.value = writable;
+      }
+    }
+    const readOnlyReason = computed(() => {
+      if (canWrite.value === false) return 'view-only access';
+      if (canWrite.value === null) return 'checking access';
+      if (datasetRunning.value) return 'a pipeline is running';
+      return '';
+    });
+    watch(() => props.id, (datasetId) => {
+      loadAccessLevel(datasetId);
+    }, { immediate: true });
 
     if (props.revision) {
       /* When a revision is loaded, toggle the revision history on */
@@ -212,6 +246,8 @@ export default defineComponent({
       currentJob,
       runningPipelines,
       datasetRunning,
+      canWrite,
+      readOnlyReason,
       locationRoute,
       datasetMeta,
       routeRevision,
@@ -228,7 +264,8 @@ export default defineComponent({
     :key="id"
     ref="viewerRef"
     :revision="revisionNum"
-    :read-only-mode="!!datasetRunning"
+    :read-only-mode="!!datasetRunning || !canWrite"
+    :read-only-reason="readOnlyReason"
     @get-ui-settings="enabledUISettings($event)"
   >
     <template #title>
@@ -294,7 +331,7 @@ export default defineComponent({
         v-if="enabledFeatures['import']"
         :button-options="buttonOptions"
         :menu-options="menuOptions"
-        :read-only-mode="!!datasetRunning || revisionNum !== undefined"
+        :read-only-mode="!!datasetRunning || revisionNum !== undefined || !canWrite"
         :dataset-id="id"
         block-on-unsaved
       />

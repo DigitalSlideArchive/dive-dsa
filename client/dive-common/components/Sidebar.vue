@@ -163,7 +163,7 @@ export default defineComponent({
             </template>
           </FilterList>
           <slot v-if="enableSlot" />
-          <v-divider />
+          <v-divider class="flex-0-0" />
           <TrackList
             v-if="getUISetting('UITrackList')"
             class="flex-grow-0 flex-shrink-0"

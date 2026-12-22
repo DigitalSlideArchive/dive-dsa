@@ -106,7 +106,6 @@ export default {
     <v-banner
       v-if="brandData.alertMessage"
       color="warning"
-      app
       data-testid="girder-alert-banner"
     >
       <v-icon
