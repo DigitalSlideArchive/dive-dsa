@@ -17,7 +17,7 @@ export default defineComponent({
     max-width="500"
     persistent
     :model-value="modelValue"
-    :overlay-opacity="0.95"
+    :opacity="0.95"
     @update:model-value="$emit('update:modelValue', $event)"
   >
     <v-card
