@@ -39,7 +39,7 @@ export default defineComponent({
       v-if="context.state.active !== null"
       data-testid="sidebar-context"
       :width="updatedWidth"
-      tile
+      rounded="0"
       border
       class="d-flex flex-column sidebar"
       style="z-index:1;"
@@ -51,7 +51,11 @@ export default defineComponent({
         <v-select
           v-if="options.length > 1"
           :items="options"
+          item-title="text"
+          item-value="value"
           :model-value="context.state.active"
+          :menu-props="{ contentClass: 'sidebar-context-menu' }"
+          :list-props="{ density: 'compact' }"
           density="compact"
           variant="solo"
           flat
@@ -68,7 +72,7 @@ export default defineComponent({
           data-testid="sidebar-context-close-btn"
           icon
           color="white"
-          class="shrink"
+          class="flex-grow-0 flex-shrink-1"
           variant="text"
           @click="context.toggle(null)"
         >
@@ -98,5 +102,14 @@ export default defineComponent({
   flex: 1 1 auto;
   min-height: 0;
   overflow: hidden;
+}
+</style>
+
+<style lang="scss">
+/* The select's menu is teleported out of this component, so this can't be scoped.
+   Matches the v2 dense list: 13px / 500 titles. */
+.sidebar-context-menu .v-list-item-title {
+  font-size: 0.8125rem;
+  font-weight: 500;
 }
 </style>

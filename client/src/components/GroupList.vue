@@ -156,7 +156,6 @@ export default defineComponent({
       :items="virtualListItems"
       :item-height="data.itemHeight"
       :height="height - 38"
-      bench="1"
     >
       <template #default="{ item, index }">
         <group-item

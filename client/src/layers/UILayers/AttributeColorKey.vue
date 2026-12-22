@@ -161,7 +161,6 @@ export default defineComponent({
 <template>
   <v-card
     v-if="numberValueColors.length || stringValueColors.length"
-    dark
     :style="`max-height:${maxHeight}px;
      overflow-y:scroll; z-index:20; min-width:250px; border: 3px white solid;`"
   >
