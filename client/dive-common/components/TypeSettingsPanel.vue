@@ -54,7 +54,8 @@ export default defineComponent({
   <div>
     <v-menu
       v-model="active"
-      :nudge-bottom="28"
+      location="bottom"
+      :offset="28"
       :close-on-content-click="false"
     >
       <template #activator="{ props }">
@@ -85,7 +86,6 @@ export default defineComponent({
         <v-row>
           <v-col class="py-1">
             <v-btn
-              dense
               size="small"
               variant="outlined"
               hide-details
@@ -99,8 +99,7 @@ export default defineComponent({
           </v-col>
           <v-col
             cols="2"
-            class="py-1"
-            align="right"
+            class="py-1 text-right"
           >
             <v-tooltip
               open-delay="200"
@@ -131,8 +130,7 @@ export default defineComponent({
           </v-col>
           <v-col
             cols="2"
-            class="py-1"
-            align="right"
+            class="py-1 text-right"
           >
             <v-tooltip
               open-delay="200"
@@ -163,8 +161,7 @@ export default defineComponent({
           </v-col>
           <v-col
             cols="2"
-            class="py-1"
-            align="right"
+            class="py-1 text-right"
           >
             <v-tooltip
               open-delay="200"
@@ -191,7 +188,7 @@ export default defineComponent({
     >
       <div>
         <v-card data-testid="typelist-import-dialog">
-          <v-card-title>
+          <v-card-title class="d-flex align-center">
             Types
             <v-spacer />
             <v-btn
@@ -221,7 +218,7 @@ export default defineComponent({
               </v-row>
             </v-form>
             <v-alert
-              text
+              variant="text"
               color="error"
             >
               Note:  You will have to check 'View Unused' in the settings to see new empty types

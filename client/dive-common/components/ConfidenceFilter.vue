@@ -66,7 +66,7 @@ export default defineComponent({
       :value="Math.max(min, confidence)"
       persistent-hint
       @input="updateConfidence"
-      @end="emitEnd"
+      @change="emitEnd"
       @mouseup="emitEnd"
     >
   </div>

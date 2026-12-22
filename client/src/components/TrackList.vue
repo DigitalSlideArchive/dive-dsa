@@ -230,7 +230,8 @@ export default defineComponent({
             v-if="getUISetting('UIEditing')"
             v-model="data.settingsActive"
             :close-on-content-click="false"
-            :nudge-bottom="28"
+            location="bottom"
+            :offset="28"
           >
             <template #activator="{ props }">
               <v-btn
@@ -324,7 +325,6 @@ export default defineComponent({
       :items="virtualListItems"
       :item-height="data.itemHeight"
       :height="virtualHeight"
-      bench="1"
     >
       <template #default="{ item, index }">
         <track-item
