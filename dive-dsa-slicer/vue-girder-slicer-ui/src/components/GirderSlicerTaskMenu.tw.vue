@@ -1,14 +1,13 @@
 <script lang="ts">
-import { Ref, computed, defineComponent, onMounted, ref } from "vue";
+import { PropType, Ref, computed, defineComponent, onMounted, ref } from "vue";
 import { extractImageInfo } from "../utils";
 import RestClient from "../api/girderRest";
 import { SlicerImage, useGirderSlicerApi } from "../api/girderSlicerApi";
 import { mdiAlert, mdiChevronDown, mdiChevronRight } from "@mdi/js";
 import SvgIcon from "@jamescoyle/vue-icon";
 import { cloneDeep } from 'lodash';
-import { PropType } from "vue/types/v3-component-props";
 
-interface TaskInfo {
+export interface TaskInfo {
     tag: string;
     tasks: {
       imageBase: string;
@@ -19,7 +18,7 @@ interface TaskInfo {
     }[];
 }
 
-type TaskHierarchy = Record<
+export type TaskHierarchy = Record<
   string,
   [TaskInfo]
 >;
