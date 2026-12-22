@@ -79,6 +79,7 @@ export default defineComponent({
       <v-card
         border
         flat
+        class="girder-data-browser-snippet"
       >
         <GirderFileManager
           new-folder-enabled

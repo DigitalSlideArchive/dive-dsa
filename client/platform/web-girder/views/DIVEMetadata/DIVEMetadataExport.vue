@@ -42,9 +42,7 @@ export default defineComponent({
 <template>
   <div>
     <v-menu
-      offset-y
-      offset-x
-      nudge-left="90"
+      location="bottom end"
       open-on-hover
       open-delay="250"
       close-delay="500"

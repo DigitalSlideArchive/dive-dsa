@@ -98,7 +98,7 @@ export default defineComponent({
   <v-dialog
     v-model="open"
     :max-width="720"
-    :overlay-opacity="0.95"
+    :opacity="0.95"
   >
     <template #activator="{ props: dialogProps }">
       <v-tooltip location="bottom">
@@ -161,7 +161,7 @@ export default defineComponent({
         <v-card
           border
           flat
-          class="mt-2"
+          class="mt-2 girder-data-browser-snippet"
         >
           <GirderFileManager
             new-folder-enabled
