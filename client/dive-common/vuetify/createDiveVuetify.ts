@@ -3,7 +3,7 @@
  *
  * Everything here aims to keep DIVE looking as it did on Vuetify 2. Each choice
  * that changes or restores a look is a row in the migration's CSS change ledger
- * (G-n below). Tune these against the parity harness, not by eye.
+ * (G-n below).
  *
  * Sass-level settings (type scale, breakpoints for CSS, button text) live in
  * `./settings.scss`, which vite-plugin-vuetify compiles Vuetify's styles with.
@@ -151,7 +151,7 @@ export const diveVuetifyOptions: VuetifyOptions = {
       xxl: 2560,
     },
   },
-  // Starting point for v2 density; tune with the parity harness (P1-7, Phase 2).
+  // Starting point for v2 density.
   defaults: {
     // G-1: v2 icons were 24px; v4 sizes them in em.
     VIcon: { size: 24 },
