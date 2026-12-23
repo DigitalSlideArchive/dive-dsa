@@ -178,6 +178,8 @@ export const diveVuetifyOptions: VuetifyOptions = {
     VSlider: {
       density: 'compact', color: 'primary', thumbSize: 12, trackSize: 2, trackColor: '#FFFFFF',
     },
+    // v2 colored the active tab primary; v4 leaves it the text color.
+    VTabs: { color: 'primary' },
     VDataTable: { itemsPerPageText: 'Rows per page:' },
     VDataTableServer: { itemsPerPageText: 'Rows per page:' },
     // Vuetify defaults eager:true so every tooltip mounts into the shared

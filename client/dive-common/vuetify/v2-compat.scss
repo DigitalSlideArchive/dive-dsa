@@ -189,6 +189,11 @@
     }
   }
 
+  // v2 alerts had a bottom margin, which keeps them off the field below.
+  .v-alert {
+    margin-bottom: 16px;
+  }
+
   // v2 table footers had only previous / next.
   .v-data-table-footer__pagination {
     .v-pagination__first,
