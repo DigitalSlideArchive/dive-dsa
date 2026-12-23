@@ -1,4 +1,3 @@
-/// <reference types="jest" />
 import { createEventBus } from './eventBus';
 
 describe('EventBus', () => {

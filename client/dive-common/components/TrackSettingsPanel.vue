@@ -53,13 +53,13 @@ export default defineComponent({
     ]);
     const segmentationRows = computed(() => [
       {
-        key: 'model', label: 'Model', items: segmentationModels, help: help.segmentationModel,
+        key: 'model' as const, label: 'Model', items: segmentationModels, help: help.segmentationModel,
       },
       {
-        key: 'device', label: 'Device', items: segmentationDevices.value, help: help.segmentationDevice,
+        key: 'device' as const, label: 'Device', items: segmentationDevices.value, help: help.segmentationDevice,
       },
       {
-        key: 'outputMode',
+        key: 'outputMode' as const,
         label: 'Creates',
         items: [{ text: 'Polygon', value: 'polygon' }, { text: 'Mask', value: 'mask' }],
         help: help.segmentationOutputMode,

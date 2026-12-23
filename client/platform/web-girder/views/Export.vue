@@ -58,7 +58,7 @@ export default defineComponent({
       save = useHandler().save;
       pendingSaveCount.value = usePendingSaveCount().value;
       checkedTypes.value = useTrackFilters().checkedTypes.value;
-      revisionId.value = useRevisionId().value;
+      revisionId.value = useRevisionId().value ?? null;
       const { editorOptions } = useMasks();
       hasMasks.value = editorOptions.hasMasks.value;
       watch(editorOptions.hasMasks, (val) => {

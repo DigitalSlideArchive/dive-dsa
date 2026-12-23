@@ -125,9 +125,9 @@ export function useTimelineKeyData(options: TimelineKeyDataOptions) {
   const getSwimlaneRowLabel = (
     subKey: string,
     timelineName: string,
-    swimlaneData: Record<string, SwimlaneAttribute>,
+    swimlaneData?: Record<string, SwimlaneAttribute>,
   ) => {
-    const attrs = Object.keys(swimlaneData);
+    const attrs = Object.keys(swimlaneData || {});
     const displaySettings = swimlaneDisplaySettings.value[timelineName];
     const settings = getSwimlaneSettings(timelineName);
     if (displaySettings?.hideKeyAttributeLabels) {
@@ -148,18 +148,15 @@ export function useTimelineKeyData(options: TimelineKeyDataOptions) {
   const getSwimlaneTooltipTitle = (
     subKey: string,
     timelineName: string,
-    swimlaneData: Record<string, SwimlaneAttribute>,
+    swimlaneData?: Record<string, SwimlaneAttribute>,
   ) => {
     const label = getSwimlaneRowLabel(subKey, timelineName, swimlaneData);
     return label || subKey;
   };
 
   const getGraphAttributeItems = (timelineName: string) => {
-    const graphData = getTimelineByName(timelineName, 'graph');
-    if (!graphData || typeof graphData !== 'object' || !('data' in graphData)) {
-      return [] as { name: string; color: string }[];
-    }
-    return graphData.data.map((item: { data: LineChartData }) => ({
+    const graphData = attributeTimelineData.value[timelineName];
+    return (graphData?.data || []).map((item) => ({
       name: item.data.name,
       color: item.data.color,
     }));

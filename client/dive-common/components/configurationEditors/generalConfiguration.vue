@@ -348,7 +348,7 @@ export default defineComponent({
             </div>
             <v-select
               v-model="baseConfiguration"
-              :items="hierarchy"
+              :items="hierarchy || undefined"
               item-title="name"
               item-value="id"
               label="Choose Folder"

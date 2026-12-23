@@ -822,7 +822,7 @@ export default defineComponent({
         <canvas ref="overlayCanvas" class="swimlane-overlay" />
       </div>
     </div>
-    <body-portal v-if="tooltipComputed && (tooltipComputed.subDisplay?.length ? tooltipComputed.subDisplay.length < 50 : true)">
+    <body-portal v-if="tooltipComputed && String(tooltipComputed.subDisplay ?? '').length < 50">
       <div
         class="tooltip"
         :style="tooltipComputed.style"

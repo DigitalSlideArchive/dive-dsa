@@ -173,7 +173,7 @@ export default defineComponent({
           <v-combobox
             v-if="valueType === 'text' && valueList && valueList.length && !lockedValueList"
             ref="input"
-            v-model="value"
+            v-model="value as string | null"
             :items="valueList"
             variant="outlined"
             autofocus
@@ -194,7 +194,7 @@ export default defineComponent({
           <v-select
             v-else-if="valueType === 'text' && valueList && valueList.length"
             ref="input"
-            v-model="value"
+            v-model="value as string | null"
             :items="valueList"
             variant="outlined"
             autofocus

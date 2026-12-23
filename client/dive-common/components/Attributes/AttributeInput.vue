@@ -1,5 +1,6 @@
 <script lang="ts">
 import {
+  computed,
   defineComponent,
   ref,
   PropType,
@@ -24,7 +25,7 @@ export default defineComponent({
       required: true,
     },
     values: {
-      type: Array,
+      type: Array as PropType<string[]>,
       default: () => [],
     },
     focus: {
@@ -90,7 +91,7 @@ export default defineComponent({
       }
     }
 
-    function change(event: InputEvent): void {
+    function change(event: Event): void {
       const target = event.target as HTMLInputElement;
       const { name } = props;
       const value = target.value.trim();
@@ -110,7 +111,11 @@ export default defineComponent({
       emit('change', { name, value: num });
     }
 
+    const sliderRange = computed(() => (
+      (props.typeSettings?.type === 'slider' && props.typeSettings.range) || [0, 1]));
+
     return {
+      sliderRange,
       inputBoxRef,
       optionsListId,
       tempVal,
@@ -154,7 +159,7 @@ export default defineComponent({
     >
     <v-select
       v-else-if="datatype === 'text' && lockedValue"
-      v-model="tempVal"
+      v-model="tempVal as string | null"
       :items="values"
       class="input-box"
       density="compact"
@@ -165,7 +170,7 @@ export default defineComponent({
       :label="datatype"
       :value="value"
       :disabled="disabled"
-      :step="value <= 1 ? .01 : 1"
+      :step="Number(value) <= 1 ? .01 : 1"
       class="input-box"
       type="number"
       @change="change"
@@ -178,11 +183,10 @@ export default defineComponent({
         {{ value }}
       </div>
       <v-slider
-        :model-value="value"
-        :step="typeSettings.steps ? typeSettings.steps
-          : (typeSettings.range[1] - typeSettings.range[0]) / 2.0"
-        :min="typeSettings.range[0]"
-        :max="typeSettings.range[1]"
+        :model-value="Number(value)"
+        :step="typeSettings.steps ? typeSettings.steps : (sliderRange[1] - sliderRange[0]) / 2.0"
+        :min="sliderRange[0]"
+        :max="sliderRange[1]"
         density="compact"
         class="attribute-slider"
         @update:model-value="sliderChange"

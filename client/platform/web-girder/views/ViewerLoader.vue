@@ -100,7 +100,7 @@ export default defineComponent({
     const jobs = useJobs();
     const { locationRoute } = useLocation();
     const revisionNum = computed(() => {
-      const parsed = Number.parseInt(props.revision, 10);
+      const parsed = Number.parseInt(props.revision ?? '', 10);
       if (Number.isNaN(parsed)) return undefined;
       return parsed;
     });
@@ -311,12 +311,6 @@ export default defineComponent({
               <v-icon>
                 mdi-docker
               </v-icon>
-              <span
-                v-show="buttonOptions.block"
-                class="pl-1"
-              >
-                Tools
-              </span>
             </div>
           </v-btn>
         </template>

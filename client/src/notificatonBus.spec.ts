@@ -1,4 +1,3 @@
-/// <reference types="jest" />
 import registerNotifications from './notificatonBus';
 
 class FakeWebSocket {

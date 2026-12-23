@@ -10,10 +10,6 @@ import girderRest from 'platform/web-girder/plugins/girder';
 import { DiveConfiguration } from 'vue-media-annotator/ConfigurationManager';
 import { postProcess } from './rpc.service';
 
-interface HTMLFile extends File {
-  webkitRelativePath?: string;
-}
-
 function getDataset(folderId: string) {
   return girderRest.get<GirderMetadataStatic>(`dive_dataset/${folderId}`);
 }
@@ -112,7 +108,7 @@ function makeViameFolder({
   );
 }
 
-async function importAnnotationFile(parentId: string, path: string, file?: HTMLFile, additive = false, additivePrepend = '', maskLogic: 'replace' | 'merge' = 'merge') {
+async function importAnnotationFile(parentId: string, path: string, file?: File, additive = false, additivePrepend = '', maskLogic: 'replace' | 'merge' = 'merge') {
   if (file === undefined) {
     return false;
   }

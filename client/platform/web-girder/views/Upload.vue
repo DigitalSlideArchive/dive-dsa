@@ -1,7 +1,8 @@
 <script lang='ts'>
 import {
-  defineComponent, Ref, ref, computed,
+  defineComponent, PropType, Ref, ref, computed,
 } from 'vue';
+import type { AxiosError } from 'axios';
 import {
   ImageSequenceType, VideoType, DefaultVideoFPS, FPSOptions,
   inputAnnotationFileTypes, websafeVideoTypes, otherVideoTypes,
@@ -12,12 +13,13 @@ import {
 } from 'platform/web-girder/constants';
 import ImportButton from 'dive-common/components/ImportButton.vue';
 import ImportMultiCamDialog from 'dive-common/components/ImportMultiCamDialog.vue';
-import { DatasetType, MultiCamImportArgs } from 'dive-common/apispec';
+import { DatasetType, MediaImportResponse, MultiCamImportArgs } from 'dive-common/apispec';
 import { validateUploadGroup } from 'platform/web-girder/api';
 import { openFromDisk } from 'platform/web-girder/utils';
 import { usePrompt } from 'dive-common/vue-utilities/prompt-service';
 import { getResponseError } from 'vue-media-annotator/utils';
 import { clientSettings } from 'dive-common/store/settings';
+import type { LocationType } from '../store/types';
 import UploadGirder from './UploadGirder.vue';
 
 export interface InteralFiles {
@@ -53,7 +55,7 @@ export default defineComponent({
   components: { ImportButton, ImportMultiCamDialog, UploadGirder },
   props: {
     location: {
-      type: Object,
+      type: Object as PropType<LocationType>,
       required: true,
     },
   },
@@ -61,7 +63,7 @@ export default defineComponent({
     const preUploadErrorMessage: Ref<string | null> = ref(null);
     const pendingUploads: Ref<PendingUpload[]> = ref([]);
     const stereo = ref(false);
-    const multiCamOpenType = ref('image-sequence');
+    const multiCamOpenType: Ref<'image-sequence' | 'video'> = ref('image-sequence');
     const importMultiCamDialog = ref(false);
     const girderUpload: Ref<null | GirderUpload> = ref(null);
     const { prompt } = usePrompt();
@@ -203,7 +205,7 @@ export default defineComponent({
               addPendingZipUpload(name, processed.fullList);
             }
           } catch (err) {
-            preUploadErrorMessage.value = err.response?.data?.message || err;
+            preUploadErrorMessage.value = getResponseError(err as AxiosError);
           }
         }
       }
@@ -225,9 +227,9 @@ export default defineComponent({
     };
     // TODO:  Implementation of initialization organization of multiCam files into a return
     // of the MediaImportResponse defined in ImportMultiCamDialog.vue
-    const multiCamImportCheck = (files: string[]) => ({
+    const multiCamImportCheck = async (path: string): Promise<MediaImportResponse> => ({
       jsonMeta: {
-        originalImageFiles: files,
+        originalImageFiles: [path],
       },
       globPattern: '',
       mediaConvertList: [],
@@ -389,14 +391,14 @@ export default defineComponent({
       </v-toolbar>
       <v-progress-linear
         v-show="girderUpload && girderUpload.totalProgressPercent"
-        :model-value="girderUpload && girderUpload.totalProgressPercent"
+        :model-value="girderUpload?.totalProgressPercent"
         absolute
         height="6px"
       />
       <upload-girder
         ref="girderUpload"
         :pending-uploads="pendingUploads"
-        :pre-upload-error-message="preUploadErrorMessage"
+        :pre-upload-error-message="preUploadErrorMessage || undefined"
         :location="location"
         class="mx-6"
         @remove-upload="remove"

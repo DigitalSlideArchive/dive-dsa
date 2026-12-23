@@ -60,11 +60,11 @@ export default defineComponent({
       }
     }
 
-    function blurType(e: KeyboardEvent) {
+    function blurType(e: Event) {
       (e.target as HTMLInputElement).blur();
     }
 
-    function onBlur(e: KeyboardEvent) {
+    function onBlur(e: Event) {
       if (data.trackTypeValue.trim() === '') {
         data.trackTypeValue = props.modelValue;
       } else if (data.trackTypeValue !== props.modelValue) {

@@ -109,14 +109,14 @@ export default defineComponent({
       });
     }
 
-    function setRelativePositioning(value: boolean) {
+    function setRelativePositioning(value: boolean | null) {
       if (!selectedMask.value) {
         return;
       }
       visualMaskManager.setMaskRelativePositioning(
         selectedCamera.value,
         selectedMask.value.id,
-        value,
+        !!value,
         selectedCameraFrameSize.value,
       );
     }
@@ -229,7 +229,7 @@ export default defineComponent({
                         class="mask-visibility-checkbox mt-0 pt-0"
                         hide-details
                         :disabled="readOnlyMode"
-                        @update:model-value="visualMaskManager.setMaskEnabled(selectedCamera, mask.id, $event)"
+                        @update:model-value="visualMaskManager.setMaskEnabled(selectedCamera, mask.id, !!$event)"
                         @click.stop
                       />
                     </div>
@@ -356,7 +356,7 @@ export default defineComponent({
           hide-details
           class="mb-3 mt-0"
           :disabled="!canEditMasks"
-          @update:model-value="updateStyle('fill', $event)"
+          @update:model-value="updateStyle('fill', !!$event)"
         />
         <div class="mb-3">
           <div class="text-body-small mb-1">
