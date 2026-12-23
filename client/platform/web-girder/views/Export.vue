@@ -50,15 +50,17 @@ export default defineComponent({
     let currentSaveUrl = '';
     /** State populated from provides if the dialog exists inside a viewer context */
     let save = () => Promise.resolve();
-    let pendingSaveCount: Readonly<Ref<number>> = ref(0);
-    let checkedTypes: Readonly<Ref<readonly string[]>> = ref([]);
-    let revisionId: Readonly<Ref<number | undefined>> = ref(undefined);
+    // Keep the provided refs rather than copies, so edits made after the dialog
+    // is set up reach the save prompt and the export options.
+    const inViewer = props.blockOnUnsaved;
+    const pendingSaveCount: Readonly<Ref<number>> = inViewer ? usePendingSaveCount() : ref(0);
+    const checkedTypes: Readonly<Ref<readonly string[]>> = inViewer
+      ? useTrackFilters().checkedTypes : ref([]);
+    const revisionId: Readonly<Ref<number | undefined>> = inViewer
+      ? useRevisionId() : ref(undefined);
     const hasMasks = ref(false);
-    if (props.blockOnUnsaved) {
+    if (inViewer) {
       save = useHandler().save;
-      pendingSaveCount = usePendingSaveCount();
-      checkedTypes = useTrackFilters().checkedTypes;
-      revisionId = useRevisionId();
       const { editorOptions } = useMasks();
       hasMasks.value = editorOptions.hasMasks.value;
       watch(editorOptions.hasMasks, (val) => {
