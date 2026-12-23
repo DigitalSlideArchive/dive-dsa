@@ -14,6 +14,5 @@ npm run lint &
 npm run lint:templates
 
 npm run build:web &
-npm run build:cli &
 
 time wait 
