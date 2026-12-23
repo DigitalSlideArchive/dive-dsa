@@ -5,6 +5,7 @@ import {
   PropType,
   onMounted,
   watch,
+  useId,
 } from 'vue';
 import { NumericAttributeEditorOptions, StringAttributeEditorOptions } from 'vue-media-annotator/use/AttributeTypes';
 
@@ -46,6 +47,7 @@ export default defineComponent({
   setup(props, { emit }) {
     const tempVal = ref(props.value as null | boolean | number | string);
     const inputBoxRef = ref(undefined as undefined | HTMLInputElement);
+    const optionsListId = useId();
     const boolOpts = [
       { text: '', value: undefined },
       { text: 'true', value: true },
@@ -110,6 +112,7 @@ export default defineComponent({
 
     return {
       inputBoxRef,
+      optionsListId,
       tempVal,
       boolOpts,
       blurType,
@@ -123,10 +126,10 @@ export default defineComponent({
 </script>
 
 <template>
-  <div>
+  <div data-testid="attribute-input">
     <datalist
       v-if="datatype === 'text' && values && values.length"
-      :id="`optionsList_${_uid}`"
+      :id="`optionsList_${optionsListId}`"
       :disabled="disabled"
     >
       <option
@@ -143,7 +146,7 @@ export default defineComponent({
       v-model="tempVal"
       type="text"
       :disabled="disabled"
-      :list="`optionsList_${_uid}`"
+      :list="`optionsList_${optionsListId}`"
       class="input-box"
       @change="change"
       @focus="onFocus"
@@ -154,7 +157,7 @@ export default defineComponent({
       v-model="tempVal"
       :items="values"
       class="input-box"
-      dense
+      density="compact"
     />
     <input
       v-else-if="datatype === 'number' && (!typeSettings || typeSettings.type === 'combo')"
@@ -175,14 +178,14 @@ export default defineComponent({
         {{ value }}
       </div>
       <v-slider
-        :value="value"
+        :model-value="value"
         :step="typeSettings.steps ? typeSettings.steps
           : (typeSettings.range[1] - typeSettings.range[0]) / 2.0"
         :min="typeSettings.range[0]"
         :max="typeSettings.range[1]"
-        dense
+        density="compact"
         class="attribute-slider"
-        @change="sliderChange"
+        @update:model-value="sliderChange"
       />
     </div>
     <select

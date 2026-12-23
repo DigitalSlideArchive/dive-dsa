@@ -26,26 +26,27 @@ export default defineComponent({
 
 <template>
   <v-card
-    outlined
+    data-testid="customui-editing-status"
+    border
     class="custom-ui-editing-status mb-3"
   >
     <v-card-text class="py-2 px-3">
-      <div class="custom-ui-editing-status__title text-caption grey--text text--lighten-1 mb-1">
+      <div class="custom-ui-editing-status__title text-body-small text-grey-lighten-1 mb-1">
         {{ title }}
       </div>
       <div class="d-flex align-start">
         <v-icon
-          small
+          size="small"
           class="mr-2 mt-1"
           :color="statusHeader.color || undefined"
         >
           {{ statusHeader.icon }}
         </v-icon>
         <div>
-          <div class="custom-ui-editing-status__label text-subtitle-2">
+          <div class="custom-ui-editing-status__label text-title-small">
             {{ statusHeader.text }}
           </div>
-          <div class="custom-ui-editing-status__instruction text-caption">
+          <div class="custom-ui-editing-status__instruction text-body-small">
             {{ instructionText }}
           </div>
         </div>

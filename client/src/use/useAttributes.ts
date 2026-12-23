@@ -1,9 +1,10 @@
 /* eslint-disable max-len */
 
 import {
-  ref, Ref, computed, set as VueSet, del as VueDel,
+  ref, Ref, computed,
 } from 'vue';
 import { cloneDeep } from 'lodash';
+import { deleteRecordKey, setRecordKey } from 'dive-common/utils/recordRef';
 import { StringKeyObject } from 'vue-media-annotator/BaseAnnotation';
 import * as d3 from 'd3';
 import { StyleManager, Track } from '..';
@@ -116,12 +117,12 @@ export default function UseAttributes(
 
   function loadTimelines(timelines: Record<string, TimelineGraph>) {
     Object.entries(timelines).forEach(([key, item]) => {
-      VueSet(timelineGraphs.value, key, item);
+      setRecordKey(timelineGraphs, key, item);
     });
   }
   function loadSwimlanes(timelines: Record<string, SwimlaneGraph>) {
     Object.entries(timelines).forEach(([key, item]) => {
-      VueSet(swimlaneGraphs.value, key, item);
+      setRecordKey(swimlaneGraphs, key, item);
     });
   }
 
@@ -148,7 +149,7 @@ export default function UseAttributes(
      {data: Attribute; oldAttribute?: Attribute }, updateAllTracks = false) {
     if (oldAttribute && data.key !== oldAttribute.key) {
       // Name change should delete the old attribute and create a new one with the updated id
-      VueDel(attributes.value, oldAttribute.key);
+      deleteRecordKey(attributes, oldAttribute.key);
       markChangesPending({ action: 'delete', attribute: oldAttribute });
       // Create a new attribute to replace it
     }
@@ -159,14 +160,14 @@ export default function UseAttributes(
     if (updateAllTracks && oldAttribute) {
       // TODO: Lengthy track/detection attribute updating function
     }
-    VueSet(attributes.value, data.key, data);
+    setRecordKey(attributes, data.key, data);
     markChangesPending({ action: 'upsert', attribute: attributes.value[data.key] });
   }
 
   function deleteAttribute({ data }: {data: Attribute}, removeFromTracks = false) {
     if (attributes.value[data.key] !== undefined) {
       markChangesPending({ action: 'delete', attribute: attributes.value[data.key] });
-      VueDel(attributes.value, data.key);
+      deleteRecordKey(attributes, data.key);
     }
     if (removeFromTracks) {
       // TODO: Lengthty track/detection attribute deletion function
@@ -480,7 +481,9 @@ export default function UseAttributes(
    * to notice a displayed (e.g. pinned) track being created or deleted.
    */
   function dependOnTrackIds() {
-    cameraStore.camMap.value.forEach((camera) => camera.trackStore.annotationIds.value);
+    // Vue 3 tracks array mutations only when the computed reads the list itself,
+    // such as its length. Reading the ref value alone is not enough after a push.
+    cameraStore.camMap.value.forEach((camera) => camera.trackStore.annotationIds.value.length);
   }
 
   interface GraphTrackState {
@@ -554,7 +557,7 @@ export default function UseAttributes(
   }
 
   function setTimelineGraph(name: string, val: TimelineGraph) {
-    VueSet(timelineGraphs.value, name, val);
+    setRecordKey(timelineGraphs, name, val);
     markChangesPending({
       action: 'upsert',
       timeline: timelineGraphs.value[name],
@@ -564,7 +567,7 @@ export default function UseAttributes(
   function removeTimelineFilter(name: string) {
     if (timelineGraphs.value[name]) {
       const copy = cloneDeep(timelineGraphs.value[name]);
-      VueDel(timelineGraphs.value, name);
+      deleteRecordKey(timelineGraphs, name);
       markChangesPending({
         action: 'delete',
         timeline: copy,
@@ -575,7 +578,7 @@ export default function UseAttributes(
   function setTimelineDefault(name: string) {
     if (timelineGraphs.value[name]) {
       timelineGraphs.value[name].default = true;
-      VueSet(timelineGraphs.value, name, timelineGraphs.value[name]);
+      setRecordKey(timelineGraphs, name, timelineGraphs.value[name]);
       markChangesPending({
         action: 'upsert',
         timeline: timelineGraphs.value[name],
@@ -810,7 +813,7 @@ export default function UseAttributes(
   }
 
   function setSwimlaneGraph(name: string, val: SwimlaneGraph) {
-    VueSet(swimlaneGraphs.value, name, val);
+    setRecordKey(swimlaneGraphs, name, val);
     markChangesPending({
       action: 'upsert',
       swimlane: swimlaneGraphs.value[name],
@@ -820,7 +823,7 @@ export default function UseAttributes(
   function removeSwimlaneFilter(name: string) {
     if (swimlaneGraphs.value[name]) {
       const copy = cloneDeep(swimlaneGraphs.value[name]);
-      VueDel(swimlaneGraphs.value, name);
+      deleteRecordKey(swimlaneGraphs, name);
       markChangesPending({
         action: 'delete',
         swimlane: copy,
@@ -831,7 +834,7 @@ export default function UseAttributes(
   function setSwimlaneDefault(name: string) {
     if (swimlaneGraphs.value[name]) {
       swimlaneGraphs.value[name].default = true;
-      VueSet(swimlaneGraphs.value, name, swimlaneGraphs.value[name]);
+      setRecordKey(swimlaneGraphs, name, swimlaneGraphs.value[name]);
       markChangesPending({
         action: 'upsert',
         swimlane: swimlaneGraphs.value[name],

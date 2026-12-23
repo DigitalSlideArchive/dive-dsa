@@ -18,7 +18,7 @@ import {
   useHandler, useTrackStyleManager,
 } from 'vue-media-annotator/provides';
 import AttributeSubsection from 'dive-common/components/Attributes/AttributesSubsection.vue';
-import { useStore } from 'platform/web-girder/store/types';
+import { useUser } from 'platform/web-girder/store/useUser';
 import { usePrompt } from 'dive-common/vue-utilities/prompt-service';
 import { Attribute, AttributeShortcut } from 'vue-media-annotator/use/AttributeTypes';
 import {
@@ -118,7 +118,7 @@ export default defineComponent({
      * re-rendered on every frame of playback. Click handlers still act on the real frame.
      */
     const panelFrame = usePlaybackThrottledFrame(frameRef, playing);
-    const store = useStore();
+    const { user: currentUser } = useUser();
     const cameraStore = useCameraStore();
     const selectedTrackIdRef = useSelectedTrackId();
     const editingGroupIdRef = useEditingGroupId();
@@ -157,7 +157,7 @@ export default defineComponent({
     function getAttributeUser({ name, belongs }: { name: string; belongs: 'track' | 'detection' }) {
       const attribute = attributes.value.find((attr) => attr.name === name && attr.belongs === belongs);
       if (attribute?.user) {
-        return store.state.User.user?.login || null;
+        return currentUser.value?.login || null;
       }
       return null;
     }
@@ -172,7 +172,7 @@ export default defineComponent({
         // Segment edits change the result without changing the frame, so depend on them too
         // eslint-disable-next-line @typescript-eslint/no-unused-vars
         const _revision = track.revision.value;
-        const ranges = track.getAttributeSegmentFrames(attribute.name, store.state.User.user?.login || null);
+        const ranges = track.getAttributeSegmentFrames(attribute.name, currentUser.value?.login || null);
         if (ranges.length > 0) {
           if (ranges.length % 2 !== 0) {
             return { disabled: true, tooltip: 'Segments are uneven' };
@@ -243,7 +243,7 @@ export default defineComponent({
           const [feat] = track?.getFeature(frameVal) ?? [null];
           metaCtx = {
             featureAttributes: feat?.attributes,
-            userLogin: store.state.User.user?.login || null,
+            userLogin: currentUser.value?.login || null,
             frame: frameVal,
             track: track ?? undefined,
           };
@@ -261,7 +261,7 @@ export default defineComponent({
       const track = cameraStore.getAnyTrack(selectedTrackIdRef.value);
       // Check if inside segment
       if (shortcut.segmentEditable) {
-        const ranges = track.getAttributeSegmentFrames(attribute.name, store.state.User.user?.login || null);
+        const ranges = track.getAttributeSegmentFrames(attribute.name, currentUser.value?.login || null);
         const { inside } = locateSegment(ranges, frameRef.value);
         const insideSegmentBounds = inside ? { start: inside[0], end: inside[1] } : null;
         if (insideSegmentBounds) {
@@ -299,7 +299,7 @@ export default defineComponent({
         }
       }
       // Check the ranges so we don't clobber another Segment with our new size:
-      const rangesCheck = track.getAttributeSegmentFrames(attribute.name, store.state.User.user?.login || null);
+      const rangesCheck = track.getAttributeSegmentFrames(attribute.name, currentUser.value?.login || null);
       let start = Math.max(0, Math.round(frame - (segmentCreationFrames / 2.0)));
       let end = Math.min(track.end, Math.round(frame + (segmentCreationFrames / 2.0)));
 
@@ -383,7 +383,7 @@ export default defineComponent({
         handler = () => {
           if (shortcut.segment && selectedTrackIdRef.value !== null && frameRef.value !== undefined) {
             const track = cameraStore.getAnyTrack(selectedTrackIdRef.value);
-            const ranges = track.getAttributeSegmentFrames(attribute.name, store.state.User.user?.login || null);
+            const ranges = track.getAttributeSegmentFrames(attribute.name, currentUser.value?.login || null);
             // find the range that contains the current frame
             const { inside } = locateSegment(ranges, frameRef.value);
             if (inside) {
@@ -458,14 +458,14 @@ export default defineComponent({
         const track = cameraStore.getAnyTrack(selectedTrackIdRef.value);
         const ranges = track.getAttributeSegmentFrames(
           attribute.name,
-          store.state.User.user?.login || null,
+          currentUser.value?.login || null,
         );
         const { inside } = locateSegment(ranges, frameRef.value);
         if (inside) {
           const [real] = track.getFeature(inside[0]);
           if (real?.attributes) {
             if (attribute.user && real.attributes.userAttributes) {
-              const user = store.state.User.user?.login;
+              const user = currentUser.value?.login;
               if (user && real.attributes.userAttributes[user]) {
                 currentValue = (real.attributes.userAttributes[user] as StringKeyObject)[attribute.name];
               }
@@ -484,7 +484,7 @@ export default defineComponent({
       return resolveStickyAttributeValue(attribute, {
         frame: frameRef.value,
         track,
-        userLogin: store.state.User.user?.login || null,
+        userLogin: currentUser.value?.login || null,
         stickyValue: customUI.stickyValue,
         currentValue,
       });
@@ -546,7 +546,7 @@ export default defineComponent({
 
     const actionButtons = computed(() => {
       const dataList: ActionDisplayButton[] = [];
-      const user = store.state.User.user?.login;
+      const user = currentUser.value?.login;
       if (configMan.configuration.value?.shortcuts) {
         configMan.configuration.value.shortcuts.forEach((item) => {
           if (item.button) {
@@ -615,7 +615,7 @@ export default defineComponent({
     const getAttributeValue = (key: string, type: Attribute['belongs'], userAttr: boolean): string | number | boolean | unknown => {
       const attributes = type === 'detection' ? selectedAttributes.value.detectionAttributes : selectedAttributes.value.trackAttributes;
       if (userAttr && attributes?.userAttributes) {
-        const user = store.state.User.user?.login;
+        const user = currentUser.value?.login;
         if (user && attributes.userAttributes[user]) {
           return (attributes.userAttributes[user] as StringKeyObject)[key];
         }
@@ -631,7 +631,7 @@ export default defineComponent({
     //     if (button.displayValue) {
     //       if (button.segment && selectedTrackIdRef.value !== null) {
     //         const track = cameraStore.getAnyTrack(selectedTrackIdRef.value);
-    //         const rangeVals = track.getFrameAttributeRanges([attribute.attrName], store.state.User.user?.login || null);
+    //         const rangeVals = track.getFrameAttributeRanges([attribute.attrName], currentUser.value?.login || null);
     //         const ranges = rangeVals[attribute.attrName];
     //         if (ranges && ranges.length > 0) {
     //           for (let i = 0; i < ranges.length; i += 2) {
@@ -641,7 +641,7 @@ export default defineComponent({
     //               const [real] = track.getFeature(start);
     //               if (real && real.attributes) {
     //                 if (button.userAttribute && real.attributes.userAttributes) {
-    //                   const user = store.state.User.user?.login;
+    //                   const user = currentUser.value?.login;
     //                   if (user && real.attributes.userAttributes[user]) {
     //                     const val = ((real.attributes.userAttributes[user] as StringKeyObject)[button.attrName] as string | boolean | number);
     //                     buttonMapping[button.attrName] = {
@@ -829,7 +829,11 @@ export default defineComponent({
 </script>
 
 <template>
-  <StackedVirtualSidebarContainer :width="updatedWidth" :enable-slot="false">
+  <StackedVirtualSidebarContainer
+    data-testid="context-panel-custom-ui"
+    :width="updatedWidth"
+    :enable-slot="false"
+  >
     <template #default>
       <v-container>
         <p v-for="(item, index) in information" :key="`information_${index}`">
@@ -844,18 +848,22 @@ export default defineComponent({
           <CustomUITrackList :settings="trackListSettings" />
           <v-divider class="my-2" />
         </template>
-        <v-row v-if="actionButtons.length" dense>
+        <v-row v-if="actionButtons.length" density="compact">
           Action Buttons
         </v-row>
         <v-row v-if="actionButtons.length" class="my-1">
-          <v-col v-for="(button, index) in actionButtons" :key="`action_${index}`">
-            <v-tooltip bottom>
-              <template #activator="{ on }">
+          <v-col
+            v-for="(button, index) in actionButtons"
+            :key="`action_${index}`"
+            :data-testid="'customui-action-btn-' + index"
+          >
+            <v-tooltip location="bottom">
+              <template #activator="{ props }">
                 <v-btn
                   :color="button.color"
-                  outlined
+                  variant="outlined"
                   class="mx-2"
-                  v-on="button.buttonToolTip && on"
+                  v-bind="button.buttonToolTip ? props : {}"
                   @click="button.action"
                 >
                   <template v-if="button.prependIcon !== undefined">
@@ -892,6 +900,7 @@ export default defineComponent({
         <div
           v-for="(attribute, index) in attributeButtons"
           :key="`attribute_${index}`"
+          :data-testid="'customui-attribute-group-' + index"
           class="custom-ui-attribute-group"
           :style="{ marginBottom: `${attributeGroupSpacing}px` }"
         >
@@ -956,14 +965,14 @@ export default defineComponent({
             <v-tooltip
               v-for="(button, subIndex) in attribute.buttons"
               :key="`button_${subIndex}`"
-              bottom
+              location="bottom"
             >
-              <template #activator="{ on }">
+              <template #activator="{ props }">
                 <v-btn
                   :color="button.disabled ? 'rgba(255, 255, 255, 0.3)' : button.color"
-                  outlined
+                  variant="outlined"
                   class="custom-ui-attribute-button"
-                  v-on="button.buttonToolTip && on"
+                  v-bind="button.buttonToolTip ? props : {}"
                   @click="!button.disabled ? button.action() : () => undefined"
                 >
                   <template v-if="button.prependIcon !== undefined">

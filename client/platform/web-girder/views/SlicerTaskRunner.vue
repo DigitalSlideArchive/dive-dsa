@@ -12,12 +12,12 @@ import {
   useSelectedTrackId,
   useTime,
 } from 'vue-media-annotator/provides';
-import { useStore } from 'platform/web-girder/store/types';
+import { useJobs } from 'platform/web-girder/store/useJobs';
 import { usePrompt } from 'dive-common/vue-utilities/prompt-service';
 import type { JobResponse, SlicerTask } from 'vue-girder-slicer-cli-ui/dist/api/girderSlicerApi';
-import { GirderJob } from '@girder/components/src';
+import type { GirderJob } from 'platform/web-girder/components/job/status';
 import { useGirderRest } from 'platform/web-girder/plugins/girder';
-import { all } from '@girder/components/src/components/Job/status';
+import { all } from 'platform/web-girder/components/job/status';
 import { getLatestRevision } from 'platform/web-girder/api/annotation.service';
 
 interface DefaultSlicerParam {
@@ -45,7 +45,7 @@ export default defineComponent({
     const girderRest = useGirderRest();
     const latestRevisionId = useLatestRevisionId();
     const handler = useHandler();
-    const store = useStore();
+    const jobs = useJobs();
     const { prompt } = usePrompt();
     const folderName = ref('');
     const dialog = ref(false);
@@ -134,7 +134,7 @@ export default defineComponent({
     let interval: NodeJS.Timeout | null = null;
 
     const datasetJobUrl = computed(
-      () => store.getters['Jobs/datasetRunningState'](datasetId.value) as string | false,
+      () => jobs.datasetRunningState(datasetId.value),
     );
     const isJobRunning = computed(() => !!datasetJobUrl.value || !!localJobId.value);
     const jobLink = computed(() => {
@@ -153,10 +153,10 @@ export default defineComponent({
     };
 
     const markJobFinished = (job: GirderJob) => {
-      store.commit('Jobs/setJobState', {
+      jobs.setJobState({
         jobId: job._id, value: job.status,
       });
-      store.commit('Jobs/setDatasetStatus', {
+      jobs.setDatasetStatus({
         datasetId: datasetId.value,
         status: job.status,
         jobId: job._id,
@@ -212,18 +212,18 @@ export default defineComponent({
 
     const triggerRunTask = async (jobData: false | JobResponse) => {
       // We can now check the job status:
-      store.dispatch('Jobs/updateJobs');
+      jobs.updateJobs();
       if (jobData) {
         const jobId = jobData._id;
         localJobId.value = jobId;
         localJobTitle.value = jobData.title;
         // Keep viewer/slicer UI in sync with other dataset-bound jobs.
-        store.commit('Jobs/setDatasetStatus', {
+        jobs.setDatasetStatus({
           datasetId: datasetId.value,
           status: JobStatus.RUNNING.value,
           jobId,
         });
-        store.commit('Jobs/setJobState', {
+        jobs.setJobState({
           jobId,
           value: JobStatus.RUNNING.value,
         });
@@ -253,17 +253,23 @@ export default defineComponent({
 </script>
 
 <template>
-  <div class="slicer-task-runner d-flex flex-column">
+  <div
+    class="slicer-task-runner d-flex flex-column"
+    data-testid="slicer-task-runner"
+  >
     <div class="sidebar-scroll">
       <v-container
         fluid
         class="pa-3"
       >
-        <div class="d-flex align-center mb-2">
+        <div
+          class="d-flex align-center mb-2"
+          data-testid="slicer-task-runner-toolbar"
+        >
           <v-spacer />
           <v-btn
             icon
-            small
+            size="small"
             title="Help"
             @click="dialog = true"
           >
@@ -273,14 +279,13 @@ export default defineComponent({
         <v-alert
           v-if="isJobRunning"
           type="info"
-          dense
-          border="left"
-          colored-border
+          density="compact"
+          border="start"
           class="mb-3"
         >
           <div class="d-flex align-center">
             <v-icon
-              left
+              start
               class="rotate"
             >
               mdi-autorenew
@@ -292,8 +297,8 @@ export default defineComponent({
           </div>
           <v-btn
             v-if="jobLink"
-            text
-            small
+            variant="text"
+            size="small"
             color="primary"
             class="mt-2 px-0"
             :href="jobLink"
@@ -311,7 +316,7 @@ export default defineComponent({
       </v-container>
     </div>
     <v-dialog v-model="dialog" width="500">
-      <v-card>
+      <v-card data-testid="dialog-slicer-task-runner">
         <v-card-title>
           Girder Slicer CLI UI
         </v-card-title>

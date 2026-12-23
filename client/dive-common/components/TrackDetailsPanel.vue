@@ -263,19 +263,24 @@ export default defineComponent({
 <template>
   <div
     v-mousetrap="mouseTrap"
+    data-testid="trackdetails"
     :style="{ width: `${width}px` }"
     class="d-flex flex-column fill-height overflow-hidden"
     @click="resetEditIndividual"
   >
-    <v-subheader class="pl-2">
+    <div
+      data-testid="trackdetails-header"
+      class="pl-2 py-2 text-body-medium"
+    >
       {{ multiSelectInProgress
         ? (editingGroupIdRef !== null ? 'Editing Group' : 'Merge Candidates')
         : 'Track Editor'
       }}
-    </v-subheader>
+    </div>
     <div
       v-if="!selectedTrackList.length"
-      class="ml-4 body-2 text-caption "
+      data-testid="trackdetails-empty"
+      class="ml-4 text-body-medium text-body-small "
     >
       <p>No track or group selected.</p>
       <p>
@@ -302,36 +307,40 @@ export default defineComponent({
     <template v-else>
       <div
         v-if="getUISetting('UIGroupManager') && editingGroup && !multiCam"
+        data-testid="trackdetails-group"
         class="px-2"
       >
         <div class="d-flex">
           <span class="trackNumber">{{ editingGroup.id }}</span>
           <v-spacer />
-          <TypePicker
-            :value="editingGroup.getType()[0]"
-            :all-types="allGroupTypesRef"
-            :read-only-mode="readOnlyMode"
-            data-list-source="allGroupTypesOptions"
-            @input="editingGroup.setType($event)"
-          />
+          <div data-testid="trackdetails-group-type">
+            <TypePicker
+              :model-value="editingGroup.getType()[0]"
+              :all-types="allGroupTypesRef"
+              :read-only-mode="readOnlyMode"
+              data-list-source="allGroupTypesOptions"
+              @update:model-value="editingGroup.setType($event)"
+            />
+          </div>
         </div>
         <RangeEditor
+          v-model:begin="editingGroup.begin"
+          v-model:end="editingGroup.end"
           :frame="frameRef"
-          :begin.sync="editingGroup.begin"
-          :end.sync="editingGroup.end"
           disabled
           class="my-2 input-box px-0"
         />
         <v-btn
+          data-testid="trackdetails-group-delete-btn"
           color="error"
           :disabled="readOnlyMode"
-          depressed
+          variant="flat"
           block
-          x-small
+          size="x-small"
           @click="removeGroup([editingGroup.id])"
         >
           <v-icon
-            small
+            size="small"
             class="pr-1"
           >
             mdi-delete
@@ -340,16 +349,17 @@ export default defineComponent({
           Delete Group
         </v-btn>
         <v-btn
+          data-testid="trackdetails-group-cancel-btn"
           color="secondary"
           class="mt-2"
           :disabled="readOnlyMode"
-          depressed
+          variant="flat"
           block
-          x-small
+          size="x-small"
           @click="toggleMerge"
         >
           <v-icon
-            small
+            size="small"
             class="pr-1"
           >
             mdi-close
@@ -357,9 +367,9 @@ export default defineComponent({
           <v-spacer />
           Cancel (esc)
         </v-btn>
-        <v-subheader class="pl-0">
+        <div class="pl-0 py-2 text-body-medium">
           Group Members:
-        </v-subheader>
+        </div>
       </div>
       <datalist id="allTypesOptions">
         <option
@@ -372,15 +382,17 @@ export default defineComponent({
       </datalist>
       <div
         v-if="getUISetting('UITrackBrowser')"
+        data-testid="trackdetails-tracks"
         :class="{ 'multi-select-list': true, unlimited: editingGroup !== null }"
         class="track-details"
       >
         <v-card
-          v-for="track in selectedTrackList"
+          v-for="(track, index) in selectedTrackList"
           :key="track.trackId"
+          :data-testid="'trackdetails-track-' + index"
           class="mx-2 mb-2"
-          outlined
-          flat
+          border
+          variant="flat"
         >
           <div class="d-flex align-center">
             <TrackItem
@@ -394,7 +406,7 @@ export default defineComponent({
               :input-value="true"
               :color="typeStylingRef.color(track.confidencePairs[0][0])"
               :lock-types="lockTypes"
-              class="grow"
+              class="flex-grow-1"
               @seek="$emit('track-seek', $event)"
             />
             <tooltip-btn
@@ -432,18 +444,22 @@ export default defineComponent({
           </template>
         </v-card>
       </div>
-      <div class="d-flex flex-column">
+      <div
+        data-testid="trackdetails-actions"
+        class="d-flex flex-column"
+      >
         <v-btn
           v-if="getUISetting('UITrackMerge') && !multiSelectInProgress && !multiCam"
-          color="primary lighten-1"
-          class="mx-2 mb-2 grow"
+          data-testid="trackdetails-merge-btn"
+          color="primary-lighten-1"
+          class="mx-2 mb-2 flex-grow-1"
           :disabled="readOnlyMode"
-          depressed
-          x-small
+          variant="flat"
+          size="x-small"
           @click="$emit('toggle-merge')"
         >
           <v-icon
-            small
+            size="small"
             class="pr-1"
           >
             mdi-call-merge
@@ -453,15 +469,16 @@ export default defineComponent({
         </v-btn>
         <v-btn
           v-if="getUISetting('UIGroupManager') && !multiSelectInProgress && !multiCam"
-          color="primary darken-1"
-          class="mx-2 mb-2 grow"
+          data-testid="trackdetails-create-group-btn"
+          color="primary-darken-1"
+          class="mx-2 mb-2 flex-grow-1"
           :disabled="readOnlyMode"
-          depressed
-          x-small
+          variant="flat"
+          size="x-small"
           @click="$emit('create-group')"
         >
           <v-icon
-            small
+            size="small"
             class="pr-1"
           >
             mdi-group
@@ -471,22 +488,23 @@ export default defineComponent({
         </v-btn>
         <v-btn
           v-if="multiSelectInProgress && (editingGroupIdRef === null)"
-          color="primary lighten-1"
-          x-small
-          depressed
+          data-testid="trackdetails-commit-merge-btn"
+          color="primary-lighten-1"
+          size="x-small"
+          variant="flat"
           :disabled="multiSelectList.length < 2"
-          class="mx-2 mb-2 grow"
+          class="mx-2 mb-2 flex-grow-1"
           @click="$emit('commit-merge')"
         >
           <v-icon
             class="pr-1"
-            small
+            size="small"
           >
             mdi-call-merge
           </v-icon>
           <v-icon
             class="pr-1"
-            small
+            size="small"
           >
             mdi-check
           </v-icon>
@@ -495,11 +513,12 @@ export default defineComponent({
         </v-btn>
         <v-btn
           v-if="multiSelectInProgress && (editingGroupIdRef === null)"
+          data-testid="trackdetails-abort-merge-btn"
           color="error"
-          class="mx-2 mb-2 grow"
+          class="mx-2 mb-2 flex-grow-1"
           :disabled="readOnlyMode"
-          depressed
-          x-small
+          variant="flat"
+          size="x-small"
           @click="$emit('toggle-merge')"
         >
           <v-spacer />
@@ -536,7 +555,7 @@ export default defineComponent({
     </template>
     <v-spacer />
     <v-dialog
-      :value="editingAttribute != null"
+      :model-value="editingAttribute != null"
       max-width="800"
       @click:outside="closeEditor"
       @keydown.esc.stop="closeEditor"

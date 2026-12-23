@@ -13,7 +13,7 @@ import {
 import { AccessType, getFolder, getFolderAccess } from 'platform/web-girder/api/girder.service';
 import { useGirderRest } from 'platform/web-girder/plugins/girder';
 import { usePrompt } from 'dive-common/vue-utilities/prompt-service';
-import { useRouter } from 'vue-router/composables';
+import { useRouter } from 'vue-router';
 import { useLaunchConfigs } from 'platform/web-girder/use/useLaunchConfigs';
 import LaunchButtons from 'platform/web-girder/views/LaunchButtons.vue';
 import DIVEMetadataFilterVue from './DIVEMetadataFilter.vue';
@@ -261,7 +261,10 @@ export default defineComponent({
 </script>
 
 <template>
-  <v-container v-if="!loading">
+  <v-container
+    v-if="!loading"
+    data-testid="metadata-search"
+  >
     <DIVEMetadataFilterVue
       :id="id"
       :current-page="currentPage"
@@ -272,15 +275,15 @@ export default defineComponent({
       :display-config="displayConfig"
       :owner-admin="isOwnerAdmin"
       style="position: sticky; top: 0px; z-index: 10"
-      @update:currentPage="changePage($event)"
-      @updateFilters="updateFilter($event)"
+      @update:current-page="changePage($event)"
+      @update-filters="updateFilter($event)"
       @filter-data="setFilterData($event)"
       @launch-configs-updated="loadLaunchConfigs()"
     >
-      <template slot="leftOptions">
-        <v-tooltip bottom open-delay="400">
-          <template #activator="{ on }">
-            <v-btn :disabled="id === null" class="ml-2" v-on="on" @click="openClone = true">
+      <template #leftOptions>
+        <v-tooltip location="bottom" open-delay="400">
+          <template #activator="{ props }">
+            <v-btn :disabled="id === null" class="ml-2" v-bind="props" @click="openClone = true">
               <v-icon>
                 mdi-content-copy
               </v-icon>
@@ -289,16 +292,30 @@ export default defineComponent({
               </span>
               <v-spacer />
             </v-btn>
-            <v-dialog v-model="openClone" width="800">
-              <DIVEMetadataCloneVue :base-id="id" :filter="currentFilter" />
+            <v-dialog
+              v-model="openClone"
+              width="800"
+            >
+              <DIVEMetadataCloneVue
+                :base-id="id"
+                :filter="currentFilter"
+              />
             </v-dialog>
           </template>
           <span>Create a clone of this data</span>
         </v-tooltip>
       </template>
     </DIVEMetadataFilterVue>
-    <span v-if="!openClone">
-      <v-card v-for="(item, key) in folderList" :key="`${key}_${timeString}`" class="my-2 pa-2">
+    <span
+      v-if="!openClone"
+      data-testid="metadata-search-results"
+    >
+      <v-card
+        v-for="(item, key) in folderList"
+        :key="`${key}_${timeString}`"
+        class="my-2 pa-2"
+        :data-testid="'metadata-search-row-' + key"
+      >
         <v-row class="ma-4">
           <div>{{ item.filename }}</div>
           <div>
@@ -312,15 +329,15 @@ export default defineComponent({
             <v-btn
               v-else
               class="ml-2"
-              x-small
+              size="x-small"
               color="primary"
-              depressed
+              variant="flat"
               :to="{ name: 'viewer', params: { id: item.DIVEDataset }, query: { diveMetadataRootId: id } }"
             >
               Launch Annotator
               <span class="ml-1">|</span>
               <v-icon
-                small
+                size="small"
                 class="ml-1"
                 style="cursor:pointer;"
                 @click.stop.prevent="openInNewTab(item.DIVEDataset)"
@@ -330,7 +347,7 @@ export default defineComponent({
             </v-btn>
           </div>
         </v-row>
-        <v-row v-for="display in getDisplayedSections(item).ungrouped" :key="`${display}_${timeString}`" class="ma-4" align="center">
+        <v-row v-for="display in getDisplayedSections(item).ungrouped" :key="`${display}_${timeString}`" class="ma-4 align-center">
           <span class="font-weight-bold">
             <MetadataKeyLabel
               :key-name="display"
@@ -352,21 +369,21 @@ export default defineComponent({
         </v-row>
         <v-expansion-panels>
           <v-expansion-panel v-for="group in getDisplayedSections(item).groups" :key="`${group.id}_${item.DIVEDataset}`" class="border">
-            <v-expansion-panel-header>
+            <v-expansion-panel-title>
               <span class="font-weight-bold d-inline-flex align-center">
                 {{ group.name }}
-                <v-tooltip v-if="group.description" bottom max-width="360" open-delay="200">
-                  <template #activator="{ on }">
-                    <v-icon small class="ml-1" color="grey lighten-1" v-on="on">
+                <v-tooltip v-if="group.description" location="bottom" max-width="360" open-delay="200">
+                  <template #activator="{ props }">
+                    <v-icon size="small" class="ml-1" color="grey-lighten-1" v-bind="props">
                       mdi-information
                     </v-icon>
                   </template>
                   <span>{{ group.description }}</span>
                 </v-tooltip>
               </span>
-            </v-expansion-panel-header>
-            <v-expansion-panel-content>
-              <v-row v-for="display in group.keys" :key="`${group.id}_${display}_${timeString}`" class="ma-2" align="center">
+            </v-expansion-panel-title>
+            <v-expansion-panel-text>
+              <v-row v-for="display in group.keys" :key="`${group.id}_${display}_${timeString}`" class="ma-2 align-center">
                 <span class="font-weight-bold">
                   <MetadataKeyLabel
                     :key-name="display"
@@ -386,14 +403,14 @@ export default defineComponent({
                   {{ item.metadata[display] }}
                 </div>
               </v-row>
-            </v-expansion-panel-content>
+            </v-expansion-panel-text>
           </v-expansion-panel>
         </v-expansion-panels>
         <v-expansion-panels>
           <v-expansion-panel class="border">
-            <v-expansion-panel-header>Advanced</v-expansion-panel-header>
-            <v-expansion-panel-content>
-              <v-row v-for="advanced in getAdvancedSections(item).ungrouped" :key="`${advanced.key}_${timeString}`" class="border" dense>
+            <v-expansion-panel-title>Advanced</v-expansion-panel-title>
+            <v-expansion-panel-text>
+              <v-row v-for="advanced in getAdvancedSections(item).ungrouped" :key="`${advanced.key}_${timeString}`" class="border" density="compact">
                 <v-col cols="2" class="border">
                   <span class="font-weight-bold">
                     <MetadataKeyLabel
@@ -419,21 +436,21 @@ export default defineComponent({
               </v-row>
               <v-expansion-panels>
                 <v-expansion-panel v-for="group in getAdvancedSections(item).groups" :key="`advanced_${group.id}_${item.DIVEDataset}`" class="border mt-2">
-                  <v-expansion-panel-header>
+                  <v-expansion-panel-title>
                     <span class="font-weight-bold d-inline-flex align-center">
                       {{ group.name }}
-                      <v-tooltip v-if="group.description" bottom max-width="360" open-delay="200">
-                        <template #activator="{ on }">
-                          <v-icon small class="ml-1" color="grey lighten-1" v-on="on">
+                      <v-tooltip v-if="group.description" location="bottom" max-width="360" open-delay="200">
+                        <template #activator="{ props }">
+                          <v-icon size="small" class="ml-1" color="grey-lighten-1" v-bind="props">
                             mdi-information
                           </v-icon>
                         </template>
                         <span>{{ group.description }}</span>
                       </v-tooltip>
                     </span>
-                  </v-expansion-panel-header>
-                  <v-expansion-panel-content>
-                    <v-row v-for="groupKey in group.keys" :key="`${group.id}_${groupKey}_${timeString}`" class="border" dense>
+                  </v-expansion-panel-title>
+                  <v-expansion-panel-text>
+                    <v-row v-for="groupKey in group.keys" :key="`${group.id}_${groupKey}_${timeString}`" class="border" density="compact">
                       <v-col cols="2" class="border">
                         <span class="font-weight-bold">
                           <MetadataKeyLabel
@@ -456,10 +473,10 @@ export default defineComponent({
                         </div>
                       </v-col>
                     </v-row>
-                  </v-expansion-panel-content>
+                  </v-expansion-panel-text>
                 </v-expansion-panel>
               </v-expansion-panels>
-            </v-expansion-panel-content>
+            </v-expansion-panel-text>
           </v-expansion-panel>
         </v-expansion-panels>
       </v-card>

@@ -51,12 +51,12 @@ export default defineComponent({
 </script>
 
 <template>
-  <v-card>
+  <v-card data-testid="uisettings-contextbar">
     <v-card-title>Context Bar (Right side) Settings</v-card-title>
     <v-card-text>
       <div>
         <p>Context Bar Generic Settings</p>
-        <v-row dense>
+        <v-row density="compact">
           <v-switch
             v-model="UIContextBarDefaultNotOpen"
             label="Closed by Default"
@@ -71,43 +71,43 @@ export default defineComponent({
         <v-divider />
       </div>
       <div>
-        <v-row dense>
+        <v-row density="compact">
           <v-switch
             v-model="UIThresholdControls"
             label="Confidence Detailed Controls"
           />
         </v-row>
-        <v-row dense>
+        <v-row density="compact">
           <v-switch
             v-model="UIImageEnhancements"
             label="Image Enhancements"
           />
         </v-row>
-        <v-row dense>
+        <v-row density="compact">
           <v-switch
             v-model="UIGroupManager"
             label="Group Manager"
           />
         </v-row>
-        <v-row dense>
+        <v-row density="compact">
           <v-switch
             v-model="UIAttributeDetails"
             label="Attribute Filtering/Graphing"
           />
         </v-row>
-        <v-row dense>
+        <v-row density="compact">
           <v-switch
             v-model="UIRevisionHistory"
             label="Revision History"
           />
         </v-row>
-        <v-row dense>
+        <v-row density="compact">
           <v-switch
             v-model="UIDatasetInfo"
             label="Dataset Info"
           />
         </v-row>
-        <v-row dense>
+        <v-row density="compact">
           <v-switch
             v-model="UIAttributeUserReview"
             label="Attribute User Review"

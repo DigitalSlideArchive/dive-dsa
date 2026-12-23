@@ -217,14 +217,14 @@ export default defineComponent({
             v-model="editSwimlaneDisplay"
             :types="types"
           />
-          <v-row dense>
+          <v-row density="compact">
             <v-checkbox
               v-model="editSwimlaneDisplay.displayFrameIndicators"
               label="Display Set Value Indicators"
               class="mx-2"
             />
           </v-row>
-          <v-row dense>
+          <v-row density="compact">
             <v-checkbox
               v-model="editSwimlaneDisplay.displayTooltip"
               label="Display Swimlane Tooltip"
@@ -232,17 +232,17 @@ export default defineComponent({
             />
           </v-row>
           <div class="title-key-settings">
-            <h3 class="subtitle-1 mb-1">
+            <h3 class="text-title-medium mb-1">
               Title &amp; Key
               <v-icon @click="showTitleKeySettings = !showTitleKeySettings">
                 {{ showTitleKeySettings ? 'mdi-chevron-up' : 'mdi-chevron-down' }}
               </v-icon>
             </h3>
-            <p class="text-caption mb-2">
+            <p class="text-body-small mb-2">
               Control the swimlane section title and legend column labels
             </p>
             <div v-if="showTitleKeySettings">
-              <v-row dense>
+              <v-row density="compact">
                 <v-checkbox
                   v-model="editSwimlaneDisplay.hideTitle"
                   label="Hide Swimlane Title"
@@ -251,7 +251,7 @@ export default defineComponent({
                   class="mx-2"
                 />
               </v-row>
-              <v-row dense>
+              <v-row density="compact">
                 <v-checkbox
                   v-model="editSwimlaneDisplay.hideKeyTitle"
                   label="Hide Key Title"
@@ -260,7 +260,7 @@ export default defineComponent({
                   class="mx-2"
                 />
               </v-row>
-              <v-row dense>
+              <v-row density="compact">
                 <v-checkbox
                   v-model="editSwimlaneDisplay.hideKeyAttributeLabels"
                   label="Hide Attribute Labels in Key"
@@ -271,11 +271,11 @@ export default defineComponent({
               </v-row>
               <v-row
                 v-if="appliedAttributeNames.length"
-                dense
+                density="compact"
                 class="mt-2"
               >
                 <v-col cols="12">
-                  <span class="text-subtitle-2">Key Label Settings</span>
+                  <span class="text-title-small">Key Label Settings</span>
                 </v-col>
                 <v-col
                   v-for="attrName in appliedAttributeNames"
@@ -284,46 +284,45 @@ export default defineComponent({
                   class="py-0"
                 >
                   <v-checkbox
-                    :input-value="getAttributeDisplayNameSetting(attrName)"
+                    :model-value="getAttributeDisplayNameSetting(attrName)"
                     :label="`Show '${attrName}' in key`"
-                    dense
+                    density="compact"
                     hide-details
                     class="mx-2 mt-0"
-                    @change="setAttributeDisplayNameSetting(attrName, $event)"
+                    @update:model-value="setAttributeDisplayNameSetting(attrName, $event)"
                   />
                 </v-col>
               </v-row>
             </div>
           </div>
           <v-row
-            dense
-            align="center"
-            class="render-mode-row"
+            density="compact"
+            class="render-mode-row align-center"
           >
             <v-select
               v-model="editSwimlaneDisplay.renderMode"
               style="max-width: 200px"
-              outlined
+              variant="outlined"
               :items="[
                 { value: 'classic', title: 'Classic' },
                 { value: 'segments', title: 'Segments' },
                 { value: 'discrete', title: 'Discrete' },
               ]"
-              item-text="title"
+              item-title="title"
               item-value="value"
               label="Render Mode"
             />
             <v-tooltip
               open-delay="200"
-              top
+              location="top"
               max-width="340"
             >
-              <template #activator="{ on }">
+              <template #activator="{ props }">
                 <v-btn
                   icon
-                  small
+                  size="small"
                   class="ml-1"
-                  v-on="on"
+                  v-bind="props"
                 >
                   <v-icon>mdi-help-circle-outline</v-icon>
                 </v-btn>
@@ -358,17 +357,17 @@ export default defineComponent({
               type="number"
               label="Minimum Frame Segment Size"
               class="mx-2"
-              outlined
+              variant="outlined"
               min="0"
               style="max-width: 200px;"
             />
             <v-tooltip
               open-delay="200"
-              top
+              location="top"
               max-width="200"
             >
-              <template #activator="{ on }">
-                <v-icon class="ml-2" v-on="on">
+              <template #activator="{ props }">
+                <v-icon class="ml-2" v-bind="props">
                   mdi-information-outline
                 </v-icon>
               </template>
@@ -377,24 +376,24 @@ export default defineComponent({
           </v-row>
           <v-row
             v-if="swimlaneBackgroundColors.length"
-            dense
+            density="compact"
             class="mt-2"
           >
             <v-col cols="12">
               <div class="d-flex align-center">
-                <span class="text-subtitle-2 mr-2">Swimlane Row Background</span>
+                <span class="text-title-small mr-2">Swimlane Row Background</span>
                 <v-tooltip
                   open-delay="200"
-                  top
+                  location="top"
                   max-width="320"
                 >
-                  <template #activator="{ on }">
+                  <template #activator="{ props }">
                     <v-btn
                       icon
-                      x-small
-                      v-on="on"
+                      size="x-small"
+                      v-bind="props"
                     >
-                      <v-icon small>
+                      <v-icon size="small">
                         mdi-information-outline
                       </v-icon>
                     </v-btn>
@@ -424,7 +423,7 @@ export default defineComponent({
                 <span class="swimlane-bg-name">{{ item.name }}</span>
                 <span
                   v-if="!item.noneColor"
-                  class="text-caption ml-2 swimlane-bg-unset"
+                  class="text-body-small ml-2 swimlane-bg-unset"
                 >
                   None Color not set
                 </span>
@@ -450,8 +449,7 @@ export default defineComponent({
     <v-card-actions>
       <v-spacer />
       <v-btn
-        depressed
-        text
+        variant="text"
         @click="$emit('close')"
       >
         Cancel

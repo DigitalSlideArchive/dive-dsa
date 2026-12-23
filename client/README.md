@@ -2,13 +2,11 @@
 
 This directory contains the code for:
 
-* The DIVE web client deployed to [viame.kitware.com](https://viame.kitware.com)
-* The DIVE desktop electron app.
-* The annotation js library published to npm as [`vue-media-annotator`](https://www.npmjs.com/package/vue-media-annotator)
+* The DIVE-DSA web client, built with Vue 3, Vuetify 4, and Vite.
 
 ## Development
 
-Requires Node 16 due to [this webpack issue](https://github.com/webpack/webpack/issues/14532) and the fact that we are on vue cli service v4.  Should be resolved by upgrading to v5, which is not yet released.
+Requires Node 24.
 
 ``` bash
 # install dependencies
@@ -20,53 +18,15 @@ npm run serve
 # build for production
 npm run build:web
 
-# build vue-media-server library
-npm run build:lib
-
-# Electron
-npm run serve:electron
-npm run build:electron
-
-# lint and test
+# lint, typecheck, and test
 npm run lint
 npm run lint:templates
+npm run typecheck
 npm test
 
 # Local verification of all tests, linting, builds
 ./checkbuild.sh
 ```
-
-### CLI Tools
-
-``` bash
-# Build
-npm run build:cli
-
-# Watch (requires above build at least once)
-npm run dev:cli
-
-# Run in development mode
-npm run divecli -- --help
-
-# Parse VIAME CSV
-npm run divecli -- viame2json /path/to/viame.csv
-
-# Parse DIVE JSON
-npm run divecli -- json2viame /path/to/results.json /path/to/meta.json
-
-# output to file, suppress npm's stdout
-npm run --silent divecli -- viame2json /path/to/viame.csv > tracks.json
-```
-
-Configuration abnormalities:
-
-> **Note** tsconfig.cli.json is used to build the cli.  It's necessary to specify the exact files along the import path of the cli.js entrypoint, and if new files are added, they will need to be added manually.  Build errors should alert you to this.
-
-* `tsconfig.json`: `{ target: 'es2018' }` used because renderer/web uses babel but background does not, and [webpack doesn't support esnext](https://stackoverflow.com/questions/58813176/webpack-cant-compile-ts-3-7-optional-chaining-nullish-coalescing)
-* [acorn unexpected token webpack issue (unused, just useful)](https://github.com/webpack/webpack/issues/10227)
-* [Why our npm run serve is weird](https://github.com/vuejs/vue-cli/issues/3065)
-* [Typescript Absolute -> Relative Paths](https://github.com/microsoft/TypeScript/issues/15479)
-* [electron-builder on MacOS arm64](https://github.com/electron-userland/electron-builder/issues/6726)
 
 ## Publishing
 
@@ -76,43 +36,31 @@ Create a new release tagged `X.X.X` through github.
 
 ## Division
 
-The client is broken into 4 main folders which separate different parts of the system.
+The client is broken into 3 main folders which separate different parts of the system.
 * **Vue Media Annotator**
   * Location: ./src
   * Description: The basic annotator which uses a JSON data structure in conjunction with media URLs (image or video) to draw and edit annotations within a web component.
-  * Items specific to the Web or Desktop Instance aren't included in this directory.
+  * Items specific to the Girder application aren't included in this directory.
 * **DIVE Interface**
   * Location: `/dive-common`
   * Description: Interface surrounding the media annotator and Vue utility plugins for keyboard commands and prompting users.  Organization of the lists of tracks/groups.  Provides UI to import/export data and run pipelines/training on the data.
 * **Web Application**
   * Location: `/platform/web-girder`
   * Description: Web/Girder client specific code such as API interfaces and girder-web-components for viewing folders and data from a Girder backend.  All backend code for the Girder Application is written in Python and is in the ../server directory (outside of the ./client directory).
-* **Desktop Application**
-  * Location: `/platform/desktop`
-  * Description:  The desktop application uses Electron and interfaces directly with files on the user's desktop.  To replicate the functionality of the Girder application, an ExpressJS server is used with similar endpoints as Girder.  There are additional NodeJS functions to manage serving files and running pipelines/training on datasets.
-  * Backend
-    * Location: `/platform/desktop/backend/server.ts`
-    * Description:  Contains the ExpressJS server to replicate the functionality of the girder server for electron.  
-      * **Native**
-        * Location: `/platform/desktop/backend/native/`
-        * Description:  Replicates functionality for managing data import/export and for running pipelines/training and other tasks.
-      * **Serializers**
-        * Location: `/platform/desktop/backend/serializers`
-        * Description: Handles conversion between different annotation formats for the electron version.
 
-## Unified API Specification
+## API Specification
 
-To reuse as much code as possible between the Desktop and Web versions there is a unified API which provides the capability to export/import/save/delete annotations and metadata as well as run training and configuration pipelines.  This API allows both versions to share the `/dive-common` and `/src` folders while handling these calls differently.
+`/dive-common/apispec.ts` defines the calls that load, save, and delete annotations and metadata, and that run pipelines and training. `/platform/web-girder` implements it against Girder and provides it to the viewer. Some DIVE-DSA features in `/dive-common`, such as Dataset Info, configuration, and Visual Masks, import from `/platform/web-girder` directly.
 
 ## Annotation Viewer Organization
 
 ### ViewerLoader.vue
-* Location: `./platform/desktop/frontend/components/ViewerLoader.vue` or `./platform/web-girder/views/ViewerLoader.vue
+* Location: `./platform/web-girder/views/ViewerLoader.vue`
 * This file will instantiate the main Viewer.vue component for the annotation viewer.  It provides the basic properties to the Viewer.
   * Props:
-    * **id:** Dataset ID to be loaded.  This is used to make requests to girder/electron express server  to load the annotations from the datasetId.
-    * **revision:** Web only, provides the current revision of the data so the user can access previous revisions
-    * **read-only-mode:** sets read only mode when it is set in the settings for Desktop or if a pipeline is currently running on the dataset.
+    * **id:** Dataset ID to be loaded.  This is used to make requests to Girder to load the annotations from the datasetId.
+    * **revision:** provides the current revision of the data so the user can access previous revisions
+    * **read-only-mode:** sets read only mode when a pipeline is running on the dataset, a past revision is open, or the user does not have write access.
 ## Viewer.vue
 * Location: `./dive-common/components/Viewer.vue`
 * The main unified root of the annotation viewer.  This is the entry point for the app where all data is collated and passed down to the different components for rendering and displaying.
@@ -123,14 +71,14 @@ To reuse as much code as possible between the Desktop and Web versions there is 
   * Example: `useSave`
     * `useSave` has arguments which include the current datasetId and the readonlyState.
     * Returned Values:
-      * save - function to save data to the server/electron
+      * save - function to save data to the server
       * markChangesPending - function to indicate that there are new changes that needs to be saved
       * pendingSaveCount - a reactive number providing the number of changes from the last save
       * addCamera/removeCamera - a function to add/remove cameras for multicam data.
 * **loadData** function
   * This is where the annotations and metadata are loaded into the system
   * MultiCamera
-    * In the case of multi-camera data (only available on desktop) the cameraStore will create a camera for each.  Each cameraStore will have a trackStore and groupStore where the annotations will be stored.
+    * In the case of multi-camera data the cameraStore will create a camera for each.  Each cameraStore will have a trackStore and groupStore where the annotations will be stored.
   * Media Data is also loaded in this function.  Either that is a single video URL or a list of images.
 * **provideAnnotator** Function
   * The provideAnnotator function will take the resulting reactive data and functions to interact with the reactive data and give a way in which lower components can inject this information to interact with it.
@@ -184,7 +132,7 @@ The timeline representation of tracks for graphing is located in the constrols a
 
 Provides a common, typed interface for components and composition functions to access singleton state like `trackStore`, `selectedTrackId`, and many others.
 
-This pattern has similar trade-offs to Vuex; It makes component re-use with different state more difficult.  The provide/inject style using typed functions provides similar type safety and DRY advantages while allowing downstream library consumers to wrap and customize state, such as with chained computed properties.
+This pattern makes component re-use with different state more difficult.  The provide/inject style using typed functions provides similar type safety and DRY advantages while allowing downstream library consumers to wrap and customize state, such as with chained computed properties.
 
 ``` typescript
 /* Example consumer */
@@ -203,7 +151,7 @@ The use{x} files in this folder pertain directly to media or annotation informat
 
 `useEventChart` and `useLineChart` take the visible tracks and format the data for drawing in swimlane or line graph formats
 
-`useAttributes` provide a reactive list of templates to show the attributes to the user.  Attribute Filters and generation of Attribute Graphs are also configured and retrieved through `useAttributes`.  Attributes that don't have a template defined in the metadata will not be shown to the user.  On import the backend (both web and desktop) will attempt to auto generate these attribute templates based on the values provided.
+`useAttributes` provide a reactive list of templates to show the attributes to the user.  Attribute Filters and generation of Attribute Graphs are also configured and retrieved through `useAttributes`.  Attributes that don't have a template defined in the metadata will not be shown to the user.  On import the backend will attempt to auto generate these attribute templates based on the values provided.
 
 ## DIVE Interface (/dive-common)
 
@@ -219,33 +167,8 @@ Recipes (`./dive-common/recipes/`) allow for custom workflows when creating anno
 
 ## Tests
 
-Note that `tsconfig.spec.json` is an exact copy of `tsconfig.json` but the `target` and `module` are changed such that babel is not required for jest to execute tests.
+Client unit tests run with Vitest. `npm test` executes the specs under `src/`, `dive-common/`, and `platform/`.
 
 ## Typescript vue-media-annotator library
 
-Parts of the annotator in `src/` can be included from an external annotator library.  Requires `@vue/composition-api`.
-
-``` bash
-npm install vue-media-annotator
-```
-
-Now include the parts you want.
-
-``` js
-import {
-  providers,
-  use,
-  Track,
-  components,
-} from 'vue-media-annotator/lib';
-
-const {
-  VideoAnnotator, LayerManager, Controls, Timeline, LineChart,
-} = components;
-```
-
-> **Note** that you must abandon `vuetify-loader` in order to use this lib.  It relies on vuetify's components to be registered with the global context, which doesn't happen with an a-la-carte installation.
-
-> **Note** you can clone this repo, use `npm link`, and `npm link vue-media-annotator` in your own project to modify the source library as you go.  You'll have to `npm run build:lib` after changes, and you must `mv node_modeles/ node_modules.old/` in order to prevent your consumer app from using this project's `node_modules` libs instead of yours.  This could cause problems like multiple instances of vue or composition api.
-
-The above problems are known and we are working to solve them.
+DIVE-DSA does not publish a JavaScript library build. The npm package `dive-dsa` ships the web client `dist/` only, and the published tarball does not contain `lib/`. The [`vue-media-annotator`](https://www.npmjs.com/package/vue-media-annotator) package is maintained by upstream DIVE, not this repository. Inside this repo, `vue-media-annotator` is a Vite/TypeScript alias to `client/src`. The unused Vue 2 rollup library build was removed because no in-repo, documented, or published consumer of the DIVE-DSA `lib/` output was found.

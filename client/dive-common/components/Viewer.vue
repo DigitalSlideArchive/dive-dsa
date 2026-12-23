@@ -3,8 +3,8 @@
 import {
   defineComponent, ref, toRef, computed, Ref, reactive, watch, inject, nextTick, onBeforeUnmount,
 } from 'vue';
-import type { Vue } from 'vue/types/vue';
-import type Vuetify from 'vuetify/lib';
+import type { ComponentPublicInstance } from 'vue';
+import type { ThemeInstance } from 'vuetify';
 import { cloneDeep } from 'lodash';
 
 /* VUE MEDIA ANNOTATOR */
@@ -57,7 +57,7 @@ import context from 'dive-common/store/context';
 import { DiveConfiguration, UISettingsKey } from 'vue-media-annotator/ConfigurationManager';
 import ImageEnhancementsVue from 'vue-media-annotator/components/ImageEnhancements.vue';
 import RevisionHistoryVue from 'platform/web-girder/views/RevisionHistory.vue';
-import { useStore } from 'platform/web-girder/store/types';
+import { useUser } from 'platform/web-girder/store/useUser';
 import UseTimelineFilters from 'vue-media-annotator/use/useTimelineFilters';
 import { checkAttributes } from 'dive-common/use/useActions';
 import SlicerTaskRunnerVue from 'platform/web-girder/views/SlicerTaskRunner.vue';
@@ -68,7 +68,7 @@ import { getDiveConfiguration } from 'platform/web-girder/api/dataset.service';
 import { readConfigFolderIdFromUrl } from 'vue-media-annotator/use/configFolderParam';
 import { putDiveMetadataLastModified } from 'platform/web-girder/api/divemetadata.service';
 import { OverlayPreferences } from 'vue-media-annotator/types';
-import { useRoute } from 'vue-router/composables';
+import { useRoute } from 'vue-router';
 import AttributeShortcutToggle from './Attributes/AttributeShortcutToggle.vue';
 import GroupSidebarVue from './GroupSidebar.vue';
 import MultiCamToolsVue from './MultiCamTools.vue';
@@ -116,6 +116,10 @@ export default defineComponent({
       type: Boolean,
       default: false,
     },
+    readOnlyReason: {
+      type: String,
+      default: '',
+    },
   },
   setup(props, ctx) {
     const { prompt } = usePrompt();
@@ -124,7 +128,7 @@ export default defineComponent({
     const datasetId = toRef(props, 'id');
     const multiCamList: Ref<string[]> = ref(['singleCam']);
     const defaultCamera = ref('singleCam');
-    const playbackComponent = ref(undefined as Vue | undefined);
+    const playbackComponent = ref(undefined as ComponentPublicInstance | undefined);
     const readonlyState = computed(() => props.readOnlyMode || props.revision !== undefined);
     const {
       aggregateController,
@@ -151,7 +155,7 @@ export default defineComponent({
     const progress = reactive({
       // Loaded flag prevents annotator window from populating
       // with stale data from props, for example if a persistent store
-      // like vuex is used to drive them.
+      // like a persistent global store is used to drive them.
       loaded: false,
       // Tracks loaded
       progress: 0,
@@ -180,9 +184,9 @@ export default defineComponent({
       return 'track';
     });
 
-    const store = useStore();
+    const { user } = useUser();
     const isConfigOwnerAdmin = computed(() => {
-      const currentUser = store.state.User.user as ({
+      const currentUser = user.value as ({
         admin?: boolean;
         _id?: string;
         groups?: string[];
@@ -224,7 +228,7 @@ export default defineComponent({
       }
     });
 
-    const vuetify = inject('vuetify') as Vuetify;
+    const vuetify = inject('vuetify') as { theme: ThemeInstance };
     const trackStyleManager = new StyleManager({ markChangesPending, vuetify });
     const groupStyleManager = new StyleManager({ markChangesPending, vuetify });
     const visualMaskStyleManager = new StyleManager({ markChangesPending, vuetify });
@@ -387,7 +391,7 @@ export default defineComponent({
       trackStyleManager,
       selectedTrackId,
       cameraStore,
-      login: store.state.User.user?.login || '',
+      login: user.value?.login || '',
     });
 
     const allSelectedIds = computed(() => {
@@ -1007,9 +1011,9 @@ export default defineComponent({
     /* On a reload this will watch the controls element and add on observer
      * so that once done loading the or if the controlsRef is collapsed it will resize all cameras
     */
-    watch(controlsRef, (previous) => {
+    watch(controlsRef, (next, previous) => {
       if (previous) observer.unobserve(previous.$el);
-      if (controlsRef.value) observer.observe(controlsRef.value.$el);
+      if (next) observer.observe(next.$el);
     });
     watch([controlsCollapsed, sideBarCollapsed], async () => {
       await nextTick();
@@ -1118,6 +1122,7 @@ export default defineComponent({
         trackStyleManager,
         visibleModes,
         readOnlyMode: readonlyState,
+        readOnlyReason: toRef(props, 'readOnlyReason'),
         imageEnhancements,
         masks: {
           getMask, getRLEMask, getCroppedMask, setMaskColorResolver, editorFunctions, editorOptions,
@@ -1258,9 +1263,12 @@ export default defineComponent({
 </script>
 
 <template>
-  <v-main class="viewer">
+  <v-main
+    data-testid="annotator-shell"
+    class="viewer"
+  >
     <v-app-bar
-      app
+      data-testid="annotator-appbar"
       class="flex-nowrap"
     >
       <slot name="title" />
@@ -1273,7 +1281,7 @@ export default defineComponent({
         </template>
       </prev-next>
       <span
-        class="title pl-3 flex-row"
+        class="text-title-large pl-3 flex-row"
         style="white-space:nowrap;overflow:hidden;text-overflow: ellipsis;"
       >
         {{ datasetName }}
@@ -1283,23 +1291,26 @@ export default defineComponent({
           style="line-height:0.2em;"
         >
           <v-tooltip
-            bottom
+            location="bottom"
           >
-            <template #activator="{ on }">
+            <template #activator="{ props }">
               <v-chip
-                class="warning pr-1"
+                class="bg-warning pr-1"
                 style="white-space:nowrap;display:inline"
-                small
-                v-on="on"
+                size="small"
+                v-bind="props"
               >
                 Read Only Mode
                 <v-icon
                   class="pl-1"
-                  small
+                  size="small"
                 >mdi-information-outline</v-icon>
               </v-chip>
             </template>
-            <span>Read Only Mode: Editing, Deleting and Importing actions are disabled</span>
+            <span>
+              Read Only Mode<template v-if="readOnlyReason"> ({{ readOnlyReason }})</template>:
+              Editing, Deleting and Importing actions are disabled
+            </span>
           </v-tooltip>
         </div>
       </span>
@@ -1307,11 +1318,12 @@ export default defineComponent({
       <template #extension>
         <v-tooltip
           v-if="getUISetting('UISideBar')"
-          bottom
+          location="bottom"
         >
-          <template #activator="{ on }">
+          <template #activator="{ props }">
             <v-icon
-              v-on="on"
+              data-testid="annotator-sidebar-mode-btn"
+              v-bind="props"
               @click="sideBarCollapsed = !sideBarCollapsed"
             >
               {{ sideBarCollapsed ? 'mdi-chevron-right-box' : 'mdi-chevron-left-box' }}
@@ -1331,14 +1343,14 @@ export default defineComponent({
             overlays: overlays ? [...overlays] : [],
             groupEditActive: editingGroupId !== null,
           }"
+          v-model:tail-settings="clientSettings.annotatorPreferences.trackTails"
+          v-model:overlay-settings="clientSettings.annotatorPreferences.overlays"
           :get-u-i-setting="getUISetting"
-          :tail-settings.sync="clientSettings.annotatorPreferences.trackTails"
-          :overlay-settings.sync="clientSettings.annotatorPreferences.overlays"
           :attribute-key="attributeKeyVisible"
           @set-annotation-state="handler.setAnnotationState"
           @exit-edit="handler.trackAbort"
         >
-          <template slot="delete-controls">
+          <template #delete-controls>
             <delete-controls
               v-bind="{ editingMode, selectedFeatureHandle }"
               class="mr-2"
@@ -1347,7 +1359,7 @@ export default defineComponent({
               @toggle-time="handler.toggleKeyFrame"
             />
           </template>
-          <template slot="additional-controls">
+          <template #additional-controls>
             <MaskEditor
               v-if="editingMode === 'Mask'"
               @set-annotation-state="handler.setAnnotationState"
@@ -1362,18 +1374,21 @@ export default defineComponent({
         <v-spacer v-else />
         <v-select
           v-if="multiCamList.length > 1"
-          :value="selectedCamera"
+          :model-value="selectedCamera"
           :items="multiCamList"
           label="Camera"
-          class="shrink"
+          class="flex-grow-0"
           style="width: 180px;"
-          outlined
+          variant="outlined"
           hide-details
-          dense
-          @change="changeCamera"
+          density="compact"
+          @update:model-value="changeCamera"
         >
-          <template #item="{ item }">
-            {{ item }} {{ item === defaultCamera ? '(Default)' : '' }}
+          <template #item="{ props: itemProps, item }">
+            <v-list-item
+              v-bind="itemProps"
+              :title="`${item} ${item === defaultCamera ? '(Default)' : ''}`"
+            />
           </template>
         </v-select>
         <v-divider
@@ -1382,6 +1397,7 @@ export default defineComponent({
         />
         <v-icon
           v-if="getUISetting('UIContextBar') && Object.values(context.componentMap).length && getUISetting('UIContextBarNotStatic')"
+          data-testid="annotator-context-toggle-btn"
           @click="context.toggle()"
         >
           {{ context.state.active ? 'mdi-chevron-right-box' : 'mdi-chevron-left-box' }}
@@ -1400,21 +1416,20 @@ export default defineComponent({
 
       <v-tooltip
         v-if="getUISetting('UISave')"
-        bottom
+        location="bottom"
         :disabled="!readonlyState"
       >
-        <template #activator="{ on }">
+        <template #activator="{ props }">
           <v-badge
-            overlap
-            bottom
+            location="bottom end"
             :color="readonlyState ? 'warning' : undefined"
             :icon="readonlyState ? 'mdi-exclamation-thick' : undefined"
             :content="!readonlyState ? pendingSaveCount : undefined"
-            :value="readonlyState || pendingSaveCount > 0"
+            :model-value="readonlyState || pendingSaveCount > 0"
             offset-x="14"
             offset-y="18"
           >
-            <div v-on="on">
+            <div v-bind="props">
               <v-btn
                 icon
                 :disabled="readonlyState || pendingSaveCount === 0 || saveInProgress"
@@ -1430,6 +1445,7 @@ export default defineComponent({
     </v-app-bar>
 
     <v-row
+      data-testid="annotator-layout-standard"
       no-gutters
       class="fill-height"
       style="min-width: 700px;"
@@ -1441,11 +1457,11 @@ export default defineComponent({
         @track-seek="aggregateController.seek($event)"
       >
         <template v-if="context.state.active !== 'TypeThreshold'">
-          <v-divider />
+          <v-divider class="flex-0-0" />
           <ConfidenceFilter
             v-if="getUISetting('UIConfidenceThreshold')"
+            v-model:confidence="confidenceFilters.default"
             class="ma-2 mb-0"
-            :confidence.sync="confidenceFilters.default"
             @end="saveThreshold"
           >
             <a
@@ -1459,9 +1475,9 @@ export default defineComponent({
         </template>
       </sidebar>
       <v-col
+        data-testid="annotator-main"
         style="position: relative;"
-        class="d-flex flex-column grow"
-        dense
+        class="d-flex flex-column flex-grow-1 flex-shrink-0"
       >
         <div
           v-if="progress.loaded"
@@ -1470,13 +1486,17 @@ export default defineComponent({
             { bind: 'r', handler: () => aggregateController.resetZoom() },
             { bind: 'esc', handler: handleEscape },
           ]"
-          class="d-flex flex-column grow"
+          class="d-flex flex-column flex-grow-1 flex-shrink-0"
         >
-          <div class="d-flex grow">
+          <div
+            data-testid="annotator-camera-panes"
+            class="d-flex flex-grow-1 flex-shrink-0"
+          >
             <div
               v-for="camera in multiCamList"
               :key="camera"
-              class="d-flex flex-column grow"
+              :data-testid="'annotator-camera-pane-' + camera"
+              class="d-flex flex-column flex-grow-1 flex-shrink-0"
               :style="{ height: `calc(100% - ${controlsHeight}px)` }"
               @mousedown.left="changeCamera(camera, $event)"
               @mouseup.right="changeCamera(camera, $event)"
@@ -1509,7 +1529,7 @@ export default defineComponent({
           </div>
           <ControlsContainer
             ref="controlsRef"
-            :collapsed.sync="controlsCollapsed"
+            v-model:collapsed="controlsCollapsed"
             v-bind="{
               lineChartData, eventChartData, groupChartData, datasetType,
             }"
@@ -1519,6 +1539,7 @@ export default defineComponent({
         </div>
         <div
           v-else
+          data-testid="annotator-loading"
           class="d-flex justify-center align-center fill-height"
         >
           <v-alert
@@ -1534,7 +1555,7 @@ export default defineComponent({
           <v-progress-circular
             v-else
             :indeterminate="progressValue === 0"
-            :value="progressValue"
+            :model-value="progressValue"
             size="100"
             width="15"
             color="light-blue"
@@ -1572,5 +1593,16 @@ html {
 
 .text-xs-center {
   text-align: center !important;
+}
+
+// v2 toolbar rows were padded 4px 16px (v4: none).
+.viewer .v-app-bar .v-toolbar__content,
+.viewer .v-app-bar .v-toolbar__extension {
+  padding: 4px 16px;
+}
+
+// v2 toolbars made default-size icon buttons 48px (v4/G-2: 36px).
+.viewer .v-app-bar .v-toolbar__content .v-btn--icon.v-btn--size-default {
+  --v-btn-height: 48px;
 }
 </style>

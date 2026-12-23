@@ -49,7 +49,10 @@ export default defineComponent({
       }
     };
     const deleteChip = (item: string) => {
-      currentEditTypeFilter.value.splice(currentEditTypeFilter.value.findIndex((data) => data === item));
+      const index = currentEditTypeFilter.value.indexOf(item);
+      if (index !== -1) {
+        currentEditTypeFilter.value.splice(index, 1);
+      }
     };
 
     const cancel = () => {
@@ -100,7 +103,7 @@ export default defineComponent({
 </script>
 
 <template>
-  <v-card>
+  <v-card data-testid="config-timeline-filter-settings">
     <h2>Filter Timelines</h2>
     <v-btn
       @click="$emit('add-timeline')"
@@ -110,7 +113,8 @@ export default defineComponent({
     <v-row
       v-for="(timeline, index) in filterTimelines"
       :key="timeline.name"
-      dense
+      :data-testid="'timeline-filter-row-' + index"
+      density="compact"
     >
       <v-col>
         {{ timeline.name }}
@@ -133,7 +137,7 @@ export default defineComponent({
         class="pa-3"
         style="border: 2px solid white"
       >
-        <v-row dense>
+        <v-row density="compact">
           <v-text-field
             v-model="currentEditName"
             label="Name"
@@ -143,28 +147,29 @@ export default defineComponent({
             label="Enabled"
           />
         </v-row>
-        <v-row dense>
+        <v-row density="compact">
           <v-text-field
             v-model.number="currentEditConfidenceFilter"
             label="Confidence Filter"
           />
         </v-row>
-        <v-row dense>
+        <v-row density="compact">
           <v-col class="mx-3">
             <v-select
               v-model="currentEditTypeFilter"
               :items="types"
               multiple
               clearable
-              deletable-chips
+              closable-chips
               chips
               label="Filter Types"
             >
-              <template #selection="{ item }">
+              <template #chip="{ item }">
                 <v-chip
-                  close
+                  closable
                   :color="typeStylingRef.color(item)"
-                  text-color="gray"
+                  variant="flat"
+                  :style="{ color: 'gray' }"
                   @click:close="deleteChip(item)"
                 >
                   {{ item }}
@@ -175,7 +180,7 @@ export default defineComponent({
         </v-row>
         <v-row
           v-if="currentEditAttributes"
-          dense
+          density="compact"
         >
           <attribute-filter
             :data="currentEditAttributes"
@@ -186,8 +191,7 @@ export default defineComponent({
         <v-card-actions>
           <v-spacer />
           <v-btn
-            depressed
-            text
+            variant="text"
             @click="cancel()"
           >
             Cancel

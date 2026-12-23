@@ -4,7 +4,7 @@ import {
 } from 'vue';
 import TooltipButton from 'vue-media-annotator/components/TooltipButton.vue';
 import { useConfiguration, useHandler } from 'vue-media-annotator/provides';
-import { useRouter } from 'vue-router/composables';
+import { useRouter } from 'vue-router';
 import { readConfigFolderIdFromUrl } from 'vue-media-annotator/use/configFolderParam';
 
 export default defineComponent({
@@ -74,13 +74,15 @@ export default defineComponent({
 
 <template>
   <v-row
-    dense
+    density="compact"
     class="flex-nowrap"
   >
-    <span class="mr-4">
+    <span
+      v-if="previous"
+      v-mousetrap="{ bind: '[', handler: () => previous && gotoId(previous.id) }"
+      class="mr-4"
+    >
       <tooltip-btn
-        v-if="previous"
-        v-mousetrap="{ bind: '[', handler: () => previous && gotoId(previous.id) }"
         class="mr-4"
         icon="mdi-chevron-left"
         :tooltip-text="`Go to Previous Dataset: ${previous.name}`"
@@ -90,10 +92,12 @@ export default defineComponent({
       />
     </span>
     <slot name="middle" />
-    <span class="ml-4">
+    <span
+      v-if="next"
+      v-mousetrap="{ bind: ']', handler: () => next && gotoId(next.id) }"
+      class="ml-4"
+    >
       <tooltip-btn
-        v-if="next"
-        v-mousetrap="{ bind: ']', handler: () => next && gotoId(next.id) }"
         class="pl-4"
         icon="mdi-chevron-right"
         :tooltip-text="`Go to Next Dataset: ${next.name}`"

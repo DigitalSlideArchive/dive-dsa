@@ -43,6 +43,7 @@ export default defineComponent({
 
 <template>
   <StackedVirtualSidebarContainer
+    data-testid="sidebar-group"
     :width="width"
     :enable-slot="false"
   >
@@ -56,7 +57,7 @@ export default defineComponent({
         group
         class="flex-shrink-1 flex-grow-1"
       />
-      <v-divider />
+      <v-divider class="flex-0-0" />
       <GroupList
         class="flex-grow-0 flex-shrink-0"
         :height="bottomHeight"

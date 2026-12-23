@@ -26,8 +26,8 @@ export default defineComponent({
 </script>
 
 <template>
-  <div class="mx-4">
-    <span class="text-body-2">
+  <div data-testid="context-panel-image-enhancements" class="mx-4">
+    <span class="text-body-medium">
       Controls for adjusting images.
     </span>
     <v-divider class="my-3" />
@@ -39,11 +39,11 @@ export default defineComponent({
       thumb-label="always"
       label="Contrast:"
       class="my-4"
-      @input="modifyValue"
+      @update:model-value="modifyValue"
     />
     <v-btn
       block
-      depressed
+      variant="flat"
       color="warning"
       class="my-2"
       @click="range = [0, 255]; modifyValue()"

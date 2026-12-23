@@ -43,41 +43,41 @@ export default defineComponent({
 </script>
 
 <template>
-  <v-card>
+  <v-card data-testid="uisettings-sidebar">
     <v-card-title>Side Bar Settings</v-card-title>
     <v-card-text>
       <div>
-        <v-row dense>
+        <v-row density="compact">
           <v-switch
             v-model="UITrackTypes"
             label="Track Types"
           />
         </v-row>
-        <v-row dense>
+        <v-row density="compact">
           <v-switch
             v-model="UIConfidenceThreshold"
             label="Confidence Threshold"
           />
         </v-row>
-        <v-row dense>
+        <v-row density="compact">
           <v-switch
             v-model="UITrackList"
             label="Track List"
           />
         </v-row>
-        <v-row dense>
+        <v-row density="compact">
           <v-switch
             v-model="UITrackDetails"
             label="Track Details (Attributes)"
           />
         </v-row>
-        <v-row dense>
+        <v-row density="compact">
           <v-switch
             v-model="UIAttributeSettings"
             label="Attribute Settings"
           />
         </v-row>
-        <v-row dense>
+        <v-row density="compact">
           <v-switch
             v-model="UIAttributeAdding"
             label="Adding Attributes"

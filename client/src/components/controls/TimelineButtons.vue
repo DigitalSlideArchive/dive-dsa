@@ -150,39 +150,37 @@ export default defineComponent({
       <v-menu
         v-if="timelineConfigsList.length > 1"
         :close-on-content-click="true"
-        top
-        offset-y
-        nudge-left="3"
+        location="top start"
+        :offset="8"
         open-on-hover
         close-delay="500"
         open-delay="250"
-        rounded="lg"
       >
-        <template #activator="{ on }">
-          <v-btn depressed x-small outlined class="mr-1" v-on="on">
+        <template #activator="{ props }">
+          <v-btn variant="outlined" size="x-small" class="mr-1" v-bind="props">
             {{ activeTimelineConfig?.name || `${activeConfigIndex}` }}
-            <v-icon class="pa-0 pl-2" x-small>mdi-chevron-down-box</v-icon>
+            <v-icon class="pa-0 pl-2" size="x-small">mdi-chevron-down-box</v-icon>
           </v-btn>
         </template>
-        <v-card outlined>
-          <v-list dense>
+        <v-card border>
+          <v-list density="compact">
             <v-list-item
               v-for="(config, index) in timelineConfigsList"
               :key="index"
               :class="{ 'v-list-item--active': index === activeConfigIndex }"
               @click="switchTimelineConfig(index)"
             >
-              <v-list-item-content>
-                <v-list-item-title>
-                  {{ config.name || `${index}` }}
-                </v-list-item-title>
-              </v-list-item-content>
+
+              <v-list-item-title>
+                {{ config.name || `${index}` }}
+              </v-list-item-title>
+
             </v-list-item>
           </v-list>
         </v-card>
       </v-menu>
       <!-- Single timeline config - show name only, no dropdown -->
-      <v-btn v-else depressed x-small outlined class="mr-1">
+      <v-btn v-else variant="outlined" size="x-small" class="mr-1">
         {{ activeTimelineConfig?.name || "Timeline" }}
       </v-btn>
     </span>
@@ -191,42 +189,40 @@ export default defineComponent({
       <span v-if="timelineListBtns.length > 3">
         <v-menu
           :close-on-content-click="true"
-          top
-          offset-y
-          nudge-left="3"
+          location="top start"
+          :offset="8"
           open-on-hover
           close-delay="500"
           open-delay="250"
-          rounded="lg"
         >
-          <template #activator="{ on }">
-            <v-btn depressed x-small outlined class="mr-1" v-on="on">
+          <template #activator="{ props }">
+            <v-btn variant="outlined" size="x-small" class="mr-1" v-bind="props">
               Timelines
-              <v-icon class="pa-0 pl-2" x-small>mdi-chevron-down-box</v-icon>
+              <v-icon class="pa-0 pl-2" size="x-small">mdi-chevron-down-box</v-icon>
             </v-btn>
           </template>
-          <v-card outlined>
-            <v-list dense>
+          <v-card border>
+            <v-list density="compact">
               <v-list-item
                 v-for="item in timelineListBtns"
                 :key="item.name"
                 style="align-items: center"
                 @click="toggleView(item.name)"
               >
-                <v-list-item-content>
-                  <v-list-item-title>
-                    <v-icon v-if="iconMap[item.type]" x-small class="mr-1">
-                      {{ iconMap[item.type] }} </v-icon>{{ item.name }}
-                    <v-btn
-                      v-if="item.dismissed"
-                      small
-                      color="success"
-                      class="mx-2"
-                      @click="$emit('enable', item.name)"
-                    >
-                      Enable</v-btn>
-                  </v-list-item-title>
-                </v-list-item-content>
+
+                <v-list-item-title>
+                  <v-icon v-if="iconMap[item.type]" size="x-small" class="mr-1">
+                    {{ iconMap[item.type] }} </v-icon>{{ item.name }}
+                  <v-btn
+                    v-if="item.dismissed"
+                    size="small"
+                    color="success"
+                    class="mx-2"
+                    @click="$emit('enable', item.name)"
+                  >
+                    Enable</v-btn>
+                </v-list-item-title>
+
               </v-list-item>
             </v-list>
           </v-card>
@@ -238,56 +234,52 @@ export default defineComponent({
           :key="item.name"
           class="ml-1"
           :class="{ 'timeline-button': currentView !== item.name || collapsed }"
-          depressed
-          :outlined="currentView === item.name && !collapsed"
-          x-small
+          :variant="currentView === item.name && !collapsed ? 'outlined' : 'flat'"
+          size="x-small"
           tab-index="-1"
           @click="toggleView(item.name)"
         >
-          <v-icon v-if="iconMap[item.type]" x-small>
+          <v-icon v-if="iconMap[item.type]" size="x-small">
             {{ iconMap[item.type] }} </v-icon>{{ item.name }}
         </v-btn>
       </span>
       <span v-else-if="timelineBtns.length > 3">
         <v-menu
           :close-on-content-click="true"
-          top
-          offset-y
-          nudge-left="3"
+          location="top start"
+          :offset="8"
           open-on-hover
           close-delay="500"
           open-delay="250"
-          rounded="lg"
         >
-          <template #activator="{ on }">
+          <template #activator="{ props }">
             <v-btn
-              depressed
-              x-small
-              :outlined="timelineBtns.map((item) => item.name).includes(currentView)"
+              :variant="timelineBtns.map((item) => item.name).includes(currentView) ? 'outlined' : 'flat'"
+              size="x-small"
               class="mr-1"
-              v-on="on"
+              v-bind="props"
             >
-              <v-icon v-if="iconMap[currentViewType]" x-small>{{
+              <v-icon v-if="iconMap[currentViewType]" size="x-small">{{
                 iconMap[currentViewType]
               }}</v-icon>
               {{ currentView }}
-              <v-icon class="pa-0 pl-2" x-small>mdi-chevron-down-box</v-icon>
+              <v-icon class="pa-0 pl-2" size="x-small">mdi-chevron-down-box</v-icon>
             </v-btn>
           </template>
-          <v-card outlined>
-            <v-list dense>
+          <v-card border>
+            <v-list density="compact">
               <v-list-item
                 v-for="item in timelineBtns"
                 :key="item.name"
                 style="align-items: center"
                 @click="toggleView(item.name)"
               >
-                <v-list-item-content>
-                  <v-list-item-title>
-                    <v-icon v-if="iconMap[item.type]" x-small class="mr-1">
-                      {{ iconMap[item.type] }} </v-icon>{{ item.name }}
-                  </v-list-item-title>
-                </v-list-item-content>
+
+                <v-list-item-title>
+                  <v-icon v-if="iconMap[item.type]" size="x-small" class="mr-1">
+                    {{ iconMap[item.type] }} </v-icon>{{ item.name }}
+                </v-list-item-title>
+
               </v-list-item>
             </v-list>
           </v-card>

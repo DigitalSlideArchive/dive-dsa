@@ -1,5 +1,7 @@
 <script lang="ts">
-import { computed, defineComponent, ref } from 'vue';
+import {
+  computed, defineComponent, ref, mergeProps,
+} from 'vue';
 import { useGirderRest } from 'platform/web-girder/plugins/girder';
 import { UISettingsKey } from 'vue-media-annotator/ConfigurationManager';
 import { useConfiguration } from 'vue-media-annotator/provides';
@@ -58,6 +60,7 @@ export default defineComponent({
       isAdminOwner,
       getUISetting,
       hasConfig,
+      mergeProps,
     };
   },
 });
@@ -68,17 +71,16 @@ export default defineComponent({
     v-if="isAdminOwner"
     v-model="menuOpen"
     :close-on-content-click="false"
-    :nudge-width="120"
     v-bind="menuOptions"
     max-width="280"
   >
-    <template #activator="{ on: menuOn }">
-      <v-tooltip bottom>
-        <template #activator="{ on: tooltipOn }">
+    <template #activator="{ props: menuProps }">
+      <v-tooltip location="bottom">
+        <template #activator="{ props: tooltipProps }">
           <v-btn
+            data-testid="topbar-configuration-btn"
             class="ma-0"
-            v-bind="buttonOptions"
-            v-on="{ ...tooltipOn, ...menuOn }"
+            v-bind="mergeProps(buttonOptions, tooltipProps, menuProps)"
           >
             <div>
               <v-icon>
@@ -96,8 +98,8 @@ export default defineComponent({
         <span> Tools for Generating/Modifying Tracks</span>
       </v-tooltip>
     </template>
-    <template>
-      <v-card>
+    <template #default>
+      <v-card data-testid="topbar-configuration-menu">
         <v-card-title>Tools</v-card-title>
         <v-card-text>
           <v-row>

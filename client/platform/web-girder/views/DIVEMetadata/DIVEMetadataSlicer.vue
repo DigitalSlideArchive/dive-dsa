@@ -7,12 +7,12 @@ import {
 } from 'vue';
 import { GirderSlicerTasksIntegrated } from 'vue-girder-slicer-cli-ui';
 import type { XMLBaseValue } from 'vue-girder-slicer-cli-ui/dist/parser/parserTypes';
-import { useStore } from 'platform/web-girder/store/types';
+import { useJobs } from 'platform/web-girder/store/useJobs';
 import { usePrompt } from 'dive-common/vue-utilities/prompt-service';
 import type { SlicerTask } from 'vue-girder-slicer-cli-ui/dist/api/girderSlicerApi';
-import { GirderJob } from '@girder/components/src';
+import type { GirderJob } from 'platform/web-girder/components/job/status';
 import { useGirderRest } from 'platform/web-girder/plugins/girder';
-import { all, Status } from '@girder/components/src/components/Job/status';
+import { all, Status } from 'platform/web-girder/components/job/status';
 import {
   runSlicerMetadataTask,
   DIVEMetadataFilter,
@@ -52,7 +52,7 @@ export default defineComponent({
   emits: ['job-complete'],
   setup(props, { emit }) {
     const girderRest = useGirderRest();
-    const store = useStore();
+    const jobs = useJobs();
     const helpDialog = ref(false);
     const mainDialog = ref(false);
     const automaticParams = ref(['DIVEVideo', 'DIVEDataset', 'DIVEMetadataRoot', 'DIVEMetadata', 'DIVEDirectory', 'girderApiUrl', 'girderToken']);
@@ -94,7 +94,7 @@ export default defineComponent({
         if (interval) {
           clearInterval(interval);
         }
-        store.commit('Jobs/setJobState', {
+        jobs.setJobState({
           jobId: resp.data._id,
           value: resp.data.status,
         });
@@ -107,7 +107,7 @@ export default defineComponent({
         if (interval) {
           clearInterval(interval);
         }
-        store.commit('Jobs/setJobState', {
+        jobs.setJobState({
           jobId: resp.data._id,
           value: resp.data.status,
         });
@@ -130,7 +130,7 @@ export default defineComponent({
       );
       jobRunning.value = true;
       // We can now check the job status:
-      store.dispatch('Jobs/updateJobs');
+      jobs.updateJobs();
       if (jobData) {
         jobId.value = jobData.data._id;
         // get Job status on internval until complete
@@ -171,14 +171,18 @@ export default defineComponent({
 </script>
 
 <template>
-  <div>
-    <v-btn v-if="!jobRunning" @click="mainDialog = true">
+  <div data-testid="metadata-slicer">
+    <v-btn
+      v-if="!jobRunning"
+      data-testid="metadata-slicer-btn"
+      @click="mainDialog = true"
+    >
       <v-icon>
         mdi-docker
       </v-icon>
     </v-btn>
     <v-card v-else class="pl-4">
-      <v-row dense align="center">
+      <v-row density="compact" class="align-center">
         <v-icon>
           mdi-docker
         </v-icon>
@@ -191,14 +195,13 @@ export default defineComponent({
         <span v-if="jobTotal > 0">Task Running: {{ jobCurrent + 1 }} of {{ jobTotal }}</span>
         <v-btn
           class="ma-1 ml-2"
-          outlined
+          variant="outlined"
           color="warning"
-          text
-          x-small
+          size="x-small"
           @click="cancelSlicerJob"
         >
           <v-icon
-            left
+            start
             class="mx-1"
           >
             mdi-cancel
@@ -206,11 +209,11 @@ export default defineComponent({
           Cancel Job
         </v-btn>
 
-        <v-progress-linear v-if="jobProgress >= 0" color="success" :value="jobProgress" height="15px" striped width="200px" style="min-width: 100px; display: inline;" />
+        <v-progress-linear v-if="jobProgress >= 0" color="success" :model-value="jobProgress" height="15px" striped width="200px" style="min-width: 100px; display: inline;" />
       </v-row>
     </v-card>
     <v-dialog v-model="mainDialog" width="800">
-      <v-card>
+      <v-card data-testid="dialog-metadata-slicer">
         <v-card-title>
           <v-row>
             <h3>Run Metadata Slicer CLI Task</h3>

@@ -59,73 +59,73 @@ export default defineComponent({
 </script>
 
 <template>
-  <v-card>
+  <v-card data-testid="uisettings-topbar">
     <v-card-title> Top Bar UI Settings</v-card-title>
     <v-card-text>
       <div>
-        <v-row dense>
+        <v-row density="compact">
           <v-switch
             v-model="UIData"
             label="Data Button"
           />
         </v-row>
-        <v-row dense>
+        <v-row density="compact">
           <v-switch
             v-model="UIJobs"
             label="Jobs Button"
           />
         </v-row>
-        <v-row dense>
+        <v-row density="compact">
           <v-switch
             v-model="UINextPrev"
             label="Next/Previous"
           />
         </v-row>
-        <v-row dense>
+        <v-row density="compact">
           <v-switch
             v-model="UISlicerCLI"
             label="Slicer CLI Button"
           />
         </v-row>
 
-        <v-row dense>
+        <v-row density="compact">
           <v-switch
             v-model="UIToolBox"
             label="Toolbox Button"
           />
         </v-row>
-        <v-row dense>
+        <v-row density="compact">
           <v-switch
             v-model="UIImport"
             label="Import Button"
           />
         </v-row>
 
-        <v-row dense>
+        <v-row density="compact">
           <v-switch
             v-model="UIExport"
             label="Export Button"
           />
         </v-row>
-        <v-row dense>
+        <v-row density="compact">
           <v-switch
             v-model="UIClone"
             label="Clone Button"
           />
         </v-row>
-        <v-row dense>
+        <v-row density="compact">
           <v-switch
             v-model="UIConfiguration"
             label="Configuration Button"
           />
         </v-row>
-        <v-row dense>
+        <v-row density="compact">
           <v-switch
             v-model="UIKeyboardShortcuts"
             label="Keyboard Shorcuts Button"
           />
         </v-row>
-        <v-row dense>
+        <v-row density="compact">
           <v-switch
             v-model="UISave"
             label="SaveButton"

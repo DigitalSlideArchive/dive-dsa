@@ -11,17 +11,18 @@ export default defineComponent({
 
 <template>
   <v-row
+    data-testid="import-multicam-choose-annotation"
     class="align-center"
     no-gutters
   >
     <v-text-field
       label="Annotation File"
       :placeholder="`Annotation File (${cameraName})`"
-      outlined
-      dense
+      variant="outlined"
+      density="compact"
       hide-details
       clearable
-      :value="trackFile"
+      :model-value="trackFile"
       class="mr-3"
       @click:clear="$emit('clear')"
     />

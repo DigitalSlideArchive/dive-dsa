@@ -7,7 +7,7 @@ export default defineComponent({
   name: 'TypePicker',
 
   props: {
-    value: {
+    modelValue: {
       type: String,
       required: true,
     },
@@ -33,20 +33,22 @@ export default defineComponent({
     },
   },
 
+  emits: ['update:modelValue'],
+
   setup(props, { emit }) {
     const data = reactive({
-      trackTypeValue: props.value,
+      trackTypeValue: props.modelValue,
       skipOnFocus: false,
     });
     const typeInputBoxRef = ref(undefined as undefined | HTMLInputElement);
 
     function input(event: InputEvent) {
       const element = event.currentTarget as HTMLInputElement;
-      emit('input', element.value);
+      emit('update:modelValue', element.value);
     }
 
     /* Update internal model if external prop changes */
-    watch(toRef(props, 'value'), (val) => { data.trackTypeValue = val; });
+    watch(toRef(props, 'modelValue'), (val) => { data.trackTypeValue = val; });
 
     function focusType() {
       if (props.selected && typeInputBoxRef.value !== undefined) {
@@ -64,11 +66,11 @@ export default defineComponent({
 
     function onBlur(e: KeyboardEvent) {
       if (data.trackTypeValue.trim() === '') {
-        data.trackTypeValue = props.value;
-      } else if (data.trackTypeValue !== props.value) {
+        data.trackTypeValue = props.modelValue;
+      } else if (data.trackTypeValue !== props.modelValue) {
         /* horrendous hack to prevent race. https://github.com/Kitware/dive/issues/475 */
         window.setTimeout(() => {
-          emit('input', data.trackTypeValue);
+          emit('update:modelValue', data.trackTypeValue);
         }, 100);
       }
       if (props.lockTypes) {
@@ -144,7 +146,7 @@ export default defineComponent({
     >
     <v-icon
       v-if="lockTypes"
-      small
+      size="small"
     >
       mdi-lock
     </v-icon>

@@ -1,18 +1,18 @@
 <script lang="ts">
 import { maskTracking } from 'platform/web-girder/api/rpc.service';
 import { cancelJob } from 'platform/web-girder/api/admin.service';
-import { useStore } from 'platform/web-girder/store/types';
+import { useGirderConfig } from 'platform/web-girder/store/useGirderConfig';
 import {
-  computed, defineComponent, Ref, ref,
+  computed, defineComponent, Ref, ref, mergeProps,
 } from 'vue';
 import {
   useDatasetId, usePendingSaveCount, useSelectedTrackId, useTime, useMasks,
   useCameraStore,
   useHandler,
 } from 'vue-media-annotator/provides';
-import type { GirderJob } from '@girder/components/src';
+import type { GirderJob } from 'platform/web-girder/components/job/status';
 import girderRest from 'platform/web-girder/plugins/girder';
-import { all } from '@girder/components/src/components/Job/status';
+import { all } from 'platform/web-girder/components/job/status';
 import Track from 'vue-media-annotator/track';
 import { MaskSAM2UpdateItem } from 'vue-media-annotator/use/useMasks';
 
@@ -57,10 +57,10 @@ export default defineComponent({
     const masks = useMasks();
     const datasetId = useDatasetId();
     const { frame } = useTime();
-    const store = useStore();
-    const maskTrackingEnabled = computed(() => store.state.GirderConfig.girderState.EnabledFeatures?.annotator.sam2MaskTracking);
-    const models = computed(() => store.state.GirderConfig.girderState.SAM2Config?.models);
-    const queues = computed(() => store.state.GirderConfig.girderState.SAM2Config?.queues);
+    const { girderState } = useGirderConfig();
+    const maskTrackingEnabled = computed(() => girderState.value.EnabledFeatures?.annotator.sam2MaskTracking);
+    const models = computed(() => girderState.value.SAM2Config?.models);
+    const queues = computed(() => girderState.value.SAM2Config?.queues);
     const menuOpen = ref(false);
 
     const selectedModel = ref(models.value?.length ? models.value[0] : 'Tiny');
@@ -165,6 +165,7 @@ export default defineComponent({
       // functions
       startTracking,
       cancelTrackingJob,
+      mergeProps,
     };
   },
 });
@@ -175,18 +176,17 @@ export default defineComponent({
     v-if="maskTrackingEnabled"
     v-model="menuOpen"
     :close-on-content-click="false"
-    :nudge-width="120"
     v-bind="menuOptions"
     max-width="280"
   >
-    <template #activator="{ on: menuOn }">
-      <v-tooltip bottom>
-        <template #activator="{ on: tooltipOn }">
+    <template #activator="{ props: menuProps }">
+      <v-tooltip location="bottom">
+        <template #activator="{ props: tooltipProps }">
           <v-btn
+            data-testid="editbar-mask-tracking-btn"
             class="ma-0"
             :color="trackingJob ? 'warning' : ''"
-            v-bind="buttonOptions"
-            v-on="{ ...tooltipOn, ...menuOn }"
+            v-bind="mergeProps(buttonOptions, tooltipProps, menuProps)"
           >
             <div>
               <v-icon>
@@ -204,25 +204,28 @@ export default defineComponent({
         <span> {{ trackingJob ? 'Running Tracking Job' : 'Using SAM2 for Segment Tracking' }}</span>
       </v-tooltip>
     </template>
-    <template>
-      <v-card v-if="!trackingJob">
+    <template #default>
+      <v-card
+        v-if="!trackingJob"
+        data-testid="editbar-mask-tracking-menu"
+      >
         <v-card-title>SAM2 Mask Tracking</v-card-title>
         <v-card-text>
-          <v-row dense>
+          <v-row density="compact">
             <v-select
               v-model="selectedModel"
               :items="models"
               label="Model"
             />
           </v-row>
-          <v-row dense>
+          <v-row density="compact">
             <v-select
               v-model="selectedQueue"
               :items="queues"
               label="Queue"
             />
           </v-row>
-          <v-row dense class="mt-6">
+          <v-row density="compact" class="mt-6">
             <v-slider
               v-model="frameCount"
               label="Track Frames"
@@ -235,18 +238,18 @@ export default defineComponent({
           <v-row>
             <v-expansion-panels>
               <v-expansion-panel class="border">
-                <v-expansion-panel-header>Advanced</v-expansion-panel-header>
-                <v-expansion-panel-content>
-                  <v-row dense>
+                <v-expansion-panel-title>Advanced</v-expansion-panel-title>
+                <v-expansion-panel-text>
+                  <v-row density="compact">
                     <v-select v-model="batchSize" :items="batchSizeOptions" label="Batch Size" style="max-width:150px" />
                     <v-tooltip
                       open-delay="100"
-                      bottom
+                      location="bottom"
                     >
-                      <template #activator="{ on }">
+                      <template #activator="{ props }">
                         <v-icon
                           class="ml-2"
-                          v-on="on"
+                          v-bind="props"
                         >
                           mdi-information
                         </v-icon>
@@ -254,16 +257,16 @@ export default defineComponent({
                       <span>Limits frame loading to X subframes to prevent running out of GPU Memory</span>
                     </v-tooltip>
                   </v-row>
-                  <v-row dense align="center">
+                  <v-row density="compact" class="align-center">
                     <v-slider v-model="notifyPercent" label="Notify %" min="0.01" max="0.5" step="0.01" hide-details /><span class="ml-2"> {{ (notifyPercent * 100).toFixed(0) }}</span>
                     <v-tooltip
                       open-delay="100"
-                      bottom
+                      location="bottom"
                     >
-                      <template #activator="{ on }">
+                      <template #activator="{ props }">
                         <v-icon
                           class="ml-2"
-                          v-on="on"
+                          v-bind="props"
                         >
                           mdi-information
                         </v-icon>
@@ -271,11 +274,11 @@ export default defineComponent({
                       <span>Updates for every X% of the frame complete</span>
                     </v-tooltip>
                   </v-row>
-                </v-expansion-panel-content>
+                </v-expansion-panel-text>
               </v-expansion-panel>
             </v-expansion-panels>
           </v-row>
-          <v-row dense class="mt-5">
+          <v-row density="compact" class="mt-5">
             <v-btn
               color="success"
               :disabled="!!disabledReason"
@@ -284,7 +287,7 @@ export default defineComponent({
               Start Tracking
             </v-btn>
           </v-row>
-          <v-row v-if="disabledReason" dense>
+          <v-row v-if="disabledReason" density="compact">
             <div style="font-size: 0.85em; color: red">
               {{ disabledReason }}
             </div>
@@ -306,11 +309,11 @@ export default defineComponent({
       <v-card v-else>
         <v-card-title>Tracking Status</v-card-title>
         <v-card-text>
-          <v-row dense>
+          <v-row density="compact">
             <v-progress-linear
               v-if="!cancelling && currentProgress > 0"
               color="primary"
-              :value="currentProgress"
+              :model-value="currentProgress"
               height="15"
             />
             <v-progress-linear
@@ -326,22 +329,22 @@ export default defineComponent({
               height="15"
             />
           </v-row>
-          <v-row v-if="cancelling" dense>
+          <v-row v-if="cancelling" density="compact">
             <h3>Cancelling</h3>
           </v-row>
-          <v-row v-else-if="!cancelling && currentProgress === 0" dense>
+          <v-row v-else-if="!cancelling && currentProgress === 0" density="compact">
             <h3>Loading Frames</h3>
           </v-row>
-          <v-row v-else dense>
+          <v-row v-else density="compact">
             <v-switch v-model="followUpdates" label="Follow Updates" />
             <v-tooltip
               open-delay="100"
-              bottom
+              location="bottom"
             >
-              <template #activator="{ on }">
+              <template #activator="{ props }">
                 <v-icon
                   class="ml-2"
-                  v-on="on"
+                  v-bind="props"
                 >
                   mdi-information
                 </v-icon>

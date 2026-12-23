@@ -15,6 +15,7 @@ export default defineComponent({
       required: true,
     },
   },
+  emits: ['delete-point', 'delete-annotation', 'toggle-time'],
 
   setup(props, { emit }) {
     const disabled = computed(() => {
@@ -55,15 +56,18 @@ export default defineComponent({
 </script>
 
 <template>
-  <span class="mx-1">
+  <span
+    data-testid="editbar-delete-controls"
+    class="mx-1"
+  >
     <v-btn
       v-if="!disabled"
       color="error"
-      depressed
-      small
+      variant="flat"
+      size="small"
       @click="deleteSelected"
     >
-      <pre class="mr-1 text-body-2">del</pre>
+      <pre class="mr-1 text-body-medium">del</pre>
       <span v-if="selectedFeatureHandle >= 0">
         point {{ selectedFeatureHandle }}
       </span>
@@ -72,7 +76,7 @@ export default defineComponent({
       </span>
       <span v-else>unselected</span>
       <v-icon
-        small
+        size="small"
         class="ml-2"
       >
         mdi-delete
@@ -81,8 +85,8 @@ export default defineComponent({
     <v-btn
       v-if="editingMode === 'Time'"
       color="primary"
-      depressed
-      small
+      variant="flat"
+      size="small"
       class="mx-1"
       @click="toggleTime"
     >

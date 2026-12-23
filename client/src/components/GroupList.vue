@@ -132,14 +132,14 @@ export default defineComponent({
 </script>
 
 <template>
-  <div class="d-flex flex-column">
-    <v-subheader class="flex-grow-1 trackHeader px-2">
+  <div data-testid="context-panel-group-list" class="d-flex flex-column">
+    <div data-testid="context-panel-group-list-header" class="flex-grow-1 trackHeader px-2">
       <v-container class="py-2">
-        <v-row align="center">
+        <v-row class="align-center">
           Groups ({{ virtualListItems.length }})
         </v-row>
       </v-container>
-    </v-subheader>
+    </div>
     <datalist id="allGroupTypesOptions">
       <option
         v-for="type in groupFilters.allTypes.value"
@@ -156,10 +156,10 @@ export default defineComponent({
       :items="virtualListItems"
       :item-height="data.itemHeight"
       :height="height - 38"
-      bench="1"
     >
-      <template #default="{ item }">
+      <template #default="{ item, index }">
         <group-item
+          :data-testid="'context-panel-group-row-' + index"
           v-bind="getItemProps(item)"
         />
       </template>

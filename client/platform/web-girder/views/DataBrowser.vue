@@ -4,10 +4,12 @@ import {
 } from 'vue';
 import {
   GirderFileManager, getLocationType, GirderModel,
-} from '@girder/components/src';
+} from '@girder/components';
 import { itemsPerPageOptions } from 'dive-common/constants';
 import { clientSettings } from 'dive-common/store/settings';
-import { useStore, LocationType } from '../store/types';
+import { LocationType } from '../store/types';
+import { useLocation } from '../store/useLocation';
+import { useJobs } from '../store/useJobs';
 import { useLaunchConfigs } from '../use/useLaunchConfigs';
 import Upload from './Upload.vue';
 import LaunchButtons from './LaunchButtons.vue';
@@ -22,14 +24,14 @@ export default defineComponent({
 
   setup() {
     const fileManager = ref();
-    const store = useStore();
     const uploading = ref(false);
     const uploaderDialog = ref(false);
-    const locationStore = store.state.Location;
-    const { getters } = store;
+    const {
+      location, selected, locationIsViameFolder, setRouteFromLocation,
+    } = useLocation();
 
-    function setLocation(location: LocationType) {
-      store.dispatch('Location/setRouteFromLocation', location);
+    function setLocation(nextLocation: LocationType) {
+      setRouteFromLocation(nextLocation);
     }
 
     function handleNotification() {
@@ -59,15 +61,15 @@ export default defineComponent({
     }
 
     const shouldShowUpload = computed(() => (
-      locationStore.location
-      && !getters['Location/locationIsViameFolder']
-      && getLocationType(locationStore.location) === 'folder'
-      && !locationStore.selected.length
+      location.value
+      && !locationIsViameFolder.value
+      && getLocationType(location.value) === 'folder'
+      && !selected.value.length
     ));
 
     // Resolve launch configs once per browse location, never per row
     const { launchConfigs, load } = useLaunchConfigs();
-    watch(() => locationStore.location, (loc) => {
+    watch(location, (loc) => {
       const folder = loc && getLocationType(loc) === 'folder' ? (loc as GirderModel)._id : null;
       load(folder);
     }, { immediate: true });
@@ -79,9 +81,11 @@ export default defineComponent({
 
     return {
       fileManager,
-      locationStore,
+      location,
+      selected,
+      locationIsViameFolder,
+      datasetRunningState: useJobs().datasetRunningState,
       launchConfigs,
-      getters,
       shouldShowUpload,
       uploaderDialog,
       uploading,
@@ -102,14 +106,16 @@ export default defineComponent({
 <template>
   <GirderFileManager
     ref="fileManager"
-    v-model="locationStore.selected"
-    :selectable="!getters['Location/locationIsViameFolder']"
+    v-model:items-per-page="clientSettings.rowsPerPage"
+    :selected="selected"
+    data-testid="girder-data-browser"
+    :selectable="!locationIsViameFolder"
     :new-folder-enabled="
-      !locationStore.selected.length && !getters['Location/locationIsViameFolder']
+      !selected.length && !locationIsViameFolder
     "
-    :location="locationStore.location"
-    :items-per-page.sync="clientSettings.rowsPerPage"
+    :location="location"
     :items-per-page-options="itemsPerPageOptions"
+    @update:selected="selected = [...$event]"
     @update:location="setLocation($event)"
   >
     <template #headerwidget>
@@ -118,16 +124,18 @@ export default defineComponent({
         v-model="uploaderDialog"
         max-width="800px"
         :persistent="uploading"
+        data-testid="dialog-upload-host"
       >
-        <template #activator="{ on }">
+        <template #activator="{ props }">
           <v-btn
             class="ma-0"
-            text
-            small
-            v-on="on"
+            variant="text"
+            size="small"
+            data-testid="girder-upload-btn"
+            v-bind="props"
           >
             <v-icon
-              left
+              start
               color="accent"
             >
               mdi-file-upload
@@ -136,16 +144,16 @@ export default defineComponent({
           </v-btn>
         </template>
         <Upload
-          :location="locationStore.location"
+          :location="location"
           @update:uploading="updateUploading"
           @close="uploaderDialog = false"
         />
       </v-dialog>
     </template>
-    <template #row="{ item }">
-      <span>{{ item.name }}</span>
+    <template #row="{ item, index }">
+      <span :data-testid="'girder-data-row-' + index">{{ item.name }}</span>
       <v-icon
-        v-if="getters['Jobs/datasetRunningState'](item._id)"
+        v-if="datasetRunningState(item._id)"
         color="warning"
         class="rotate"
       >
@@ -159,20 +167,22 @@ export default defineComponent({
       <v-btn
         v-if="isMetadataFolder(item)"
         class="ml-2"
-        x-small
+        size="x-small"
         color="purple"
-        depressed
+        variant="flat"
         :to="{ name: 'metadata', params: { id: item._id } }"
+        @click.stop
       >
         View Metadata
       </v-btn>
       <v-btn
         v-if="isClonedMetadataFolder(item)"
         class="ml-2"
-        x-small
+        size="x-small"
         color="info"
-        depressed
+        variant="flat"
         :to="{ name: 'metadata', params: { id: isClonedMetadataFolder(item).id }, query: { filter: isClonedMetadataFolder(item).filter } }"
+        @click.stop
       >
         View Metadata Filter
       </v-btn>
@@ -180,8 +190,8 @@ export default defineComponent({
       <v-chip
         v-if="(item.foreign_media_id)"
         color="white"
-        x-small
-        outlined
+        size="x-small"
+        variant="outlined"
         disabled
         class="my-0 mx-3"
       >
@@ -190,8 +200,8 @@ export default defineComponent({
       <v-chip
         v-if="(item.meta && item.meta.published)"
         color="green"
-        x-small
-        outlined
+        size="x-small"
+        variant="outlined"
         disabled
         class="my-0 mx-3"
       >

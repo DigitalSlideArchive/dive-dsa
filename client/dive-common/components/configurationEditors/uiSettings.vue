@@ -115,8 +115,15 @@ export default defineComponent({
 </script>
 
 <template>
-  <div class="ma-2">
-    <v-btn :disabled="disabled" @click="launchEditor">
+  <div
+    data-testid="config-ui-settings"
+    class="ma-2"
+  >
+    <v-btn
+      data-testid="config-ui-settings-btn"
+      :disabled="disabled"
+      @click="launchEditor"
+    >
       <span>
         UI Settings
         <br>
@@ -131,58 +138,89 @@ export default defineComponent({
       v-model="generalDialog"
       max-width="900"
     >
-      <v-card>
+      <v-card data-testid="dialog-ui-settings">
         <v-card-title>
           UI Settings
           <v-spacer />
           <v-btn
             icon
-            small
+            size="small"
             color="white"
+            variant="text"
             @click="generalDialog = false"
           >
             <v-icon
-              small
+              size="small"
             >
               mdi-close
             </v-icon>
           </v-btn>
         </v-card-title>
         <v-card-text>
-          <div class="text-h6">
-            <v-tabs v-model="currentTab">
-              <v-tab> Main </v-tab>
-              <v-tab :disabled="!UIInteractions">
+          <div class="text-title-large">
+            <v-tabs
+              v-model="currentTab"
+              data-testid="dialog-ui-settings-tabs"
+            >
+              <v-tab value="Main"> Main </v-tab>
+              <v-tab
+                value="Interactions"
+                :disabled="!UIInteractions"
+              >
                 Interactions
               </v-tab>
-              <v-tab :disabled="!UITopBar">
+              <v-tab
+                value="TopBar"
+                :disabled="!UITopBar"
+              >
                 TopBar
               </v-tab>
-              <v-tab :disabled="!UIToolBar">
+              <v-tab
+                value="ToolBar"
+                :disabled="!UIToolBar"
+              >
                 ToolBar
               </v-tab>
-              <v-tab :disabled="!UISideBar">
+              <v-tab
+                value="Sidebar"
+                :disabled="!UISideBar"
+              >
                 Sidebar
               </v-tab>
-              <v-tab :disabled="!UIContextBar">
+              <v-tab
+                value="ContextBar"
+                :disabled="!UIContextBar"
+              >
                 ContextBar
               </v-tab>
-              <v-tab :disabled="!UICustomUI">
+              <v-tab
+                value="CustomUI"
+                :disabled="!UICustomUI"
+              >
                 CustomUI
               </v-tab>
-              <v-tab :disabled="!UITrackDetails">
+              <v-tab
+                value="TrackDetails"
+                :disabled="!UITrackDetails"
+              >
                 TrackDetails
               </v-tab>
-              <v-tab :disabled="!UIControls">
+              <v-tab
+                value="Playback Controls"
+                :disabled="!UIControls"
+              >
                 Playback Controls
               </v-tab>
-              <v-tab :disabled="!UITimeline">
+              <v-tab
+                value="Timeline"
+                :disabled="!UITimeline"
+              >
                 Timeline
               </v-tab>
             </v-tabs>
           </div>
-          <v-tabs-items v-model="currentTab">
-            <v-tab-item>
+          <v-tabs-window v-model="currentTab">
+            <v-tabs-window-item value="Main">
               <v-switch
                 v-model="UIInteractions"
                 label="Interactions"
@@ -221,41 +259,40 @@ export default defineComponent({
                 v-model="UITimeline"
                 label="Timeline"
               />
-            </v-tab-item>
-            <v-tab-item>
+            </v-tabs-window-item>
+            <v-tabs-window-item value="Interactions">
               <ui-interactions />
-            </v-tab-item>
-            <v-tab-item>
+            </v-tabs-window-item>
+            <v-tabs-window-item value="TopBar">
               <ui-top-bar />
-            </v-tab-item>
-            <v-tab-item>
+            </v-tabs-window-item>
+            <v-tabs-window-item value="ToolBar">
               <ui-tool-bar />
-            </v-tab-item>
-            <v-tab-item>
+            </v-tabs-window-item>
+            <v-tabs-window-item value="Sidebar">
               <ui-side-bar />
-            </v-tab-item>
-            <v-tab-item>
+            </v-tabs-window-item>
+            <v-tabs-window-item value="ContextBar">
               <ui-context-bar />
-            </v-tab-item>
-            <v-tab-item>
+            </v-tabs-window-item>
+            <v-tabs-window-item value="CustomUI">
               <ui-custom-ui :enabled="UICustomUI" />
-            </v-tab-item>
-            <v-tab-item>
+            </v-tabs-window-item>
+            <v-tabs-window-item value="TrackDetails">
               <ui-track-details />
-            </v-tab-item>
-            <v-tab-item>
+            </v-tabs-window-item>
+            <v-tabs-window-item value="Playback Controls">
               <ui-controls />
-            </v-tab-item>
-            <v-tab-item>
+            </v-tabs-window-item>
+            <v-tabs-window-item value="Timeline">
               <ui-timeline />
-            </v-tab-item>
-          </v-tabs-items>
+            </v-tabs-window-item>
+          </v-tabs-window>
         </v-card-text>
         <v-card-actions>
           <v-spacer />
           <v-btn
-            depressed
-            text
+            variant="text"
             @click="generalDialog = false"
           >
             Cancel

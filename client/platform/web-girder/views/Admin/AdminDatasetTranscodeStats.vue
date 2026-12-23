@@ -5,7 +5,7 @@ import {
   ref,
   Ref,
 } from 'vue';
-import { GirderFileManager, GirderModelType } from '@girder/components/src';
+import { GirderFileManager, GirderModelType } from '@girder/components';
 import {
   getDatasetTranscodeStats,
   DatasetTranscodeStats,
@@ -101,7 +101,7 @@ export default defineComponent({
   <div>
     <v-btn
       color="primary"
-      outlined
+      variant="outlined"
       @click="openDialog"
     >
       Dataset Transcoding Stats
@@ -110,25 +110,25 @@ export default defineComponent({
     <v-dialog
       v-model="open"
       :max-width="800"
-      :overlay-opacity="0.95"
+      :opacity="0.95"
     >
-      <v-card>
+      <v-card data-testid="dialog-admin-transcode-stats">
         <v-card-title>Dataset Transcoding Stats</v-card-title>
         <v-card-text>
-          <span class="text-caption text--secondary">
+          <span class="text-body-small text-medium-emphasis">
             Select a folder or collection to count DIVE datasets and how many are marked
             PreventTranscoding (non-transcoded) versus transcoded.
           </span>
           <v-alert
             v-if="transcodeStatsError"
             type="error"
-            dismissible
+            closable
             class="mt-4"
           >
             {{ transcodeStatsError }}
           </v-alert>
           <v-card
-            outlined
+            border
             flat
             class="mt-4"
           >
@@ -143,8 +143,8 @@ export default defineComponent({
                 <v-chip
                   v-if="(item.meta && item.meta.annotate)"
                   color="white"
-                  x-small
-                  outlined
+                  size="x-small"
+                  variant="outlined"
                   class="mx-3"
                 >
                   dataset
@@ -153,7 +153,7 @@ export default defineComponent({
             </GirderFileManager>
           </v-card>
           <v-btn
-            depressed
+            variant="flat"
             block
             color="primary"
             class="mt-4"
@@ -173,36 +173,36 @@ export default defineComponent({
           </v-btn>
           <v-card
             v-if="transcodeStats"
-            outlined
+            border
             flat
             class="mt-4"
           >
             <v-card-text>
-              <div class="text-subtitle-1 mb-2">
+              <div class="text-title-medium mb-2">
                 Results for {{ transcodeStats.resourceName }}
               </div>
-              <v-row dense>
+              <v-row density="compact">
                 <v-col cols="12" sm="4">
-                  <div class="text-caption text--secondary">
+                  <div class="text-body-small text-medium-emphasis">
                     Total video folders
                   </div>
-                  <div class="text-h6">
+                  <div class="text-title-large">
                     {{ transcodeStats.totalCount }}
                   </div>
                 </v-col>
                 <v-col cols="12" sm="4">
-                  <div class="text-caption text--secondary">
+                  <div class="text-body-small text-medium-emphasis">
                     DIVE datasets (transcoded)
                   </div>
-                  <div class="text-h6">
+                  <div class="text-title-large">
                     {{ transcodeStats.transcodedCount }} ({{ transcodedPercent }}%)
                   </div>
                 </v-col>
                 <v-col cols="12" sm="4">
-                  <div class="text-caption text--secondary">
+                  <div class="text-body-small text-medium-emphasis">
                     PreventTranscoding
                   </div>
-                  <div class="text-h6">
+                  <div class="text-title-large">
                     {{ transcodeStats.preventTranscodingCount }} ({{ preventTranscodingPercent }}%)
                   </div>
                 </v-col>
@@ -212,7 +212,7 @@ export default defineComponent({
         </v-card-text>
         <v-card-actions>
           <v-spacer />
-          <v-btn text @click="open = false">
+          <v-btn variant="text" @click="open = false">
             Close
           </v-btn>
         </v-card-actions>

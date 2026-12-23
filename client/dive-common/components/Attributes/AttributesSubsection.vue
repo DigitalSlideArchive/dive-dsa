@@ -24,7 +24,7 @@ import PanelSubsection from 'dive-common/components/PanelSubsection.vue';
 import TooltipBtn from 'vue-media-annotator/components/TooltipButton.vue';
 import context from 'dive-common/store/context';
 import { UISettingsKey } from 'vue-media-annotator/ConfigurationManager';
-import { useStore } from 'platform/web-girder/store/types';
+import { useUser } from 'platform/web-girder/store/useUser';
 import { StringKeyObject } from 'vue-media-annotator/BaseAnnotation';
 import { usePrompt } from 'dive-common/vue-utilities/prompt-service';
 import useMetadataLinkUpdater from 'dive-common/use/useMetadataLinkUpdater';
@@ -65,7 +65,7 @@ export default defineComponent({
 
     const { frame: frameRef } = useTime();
     const selectedTrackIdRef = useSelectedTrackId();
-    const store = useStore();
+    const { user: currentUser } = useUser();
     const configMan = useConfiguration();
     const getUISetting = (key: UISettingsKey) => (configMan.getUISetting(key));
     const {
@@ -171,7 +171,7 @@ export default defineComponent({
         const tracks = cameraStore.getTrackAll(selectedTrackIdRef.value);
         let user: null | string = null;
         if (attribute.user) {
-          user = props.user || store.state.User.user?.login || null;
+          user = props.user || currentUser.value?.login || null;
         }
         if (tracks.length) {
           if (props.mode === 'Track') {
@@ -190,7 +190,7 @@ export default defineComponent({
           const [feat] = track?.getFeature(frameRef.value) ?? [null];
           metaCtx = {
             featureAttributes: feat?.attributes,
-            userLogin: props.user || store.state.User.user?.login || null,
+            userLogin: props.user || currentUser.value?.login || null,
             frame: frameRef.value,
             track: track ?? undefined,
           };
@@ -235,7 +235,7 @@ export default defineComponent({
       if (!attribute.user) {
         return values[attribute.name];
       }
-      const user = props.user || store.state.User.user?.login || null;
+      const user = props.user || currentUser.value?.login || null;
       const userAttributes = values.userAttributes as StringKeyObject | undefined;
       if (user && userAttributes !== undefined && userAttributes[user]) {
         if ((userAttributes[user] as StringKeyObject)[attribute.name]) {
@@ -264,7 +264,7 @@ export default defineComponent({
         const track = cameraStore.getTrack(selectedTrackIdRef.value);
         let user: null | string = null;
         if (attribute.user) {
-          user = props.user || store.state.User.user?.login || null;
+          user = props.user || currentUser.value?.login || null;
         }
         if (track) {
           const newFrame = track.getFeatureAttributeFrame(attribute.name, action, frameRef.value, user);
@@ -302,7 +302,7 @@ export default defineComponent({
         const track = cameraStore.getTrack(selectedTrackIdRef.value);
         let user: null | string = null;
         if (attribute.user) {
-          user = props.user || store.state.User.user?.login || null;
+          user = props.user || currentUser.value?.login || null;
         }
         if (track) {
           track.clearFeatureAttributeValues(attribute.name, user);
@@ -347,20 +347,23 @@ export default defineComponent({
 </script>
 
 <template>
-  <panel-subsection v-if="hasFeature">
+  <panel-subsection
+    v-if="hasFeature"
+    :data-testid="'trackdetails-attributes-' + mode.toLowerCase()"
+  >
     <template
-      slot="header"
+      #header
     >
       <v-row
         class="align-center"
         no-gutters
       >
-        <v-col dense>
+        <v-col>
           <b class="attribute-header">{{ mode }} Attributes</b>
           <div
             v-if="mode === 'Detection'"
             no-gutters
-            class="text-caption"
+            class="text-body-small"
           >
             <current-frame-label />
             <tooltip-btn
@@ -375,18 +378,18 @@ export default defineComponent({
         <v-tooltip
           v-if="getUISetting('UIAttributeAdding') && user === ''"
           open-delay="200"
-          bottom
+          location="bottom"
           max-width="200"
         >
-          <template #activator="{ on }">
+          <template #activator="{ props }">
             <v-btn
-              small
+              size="small"
               icon
               :disabled="readOnlyMode"
-              v-on="on"
+              v-bind="props"
               @click="addAttribute"
             >
-              <v-icon small>
+              <v-icon size="small">
                 mdi-plus
               </v-icon>
             </v-btn>
@@ -396,19 +399,20 @@ export default defineComponent({
         <v-tooltip
           v-if="user === ''"
           open-delay="200"
-          bottom
+          location="bottom"
           max-width="200"
         >
-          <template #activator="{ on }">
+          <template #activator="{ props }">
             <v-btn
-              small
+              size="small"
               icon
               class="ml-2"
               :color="activeSettings ? 'accent' : ''"
-              v-on="on"
+              v-bind="props"
+              variant="text"
               @click="toggleActiveSettings()"
             >
-              <v-icon small>
+              <v-icon size="small">
                 mdi-eye
               </v-icon>
             </v-btn>
@@ -451,14 +455,14 @@ export default defineComponent({
         v-if="highlightedAttribute !== null"
         class="selected-section"
         no-gutters
-        dense
+        density="compact"
       >
         <v-col
           cols="12"
           class="text-center py-1"
         >
           <b class="attribute-header">Selected Attribute:</b>
-          <div class="text-caption selected-attribute-name">
+          <div class="text-body-small selected-attribute-name">
             <div
               class="type-color-box"
               :style="{
@@ -510,7 +514,7 @@ export default defineComponent({
 
     <template
       v-if="hasFeature"
-      slot="scroll-section"
+      #scroll-section
     >
       <v-col
         v-if="
@@ -531,12 +535,11 @@ export default defineComponent({
               activeSettings
                 || frameValues.values[attribute.name] !== undefined
             "
-            class="ma-0"
+            class="ma-0 align-center"
             :class="{
               'highlighted-row': highlightedAttribute !== null && highlightedAttribute.key === attribute.key,
             }"
-            dense
-            align="center"
+            density="compact"
             @click="selectAttributeRow(attribute)"
           >
             <v-col class="attribute-name">
@@ -548,15 +551,15 @@ export default defineComponent({
                   }"
                 />
                 <v-tooltip
-                  bottom
+                  location="bottom"
                   open-delay="200"
                   max-width="300"
                   :disabled="!isAttributeNameTruncated(attribute.key)"
                 >
-                  <template #activator="{ on }">
+                  <template #activator="{ props }">
                     <span
                       class="attribute-name-text"
-                      v-on="on"
+                      v-bind="props"
                       @mouseenter="checkAttributeNameTruncation($event, attribute.key)"
                     >{{ attribute.name }}:</span>
                   </template>
@@ -608,10 +611,10 @@ export default defineComponent({
               <v-btn
                 v-if="getUISetting('UIAttributeSettings') && user === ''"
                 icon
-                x-small
+                size="x-small"
                 @click="editAttribute(attribute)"
               >
-                <v-icon small> mdi-cog </v-icon>
+                <v-icon size="small"> mdi-cog </v-icon>
               </v-btn>
             </v-col>
           </v-row>

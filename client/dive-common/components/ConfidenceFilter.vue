@@ -22,6 +22,7 @@ export default defineComponent({
       default: null,
     },
   },
+  emits: ['update:confidence', 'end'],
   setup(props, { emit }) {
     function _updateConfidence(event: InputEvent) {
       if (event.target) {
@@ -39,8 +40,8 @@ export default defineComponent({
 </script>
 
 <template>
-  <div>
-    <div class="text-body-2 grey--text text--lighten-1 d-flex flex-row py-0">
+  <div data-testid="sidebar-confidence-filter">
+    <div class="text-body-medium text-grey-lighten-1 d-flex flex-row py-0">
       <span
         v-if="color"
         :style="{ color }"
@@ -49,11 +50,11 @@ export default defineComponent({
         █
       </span>
       <span>{{ text }}</span>
-      <v-spacer v-if="!$scopedSlots.default" />
+      <v-spacer v-if="!$slots.default" />
       <span class="pl-2">
         {{ confidence.toFixed(2) }}
       </span>
-      <v-spacer v-if="$scopedSlots.default" />
+      <v-spacer v-if="$slots.default" />
       <slot />
     </div>
     <input
@@ -65,7 +66,7 @@ export default defineComponent({
       :value="Math.max(min, confidence)"
       persistent-hint
       @input="updateConfidence"
-      @end="emitEnd"
+      @change="emitEnd"
       @mouseup="emitEnd"
     >
   </div>

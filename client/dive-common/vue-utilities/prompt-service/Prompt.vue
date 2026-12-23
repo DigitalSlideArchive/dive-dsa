@@ -142,10 +142,11 @@ export default defineComponent({
 <template>
   <v-dialog
     v-model="show"
-    content-class="theme--dark"
     :max-width="maxWidth"
+    scrim="#212121"
+    :opacity="0.46"
   >
-    <v-card>
+    <v-card data-testid="dialog-prompt">
       <v-card-title
         v-if="title"
         v-mousetrap="[
@@ -153,7 +154,8 @@ export default defineComponent({
           { bind: 'right', handler: () => focusPositive(), disable: !show },
           { bind: 'enter', handler: () => select(), disable: !show },
         ]"
-        class="title"
+        class="text-title-large text-wrap"
+        style="word-break: normal;"
       >
         {{ title }}
       </v-card-title>
@@ -173,7 +175,7 @@ export default defineComponent({
             ref="input"
             v-model="value"
             :items="valueList"
-            outlined
+            variant="outlined"
             autofocus
           />
           <v-textarea
@@ -194,7 +196,7 @@ export default defineComponent({
             ref="input"
             v-model="value"
             :items="valueList"
-            outlined
+            variant="outlined"
             autofocus
           />
           <v-text-field
@@ -217,7 +219,7 @@ export default defineComponent({
         <v-btn
           v-if="confirm && negativeButton && negativeButton.length"
           ref="negative"
-          text
+          variant="text"
           @click="clickNegative"
         >
           {{ negativeButton }}
@@ -225,7 +227,7 @@ export default defineComponent({
         <v-btn
           ref="positive"
           color="primary"
-          text
+          variant="text"
           @click="clickPositive"
         >
           {{ positiveButton }}

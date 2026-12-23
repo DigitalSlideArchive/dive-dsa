@@ -1,10 +1,12 @@
 <script lang="ts">
 import {
-  defineComponent, reactive, toRefs, onBeforeUnmount, toRef,
+  defineComponent, reactive, toRefs, onBeforeUnmount,
 } from 'vue';
-import { GirderAuthentication } from '@girder/components/src';
-import { useStore } from 'platform/web-girder/store/types';
-import { useRouter } from 'vue-router/composables';
+import { GirderAuthentication } from '@girder/components';
+import { useBrand } from 'platform/web-girder/store/useBrand';
+import { useUser } from 'platform/web-girder/store/useUser';
+import { useJobs } from 'platform/web-girder/store/useJobs';
+import { useRouter } from 'vue-router';
 
 import { useGirderRest } from 'platform/web-girder/plugins/girder';
 
@@ -14,20 +16,19 @@ export default defineComponent({
     GirderAuthentication,
   },
   setup() {
-    const store = useStore();
     const router = useRouter();
     const data = reactive({
       form: 'login',
       userDialog: true,
     });
-    const brandData = toRef(store.state.Brand, 'brandData');
+    const { brandData } = useBrand();
     const girderRest = useGirderRest();
     function onLogin() {
       if (girderRest.token) {
         window.localStorage.setItem('girderToken', girderRest.token);
       }
-      store.dispatch('User/loadUser');
-      store.dispatch('Jobs/updateJobs').catch(() => { /* ignore */ });
+      useUser().loadUser();
+      useJobs().updateJobs().catch(() => { /* ignore */ });
       router.push('/');
     }
     girderRest.$on('login', onLogin);
@@ -48,18 +49,20 @@ export default defineComponent({
 </script>
 
 <template>
-  <v-container>
+  <v-container data-testid="girder-login">
     <v-dialog
-      :value="userDialog"
+      :model-value="userDialog"
       persistent
       max-width="400px"
+      content-class="dive-login-dialog"
     >
       <v-alert
-        border="left"
-        elevation="2"
-        colored-border
-        color="primary"
+        border="start"
+        border-color="primary"
+        elevation="1"
+        color="surface"
         class="pl-8"
+        data-testid="dialog-login"
       >
         <img
           style="width: 100%"
@@ -71,8 +74,9 @@ export default defineComponent({
           Log in or register to get started.
         </div>
         <v-alert
-          outlined
+          variant="outlined"
           class="my-4"
+          data-testid="girder-login-message"
         >
           {{ brandData.loginMessage }}
         </v-alert>
@@ -86,8 +90,21 @@ export default defineComponent({
       </v-alert>
       <GirderAuthentication
         register
+        data-testid="girder-login-form"
         forgot-password-url="/girder#?dialog=resetpassword"
       />
     </v-dialog>
   </v-container>
 </template>
+
+<style lang="scss">
+/* v2 `colored-border` drew the border at full strength. */
+.dive-login-dialog .v-alert__border {
+  opacity: 1;
+}
+
+/* GWC's Vuetify 4 build hardcodes `rounded` on its buttons; v2 was square. */
+.dive-login-dialog .v-btn {
+  border-radius: 4px;
+}
+</style>

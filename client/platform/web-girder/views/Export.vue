@@ -8,6 +8,7 @@ import {
   watch,
   PropType,
   Ref,
+  mergeProps,
 } from 'vue';
 import {
   usePendingSaveCount, useHandler, useTrackFilters, useRevisionId, useMasks,
@@ -21,7 +22,7 @@ import { GirderMetadataStatic } from 'platform/web-girder/constants';
 import {
   ImageSequenceType, MultiType, VideoType,
 } from 'dive-common/constants';
-import { useStore } from 'platform/web-girder/store/types';
+import { useGirderConfig } from 'platform/web-girder/store/useGirderConfig';
 
 export default defineComponent({
   components: { AutosavePrompt },
@@ -44,7 +45,7 @@ export default defineComponent({
     },
   },
   setup(props) {
-    const store = useStore();
+    const { girderState } = useGirderConfig();
     const savePrompt = ref(false);
     let currentSaveUrl = '';
     /** State populated from provides if the dialog exists inside a viewer context */
@@ -67,7 +68,7 @@ export default defineComponent({
 
     /** Resolve admin download restrictions; media prevented by default when unset */
     const downloadRestrictions = computed(() => {
-      const settings = store.state.GirderConfig.girderState.DownloadRestrictionSettings;
+      const settings = girderState.value.DownloadRestrictionSettings;
       const preventAll = settings?.preventAllDownloads ?? false;
       return {
         preventAll,
@@ -243,6 +244,7 @@ export default defineComponent({
       doExport,
       hasMasks,
       downloadsAllowed,
+      mergeProps,
       canExportMedia,
       canExportTracks,
       canExportConfig,
@@ -257,18 +259,17 @@ export default defineComponent({
     v-if="downloadsAllowed"
     v-model="menuOpen"
     :close-on-content-click="false"
-    :nudge-width="120"
     v-bind="menuOptions"
     max-width="280"
   >
-    <template #activator="{ on: menuOn }">
-      <v-tooltip bottom>
-        <template #activator="{ on: tooltipOn }">
+    <template #activator="{ props: menuProps }">
+      <v-tooltip location="bottom">
+        <template #activator="{ props: tooltipProps }">
           <v-btn
             class="ma-0"
-            v-bind="buttonOptions"
+            v-bind="mergeProps(buttonOptions, tooltipProps, menuProps)"
             :disabled="!datasetIds.length"
-            v-on="{ ...tooltipOn, ...menuOn }"
+            data-testid="girder-download-btn"
           >
             <v-icon>
               mdi-download
@@ -288,13 +289,14 @@ export default defineComponent({
         <span>Download media and annotations</span>
       </v-tooltip>
     </template>
-    <template>
+    <template #default>
       <AutosavePrompt
         v-model="savePrompt"
         @save="doExport({ forceSave: true })"
       />
       <v-card
-        outlined
+        border
+        data-testid="girder-download-menu"
       >
         <v-card-title>
           Download options
@@ -302,7 +304,7 @@ export default defineComponent({
         <v-alert
           v-if="revisionId"
           type="info"
-          tile
+          rounded="0"
         >
           Revision {{ revisionId }} selected
         </v-alert>
@@ -311,7 +313,7 @@ export default defineComponent({
           color="error"
           class="mx-2"
         >
-          <p class="text-h5">
+          <p class="text-headline-small">
             Error
           </p>
           {{ error }}
@@ -324,7 +326,7 @@ export default defineComponent({
             </v-card-text>
             <v-card-actions>
               <v-btn
-                depressed
+                variant="flat"
                 block
                 target="_blank"
                 rel="noopener"
@@ -340,12 +342,14 @@ export default defineComponent({
             <v-card-text class="pb-2">
               <div>Get latest annotation csv only</div>
               <template v-if="dataset.confidenceFilters">
-                <v-checkbox
-                  v-model="excludeBelowThreshold"
-                  label="exclude tracks below confidence threshold"
-                  dense
-                  hide-details
-                />
+                <div data-testid="girder-download-exclude-threshold">
+                  <v-checkbox
+                    v-model="excludeBelowThreshold"
+                    label="exclude tracks below confidence threshold"
+                    density="compact"
+                    hide-details
+                  />
+                </div>
                 <div class="pt-2">
                   <span>Current thresholds:</span>
                   <span
@@ -359,50 +363,51 @@ export default defineComponent({
               </template>
 
               <template v-if="checkedTypes.length">
-                <v-checkbox
-                  v-model="excludeUncheckedTypes"
-                  label="export checked types only"
-                  dense
-                  hint="Export only the track types currently enabled in the type filter"
-                  persistent-hint
-                  class="pt-0"
-                />
+                <div data-testid="girder-download-checked-types">
+                  <v-checkbox
+                    v-model="excludeUncheckedTypes"
+                    label="export checked types only"
+                    density="compact"
+                    hint="Export only the track types currently enabled in the type filter"
+                    persistent-hint
+                    class="pt-0"
+                  />
+                </div>
               </template>
             </v-card-text>
 
             <v-card-actions>
               <v-menu
-                offset-y
-                offset-x
-                nudge-left="180"
+                location="bottom end"
                 max-width="180"
               >
-                <template #activator="{ on }">
+                <template #activator="{ props }">
                   <v-btn
-                    depressed
+                    variant="flat"
                     block
+                    class="export-split"
                     :disabled="!exportUrls.exportDetectionsUrl"
                     @click="doExport({ url: exportUrls && exportUrls.exportDetectionsUrlTrackJSON })"
                   >
                     <span
                       v-if="exportUrls.exportDetectionsUrl"
-                      class="col-11"
+                      class="export-split-label"
                     >annotations</span>
                     <span
                       v-else
-                      class="col-11"
+                      class="export-split-label"
                     >detections unavailable</span>
                     <v-icon
                       v-if="exportUrls.exportDetectionsUrl"
-                      class="button-dropdown col-1"
-                      v-on="on"
+                      class="button-dropdown"
+                      v-bind="props"
                     >
                       mdi-chevron-down
                     </v-icon>
                   </v-btn>
                 </template>
-                <v-card outlined>
-                  <v-list dense>
+                <v-card border>
+                  <v-list density="compact">
                     <v-list-item
                       style="align-items:center"
                       @click="doExport({
@@ -410,9 +415,7 @@ export default defineComponent({
                           && exportUrls.exportDetectionsUrl,
                       })"
                     >
-                      <v-list-item-content>
-                        <v-list-item-title>ViameCSV</v-list-item-title>
-                      </v-list-item-content>
+                      <v-list-item-title>ViameCSV</v-list-item-title>
                     </v-list-item>
                     <v-list-item
                       v-if="hasMasks"
@@ -422,9 +425,7 @@ export default defineComponent({
                           && exportUrls.exportMasksUrl,
                       })"
                     >
-                      <v-list-item-content>
-                        <v-list-item-title>Masks</v-list-item-title>
-                      </v-list-item-content>
+                      <v-list-item-title>Masks</v-list-item-title>
                     </v-list-item>
                   </v-list>
                 </v-card>
@@ -440,7 +441,7 @@ export default defineComponent({
             <v-card-actions>
               <v-spacer />
               <v-btn
-                depressed
+                variant="flat"
                 block
                 @click="doExport({ url: exportUrls && exportUrls.exportConfigurationUrl })"
               >
@@ -457,7 +458,7 @@ export default defineComponent({
             <v-card-actions>
               <v-spacer />
               <v-btn
-                depressed
+                variant="flat"
                 block
                 @click="doExport({ url: exportUrls && exportUrls.exportAllUrl })"
               >
@@ -474,7 +475,7 @@ export default defineComponent({
           <v-card-actions>
             <v-spacer />
             <v-btn
-              depressed
+              variant="flat"
               block
               @click="doExport({ url: exportUrls && exportUrls.exportAllUrl })"
             >
@@ -486,3 +487,18 @@ export default defineComponent({
     </template>
   </v-menu>
 </template>
+
+<style scoped>
+.export-split :deep(.v-btn__content) {
+  width: 100%;
+}
+.export-split-label {
+  flex: 1 1 auto;
+}
+.button-dropdown {
+  flex: 0 0 auto;
+  border-left: 1px solid currentColor;
+  padding-left: 8px;
+  margin-left: 8px;
+}
+</style>

@@ -1,6 +1,6 @@
 <script lang="ts">
 import {
-  computed, defineComponent, onBeforeUnmount, onMounted, ref, toRef, watch, Ref,
+  computed, defineComponent, onBeforeUnmount, onMounted, ref, watch, Ref, mergeProps,
 } from 'vue';
 
 import Viewer from 'dive-common/components/Viewer.vue';
@@ -9,13 +9,17 @@ import ImportAnnotations from 'dive-common/components/ImportAnnotations.vue';
 import DIVETools from 'dive-common/components/DIVETools.vue';
 import SidebarContext from 'dive-common/components/SidebarContext.vue';
 import context from 'dive-common/store/context';
-import { useStore } from 'platform/web-girder/store/types';
+import { useBrand } from 'platform/web-girder/store/useBrand';
+import { useDataset } from 'platform/web-girder/store/useDataset';
+import { useJobs } from 'platform/web-girder/store/useJobs';
+import { useLocation } from 'platform/web-girder/store/useLocation';
 import { usePrompt } from 'dive-common/vue-utilities/prompt-service';
 import ConfigurationEditor from 'dive-common/components/ConfigurationEditor.vue';
 import VisualMaskSidebar from 'dive-common/components/VisualMaskSidebar.vue';
 import { UISettingsKey } from 'vue-media-annotator/ConfigurationManager';
 
-import { useRouter } from 'vue-router/composables';
+import { useRouter } from 'vue-router';
+import { getFolder } from 'platform/web-girder/api';
 import JobsTab from './JobsTab.vue';
 import Export from './Export.vue';
 import Clone from './Clone.vue';
@@ -24,17 +28,15 @@ import RevisionHistory from './RevisionHistory.vue';
 import AnnotationDataBrowser from './AnnotationDataBrowser.vue';
 import SlicerTaskRunnerVue from './SlicerTaskRunner.vue';
 
+// v2 `outlined` + `text` + `depressed` was a transparent button with a border.
 const buttonOptions = {
-  text: true,
-  color: 'grey lighten-1',
-  outlined: true,
-  depressed: true,
+  variant: 'outlined',
+  color: 'grey-lighten-1',
   class: ['mx-1'],
 };
 
 const menuOptions = {
-  offsetY: true,
-  bottom: true,
+  location: 'bottom',
 };
 
 context.register({
@@ -93,22 +95,57 @@ export default defineComponent({
     const router = useRouter();
     const { prompt } = usePrompt();
     const viewerRef = ref();
-    const store = useStore();
-    const brandData = toRef(store.state.Brand, 'brandData');
+    const { brandData } = useBrand();
+    const { meta: datasetMeta } = useDataset();
+    const jobs = useJobs();
+    const { locationRoute } = useLocation();
     const revisionNum = computed(() => {
       const parsed = Number.parseInt(props.revision, 10);
       if (Number.isNaN(parsed)) return undefined;
       return parsed;
     });
-    const { getters } = store;
-    const currentJob = computed(() => getters['Jobs/datasetCompleteJobs'](props.id));
+    const currentJob = computed(() => jobs.datasetCompleteJobs(props.id));
     const runningPipelines = computed(() => {
       const results: string[] = [];
-      if (getters['Jobs/datasetRunningState'](props.id)) {
+      if (jobs.datasetRunningState(props.id)) {
         results.push(props.id);
       }
       return results;
     });
+    const datasetRunning = computed(() => jobs.datasetRunningState(props.id));
+
+    // Girder AccessType.WRITE. Users below it can't save, so open the dataset
+    // read-only. Defaults to writable if the lookup fails. null while the
+    // lookup is in flight: read-only until the answer arrives.
+    const GIRDER_ACCESS_WRITE = 1;
+    const canWrite = ref<boolean | null>(null);
+    let accessRequest = 0;
+    async function loadAccessLevel(datasetId: string) {
+      // Ignore a late answer for a dataset the user has since left.
+      accessRequest += 1;
+      const request = accessRequest;
+      canWrite.value = null;
+      let writable = true;
+      try {
+        const { data } = await getFolder(datasetId);
+        writable = ((data as { _accessLevel?: number })?._accessLevel ?? GIRDER_ACCESS_WRITE)
+          >= GIRDER_ACCESS_WRITE;
+      } catch {
+        writable = true;
+      }
+      if (request === accessRequest) {
+        canWrite.value = writable;
+      }
+    }
+    const readOnlyReason = computed(() => {
+      if (canWrite.value === false) return 'view-only access';
+      if (canWrite.value === null) return 'checking access';
+      if (datasetRunning.value) return 'a pipeline is running';
+      return '';
+    });
+    watch(() => props.id, (datasetId) => {
+      loadAccessLevel(datasetId);
+    }, { immediate: true });
 
     if (props.revision) {
       /* When a revision is loaded, toggle the revision history on */
@@ -127,7 +164,7 @@ export default defineComponent({
             positiveButton: 'Reload',
             negativeButton: '',
           });
-          store.dispatch('Jobs/removeCompleteJob', { datasetId: props.id });
+          jobs.removeCompleteJob({ datasetId: props.id });
           if (result) {
             viewerRef.value.reloadAnnotations();
           }
@@ -138,7 +175,7 @@ export default defineComponent({
               'either failed or was cancelled by the user',
             ],
           });
-          store.dispatch('Jobs/removeCompleteJob', { datasetId: props.id });
+          jobs.removeCompleteJob({ datasetId: props.id });
         }
       }
     });
@@ -199,19 +236,23 @@ export default defineComponent({
     });
 
     return {
+      mergeProps,
       buttonOptions,
       brandData,
       context,
       menuOptions,
       revisionNum,
       viewerRef,
-      getters,
       currentJob,
       runningPipelines,
+      datasetRunning,
+      canWrite,
+      readOnlyReason,
+      locationRoute,
+      datasetMeta,
       routeRevision,
       enabledFeatures,
       enabledUISettings,
-      store,
     };
   },
 });
@@ -223,27 +264,31 @@ export default defineComponent({
     :key="id"
     ref="viewerRef"
     :revision="revisionNum"
-    :read-only-mode="!!getters['Jobs/datasetRunningState'](id)"
+    :read-only-mode="!!datasetRunning || !canWrite"
+    :read-only-reason="readOnlyReason"
     @get-ui-settings="enabledUISettings($event)"
   >
     <template #title>
       <ViewerAlert />
-      <NavigationTitle :name="brandData.name" />
-      <v-tabs
-        icons-and-text
-        hide-slider
-        class="mx-2"
-        style="flex-basis:0; flex-grow:0;"
-      >
-        <v-tab
-          v-if="enabledFeatures.data"
-          :to="getters['Location/locationRoute']"
+      <div class="dive-nav-brand">
+        <NavigationTitle :name="brandData.name" />
+        <v-tabs
+          stacked
+          hide-slider
+          class="viewer-nav-tabs"
+          data-testid="topbar-nav-tabs"
         >
-          Data
-          <v-icon>mdi-database</v-icon>
-        </v-tab>
-        <JobsTab v-if="enabledFeatures.jobs" />
-      </v-tabs>
+          <v-tab
+            v-if="enabledFeatures.data"
+            :to="locationRoute"
+            data-testid="topbar-data-tab"
+          >
+            Data
+            <v-icon>mdi-database</v-icon>
+          </v-tab>
+          <JobsTab v-if="enabledFeatures.jobs" />
+        </v-tabs>
+      </div>
     </template>
     <template #prevnextmiddle>
       <annotation-data-browser
@@ -253,14 +298,14 @@ export default defineComponent({
     <template #title-right>
       <v-tooltip
         v-if="enabledFeatures['slicerCLI']"
-        bottom
+        location="bottom"
       >
-        <template #activator="{ on: tooltipOn }">
+        <template #activator="{ props }">
           <v-btn
             class="ma-0"
-            v-bind="buttonOptions"
+            v-bind="mergeProps(buttonOptions, props)"
+            data-testid="slicer-task-runner-btn"
             @click="context.toggle('SlicerTaskRunner')"
-            v-on="{ ...tooltipOn }"
           >
             <div>
               <v-icon>
@@ -286,7 +331,7 @@ export default defineComponent({
         v-if="enabledFeatures['import']"
         :button-options="buttonOptions"
         :menu-options="menuOptions"
-        :read-only-mode="!!getters['Jobs/datasetRunningState'](id) || revisionNum !== undefined"
+        :read-only-mode="!!datasetRunning || revisionNum !== undefined || !canWrite"
         :dataset-id="id"
         block-on-unsaved
       />
@@ -297,7 +342,7 @@ export default defineComponent({
         block-on-unsaved
       />
       <Clone
-        v-if="store.state.Dataset.meta && enabledFeatures['clone']"
+        v-if="datasetMeta && enabledFeatures['clone']"
         v-bind="{ buttonOptions, menuOptions }"
         :dataset-id="id"
         :revision="revisionNum"

@@ -1,6 +1,6 @@
 <script lang="ts">
 import { computed, defineComponent, PropType } from 'vue';
-import { useRouter } from 'vue-router/composables';
+import { useRouter } from 'vue-router';
 import { LaunchConfig } from 'vue-media-annotator/ConfigurationManager';
 import { splitLaunchConfigs } from 'vue-media-annotator/launchConfigs';
 
@@ -35,20 +35,21 @@ export default defineComponent({
 </script>
 
 <template>
-  <span>
+  <span data-testid="girder-launch-buttons">
     <v-btn
       v-if="launchConfigs.length === 0"
       class="ml-2"
-      :x-small="xSmall"
+      :size="xSmall ? 'x-small' : undefined"
       color="primary"
-      depressed
+      variant="flat"
       :to="linkFor()"
+      @click.stop
     >
       Launch Annotator
       <template v-if="showOpenInNew">
         <span class="ml-1">|</span>
         <v-icon
-          small
+          size="small"
           class="ml-1"
           style="cursor:pointer;"
           @click.stop.prevent="openInNewTab()"
@@ -61,23 +62,24 @@ export default defineComponent({
       <v-tooltip
         v-for="config in parts.inline"
         :key="config.id"
-        bottom
+        location="bottom"
         :disabled="!config.tooltip"
       >
-        <template #activator="{ on }">
+        <template #activator="{ props }">
           <v-btn
             class="ml-2"
-            :x-small="xSmall"
+            :size="xSmall ? 'x-small' : undefined"
             :color="config.color || 'primary'"
-            depressed
+            variant="flat"
             :to="linkFor(config)"
-            v-on="on"
+            v-bind="props"
+            @click.stop
           >
             {{ config.label }}
             <template v-if="showOpenInNew">
               <span class="ml-1">|</span>
               <v-icon
-                small
+                size="small"
                 class="ml-1"
                 style="cursor:pointer;"
                 @click.stop.prevent="openInNewTab(config)"
@@ -91,30 +93,32 @@ export default defineComponent({
       </v-tooltip>
       <v-menu
         v-if="parts.overflow.length"
-        offset-y
+        location="bottom"
       >
-        <template #activator="{ on }">
+        <template #activator="{ props }">
           <v-btn
             class="ml-2"
-            :x-small="xSmall"
-            depressed
-            v-on="on"
+            :size="xSmall ? 'x-small' : undefined"
+            variant="flat"
+            v-bind="props"
+            @click.stop
           >
-            <v-icon small>
+            <v-icon size="small">
               mdi-dots-horizontal
             </v-icon>
           </v-btn>
         </template>
-        <v-list dense>
+        <v-list density="compact">
           <v-list-item
             v-for="config in parts.overflow"
             :key="config.id"
             :to="linkFor(config)"
             :title="config.tooltip"
+            @click.stop
           >
             <v-list-item-title>
               <v-icon
-                small
+                size="small"
                 :color="config.color || 'primary'"
                 class="mr-1"
               >
@@ -122,17 +126,21 @@ export default defineComponent({
               </v-icon>
               {{ config.label }}
             </v-list-item-title>
-            <v-list-item-action v-if="showOpenInNew">
+            <template
+              v-if="showOpenInNew"
+              #append
+            >
               <v-btn
                 icon
-                x-small
+                size="x-small"
+                variant="text"
                 @click.stop.prevent="openInNewTab(config)"
               >
-                <v-icon small>
+                <v-icon size="small">
                   mdi-open-in-new
                 </v-icon>
               </v-btn>
-            </v-list-item-action>
+            </template>
           </v-list-item>
         </v-list>
       </v-menu>

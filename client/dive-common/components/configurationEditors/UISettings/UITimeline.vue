@@ -104,33 +104,33 @@ export default defineComponent({
 </script>
 
 <template>
-  <v-card>
+  <v-card data-testid="uisettings-timeline">
     <v-card-title>Timeline Settings</v-card-title>
     <v-card-text>
       <div>
-        <v-row dense>
+        <v-row density="compact">
           <v-switch
             v-model="UIDetections"
             label="Detections Timeline"
           />
         </v-row>
-        <v-row dense>
+        <v-row density="compact">
           <v-switch
             v-model="UIEvents"
             label="Events Timeline"
           />
         </v-row>
         <v-divider class="my-3" />
-        <div class="text-subtitle-2 mb-2">
+        <div class="text-title-small mb-2">
           Legend / Key
         </div>
-        <v-row dense>
+        <v-row density="compact">
           <v-switch
             v-model="UILegendControls"
             label="Legend Controls"
           />
         </v-row>
-        <v-row dense>
+        <v-row density="compact">
           <v-switch
             v-model="UILegendForceOpen"
             label="Legend Force Open"
@@ -138,7 +138,7 @@ export default defineComponent({
             persistent-hint
           />
         </v-row>
-        <v-row dense>
+        <v-row density="compact">
           <v-switch
             v-model="UILegendHideToggle"
             label="Legend Hide Toggle"
@@ -146,7 +146,7 @@ export default defineComponent({
             persistent-hint
           />
         </v-row>
-        <v-row dense>
+        <v-row density="compact">
           <v-col cols="6">
             <v-text-field
               v-model.number="UILegendKeyMinWidth"

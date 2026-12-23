@@ -1,14 +1,14 @@
 <script lang="ts">
 import {
-  computed, defineComponent, Ref, ref, PropType,
+  computed, defineComponent, Ref, ref, PropType, mergeProps,
 } from 'vue';
-import { GirderFileManager, GirderModelType } from '@girder/components/src';
+import { GirderFileManager, GirderModelType } from '@girder/components';
 import useRequest from 'dive-common/use/useRequest';
 import { RootlessLocationType } from 'platform/web-girder/store/types';
 import { GirderMetadataStatic } from 'platform/web-girder/constants';
 import { useGirderRest } from 'platform/web-girder/plugins/girder';
 import { clone, getDataset } from 'platform/web-girder/api';
-import { useRouter } from 'vue-router/composables';
+import { useRouter } from 'vue-router';
 
 export default defineComponent({
   components: { GirderFileManager },
@@ -89,6 +89,7 @@ export default defineComponent({
       click,
       doClone,
       setLocation,
+      mergeProps,
     };
   },
 });
@@ -98,20 +99,20 @@ export default defineComponent({
   <v-dialog
     v-model="open"
     :max-width="800"
-    :overlay-opacity="0.95"
+    :opacity="0.95"
   >
-    <template #activator="{ attrs, on }">
+    <!-- click() loads the clone data and then opens the dialog, so the
+         dialog's activator props are not bound to the button. -->
+    <template #activator>
       <v-tooltip
-        v-bind="attrs"
-        bottom
+        location="bottom"
         open-delay="400"
-        v-on="on"
       >
-        <template #activator="{ on: ton, attrs: tattrs }">
+        <template #activator="{ props: tooltipProps }">
           <v-btn
-            v-bind="{ ...tattrs, ...buttonOptions }"
+            v-bind="mergeProps(tooltipProps, buttonOptions, { onClick: click })"
             :disabled="datasetId === null"
-            v-on="{ ...ton, click }"
+            data-testid="girder-clone-btn"
           >
             <v-icon>
               mdi-content-copy
@@ -132,7 +133,10 @@ export default defineComponent({
       </v-tooltip>
     </template>
 
-    <v-card v-if="source">
+    <v-card
+      v-if="source"
+      data-testid="dialog-clone"
+    >
       <template v-if="source.foreign_media_id">
         <v-card-title>
           This dataset is a clone
@@ -160,24 +164,29 @@ export default defineComponent({
         <v-alert
           v-if="cloneError"
           type="error"
-          dismissible
+          closable
         >
           {{ cloneError }}
         </v-alert>
         Create a copy of this dataset in your personal workspace.  You will be able
         to edit annotations and run pipelines on the clone.  This operation does not
         copy, but instead directly references the source media.
-        <v-text-field
-          v-model="newName"
-          label="New clone name"
+        <div
           class="mt-4"
-          outlined
-          dense
-          block
-        />
+          data-testid="girder-clone-name"
+        >
+          <v-text-field
+            v-model="newName"
+            label="New clone name"
+            variant="outlined"
+            density="compact"
+            block
+          />
+        </div>
         <v-card
-          outlined
+          border
           flat
+          class="girder-data-browser-snippet"
         >
           <GirderFileManager
             new-folder-enabled
@@ -190,8 +199,8 @@ export default defineComponent({
               <v-chip
                 v-if="(item.meta && item.meta.annotate)"
                 color="white"
-                x-small
-                outlined
+                size="x-small"
+                variant="outlined"
                 class="mx-3"
               >
                 dataset
@@ -200,12 +209,13 @@ export default defineComponent({
           </GirderFileManager>
         </v-card>
         <v-btn
-          depressed
+          variant="flat"
           block
           color="primary"
           class="mt-4"
           :loading="cloneLoading"
           :disabled="!locationIsFolder || cloneLoading"
+          data-testid="girder-clone-confirm-btn"
           @click="doClone"
         >
           <span v-if="!locationIsFolder">

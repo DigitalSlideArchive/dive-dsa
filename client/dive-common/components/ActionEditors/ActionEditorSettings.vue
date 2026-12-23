@@ -179,8 +179,15 @@ export default defineComponent({
 </script>
 
 <template>
-  <div class="ma-2">
-    <v-btn :disabled="disabled" @click="generalDialog = true">
+  <div
+    data-testid="config-action-editor"
+    class="ma-2"
+  >
+    <v-btn
+      data-testid="config-action-editor-btn"
+      :disabled="disabled"
+      @click="generalDialog = true"
+    >
       <span>
         Launch Actions
         <br>
@@ -195,7 +202,7 @@ export default defineComponent({
       v-model="generalDialog"
       max-width="800"
     >
-      <v-card>
+      <v-card data-testid="dialog-action-editor">
         <v-card-title>Action Editor</v-card-title>
         <v-card-text>
           <div v-if="!addEditAction">
@@ -203,10 +210,10 @@ export default defineComponent({
             <v-row
               v-for="(item, index) in actionList"
               :key="`ActionItem_${index}`"
-              dense
+              :data-testid="'action-editor-row-' + index"
+              density="compact"
               style="border: 1px gray solid; margin:2px"
-              align="center"
-              justify="center"
+              class="align-center justify-center"
             >
               <v-col cols="3">
                 <span style="font-size: 10px">{{ item.action.type }}</span>
@@ -215,7 +222,7 @@ export default defineComponent({
                 <v-row
                   v-for="trackType in item.action.typeFilter"
                   :key="`type_${trackType}`"
-                  dense
+                  density="compact"
                 >
                   <div
                     class="type-color-box"
@@ -227,7 +234,7 @@ export default defineComponent({
                 </v-row>
               </v-col>
               <v-col v-if="item.action.type === 'CreateFullFrameTrackAction'">
-                <v-row dense>
+                <v-row density="compact">
                   <span class="mr-2">{{ item.action.trackType }}:</span>
                   <div
                     class="type-color-box"
@@ -236,7 +243,7 @@ export default defineComponent({
                     }"
                   />
                 </v-row>
-                <v-row dense>
+                <v-row density="compact">
                   <span>Geometry: {{ item.action.geometryType }}</span>
                 </v-row>
               </v-col>
@@ -250,7 +257,7 @@ export default defineComponent({
                 <v-row
                   v-for="trackType in item.action.track.typeFilter"
                   :key="`frameType_${trackType}`"
-                  dense
+                  density="compact"
                 >
                   <div
                     class="type-color-box"
@@ -265,7 +272,7 @@ export default defineComponent({
                 <v-row
                   v-for="data in getAttributeList(item.action.track)"
                   :key="`attribute_type${data.name}`"
-                  dense
+                  density="compact"
                 >
                   <div
                     class="type-color-box"
@@ -299,15 +306,15 @@ export default defineComponent({
           <div v-else>
             <action-editor
               v-if="editingAction !== null"
-              :value="editingAction"
-              @input="saveAction($event)"
+              :model-value="editingAction"
+              @update:model-value="saveAction($event)"
               @cancel="addEditAction = false"
             />
           </div>
         </v-card-text>
         <v-card-actions>
           <v-btn
-            x-small
+            size="x-small"
             @click="generalDialog = false"
           >
             Cancel

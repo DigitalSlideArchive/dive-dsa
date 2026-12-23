@@ -17,7 +17,7 @@ export default defineComponent({
     draggable,
   },
   props: {
-    value: {
+    modelValue: {
       type: Array as PropType<AttributeShortcut[]>,
       required: true,
     },
@@ -34,6 +34,7 @@ export default defineComponent({
       default: '',
     },
   },
+  emits: ['update:modelValue'],
   setup(props, { emit }) {
     const editShortcutDialog = ref(false);
     const attributes = useAttributes();
@@ -49,7 +50,7 @@ export default defineComponent({
     const segmentEditable = ref(false);
     const segmentSize = ref(0.01);
     const segmentSizeType: Ref<'frames' | 'seconds' | 'percent'> = ref('percent');
-    const copy = ref(props.value);
+    const copy = ref(props.modelValue);
     const awaitingKeyPress = ref(false);
     const shortcutError: Ref<{description: string; type: 'System' | 'Custom'}| null> = ref(null);
 
@@ -149,14 +150,14 @@ export default defineComponent({
       };
       selectedShortcutButton.value = undefined;
       editShortcutDialog.value = false;
-      emit('input', copy.value);
+      emit('update:modelValue', copy.value);
     };
     const deleteShortcut = (index: number) => {
       copy.value.splice(index, 1);
-      emit('input', copy.value);
+      emit('update:modelValue', copy.value);
     };
     const addShortcut = () => {
-      selectedShortcut.value = props.value.length;
+      selectedShortcut.value = props.modelValue.length;
       selectedShortcutType.value = 'set';
       selectedShortcutDescription.value = defaultDescription('set');
       if (props.valueType === 'boolean') {
@@ -275,10 +276,15 @@ export default defineComponent({
     });
 
     const onShortcutOrderEnd = () => {
-      emit('input', copy.value);
+      emit('update:modelValue', copy.value);
     };
 
-    watch(() => props.value, (val) => {
+    const shortcutItemKey = (shortcut: AttributeShortcut) => {
+      const modifiers = (shortcut.modifiers || []).join('+');
+      return `${shortcut.type}|${shortcut.key || ''}|${modifiers}|${copy.value.indexOf(shortcut)}`;
+    };
+
+    watch(() => props.modelValue, (val) => {
       copy.value = val;
     });
 
@@ -308,21 +314,25 @@ export default defineComponent({
       editKeyPress,
       copy,
       onShortcutOrderEnd,
+      shortcutItemKey,
     };
   },
 });
 </script>
 
 <template>
-  <div>
-    <v-btn class="mb-2" @click="addShortcut">
+  <div data-testid="attribute-shortcuts">
+    <v-btn
+      data-testid="attribute-shortcuts-add-btn"
+      class="mb-2"
+      @click="addShortcut"
+    >
       Add Shortcut
     </v-btn>
     <v-row
       v-if="copy.length"
-      dense
-      class="px-2 pb-1 font-weight-bold text-caption grey--text text--darken-1"
-      align="center"
+      density="compact"
+      class="px-2 pb-1 font-weight-bold text-body-small text-grey-darken-1 align-center"
     >
       <v-col cols="1">
         Drag
@@ -348,146 +358,148 @@ export default defineComponent({
     </v-row>
     <draggable
       :list="copy"
+      :item-key="shortcutItemKey"
       handle=".drag-handle"
       @end="onShortcutOrderEnd"
     >
-      <v-row
-        v-for="(shortcut, index) in copy"
-        :key="`${shortcut.type}_shortcut_${index}_${shortcut.key}`"
-        dense
-        align="center"
-        class="px-2 py-1 shortcut-list-row"
-      >
-        <v-col cols="1">
-          <v-icon class="drag-handle">
-            mdi-drag
-          </v-icon>
-        </v-col>
-        <v-col cols="2">
-          <template v-if="hasKeyboardShortcut(shortcut)">
-            <v-tooltip open-delay="200" bottom>
-              <template #activator="{ on }">
-                <v-icon small class="mr-1" color="primary" v-on="on">
-                  mdi-keyboard-outline
+      <template #item="{ element: shortcut, index }">
+        <v-row
+          :data-testid="'attribute-shortcut-row-' + index"
+          density="compact"
+          class="px-2 py-1 shortcut-list-row align-center"
+        >
+          <v-col cols="1">
+            <v-icon class="drag-handle">
+              mdi-drag
+            </v-icon>
+          </v-col>
+          <v-col cols="2">
+            <template v-if="hasKeyboardShortcut(shortcut)">
+              <v-tooltip open-delay="200" location="bottom">
+                <template #activator="{ props }">
+                  <v-icon size="small" class="mr-1" color="primary" v-bind="props">
+                    mdi-keyboard-outline
+                  </v-icon>
+                </template>
+                <span>Keyboard shortcut in use</span>
+              </v-tooltip>
+              <v-chip size="small">
+                {{ getShortcutDisplay(shortcut) }}
+              </v-chip>
+            </template>
+            <v-tooltip
+              v-else
+              open-delay="200"
+              location="bottom"
+            >
+              <template #activator="{ props }">
+                <v-icon size="small" v-bind="props">
+                  mdi-keyboard-off-outline
                 </v-icon>
               </template>
-              <span>Keyboard shortcut in use</span>
+              <span>No keyboard shortcut</span>
             </v-tooltip>
-            <v-chip small>
-              {{ getShortcutDisplay(shortcut) }}
+          </v-col>
+          <v-col cols="2">
+            <v-chip size="small">
+              {{ shortcut.type }}
             </v-chip>
-          </template>
-          <v-tooltip
-            v-else
-            open-delay="200"
-            bottom
-          >
-            <template #activator="{ on }">
-              <v-icon small v-on="on">
-                mdi-keyboard-off-outline
+          </v-col>
+          <v-col cols="2">
+            <v-chip v-if="shortcut.type === 'set'" size="small">
+              {{ shortcut.value }}
+            </v-chip>
+            <span v-else class="text-body-small text-grey">—</span>
+          </v-col>
+          <v-col cols="2" class="shortcut-list-col-button">
+            <v-tooltip
+              v-if="shortcut.button"
+              open-delay="200"
+              location="bottom"
+            >
+              <template #activator="{ props }">
+                <div class="shortcut-button-preview-wrapper" v-bind="props">
+                  <v-btn
+                    size="x-small"
+                    variant="outlined"
+                    class="shortcut-button-preview"
+                    :class="{ 'shortcut-button-preview--icon-only': isIconOnlyButton(shortcut.button) }"
+                    :color="shortcut.button.buttonColor || 'primary'"
+                    @click.stop.prevent
+                  >
+                    <v-icon
+                      v-if="shortcut.button.iconPrepend"
+                      size="x-small"
+                      :start="!!shortcut.button.buttonText"
+                    >
+                      {{ shortcut.button.iconPrepend }}
+                    </v-icon>
+                    <span
+                      v-if="shortcut.button.buttonText"
+                      class="shortcut-button-preview__text"
+                    >
+                      {{ shortcut.button.buttonText }}
+                    </span>
+                    <v-icon
+                      v-if="shortcut.button.iconAppend"
+                      size="x-small"
+                      :end="!!shortcut.button.buttonText"
+                    >
+                      {{ shortcut.button.iconAppend }}
+                    </v-icon>
+                  </v-btn>
+                </div>
+              </template>
+              <span>{{ shortcut.button.buttonText || 'Custom UI button' }}</span>
+            </v-tooltip>
+            <span v-else class="text-body-small text-grey">—</span>
+          </v-col>
+          <v-col cols="1">
+            <v-tooltip
+              open-delay="200"
+              location="bottom"
+              max-width="200"
+            >
+              <template #activator="{ props }">
+                <v-icon size="small" v-bind="props">
+                  mdi-card-text-outline
+                </v-icon>
+              </template>
+              <span>{{ shortcut.description || 'No description' }}</span>
+            </v-tooltip>
+          </v-col>
+          <v-col cols="2" class="text-right">
+            <v-btn icon size="x-small" class="ma-0" @click="editShortcut(shortcut, index)">
+              <v-icon size="small">
+                mdi-pencil
               </v-icon>
-            </template>
-            <span>No keyboard shortcut</span>
-          </v-tooltip>
-        </v-col>
-        <v-col cols="2">
-          <v-chip small>
-            {{ shortcut.type }}
-          </v-chip>
-        </v-col>
-        <v-col cols="2">
-          <v-chip v-if="shortcut.type === 'set'" small>
-            {{ shortcut.value }}
-          </v-chip>
-          <span v-else class="text-caption grey--text">—</span>
-        </v-col>
-        <v-col cols="2" class="shortcut-list-col-button">
-          <v-tooltip
-            v-if="shortcut.button"
-            open-delay="200"
-            bottom
-          >
-            <template #activator="{ on }">
-              <div class="shortcut-button-preview-wrapper" v-on="on">
-                <v-btn
-                  x-small
-                  outlined
-                  class="shortcut-button-preview"
-                  :class="{ 'shortcut-button-preview--icon-only': isIconOnlyButton(shortcut.button) }"
-                  :color="shortcut.button.buttonColor || 'primary'"
-                  @click.stop.prevent
-                >
-                  <v-icon
-                    v-if="shortcut.button.iconPrepend"
-                    x-small
-                    :left="!!shortcut.button.buttonText"
-                  >
-                    {{ shortcut.button.iconPrepend }}
-                  </v-icon>
-                  <span
-                    v-if="shortcut.button.buttonText"
-                    class="shortcut-button-preview__text"
-                  >
-                    {{ shortcut.button.buttonText }}
-                  </span>
-                  <v-icon
-                    v-if="shortcut.button.iconAppend"
-                    x-small
-                    :right="!!shortcut.button.buttonText"
-                  >
-                    {{ shortcut.button.iconAppend }}
-                  </v-icon>
-                </v-btn>
-              </div>
-            </template>
-            <span>{{ shortcut.button.buttonText || 'Custom UI button' }}</span>
-          </v-tooltip>
-          <span v-else class="text-caption grey--text">—</span>
-        </v-col>
-        <v-col cols="1">
-          <v-tooltip
-            open-delay="200"
-            bottom
-            max-width="200"
-          >
-            <template #activator="{ on }">
-              <v-icon small v-on="on">
-                mdi-card-text-outline
+            </v-btn>
+            <v-btn icon size="x-small" class="ma-0" color="error" variant="text" @click="deleteShortcut(index)">
+              <v-icon size="small">
+                mdi-delete
               </v-icon>
-            </template>
-            <span>{{ shortcut.description || 'No description' }}</span>
-          </v-tooltip>
-        </v-col>
-        <v-col cols="2" class="text-right">
-          <v-btn icon x-small class="ma-0" @click="editShortcut(shortcut, index)">
-            <v-icon small>
-              mdi-pencil
-            </v-icon>
-          </v-btn>
-          <v-btn icon x-small class="ma-0" color="error" @click="deleteShortcut(index)">
-            <v-icon small>
-              mdi-delete
-            </v-icon>
-          </v-btn>
-        </v-col>
-      </v-row>
+            </v-btn>
+          </v-col>
+        </v-row>
+      </template>
     </draggable>
     <v-dialog
       v-model="editShortcutDialog"
       max-width="850"
     >
-      <v-card>
+      <v-card data-testid="dialog-attribute-shortcut-editor">
         <v-card-title>
           Edit Shortcut
           <v-spacer />
           <v-btn
             icon
-            small
+            size="small"
             color="white"
+            variant="text"
             @click="cancel"
           >
             <v-icon
-              small
+              size="small"
             >
               mdi-close
             </v-icon>
@@ -570,11 +582,11 @@ export default defineComponent({
             />
             <v-tooltip
               open-delay="200"
-              bottom
+              location="bottom"
               max-width="200"
             >
-              <template #activator="{ on }">
-                <v-icon class="ml-2" v-on="on">
+              <template #activator="{ props }">
+                <v-icon class="ml-2" v-bind="props">
                   mdi-information-outline
                 </v-icon>
               </template>
@@ -587,11 +599,11 @@ export default defineComponent({
             />
             <v-tooltip
               open-delay="200"
-              bottom
+              location="bottom"
               max-width="200"
             >
-              <template #activator="{ on }">
-                <v-icon class="ml-2" v-on="on">
+              <template #activator="{ props }">
+                <v-icon class="ml-2" v-bind="props">
                   mdi-information-outline
                 </v-icon>
               </template>
@@ -627,8 +639,7 @@ export default defineComponent({
           <v-row>
             <v-spacer />
             <v-btn
-              depressed
-              text
+              variant="text"
               @click="cancel"
             >
               Cancel

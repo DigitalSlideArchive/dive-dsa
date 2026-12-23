@@ -1,7 +1,7 @@
 <script lang="ts">
-import Vue, { PropType } from 'vue';
+import { defineComponent, PropType } from 'vue';
 
-export default Vue.extend({
+export default defineComponent({
   name: 'TooltipButton',
 
   props: {
@@ -47,22 +47,21 @@ export default Vue.extend({
 
 <template>
   <v-tooltip
-    bottom
+    location="bottom"
     :open-delay="delay"
   >
-    <template #activator="{ on, attrs }">
+    <template #activator="{ props }">
       <v-btn
-        v-bind="attrs"
-        :small="size === 'small'"
-        :x-small="size === 'x-small'"
+
+        :size="size === 'small' || size === 'x-small' ? size : undefined"
         icon
         :disabled="disabled"
         :color="color"
-        :outlined="outlined"
+        :variant="outlined ? 'outlined' : 'text'"
         :tile="tile"
         class="ma-0"
         :to="to !== '' ? to : undefined"
-        v-on="on"
+        v-bind="props"
         @click="$emit('click')"
       >
         <v-icon>

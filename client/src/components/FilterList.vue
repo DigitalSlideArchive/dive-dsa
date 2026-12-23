@@ -238,19 +238,22 @@ export default defineComponent({
 </script>
 
 <template>
-  <div class="d-flex flex-column">
-    <v-container dense class="py-0">
-      <v-row class="border-highlight" align="center" dense>
+  <div :data-testid="`${group ? 'typelist-group' : 'typelist'}`" class="d-flex flex-column">
+    <v-container class="py-0">
+      <v-row
+        :data-testid="`${group ? 'typelist-group' : 'typelist'}-header`"
+        class="border-highlight align-center"
+        density="compact"
+      >
         <v-col id="type-header" class="d-flex flex-row align-center py-0 mr-8">
           <v-checkbox
-            :input-value="headCheckState !== -1 ? headCheckState : false"
+            :model-value="headCheckState !== -1 ? headCheckState : false"
             :indeterminate="headCheckState === -1"
-            dense
-            shrink
+            density="compact"
             hide-details
             color="white"
             class="my-1 type-checkbox"
-            @change="headCheckClicked"
+            @update:model-value="headCheckClicked"
           />
           <b>Type Filter</b>
           <v-spacer />
@@ -260,18 +263,19 @@ export default defineComponent({
             @click="clickSortToggle"
           />
           <slot name="settings" />
-          <v-tooltip open-delay="100" bottom>
-            <template #activator="{ on }">
+          <v-tooltip open-delay="100" location="bottom">
+            <template #activator="{ props }">
               <v-btn
                 v-if="getUISetting('UIEditing')"
+                :data-testid="`${group ? 'typelist-group' : 'typelist'}-delete-btn`"
                 class="hover-show-child"
                 :disabled="checkedTypesRef.length === 0 || readOnlyMode"
                 icon
-                small
-                v-on="on"
+                size="small"
+                v-bind="props"
                 @click="clickDelete()"
               >
-                <v-icon small color="error">
+                <v-icon size="small" color="error">
                   mdi-delete
                 </v-icon>
               </v-btn>
@@ -284,22 +288,33 @@ export default defineComponent({
     <input
       id="search-types"
       v-model="data.filterText"
+      :data-testid="`${group ? 'typelist-group' : 'typelist'}-search`"
       type="text"
       placeholder="Search types"
-      class="mx-2 mt-2 mb-1 shrink input-box"
+      class="mx-2 mt-2 mb-1 flex-grow-0 flex-shrink-1 input-box"
     >
-    <div class="pb-2 overflow-y-hidden">
-      <v-virtual-scroll class="tracks" :items="virtualTypes" :item-height="30" :height="virtualHeight" bench="1">
-        <template #default="{ item }">
+    <div
+      :data-testid="`${group ? 'typelist-group' : 'typelist'}-viewport`"
+      class="pb-2 overflow-y-hidden"
+    >
+      <v-virtual-scroll
+        :data-testid="`${group ? 'typelist-group' : 'typelist'}-rows`"
+        class="tracks"
+        :items="virtualTypes"
+        :item-height="30"
+        :height="virtualHeight"
+      >
+        <template #default="{ item, index }">
           <type-item
+            :data-testid="`${group ? 'typelist-group' : 'typelist'}-row-${index}`"
             :type="item.type"
             :checked="item.checked"
             :color="item.color"
             :display-text="item.displayText"
             :confidence-filter-num="item.confidenceFilterNum"
             :width="width"
-            @setCheckedTypes="updateCheckedType($event, item.type)"
-            @clickEdit="clickEdit"
+            @set-checked-types="updateCheckedType($event, item.type)"
+            @click-edit="clickEdit"
           />
         </template>
       </v-virtual-scroll>
@@ -326,6 +341,8 @@ export default defineComponent({
 .type-checkbox {
   max-width: 80%;
   overflow-wrap: anywhere;
+  /* v2 dense checkbox: 28px control, so the header row stays 32px with mb-1. */
+  --v-input-control-height: 28px;
 }
 
 .hover-show-parent {

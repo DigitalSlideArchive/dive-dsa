@@ -1,6 +1,6 @@
 <script lang="ts">
 import { defineComponent } from 'vue';
-import { useStore } from '../store/types';
+import { useLocation } from '../store/useLocation';
 
 export default defineComponent({
   name: 'ShareTab',
@@ -11,17 +11,14 @@ export default defineComponent({
     },
   },
   setup() {
-    const store = useStore();
-    const locationStore = store.state.Location;
-    const { getters } = store;
+    const { locationRoute, setSelected } = useLocation();
 
     const clearSelected = () => {
-      store.commit('Location/setSelected', []);
+      setSelected([]);
     };
 
     return {
-      locationStore,
-      getters,
+      locationRoute,
       clearSelected,
     };
   },
@@ -30,24 +27,34 @@ export default defineComponent({
 
 <template>
   <v-tabs
-    dense
-    right
+    density="compact"
+    align-tabs="end"
     class="px-4"
-    @change="clearSelected"
+    data-testid="girder-share-tabs"
+    @update:model-value="clearSelected"
   >
-    <v-tab :to="getters['Location/locationRoute']">
+    <v-tab
+      :to="locationRoute"
+      data-testid="girder-browse-tab"
+    >
       <v-icon class="mr-2">
         mdi-folder-multiple
       </v-icon>
       Browse Data
     </v-tab>
-    <v-tab :to="{ name: 'shared' }">
+    <v-tab
+      :to="{ name: 'shared' }"
+      data-testid="girder-shared-tab"
+    >
       <v-icon class="tab-icon">
         mdi-share-variant
       </v-icon>
       Shared with Me
     </v-tab>
-    <v-tab :to="{ name: 'summary' }">
+    <v-tab
+      :to="{ name: 'summary' }"
+      data-testid="girder-summary-tab"
+    >
       <v-icon class="tab-icon">
         mdi-tag
       </v-icon>

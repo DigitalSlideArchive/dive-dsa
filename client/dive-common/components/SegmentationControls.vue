@@ -104,51 +104,52 @@ export default defineComponent({
 <template>
   <span
     v-if="visible"
+    data-testid="editbar-segmentation-controls"
     class="d-flex align-center segmentation-controls"
   >
-    <v-tooltip bottom>
-      <template #activator="{ on }">
+    <v-tooltip location="bottom">
+      <template #activator="{ props }">
         <v-btn
-          small
-          outlined
+          size="small"
+          variant="outlined"
           class="mx-1"
           :disabled="!canReset"
-          v-on="on"
+          v-bind="props"
           @click="recipe.resetPoints()"
         >
-          <v-icon small>mdi-undo</v-icon>
+          <v-icon size="small">mdi-undo</v-icon>
           <span class="ml-1">Reset</span>
         </v-btn>
       </template>
       <span>Clear the points and the displayed polygon, and restore the detection (Esc)</span>
     </v-tooltip>
-    <v-tooltip bottom>
-      <template #activator="{ on }">
+    <v-tooltip location="bottom">
+      <template #activator="{ props }">
         <v-btn
-          small
-          outlined
+          size="small"
+          variant="outlined"
           color="success"
           class="mx-1"
           :disabled="!recipe.active.value || recipe.predictionCount.value === 0"
-          v-on="on"
+          v-bind="props"
           @click="recipe.confirmPrediction()"
         >
-          <v-icon small>mdi-check</v-icon>
+          <v-icon size="small">mdi-check</v-icon>
           <span class="ml-1">Confirm</span>
         </v-btn>
       </template>
       <span>Keep the segmentation (Enter or right click)</span>
     </v-tooltip>
-    <v-tooltip bottom>
-      <template #activator="{ on }">
+    <v-tooltip location="bottom">
+      <template #activator="{ props }">
         <v-btn
-          small
-          outlined
+          size="small"
+          variant="outlined"
           class="mx-1"
-          v-on="on"
+          v-bind="props"
           @click="openSettings"
         >
-          <v-icon small>mdi-cog</v-icon>
+          <v-icon size="small">mdi-cog</v-icon>
         </v-btn>
       </template>
       <span>Segment settings</span>
@@ -157,20 +158,22 @@ export default defineComponent({
       v-model="settingsOpen"
       max-width="440"
     >
-      <v-card>
+      <v-card data-testid="dialog-segmentation-settings">
         <v-card-title>Segment Settings</v-card-title>
         <v-card-text>
           <v-select
             v-model="draftOutputMode"
             :items="outputModes"
+            item-title="text"
+            item-value="value"
             label="Creates"
-            dense
+            density="compact"
             hide-details
             class="mb-3"
           />
           <div
             v-if="draftOutputMode === 'mask'"
-            class="text-caption mb-2"
+            class="text-body-small mb-2"
           >
             Confirming stores the segmentation as a mask on the detection
             instead of an editable polygon. While segmenting, the mask
@@ -179,8 +182,8 @@ export default defineComponent({
           </div>
           <v-row
             v-if="draftOutputMode === 'polygon'"
-            align="center"
-            dense
+            density="compact"
+            class="align-center"
           >
             <v-col>
               <v-slider
@@ -199,14 +202,14 @@ export default defineComponent({
                 :min="polygonPointsMin"
                 :max="polygonPointsMax"
                 step="5"
-                dense
+                density="compact"
                 hide-details
               />
             </v-col>
           </v-row>
           <div
             v-if="draftOutputMode === 'polygon'"
-            class="text-caption mt-2"
+            class="text-body-small mt-2"
           >
             Each outline starts with this many points and can grow to
             {{ draftMaxPolygonPoints }} points ({{ polygonPointsGrowthFactor }}x)
@@ -214,7 +217,7 @@ export default defineComponent({
             mask's area. Higher values follow complex outlines more closely
             but create larger polygons.
           </div>
-          <div class="text-caption mt-2">
+          <div class="text-body-small mt-2">
             Applying regenerates the current frame's result; otherwise it
             takes effect on the next click. Saved in this browser.
           </div>
@@ -222,21 +225,21 @@ export default defineComponent({
         <v-card-actions>
           <v-btn
             v-if="draftOutputMode === 'polygon'"
-            text
+            variant="text"
             @click="resetDraftPolygonPoints"
           >
             Reset to {{ polygonPointsDefault }}
           </v-btn>
           <v-spacer />
           <v-btn
-            text
+            variant="text"
             @click="settingsOpen = false"
           >
             Cancel
           </v-btn>
           <v-btn
             color="primary"
-            text
+            variant="text"
             @click="applySettings"
           >
             Apply
@@ -256,10 +259,10 @@ export default defineComponent({
         color="primary"
         class="mr-2"
       />
-      <span class="text-caption">{{ statusText }}</span>
+      <span class="text-body-small">{{ statusText }}</span>
       <v-progress-linear
         v-if="downloading"
-        :value="progress.percent"
+        :model-value="progress.percent"
         height="6"
         rounded
         class="ml-2 download"

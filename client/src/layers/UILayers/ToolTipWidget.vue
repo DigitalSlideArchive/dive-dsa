@@ -55,7 +55,6 @@ export default defineComponent({
 <template>
   <v-card
     v-if="items.length"
-    dark
     class="d-inline-flex pa-2"
   >
     <div>

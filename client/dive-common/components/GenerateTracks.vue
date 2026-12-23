@@ -37,8 +37,11 @@ export default defineComponent({
 </script>
 
 <template>
-  <div>
-    <v-btn @click="generateTrack">
+  <div data-testid="tools-generate-tracks">
+    <v-btn
+      data-testid="tools-generate-tracks-btn"
+      @click="generateTrack"
+    >
       <span>
         Generate Tracks
         <br>
@@ -60,18 +63,19 @@ export default defineComponent({
       v-model="generateSettings"
       max-width="400"
     >
-      <v-card>
+      <v-card data-testid="dialog-generate-track-settings">
         <v-card-title>
           Generate Track Settings
           <v-spacer />
           <v-btn
             icon
-            small
+            size="small"
             color="white"
+            variant="text"
             @click="generateSettings = false"
           >
             <v-icon
-              small
+              size="small"
             >
               mdi-close
             </v-icon>
@@ -81,16 +85,16 @@ export default defineComponent({
           <v-row class="pb-4">
             <span>Default Type:</span>
             <TypePicker
-              :value="trackType"
+              :model-value="trackType"
               v-bind="{ allTypes }"
-              @input="trackType = ($event)"
+              @update:model-value="trackType = ($event)"
             />
           </v-row>
           <v-row>
             <v-text-field
               v-model.number="trackLength"
-              dense
-              outlined
+              density="compact"
+              variant="outlined"
               step="1"
               type="number"
               label="Length"

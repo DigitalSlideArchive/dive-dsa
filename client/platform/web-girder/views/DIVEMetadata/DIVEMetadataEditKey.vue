@@ -58,7 +58,7 @@ export default defineComponent({
 </script>
 
 <template>
-  <div>
+  <div data-testid="metadata-edit-key-value">
     <span v-if="!openDialog"> <v-icon color="warning" class="mx-2" @click="openDialog = true">mdi-pencil</v-icon>{{ localValue }} </span>
 
     <div v-else-if="openDialog">
@@ -74,7 +74,7 @@ export default defineComponent({
         />
       </div>
       <div v-else-if="category === 'boolean'">
-        <v-switch v-model="localValue" label="Value" @change="emitUpdate(localValue)" />
+        <v-switch v-model="localValue" label="Value" @update:model-value="emitUpdate(localValue)" />
       </div>
       <div v-else-if="category === 'categorical'">
         <v-combobox
@@ -82,7 +82,7 @@ export default defineComponent({
           label="Value"
           :items="setValues"
           hide-details
-          @change="emitUpdate(localValue)"
+          @update:model-value="emitUpdate(localValue)"
         />
       </div>
     </div>

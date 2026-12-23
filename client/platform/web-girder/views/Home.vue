@@ -5,9 +5,7 @@ import {
 } from 'vue';
 import {
   GirderFileManager, GirderMarkdown,
-} from '@girder/components/src';
-import { mapGetters, mapState } from 'vuex';
-
+} from '@girder/components';
 import { usePrompt } from 'dive-common/vue-utilities/prompt-service';
 
 import { deleteResources } from '../api';
@@ -17,22 +15,25 @@ import DataDetails from './DataDetails.vue';
 import Clone from './Clone.vue';
 import ShareTab from './ShareTab.vue';
 import DataShared from './DataShared.vue';
-import { useStore } from '../store/types';
+import { useLocation } from '../store/useLocation';
+import { useJobs } from '../store/useJobs';
 import eventBus from '../eventBus';
 import CreateDIVEMetadata from './CreateDIVEMetadata.vue';
 
+// v2 `depressed` -> `flat`; `left` (icon side) has no v4 counterpart.
 const buttonOptions = {
   block: true,
-  left: true,
-  depressed: true,
+  variant: 'flat',
   color: 'primary',
   class: ['my-2', 'd-flex', 'justify-start'],
 };
 
+// v2 `offsetX` + `right` + `nudgeRight: 8` -> open to the end side, top-aligned, 8px away.
+// `right` stays as a flag: Clone and Export read it to show the chevron.
 const menuOptions = {
-  offsetX: true,
+  location: 'end top',
+  offset: 8,
   right: true,
-  nudgeRight: 8,
 };
 
 export default defineComponent({
@@ -53,11 +54,13 @@ export default defineComponent({
   setup() {
     const loading = ref(false);
     const { prompt } = usePrompt();
-    const store = useStore();
-    const { getters } = store;
+    const {
+      location, selected, locationIsViameFolder, setSelected,
+    } = useLocation();
+    const { datasetRunningState } = useJobs();
 
     const clearSelected = () => {
-      store.commit('Location/setSelected', []);
+      setSelected([]);
     };
 
     return {
@@ -65,16 +68,17 @@ export default defineComponent({
       buttonOptions,
       menuOptions,
       loading,
+      location,
+      selected,
+      locationIsViameFolder,
+      datasetRunningState,
       // methods
       prompt,
       clearSelected,
       eventBus,
-      getters,
     };
   },
   computed: {
-    ...mapState('Location', ['selected', 'location']),
-    ...mapGetters('Location', ['locationIsViameFolder']),
     selectedViameFolderIds() {
       return this.selected.filter(
         ({ _modelType, meta }) => _modelType === 'folder' && meta && meta.annotate,
@@ -89,7 +93,7 @@ export default defineComponent({
     runningPipelines() {
       const results = [];
       this.locationInputs.forEach((item) => {
-        if (this.getters['Jobs/datasetRunningState'](item)) {
+        if (this.datasetRunningState(item)) {
           results.push(item);
         }
       });
@@ -144,24 +148,28 @@ export default defineComponent({
 </script>
 
 <template>
-  <div>
+  <div data-testid="girder-home">
     <v-progress-linear
       :indeterminate="loading"
       height="6"
       :style="{ visibility: loading ? 'visible' : 'hidden' }"
     />
-    <v-container
-      fill-height
-    >
+    <v-container class="fill-height">
       <v-row
         class="fill-height nowraptable"
       >
-        <v-col cols="3">
+        <v-col
+          cols="3"
+          data-testid="girder-home-details-col"
+        >
           <DataDetails
             :value="selected.length ? selected : [location]"
           >
             <template #actions>
-              <div class="pa-2">
+              <div
+                class="pa-2"
+                data-testid="girder-home-actions"
+              >
                 <Clone
                   v-bind="{ buttonOptions, menuOptions }"
                   :dataset-id="locationInputs.length === 1 ? locationInputs[0] : null"
@@ -181,6 +189,7 @@ export default defineComponent({
                   :disabled="!selected.length"
                   v-bind="{ ...buttonOptions }"
                   color="error"
+                  data-testid="girder-home-delete-btn"
                   @click="deleteSelection"
                 >
                   <v-icon>
@@ -194,11 +203,15 @@ export default defineComponent({
             </template>
           </DataDetails>
         </v-col>
-        <v-col :cols="9">
+        <v-col
+          :cols="9"
+          data-testid="girder-home-browser-col"
+        >
           <v-toolbar
-            dense
+            density="compact"
             class="mb-4"
             rounded
+            data-testid="girder-share-toolbar"
           >
             <ShareTab
               :value="0"

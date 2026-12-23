@@ -46,29 +46,27 @@ export default defineComponent({
 <template>
   <v-row
     :style="cssVars"
-    align="center"
-    class="hover-show-parent"
+    class="hover-show-parent align-center my-0 type-row"
   >
     <v-col class="d-flex flex-row py-0 align-center">
       <v-checkbox
-        :input-value="checked"
+        :model-value="checked"
         :color="color"
-        dense
-        shrink
+        density="compact"
         hide-details
-        class="my-1 pl-2"
-        @change="$emit('setCheckedTypes', $event)"
+        class="my-0 type-row-checkbox pl-2"
+        @update:model-value="$emit('setCheckedTypes', $event)"
       >
         <template #label>
-          <div class="text-body-2 grey--text text--lighten-1 d-flex flex-row nowrap">
+          <div class="text-body-medium text-grey-lighten-1 d-flex flex-row nowrap">
             <v-tooltip
               open-delay="200"
-              bottom
+              location="bottom"
             >
-              <template #activator="{ on }">
+              <template #activator="{ props }">
                 <span
                   class="nowrap"
-                  v-on="on"
+                  v-bind="props"
                 >
                   {{ displayText }}
                 </span>
@@ -78,14 +76,14 @@ export default defineComponent({
             <v-tooltip
               v-if="confidenceFilterNum"
               open-delay="200"
-              bottom
+              location="bottom"
               class="align-self-end"
             >
-              <template #activator="{ on, attrs }">
+              <template #activator="{ props }">
                 <span
                   class="outlined"
-                  v-bind="attrs"
-                  v-on="on"
+
+                  v-bind="props"
                 >
                   {{ `>${confidenceFilterNum}` }}
                 </span>
@@ -98,18 +96,18 @@ export default defineComponent({
       <v-spacer />
       <v-tooltip
         open-delay="100"
-        bottom
+        location="bottom"
       >
-        <template #activator="{ on }">
+        <template #activator="{ props }">
           <v-btn
             class="hover-show-child"
             icon
-            small
-            v-on="on"
+            size="small"
+            v-bind="props"
             @click="$emit('clickEdit', type)"
           >
             <v-icon
-              small
+              size="small"
             >
               mdi-pencil
             </v-icon>
@@ -127,6 +125,17 @@ export default defineComponent({
   overflow: hidden;
   max-width: var(--content-width);
   text-overflow: ellipsis;
+}
+
+/* Rows are ROW_HEIGHT (30px) tall: v3 items flow, so the v2 overlap from my-1 is gone. */
+.type-row-checkbox {
+  --v-input-control-height: 30px;
+}
+
+/* v2 put 8px between the 24px checkbox and its label; the v3 compact wrapper is 28px,
+   so rows need 4px more. */
+.type-row :deep(.v-selection-control__wrapper) {
+  margin-right: 4px;
 }
 
 .hover-show-parent {

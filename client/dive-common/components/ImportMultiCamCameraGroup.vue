@@ -11,8 +11,9 @@ export default defineComponent({
 
 <template>
   <v-card
+    data-testid="import-multicam-camera-group"
     class="camera-group px-3 py-2"
-    flat
+    variant="flat"
     style="background-color: #2b2b2b;"
   >
     <v-row
@@ -26,8 +27,9 @@ export default defineComponent({
         v-if="showDelete"
         class="mx-3"
         icon
-        small
+        size="small"
         color="error"
+        variant="text"
         @click="$emit('delete')"
       >
         <v-icon>mdi-delete</v-icon>

@@ -1,5 +1,5 @@
 <script lang="ts">
-import Vue, {
+import {
   computed, defineComponent, ref, Ref, PropType,
 } from 'vue';
 import {
@@ -10,6 +10,7 @@ import {
   MultiCamImportKeywordArgs,
 } from 'dive-common/apispec';
 import globToRegexp from 'glob-to-regexp';
+import { deleteRecordKey, setRecordKey } from 'dive-common/utils/recordRef';
 
 import ImportMultiCamCameraGroup from 'dive-common/components/ImportMultiCamCameraGroup.vue';
 import ImportMultiCamChooseSource from 'dive-common/components/ImportMultiCamChooseSource.vue';
@@ -205,8 +206,8 @@ export default defineComponent({
             folderList.value[folder].sourcePath = path;
           }
           folderList.value[folder].trackFile = '';
-          Vue.set(
-            pendingImportPayloads.value,
+          setRecordKey(
+            pendingImportPayloads,
             folder,
             await importRequest(() => props.importMedia(path)),
           );
@@ -222,18 +223,18 @@ export default defineComponent({
 
     const deleteSet = (key: string) => {
       if (importType.value === 'multi') {
-        Vue.delete(folderList.value, key);
-        Vue.delete(pendingImportPayloads.value, key);
+        deleteRecordKey(folderList, key);
+        deleteRecordKey(pendingImportPayloads, key);
       } else if (importType.value === 'keyword') {
-        Vue.delete(globList.value, key);
+        deleteRecordKey(globList, key);
       }
     };
     const addNewSet = (name: string) => {
       if (importType.value === 'multi') {
-        Vue.set(folderList.value, name, { sourcePath: '', trackFile: '' });
-        Vue.set(pendingImportPayloads.value, name, null);
+        setRecordKey(folderList, name, { sourcePath: '', trackFile: '' });
+        setRecordKey(pendingImportPayloads, name, null);
       } else if (importType.value === 'keyword') {
-        Vue.set(globList.value, name, { glob: '', trackFile: '' });
+        setRecordKey(globList, name, { glob: '', trackFile: '' });
       }
     };
 
@@ -290,10 +291,11 @@ export default defineComponent({
 
 <template>
   <v-card
-    outlined
+    data-testid="dialog-import-multicam"
+    border
     class="import-card px-3"
   >
-    <v-card-title class="text-h5">
+    <v-card-title class="text-headline-small">
       Import {{ stereo ? 'Stereo' : 'Multi-Camera' }}
       {{ dataType === 'image-sequence' ? 'Image Sequence' : 'Videos' }}
     </v-card-title>
@@ -302,7 +304,7 @@ export default defineComponent({
         <v-radio-group
           v-model="importType"
           label="How do you want to choose each camera?"
-          @change="clearCameraSet"
+          @update:model-value="clearCameraSet"
         >
           <v-radio
             value="multi"
@@ -318,33 +320,32 @@ export default defineComponent({
       <!-- Multicam Builder -->
       <div v-if="importType === 'multi'">
         <ImportMultiCamCameraGroup
-          v-for="(item, key) in folderList"
+          v-for="(item, key, index) in folderList"
           :key="key"
+          :data-testid="'import-multicam-camera-row-' + index"
           :camera-name="key"
           :show-delete="!stereo"
           class="mb-3"
           @delete="deleteSet(key)"
         >
-          <template>
-            <ImportMultiCamChooseSource
-              :camera-name="key"
-              :data-type="dataType"
-              :stereo="stereo"
-              :show-delete="!stereo"
-              :value="folderList[key].sourcePath"
-              @open="open(dataType, key)"
-              @open-text="open('text', key)"
-              @delete="deleteSet(key)"
-            />
-            <ImportMultiCamChooseAnnotation
-              v-if="item.sourcePath && importAnnotationFilesCheck"
-              :camera-name="key"
-              :track-file="item.trackFile"
-              class="my-3"
-              @clear="item.trackFile = ''"
-              @open="openAnnotationFile(key)"
-            />
-          </template>
+          <ImportMultiCamChooseSource
+            :camera-name="key"
+            :data-type="dataType"
+            :stereo="stereo"
+            :show-delete="!stereo"
+            :value="folderList[key].sourcePath"
+            @open="open(dataType, key)"
+            @open-text="open('text', key)"
+            @delete="deleteSet(key)"
+          />
+          <ImportMultiCamChooseAnnotation
+            v-if="item.sourcePath && importAnnotationFilesCheck"
+            :camera-name="key"
+            :track-file="item.trackFile"
+            class="my-3"
+            @clear="item.trackFile = ''"
+            @open="openAnnotationFile(key)"
+          />
         </ImportMultiCamCameraGroup>
         <ImportMultiCamAddType
           v-if="!stereo"
@@ -380,14 +381,14 @@ export default defineComponent({
               v-model="globList[key].glob"
               label="Glob Filter Pattern"
               placeholder="Leave blank to use all images. example: *.png"
-              outlined
-              dense
+              variant="outlined"
+              density="compact"
               hide-details
             />
             <v-chip
               v-if="globList[key].glob && pendingImportPayloads.keyword"
               :color="filteredImages[key].length ? 'success' : 'error'"
-              outlined
+              variant="outlined"
               class="ml-3"
             >
               "{{ globList[key].glob }}" matches {{ filteredImages[key].length }}
@@ -416,8 +417,8 @@ export default defineComponent({
         <v-alert
           v-if="errorMessage"
           type="error"
-          outlined
-          dense
+          variant="outlined"
+          density="compact"
         >
           {{ errorMessage }}
         </v-alert>
@@ -425,8 +426,8 @@ export default defineComponent({
       <div v-if="nextSteps">
         <v-alert
           type="info"
-          outlined
-          dense
+          variant="outlined"
+          density="compact"
         >
           Visualization currently doesn't support multi views so please choose
           a list of images or video to display by default when viewing
@@ -454,10 +455,10 @@ export default defineComponent({
               label="Calibration File:"
               placeholder="Choose File"
               disabled
-              outlined
-              dense
+              variant="outlined"
+              density="compact"
               hide-details
-              :value="calibrationFile"
+              :model-value="calibrationFile"
               class="mr-3"
             />
             <v-btn
@@ -482,13 +483,12 @@ export default defineComponent({
           v-if="importType"
           v-model="importAnnotationFilesCheck"
           label="Import Annotations"
-          dense
+          density="compact"
           persistent-hint
         />
         <v-spacer />
         <v-btn
-          text
-          outlined
+          variant="outlined"
           class="mr-3"
           @click="$emit('abort')"
         >

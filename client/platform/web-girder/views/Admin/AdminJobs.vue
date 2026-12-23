@@ -3,16 +3,17 @@ import {
   computed,
   defineComponent, onMounted, ref, Ref, watch,
 } from 'vue';
+import type { DataTableHeader } from 'vuetify';
 import {
   cancelJob, deleteJob, getJobTypesStatus, getRecentJobs,
 } from 'platform/web-girder/api/admin.service';
-import type { GirderJob } from '@girder/components/src';
-import JobProgress from '@girder/components/src/components/Job/JobProgress.vue';
-import { all, getByValue, Status } from '@girder/components/src/components/Job/status';
+import type { GirderJob } from 'platform/web-girder/components/job/status';
+import JobProgress from 'platform/web-girder/components/job/JobProgress.vue';
+import { all, getByValue, Status } from 'platform/web-girder/components/job/status';
 import moment from 'moment';
 import { isObject } from 'lodash';
 import { usePrompt } from 'dive-common/vue-utilities/prompt-service';
-import { useStore } from 'platform/web-girder/store/types';
+import { useJobs } from 'platform/web-girder/store/useJobs';
 
 const JobStatus = all();
 const JobStatusMap = {
@@ -32,7 +33,7 @@ export default defineComponent({
   setup() {
     const limit = ref(50);
     const offset = ref(0);
-    const store = useStore();
+    const { runningJobIds } = useJobs();
     const { prompt } = usePrompt();
     const table: Ref<(GirderJob & {type: string})[]> = ref([]);
     const jobTypes: Ref<string[]> = ref([]);
@@ -41,16 +42,16 @@ export default defineComponent({
     const filterTypes: Ref<string[]> = ref([]);
     const trainingInputList: Ref<[string, number][]> = ref([]);
     const trainingListDialog = ref(false);
-    const headers: Ref<{text: string; value: string}[]> = ref([
-      { text: 'Title', value: 'title' },
-      { text: 'Type', value: 'type' },
-      { text: 'Login', value: 'login' },
-      { text: 'User Dir', value: 'userDir' },
-      { text: 'Created', value: 'created' },
-      { text: 'Updated', value: 'modified' },
-      { text: 'Status', value: 'status' },
-      { text: 'Info', value: 'params' },
-      { text: 'Actions', value: 'actions' },
+    const headers: Ref<DataTableHeader[]> = ref([
+      { title: 'Title', key: 'title' },
+      { title: 'Type', key: 'type' },
+      { title: 'Login', key: 'login' },
+      { title: 'User Dir', key: 'userDir' },
+      { title: 'Created', key: 'created' },
+      { title: 'Updated', key: 'modified' },
+      { title: 'Status', key: 'status' },
+      { title: 'Info', key: 'params' },
+      { title: 'Actions', key: 'actions' },
     ]);
     const initTypes = async () => {
       const typesAndStatus = (await getJobTypesStatus());
@@ -98,7 +99,7 @@ export default defineComponent({
       await getData();
     });
 
-    watch(() => store.getters['Jobs/runningJobIds'], async (prev: boolean, current: boolean) => {
+    watch(runningJobIds, async (prev: boolean, current: boolean) => {
       if (prev !== current) {
         await getData();
       }
@@ -118,16 +119,6 @@ export default defineComponent({
       };
     };
     const getJobStatusColor = (status: string) => JobStatusMap[status]?.color || 'default';
-    const removeTypeChip = (item: string) => {
-      filterTypes.value.splice(filterTypes.value.indexOf(item), 1);
-      filterTypes.value = [...filterTypes.value];
-      getData();
-    };
-    const removeStatusChip = (item: string) => {
-      filterStatus.value.splice(filterStatus.value.indexOf(item), 1);
-      filterStatus.value = [...filterStatus.value];
-      getData();
-    };
 
     const modifyJob = async (state: 'Delete' | 'Cancel', jobId: string, title: string) => {
       const result = await prompt({
@@ -161,8 +152,6 @@ export default defineComponent({
       jobStatusList,
       filterTypes,
       filterStatus,
-      removeTypeChip,
-      removeStatusChip,
       getJobStatusColor,
       modifyJob,
       // View Training Datasets
@@ -177,58 +166,43 @@ export default defineComponent({
 
 <template>
   <v-container>
-    <v-card>
+    <v-card data-testid="girder-admin-jobs-card">
       <v-card-title> Recent Jobs </v-card-title>
       <v-card-text>
-        <v-row>
+        <v-row data-testid="girder-admin-jobs-type-filter">
           <v-combobox
             v-model="filterTypes"
             :items="jobTypes"
             chips
+            closable-chips
             label="Job Types"
             multiple
-            outlined
-            @change="getData"
+            variant="outlined"
+            @update:model-value="getData"
           >
-            <template
-              #selection="{
-                attrs, item, select, selected,
-              }"
-            >
-              <v-chip
-                v-bind="attrs"
-                :input-value="selected"
-                close
-                @click="select"
-                @click:close="removeTypeChip(item)"
-              >
+            <template #chip="{ props, item }">
+              <v-chip v-bind="props">
                 <strong>{{ item }}</strong>&nbsp;
               </v-chip>
             </template>
           </v-combobox>
         </v-row>
-        <v-row>
+        <v-row data-testid="girder-admin-jobs-status-filter">
           <v-combobox
             v-model="filterStatus"
             :items="jobStatusList"
             chips
+            closable-chips
             label="Job Statuses"
             multiple
-            outlined
-            @change="getData"
+            variant="outlined"
+            @update:model-value="getData"
           >
-            <template
-              #selection="{
-                attrs, item, select, selected,
-              }"
-            >
+            <template #chip="{ props, item }">
               <v-chip
-                v-bind="attrs"
-                :input-value="selected"
+                v-bind="props"
                 :color="getJobStatusColor(item)"
-                close
-                @click="select"
-                @click:close="removeStatusChip(item)"
+                variant="flat"
               >
                 <strong>{{ item }}</strong>&nbsp;
               </v-chip>
@@ -238,30 +212,30 @@ export default defineComponent({
         <v-data-table
           :headers="headers"
           :items="data"
-          item-key="Title"
           :items-per-page="-1"
           hide-default-footer
           class="elevation-1"
+          data-testid="girder-admin-jobs-table"
         >
-          <template #item.userDir="{ item }">
+          <template #[`item.userDir`]="{ item }">
             <div v-if="item.userDir === 'Unknown'">
               Unknown
             </div>
             <v-tooltip
               v-else
-              bottom
+              location="bottom"
             >
-              <template #activator="{ on, attrs }">
+              <template #activator="{ props }">
                 <v-btn
-                  v-bind="attrs"
-                  small
-                  depressed
+
+                  size="small"
+                  variant="flat"
                   :to="`/user/${item.userDir}`"
                   color="info"
                   class="ma-1"
-                  v-on="on"
+                  v-bind="props"
                 >
-                  <v-icon small>
+                  <v-icon size="small">
                     mdi-account
                   </v-icon>
                 </v-btn>
@@ -269,29 +243,29 @@ export default defineComponent({
               <span>Launch User Directory</span>
             </v-tooltip>
           </template>
-          <template #item.type="{ item }">
+          <template #[`item.type`]="{ item }">
             {{ item.type }}
           </template>
-          <template #item.status="{ item }">
+          <template #[`item.status`]="{ item }">
             <JobProgress :formatted-job="formatStatus(item.status)" />
           </template>
-          <template #item.params="{ item }">
+          <template #[`item.params`]="{ item }">
             <div v-if="item.type === 'pipelines'">
               <div v-if="item.params.input_folder">
                 <v-tooltip
-                  bottom
+                  location="bottom"
                 >
-                  <template #activator="{ on, attrs }">
+                  <template #activator="{ props }">
                     <v-btn
-                      v-bind="attrs"
-                      x-small
-                      depressed
+
+                      size="x-small"
+                      variant="flat"
                       :to="{ name: 'viewer', params: { id: item.params.input_folder } }"
                       color="info"
                       class="ml-0"
-                      v-on="on"
+                      v-bind="props"
                     >
-                      <v-icon small>
+                      <v-icon size="small">
                         mdi-eye
                       </v-icon>
                     </v-btn>
@@ -303,19 +277,19 @@ export default defineComponent({
             <div v-if="item.type === 'training'">
               <div v-if="item.params.dataset_input_list">
                 <v-tooltip
-                  bottom
+                  location="bottom"
                 >
-                  <template #activator="{ on, attrs }">
+                  <template #activator="{ props }">
                     <v-btn
-                      v-bind="attrs"
-                      x-small
-                      depressed
+
+                      size="x-small"
+                      variant="flat"
                       color="info"
                       class="ml-0"
-                      v-on="on"
+                      v-bind="props"
                       @click="viewTrainingList(item.params.dataset_input_list)"
                     >
-                      <v-icon small>
+                      <v-icon size="small">
                         mdi-eye
                       </v-icon>
                     </v-btn>
@@ -325,19 +299,19 @@ export default defineComponent({
               </div>
             </div>
           </template>
-          <template #item.actions="{ item }">
-            <v-tooltip bottom>
-              <template #activator="{ on, attrs }">
+          <template #[`item.actions`]="{ item }">
+            <v-tooltip location="bottom">
+              <template #activator="{ props }">
                 <v-btn
-                  v-bind="attrs"
-                  x-small
-                  depressed
+
+                  size="x-small"
+                  variant="flat"
                   :href="`/#job/${item.actions}`"
                   color="info"
                   class="ma-2"
-                  v-on="on"
+                  v-bind="props"
                 >
-                  <v-icon small>
+                  <v-icon size="small">
                     mdi-text-box-outline
                   </v-icon>
                 </v-btn>
@@ -346,19 +320,19 @@ export default defineComponent({
             </v-tooltip>
             <v-tooltip
               v-if="item.status < 3 "
-              bottom
+              location="bottom"
             >
-              <template #activator="{ on, attrs }">
+              <template #activator="{ props }">
                 <v-btn
-                  v-bind="attrs"
-                  x-small
-                  depressed
+
+                  size="x-small"
+                  variant="flat"
                   color="warning"
                   class="ma-2"
-                  v-on="on"
+                  v-bind="props"
                   @click="modifyJob('Cancel', item.actions, item.title)"
                 >
-                  <v-icon small>
+                  <v-icon size="small">
                     mdi-close-circle-outline
                   </v-icon>
                 </v-btn>
@@ -366,19 +340,19 @@ export default defineComponent({
               <span>Cancel Job</span>
             </v-tooltip>
             <v-tooltip
-              bottom
+              location="bottom"
             >
-              <template #activator="{ on, attrs }">
+              <template #activator="{ props }">
                 <v-btn
-                  v-bind="attrs"
-                  x-small
-                  depressed
+
+                  size="x-small"
+                  variant="flat"
                   color="error"
                   class="ma-2"
-                  v-on="on"
+                  v-bind="props"
                   @click="modifyJob('Delete', item.actions, item.title)"
                 >
-                  <v-icon small>
+                  <v-icon size="small">
                     mdi-delete
                   </v-icon>
                 </v-btn>
@@ -392,9 +366,8 @@ export default defineComponent({
     <v-dialog
       v-model="trainingListDialog"
       width="250"
-      color="blue-grey darken-4"
     >
-      <v-card>
+      <v-card data-testid="dialog-admin-training">
         <v-card-title> Training Datasets </v-card-title>
         <v-card-text>
           <v-row
@@ -407,19 +380,19 @@ export default defineComponent({
             </v-col>
             <v-col>
               <v-tooltip
-                bottom
+                location="bottom"
               >
-                <template #activator="{ on, attrs }">
+                <template #activator="{ props }">
                   <v-btn
-                    v-bind="attrs"
-                    depressed
-                    small
+
+                    variant="flat"
+                    size="small"
                     :to="{ name: 'viewer', params: { id: item[0] } }"
                     color="info"
                     class="mx-3"
-                    v-on="on"
+                    v-bind="props"
                   >
-                    <v-icon small>
+                    <v-icon size="small">
                       mdi-eye
                     </v-icon>
                   </v-btn>
@@ -433,7 +406,7 @@ export default defineComponent({
           <v-spacer />
           <v-btn
             color="default"
-            depressed
+            variant="flat"
             @click="trainingListDialog = false"
           >
             Dismiss

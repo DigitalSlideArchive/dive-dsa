@@ -142,23 +142,26 @@ export default defineComponent({
 </script>
 
 <template>
-  <div class="mx-4">
+  <div
+    class="mx-4"
+    data-testid="metadata-search-filter-item"
+  >
     <div v-if="filterItem.category === 'categorical' && filterItem.unique || 0 < categoricalLimit && set?.length">
-      <v-row dense>
+      <v-row density="compact">
         <v-select
           v-model="value"
           :items="set"
           multiple
           chips
           clearable
-          deletable-chips
+          closable-chips
           :label="label"
           hide-details
         >
-          <template v-if="filterItem.description" #append-outer>
-            <v-tooltip bottom max-width="320" open-delay="200">
-              <template #activator="{ on }">
-                <v-icon small class="mt-2" color="grey lighten-1" v-on="on">
+          <template v-if="filterItem.description" #append>
+            <v-tooltip location="bottom" max-width="320" open-delay="200">
+              <template #activator="{ props }">
+                <v-icon size="small" class="mt-2" color="grey-lighten-1" v-bind="props">
                   mdi-information
                 </v-icon>
               </template>
@@ -169,12 +172,12 @@ export default defineComponent({
       </v-row>
     </div>
     <div v-else-if="filterItem.category === 'search' || (filterItem.category === 'categorical' && filterItem.unique >= categoricalLimit)">
-      <v-row dense class="pt-3">
+      <v-row density="compact" class="pt-3">
         <v-text-field v-model="value" :label="label" hide-details>
-          <template v-if="filterItem.description" #append-outer>
-            <v-tooltip bottom max-width="320" open-delay="200">
-              <template #activator="{ on }">
-                <v-icon small class="mt-2" color="grey lighten-1" v-on="on">
+          <template v-if="filterItem.description" #append>
+            <v-tooltip location="bottom" max-width="320" open-delay="200">
+              <template #activator="{ props }">
+                <v-icon size="small" class="mt-2" color="grey-lighten-1" v-bind="props">
                   mdi-information
                 </v-icon>
               </template>
@@ -184,10 +187,10 @@ export default defineComponent({
         </v-text-field>
         <v-tooltip
           open-delay="100"
-          bottom
+          location="bottom"
         >
-          <template #activator="{ on }">
-            <v-btn variant="plain" :ripple="false" icon :color="regEx ? 'blue' : ''" v-on="on" @click="toggleRegex()">
+          <template #activator="{ props }">
+            <v-btn variant="plain" :ripple="false" icon :color="regEx ? 'blue' : ''" v-bind="props" @click="toggleRegex()">
               <v-icon>
                 mdi-regex
               </v-icon>
@@ -198,12 +201,12 @@ export default defineComponent({
       </v-row>
     </div>
     <div v-else-if="filterItem.category === 'boolean'">
-      <v-row dense align="center" class="pt-1">
-        <v-checkbox v-model="value" hide-details class="ma-0 pa-0 shrink" />
-        <span class="body-2">{{ label }}</span>
-        <v-tooltip v-if="filterItem.description" bottom max-width="320" open-delay="200">
-          <template #activator="{ on }">
-            <v-icon small class="ml-1" color="grey lighten-1" v-on="on">
+      <v-row density="compact" class="pt-1 align-center">
+        <v-checkbox v-model="value" hide-details class="ma-0 pa-0 flex-shrink-1" />
+        <span class="text-body-medium">{{ label }}</span>
+        <v-tooltip v-if="filterItem.description" location="bottom" max-width="320" open-delay="200">
+          <template #activator="{ props }">
+            <v-icon size="small" class="ml-1" color="grey-lighten-1" v-bind="props">
               mdi-information
             </v-icon>
           </template>
@@ -212,28 +215,28 @@ export default defineComponent({
       </v-row>
     </div>
     <div v-else-if="filterItem.category === 'numerical' && filterItem.range">
-      <v-row dense align="center" class="mt-2">
+      <v-row density="compact" class="mt-2 align-center">
         <v-menu
           open-on-hover
           location="bottom"
           open-delay="250"
-          nudge-bottom="30"
+          :offset="8"
         >
-          <template #activator="{ on }">
+          <template #activator="{ props }">
             <v-checkbox
               v-model="enabled"
               hide-details
             />
-            <v-btn class="mt-5" v-on="on">
+            <v-btn class="mt-5" v-bind="props">
               {{ label }}
             </v-btn>
-            <v-tooltip v-if="filterItem.description" bottom max-width="320" open-delay="200">
-              <template #activator="{ on: tipOn }">
+            <v-tooltip v-if="filterItem.description" location="bottom" max-width="320" open-delay="200">
+              <template #activator="{ props }">
                 <v-icon
-                  small
+                  size="small"
                   class="mt-5 ml-1"
-                  color="grey lighten-1"
-                  v-on="tipOn"
+                  color="grey-lighten-1"
+                  v-bind="props"
                   @click.stop.prevent
                 >
                   mdi-information

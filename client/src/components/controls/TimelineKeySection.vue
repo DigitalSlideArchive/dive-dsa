@@ -176,18 +176,18 @@ export default defineComponent({
       >
         <v-tooltip
           open-delay="100"
-          top
+          location="top"
           max-width="220"
           content-class="customTooltip"
         >
-          <template #activator="{ on }">
+          <template #activator="{ props }">
             <span
               class="key-centered-title-row"
-              v-on="on"
+              v-bind="props"
             >
               <span>{{ timeline.name }}</span>
               <v-icon
-                small
+                size="small"
                 class="ml-1 key-info-icon"
               >mdi-information-outline</v-icon>
             </span>
@@ -198,8 +198,8 @@ export default defineComponent({
           <v-row
             v-for="item in getDetectionTypeItems"
             :key="item.name"
-            justify="center"
-            dense
+            density="compact"
+            class="justify-center"
           >
             <span
               class="key-subitem"
@@ -217,18 +217,18 @@ export default defineComponent({
         <v-tooltip
           v-if="getGraphAttributeItems(timeline.name).length"
           open-delay="100"
-          top
+          location="top"
           max-width="220"
           content-class="customTooltip"
         >
-          <template #activator="{ on }">
+          <template #activator="{ props }">
             <span
               class="key-centered-title-row"
-              v-on="on"
+              v-bind="props"
             >
               <span>{{ timeline.name }}</span>
               <v-icon
-                small
+                size="small"
                 class="ml-1 key-info-icon"
               >mdi-information-outline</v-icon>
             </span>
@@ -239,8 +239,8 @@ export default defineComponent({
           <v-row
             v-for="item in getGraphAttributeItems(timeline.name)"
             :key="item.name"
-            justify="center"
-            dense
+            density="compact"
+            class="justify-center"
           >
             <span
               class="key-subitem"
@@ -251,13 +251,13 @@ export default defineComponent({
         <v-tooltip
           v-else
           open-delay="100"
-          top
+          location="top"
           content-class="customTooltip"
         >
-          <template #activator="{ on }">
+          <template #activator="{ props }">
             <span
               class="key-centered-title"
-              v-on="on"
+              v-bind="props"
             >{{ timeline.name }}</span>
           </template>
           <span>{{ timeline.name }}</span>
@@ -271,14 +271,14 @@ export default defineComponent({
       >
         <v-tooltip
           open-delay="100"
-          top
+          location="top"
           max-width="220"
           content-class="customTooltip"
         >
-          <template #activator="{ on }">
+          <template #activator="{ props }">
             <span
               class="key-centered-title"
-              v-on="on"
+              v-bind="props"
             >{{ timeline.name }}</span>
           </template>
           <div class="key-tooltip-title">
@@ -287,8 +287,8 @@ export default defineComponent({
           <v-row
             v-for="item in uniqueFilterItems(getEventChartValues(timeline))"
             :key="item.value"
-            justify="center"
-            dense
+            density="compact"
+            class="justify-center"
           >
             <span
               class="key-subitem"
@@ -306,18 +306,18 @@ export default defineComponent({
         <v-tooltip
           v-if="getFilterTypeItems(timeline.name).length"
           open-delay="100"
-          top
+          location="top"
           max-width="220"
           content-class="customTooltip"
         >
-          <template #activator="{ on }">
+          <template #activator="{ props }">
             <span
               class="key-centered-title-row"
-              v-on="on"
+              v-bind="props"
             >
               <span>{{ timeline.name }}</span>
               <v-icon
-                small
+                size="small"
                 class="ml-1 key-info-icon"
               >mdi-information-outline</v-icon>
             </span>
@@ -328,8 +328,8 @@ export default defineComponent({
           <v-row
             v-for="item in getFilterTypeItems(timeline.name)"
             :key="item.value"
-            justify="center"
-            dense
+            density="compact"
+            class="justify-center"
           >
             <span
               class="key-subitem"
@@ -340,13 +340,13 @@ export default defineComponent({
         <v-tooltip
           v-else
           open-delay="100"
-          top
+          location="top"
           content-class="customTooltip"
         >
-          <template #activator="{ on }">
+          <template #activator="{ props }">
             <span
               class="key-centered-title"
-              v-on="on"
+              v-bind="props"
             >{{ timeline.name }}</span>
           </template>
           <span>{{ timeline.name }}</span>
@@ -371,14 +371,14 @@ export default defineComponent({
             v-for="([subKey, subItem]) in getSwimlaneEntries(timeline.name)"
             :key="`${subItem.name}`"
             open-delay="100"
-            top
+            location="top"
             max-width="200"
             content-class="customTooltip"
           >
-            <template #activator="{ on }">
+            <template #activator="{ props }">
               <div
                 class="key-row key-swimlane-row"
-                v-on="on"
+                v-bind="props"
               >
                 <div
                   class="key-item"
@@ -398,8 +398,8 @@ export default defineComponent({
               <v-row
                 v-for="subData in uniqueKeys(subItem.data, subItem.order)"
                 :key="subData.value"
-                justify="center"
-                dense
+                density="compact"
+                class="justify-center"
               >
                 <span
                   class="key-subitem"
@@ -416,13 +416,13 @@ export default defineComponent({
         <v-tooltip
           v-else
           open-delay="100"
-          top
+          location="top"
           content-class="customTooltip"
         >
-          <template #activator="{ on }">
+          <template #activator="{ props }">
             <span
               class="key-centered-title"
-              v-on="on"
+              v-bind="props"
             >{{ timeline.name }}</span>
           </template>
           <span>{{ timeline.name }}</span>
@@ -439,14 +439,14 @@ export default defineComponent({
       >
         <v-tooltip
           open-delay="100"
-          top
+          location="top"
           max-width="220"
           content-class="customTooltip"
         >
-          <template #activator="{ on }">
+          <template #activator="{ props }">
             <span
               class="key-centered-title"
-              v-on="on"
+              v-bind="props"
             >Detections</span>
           </template>
           <div class="key-tooltip-title">
@@ -455,8 +455,8 @@ export default defineComponent({
           <v-row
             v-for="item in getDetectionTypeItems"
             :key="item.name"
-            justify="center"
-            dense
+            density="compact"
+            class="justify-center"
           >
             <span
               class="key-subitem"
@@ -472,14 +472,14 @@ export default defineComponent({
       >
         <v-tooltip
           open-delay="100"
-          top
+          location="top"
           max-width="220"
           content-class="customTooltip"
         >
-          <template #activator="{ on }">
+          <template #activator="{ props }">
             <span
               class="key-centered-title"
-              v-on="on"
+              v-bind="props"
             >Events</span>
           </template>
           <div class="key-tooltip-title">
@@ -488,8 +488,8 @@ export default defineComponent({
           <v-row
             v-for="item in uniqueFilterItems(eventChartData.values || [])"
             :key="item.value"
-            justify="center"
-            dense
+            density="compact"
+            class="justify-center"
           >
             <span
               class="key-subitem"
@@ -505,14 +505,14 @@ export default defineComponent({
       >
         <v-tooltip
           open-delay="100"
-          top
+          location="top"
           max-width="220"
           content-class="customTooltip"
         >
-          <template #activator="{ on }">
+          <template #activator="{ props }">
             <span
               class="key-centered-title"
-              v-on="on"
+              v-bind="props"
             >Groups</span>
           </template>
           <div class="key-tooltip-title">
@@ -521,8 +521,8 @@ export default defineComponent({
           <v-row
             v-for="item in uniqueFilterItems(groupChartData.values || [])"
             :key="item.value"
-            justify="center"
-            dense
+            density="compact"
+            class="justify-center"
           >
             <span
               class="key-subitem"
@@ -539,18 +539,18 @@ export default defineComponent({
         <v-tooltip
           v-if="getGraphAttributeItems(legacyView).length"
           open-delay="100"
-          top
+          location="top"
           max-width="220"
           content-class="customTooltip"
         >
-          <template #activator="{ on }">
+          <template #activator="{ props }">
             <span
               class="key-centered-title-row"
-              v-on="on"
+              v-bind="props"
             >
               <span>{{ legacyView }}</span>
               <v-icon
-                small
+                size="small"
                 class="ml-1 key-info-icon"
               >mdi-information-outline</v-icon>
             </span>
@@ -561,8 +561,8 @@ export default defineComponent({
           <v-row
             v-for="item in getGraphAttributeItems(legacyView)"
             :key="item.name"
-            justify="center"
-            dense
+            density="compact"
+            class="justify-center"
           >
             <span
               class="key-subitem"
@@ -573,13 +573,13 @@ export default defineComponent({
         <v-tooltip
           v-else
           open-delay="100"
-          top
+          location="top"
           content-class="customTooltip"
         >
-          <template #activator="{ on }">
+          <template #activator="{ props }">
             <span
               class="key-centered-title"
-              v-on="on"
+              v-bind="props"
             >{{ legacyView }}</span>
           </template>
           <span>{{ legacyView }}</span>
@@ -593,18 +593,18 @@ export default defineComponent({
         <v-tooltip
           v-if="getFilterTypeItems(legacyView).length"
           open-delay="100"
-          top
+          location="top"
           max-width="220"
           content-class="customTooltip"
         >
-          <template #activator="{ on }">
+          <template #activator="{ props }">
             <span
               class="key-centered-title-row"
-              v-on="on"
+              v-bind="props"
             >
               <span>{{ legacyView }}</span>
               <v-icon
-                small
+                size="small"
                 class="ml-1 key-info-icon"
               >mdi-information-outline</v-icon>
             </span>
@@ -615,8 +615,8 @@ export default defineComponent({
           <v-row
             v-for="item in getFilterTypeItems(legacyView)"
             :key="item.value"
-            justify="center"
-            dense
+            density="compact"
+            class="justify-center"
           >
             <span
               class="key-subitem"
@@ -627,13 +627,13 @@ export default defineComponent({
         <v-tooltip
           v-else
           open-delay="100"
-          top
+          location="top"
           content-class="customTooltip"
         >
-          <template #activator="{ on }">
+          <template #activator="{ props }">
             <span
               class="key-centered-title"
-              v-on="on"
+              v-bind="props"
             >{{ legacyView }}</span>
           </template>
           <span>{{ legacyView }}</span>
@@ -657,14 +657,14 @@ export default defineComponent({
             v-for="([subKey, subItem]) in getLegacySwimlaneEntries(legacyView)"
             :key="`${subItem.name}`"
             open-delay="100"
-            top
+            location="top"
             max-width="200"
             content-class="customTooltip"
           >
-            <template #activator="{ on }">
+            <template #activator="{ props }">
               <div
                 class="key-row key-swimlane-row"
-                v-on="on"
+                v-bind="props"
               >
                 <div
                   class="key-item"
@@ -684,8 +684,8 @@ export default defineComponent({
               <v-row
                 v-for="subData in uniqueKeys(subItem.data, subItem.order)"
                 :key="subData.value"
-                justify="center"
-                dense
+                density="compact"
+                class="justify-center"
               >
                 <span
                   class="key-subitem"
@@ -702,13 +702,13 @@ export default defineComponent({
         <v-tooltip
           v-else
           open-delay="100"
-          top
+          location="top"
           content-class="customTooltip"
         >
-          <template #activator="{ on }">
+          <template #activator="{ props }">
             <span
               class="key-centered-title"
-              v-on="on"
+              v-bind="props"
             >{{ legacyView }}</span>
           </template>
           <span>{{ legacyView }}</span>

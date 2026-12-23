@@ -6,7 +6,7 @@ import {
 
 import StackedVirtualSidebarContainer from 'dive-common/components/StackedVirtualSidebarContainer.vue';
 import { getFolder } from 'platform/web-girder/api';
-import { useStore } from 'platform/web-girder/store/types';
+import { useDataset } from 'platform/web-girder/store/useDataset';
 import { useHandler } from 'vue-media-annotator/provides';
 import DIVEMetadataEditKey from 'platform/web-girder/views/DIVEMetadata/DIVEMetadataEditKey.vue';
 import MetadataKeyLabel from 'platform/web-girder/views/DIVEMetadata/MetadataKeyLabel.vue';
@@ -38,7 +38,7 @@ export default defineComponent({
   },
 
   setup() {
-    const store = useStore();
+    const { meta } = useDataset();
     const prompt = usePrompt();
     const { getDiveMetadataRootId } = useHandler();
     const diveMetadataRootId = ref(getDiveMetadataRootId());
@@ -52,8 +52,8 @@ export default defineComponent({
     const unlockedMap: Ref<Record<string, MetadataFilterKeysItem>> = ref({});
     const metadataKeysByName: Ref<Record<string, MetadataFilterKeysItem>> = ref({});
     const getMetadata = async () => {
-      if (store.state.Dataset.meta) {
-        const resp = await getFolder(store.state.Dataset.meta?.id);
+      if (meta.value) {
+        const resp = await getFolder(meta.value?.id);
         if (resp.data) {
           // eslint-disable-next-line @typescript-eslint/no-explicit-any
           datasetInfo.value = resp.data.meta.datasetInfo as Record<string, any>;
@@ -63,7 +63,7 @@ export default defineComponent({
     onMounted(async () => {
       diveMetadataRootId.value = getDiveMetadataRootId();
       await getMetadata();
-      if (diveMetadataRootId.value && store.state.Dataset.meta?.id) {
+      if (diveMetadataRootId.value && meta.value?.id) {
         const outline = await getFolder(diveMetadataRootId.value);
         if (outline.data.meta.DIVEMetadataFilter) {
           diveMetadataFilter.value = outline.data.meta.DIVEMetadataFilter;
@@ -74,7 +74,7 @@ export default defineComponent({
             metadataFilters: {
               DIVE_DatasetId: {
                 category: 'search',
-                value: store.state.Dataset.meta.id,
+                value: meta.value.id,
               },
             },
           },
@@ -150,9 +150,9 @@ export default defineComponent({
 
     const updateDiveMetadataKeyVal = async (key: string, val: boolean | number | string) => {
       try {
-        if (!store.state.Dataset.meta?.id) return;
+        if (!meta.value?.id) return;
         if (diveMetadataRootId.value === null) return;
-        await setDiveDatasetMetadataKey(store.state.Dataset.meta?.id, diveMetadataRootId.value, key, val);
+        await setDiveDatasetMetadataKey(meta.value?.id, diveMetadataRootId.value, key, val);
       // eslint-disable-next-line @typescript-eslint/no-explicit-any
       } catch (err: any) {
         prompt.prompt({
@@ -190,6 +190,7 @@ export default defineComponent({
 
 <template>
   <StackedVirtualSidebarContainer
+    data-testid="context-panel-dataset-info"
     :width="width"
     :enable-slot="false"
   >
@@ -197,9 +198,9 @@ export default defineComponent({
       <v-container>
         <v-expansion-panels v-model="panels" multiple>
           <v-expansion-panel v-if="datasetInfoLength" class="border">
-            <v-expansion-panel-header>Folder Info</v-expansion-panel-header>
-            <v-expansion-panel-content>
-              <v-simple-table dark>
+            <v-expansion-panel-title>Folder Info</v-expansion-panel-title>
+            <v-expansion-panel-text>
+              <v-table>
                 <template #default>
                   <thead>
                     <tr>
@@ -213,43 +214,42 @@ export default defineComponent({
                   </thead>
                   <tbody>
                     <tr
-                      v-for="(value, name) in datasetInfo"
+                      v-for="(value, name, index) in datasetInfo"
                       :key="`datasetInfo_${name}`"
+                      :data-testid="'dataset-info-row-' + index"
                     >
                       <td>{{ name }}</td>
                       <td>{{ value !== undefined ? value.toString() : '' }}</td>
                     </tr>
                   </tbody>
                 </template>
-              </v-simple-table>
-            </v-expansion-panel-content>
+              </v-table>
+            </v-expansion-panel-text>
           </v-expansion-panel>
           <v-expansion-panel v-if="processedDatasetMetadata" class="border">
-            <v-expansion-panel-header>DIVE Metadata</v-expansion-panel-header>
-            <v-expansion-panel-content class="pa-0">
-              <v-list-item v-for="item in processedDatasetMetadata.default" :key="`datasetMetadata_${item.name}`" two-line dense>
-                <v-list-item-content>
-                  <v-list-item-title>
-                    <MetadataKeyLabel
-                      :key-name="item.name"
-                      :description="metadataKeysByName[item.name] ? metadataKeysByName[item.name].description : undefined"
+            <v-expansion-panel-title>DIVE Metadata</v-expansion-panel-title>
+            <v-expansion-panel-text class="pa-0">
+              <v-list-item v-for="item in processedDatasetMetadata.default" :key="`datasetMetadata_${item.name}`" lines="two" density="compact">
+                <v-list-item-title>
+                  <MetadataKeyLabel
+                    :key-name="item.name"
+                    :description="metadataKeysByName[item.name] ? metadataKeysByName[item.name].description : undefined"
+                  />
+                </v-list-item-title>
+                <v-list-item-subtitle class="wrap-text">
+                  <span v-if="unlockedMap[item.name] !== undefined">
+                    <DIVEMetadataEditKey
+                      :category="unlockedMap[item.name].category"
+                      :value="getEditableValue(item.value)"
+                      :set-values="getEditableSetValues(item.name)"
+                      class="pl-2"
+                      @update="updateDiveMetadataKeyVal(item.name, $event)"
                     />
-                  </v-list-item-title>
-                  <v-list-item-subtitle class="wrap-text">
-                    <span v-if="unlockedMap[item.name] !== undefined">
-                      <DIVEMetadataEditKey
-                        :category="unlockedMap[item.name].category"
-                        :value="getEditableValue(item.value)"
-                        :set-values="getEditableSetValues(item.name)"
-                        class="pl-2"
-                        @update="updateDiveMetadataKeyVal(item.name, $event)"
-                      />
-                    </span>
-                    <span v-else>
-                      {{ item.value !== undefined && item.value !== null ? item.value.toString() : '' }}
-                    </span>
-                  </v-list-item-subtitle>
-                </v-list-item-content>
+                  </span>
+                  <span v-else>
+                    {{ item.value !== undefined && item.value !== null ? item.value.toString() : '' }}
+                  </span>
+                </v-list-item-subtitle>
               </v-list-item>
               <v-expansion-panels>
                 <v-expansion-panel
@@ -257,74 +257,70 @@ export default defineComponent({
                   :key="`datasetMetadata_default_group_${group.id}`"
                   class="border"
                 >
-                  <v-expansion-panel-header>
+                  <v-expansion-panel-title>
                     <span class="d-inline-flex align-center">
                       {{ group.name }}
-                      <v-tooltip v-if="group.description" bottom max-width="320" open-delay="200">
-                        <template #activator="{ on }">
-                          <v-icon small class="ml-1" color="grey lighten-1" v-on="on">
+                      <v-tooltip v-if="group.description" location="bottom" max-width="320" open-delay="200">
+                        <template #activator="{ props }">
+                          <v-icon size="small" class="ml-1" color="grey-lighten-1" v-bind="props">
                             mdi-information
                           </v-icon>
                         </template>
                         <span>{{ group.description }}</span>
                       </v-tooltip>
                     </span>
-                  </v-expansion-panel-header>
-                  <v-expansion-panel-content class="pa-0">
-                    <v-list-item v-for="item in group.items" :key="`datasetMetadata_${group.id}_${item.name}`" two-line dense>
-                      <v-list-item-content>
-                        <v-list-item-title>
-                          <MetadataKeyLabel
-                            :key-name="item.name"
-                            :description="metadataKeysByName[item.name] ? metadataKeysByName[item.name].description : undefined"
+                  </v-expansion-panel-title>
+                  <v-expansion-panel-text class="pa-0">
+                    <v-list-item v-for="item in group.items" :key="`datasetMetadata_${group.id}_${item.name}`" lines="two" density="compact">
+                      <v-list-item-title>
+                        <MetadataKeyLabel
+                          :key-name="item.name"
+                          :description="metadataKeysByName[item.name] ? metadataKeysByName[item.name].description : undefined"
+                        />
+                      </v-list-item-title>
+                      <v-list-item-subtitle class="wrap-text">
+                        <span v-if="unlockedMap[item.name] !== undefined">
+                          <DIVEMetadataEditKey
+                            :category="unlockedMap[item.name].category"
+                            :value="getEditableValue(item.value)"
+                            :set-values="getEditableSetValues(item.name)"
+                            class="pl-2"
+                            @update="updateDiveMetadataKeyVal(item.name, $event)"
                           />
-                        </v-list-item-title>
-                        <v-list-item-subtitle class="wrap-text">
-                          <span v-if="unlockedMap[item.name] !== undefined">
-                            <DIVEMetadataEditKey
-                              :category="unlockedMap[item.name].category"
-                              :value="getEditableValue(item.value)"
-                              :set-values="getEditableSetValues(item.name)"
-                              class="pl-2"
-                              @update="updateDiveMetadataKeyVal(item.name, $event)"
-                            />
-                          </span>
-                          <span v-else>
-                            {{ item.value !== undefined && item.value !== null ? item.value.toString() : '' }}
-                          </span>
-                        </v-list-item-subtitle>
-                      </v-list-item-content>
+                        </span>
+                        <span v-else>
+                          {{ item.value !== undefined && item.value !== null ? item.value.toString() : '' }}
+                        </span>
+                      </v-list-item-subtitle>
                     </v-list-item>
-                  </v-expansion-panel-content>
+                  </v-expansion-panel-text>
                 </v-expansion-panel>
               </v-expansion-panels>
               <v-expansion-panels>
                 <v-expansion-panel class="border">
-                  <v-expansion-panel-header>Advanced</v-expansion-panel-header>
-                  <v-expansion-panel-content class="pa-0">
-                    <v-list-item v-for="item in processedDatasetMetadata.advanced" :key="`datasetMetadata_${item.name}`" two-line dense>
-                      <v-list-item-content>
-                        <v-list-item-title>
-                          <MetadataKeyLabel
-                            :key-name="item.name"
-                            :description="metadataKeysByName[item.name] ? metadataKeysByName[item.name].description : undefined"
+                  <v-expansion-panel-title>Advanced</v-expansion-panel-title>
+                  <v-expansion-panel-text class="pa-0">
+                    <v-list-item v-for="item in processedDatasetMetadata.advanced" :key="`datasetMetadata_${item.name}`" lines="two" density="compact">
+                      <v-list-item-title>
+                        <MetadataKeyLabel
+                          :key-name="item.name"
+                          :description="metadataKeysByName[item.name] ? metadataKeysByName[item.name].description : undefined"
+                        />
+                      </v-list-item-title>
+                      <v-list-item-subtitle class="wrap-text">
+                        <span v-if="unlockedMap[item.name] !== undefined">
+                          <DIVEMetadataEditKey
+                            :category="unlockedMap[item.name].category"
+                            :value="getEditableValue(item.value)"
+                            :set-values="getEditableSetValues(item.name)"
+                            class="pl-2"
+                            @update="updateDiveMetadataKeyVal(item.name, $event)"
                           />
-                        </v-list-item-title>
-                        <v-list-item-subtitle class="wrap-text">
-                          <span v-if="unlockedMap[item.name] !== undefined">
-                            <DIVEMetadataEditKey
-                              :category="unlockedMap[item.name].category"
-                              :value="getEditableValue(item.value)"
-                              :set-values="getEditableSetValues(item.name)"
-                              class="pl-2"
-                              @update="updateDiveMetadataKeyVal(item.name, $event)"
-                            />
-                          </span>
-                          <span v-else>
-                            {{ item.value !== undefined && item.value !== null ? item.value.toString() : '' }}
-                          </span>
-                        </v-list-item-subtitle>
-                      </v-list-item-content>
+                        </span>
+                        <span v-else>
+                          {{ item.value !== undefined && item.value !== null ? item.value.toString() : '' }}
+                        </span>
+                      </v-list-item-subtitle>
                     </v-list-item>
                     <v-expansion-panels>
                       <v-expansion-panel
@@ -332,51 +328,49 @@ export default defineComponent({
                         :key="`datasetMetadata_advanced_group_${group.id}`"
                         class="border"
                       >
-                        <v-expansion-panel-header>
+                        <v-expansion-panel-title>
                           <span class="d-inline-flex align-center">
                             {{ group.name }}
-                            <v-tooltip v-if="group.description" bottom max-width="320" open-delay="200">
-                              <template #activator="{ on }">
-                                <v-icon small class="ml-1" color="grey lighten-1" v-on="on">
+                            <v-tooltip v-if="group.description" location="bottom" max-width="320" open-delay="200">
+                              <template #activator="{ props }">
+                                <v-icon size="small" class="ml-1" color="grey-lighten-1" v-bind="props">
                                   mdi-information
                                 </v-icon>
                               </template>
                               <span>{{ group.description }}</span>
                             </v-tooltip>
                           </span>
-                        </v-expansion-panel-header>
-                        <v-expansion-panel-content class="pa-0">
-                          <v-list-item v-for="item in group.items" :key="`datasetMetadata_${group.id}_${item.name}`" two-line dense>
-                            <v-list-item-content>
-                              <v-list-item-title>
-                                <MetadataKeyLabel
-                                  :key-name="item.name"
-                                  :description="metadataKeysByName[item.name] ? metadataKeysByName[item.name].description : undefined"
+                        </v-expansion-panel-title>
+                        <v-expansion-panel-text class="pa-0">
+                          <v-list-item v-for="item in group.items" :key="`datasetMetadata_${group.id}_${item.name}`" lines="two" density="compact">
+                            <v-list-item-title>
+                              <MetadataKeyLabel
+                                :key-name="item.name"
+                                :description="metadataKeysByName[item.name] ? metadataKeysByName[item.name].description : undefined"
+                              />
+                            </v-list-item-title>
+                            <v-list-item-subtitle class="wrap-text">
+                              <span v-if="unlockedMap[item.name] !== undefined">
+                                <DIVEMetadataEditKey
+                                  :category="unlockedMap[item.name].category"
+                                  :value="getEditableValue(item.value)"
+                                  :set-values="getEditableSetValues(item.name)"
+                                  class="pl-2"
+                                  @update="updateDiveMetadataKeyVal(item.name, $event)"
                                 />
-                              </v-list-item-title>
-                              <v-list-item-subtitle class="wrap-text">
-                                <span v-if="unlockedMap[item.name] !== undefined">
-                                  <DIVEMetadataEditKey
-                                    :category="unlockedMap[item.name].category"
-                                    :value="getEditableValue(item.value)"
-                                    :set-values="getEditableSetValues(item.name)"
-                                    class="pl-2"
-                                    @update="updateDiveMetadataKeyVal(item.name, $event)"
-                                  />
-                                </span>
-                                <span v-else>
-                                  {{ item.value !== undefined && item.value !== null ? item.value.toString() : '' }}
-                                </span>
-                              </v-list-item-subtitle>
-                            </v-list-item-content>
+                              </span>
+                              <span v-else>
+                                {{ item.value !== undefined && item.value !== null ? item.value.toString() : '' }}
+                              </span>
+                            </v-list-item-subtitle>
                           </v-list-item>
-                        </v-expansion-panel-content>
+                        </v-expansion-panel-text>
                       </v-expansion-panel>
                     </v-expansion-panels>
-                  </v-expansion-panel-content>
+                  </v-expansion-panel-text>
                 </v-expansion-panel>
               </v-expansion-panels>
-            </v-expansion-panel-content>
+            </v-expansion-panel-text>
           </v-expansion-panel>
           <DatasetInfoAttributes />
         </v-expansion-panels>

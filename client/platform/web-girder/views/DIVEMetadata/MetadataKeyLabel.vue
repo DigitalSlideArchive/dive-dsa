@@ -21,16 +21,16 @@ export default defineComponent({
     <span>{{ keyName }}</span>
     <v-tooltip
       v-if="description"
-      bottom
+      location="bottom"
       max-width="360"
       open-delay="200"
     >
-      <template #activator="{ on }">
+      <template #activator="{ props }">
         <v-icon
-          small
+          size="small"
           class="ml-1 metadata-key-label__icon"
-          color="grey lighten-1"
-          v-on="on"
+          color="grey-lighten-1"
+          v-bind="props"
         >
           mdi-information
         </v-icon>

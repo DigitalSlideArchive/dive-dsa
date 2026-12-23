@@ -2,58 +2,46 @@
 import {
   defineComponent, ref, reactive, watch, toRefs,
 } from 'vue';
-import type { DataOptions } from 'vuetify';
-import { GirderModel, mixins } from '@girder/components/src';
+import type { DataTableHeader } from 'vuetify';
+import { type GirderModel, formatSize } from '@girder/components';
 import { clientSettings } from 'dive-common/store/settings';
 import { itemsPerPageOptions } from 'dive-common/constants';
 import { getDatasetList } from '../api';
-import { useStore, LocationType } from '../store/types';
+import { useLocation } from '../store/useLocation';
 
 export default defineComponent({
   name: 'DataShared',
   setup() {
-    const total = ref();
+    const total = ref(0);
     const dataList = ref([] as GirderModel[]);
     const tableOptions = reactive({
       page: 1,
-      sortBy: ['created'],
-      sortDesc: [true],
-    } as DataOptions);
-    const store = useStore();
-    const { getters } = store;
-    const locationStore = store.state.Location;
+      sortBy: [{ key: 'created', order: 'desc' as 'asc' | 'desc' }],
+    });
+    const { selected } = useLocation();
 
-    const headers = [
-      { text: 'File Name', value: 'name' },
-      { text: '', value: 'annotator', sortable: false },
-      { text: 'File Size', value: 'formattedSize' },
-      { text: 'Shared By', value: 'ownerLogin' },
+    const headers: DataTableHeader[] = [
+      { title: 'File Name', key: 'name' },
+      { title: '', key: 'annotator', sortable: false },
+      { title: 'File Size', key: 'formattedSize' },
+      { title: 'Shared By', key: 'ownerLogin' },
     ];
 
-    // eslint-disable-next-line @typescript-eslint/no-explicit-any
-    const fixSize: any = mixins.sizeFormatter.methods;
-
     const updateOptions = async () => {
-      const {
-        sortBy, page, sortDesc,
-      } = tableOptions;
+      const { sortBy, page } = tableOptions;
       const limit = clientSettings.rowsPerPage;
       const offset = (page - 1) * clientSettings.rowsPerPage;
-      const sort = sortBy[0] || 'created';
-      const sortDir = sortDesc[0] === false ? 1 : -1;
+      const sort = sortBy[0]?.key || 'created';
+      const sortDir = sortBy[0]?.order === 'asc' ? 1 : -1;
       const shared = true;
       const response = await getDatasetList(limit, offset, sort, sortDir, shared);
       dataList.value = response.data;
       total.value = Number.parseInt(response.headers['girder-total-count'], 10);
       dataList.value.forEach((element) => {
         // eslint-disable-next-line no-param-reassign
-        element.formattedSize = fixSize.formatSize(element.size);
+        element.formattedSize = formatSize(element.size);
       });
     };
-
-    function setLocation(location: LocationType) {
-      store.dispatch('Location/setRouteFromLocation', location);
-    }
 
     function isAnnotationFolder(item: GirderModel) {
       return item._modelType === 'folder' && item.meta.annotate;
@@ -68,11 +56,9 @@ export default defineComponent({
     return {
       isAnnotationFolder,
       dataList,
-      getters,
+      selected,
       updateOptions,
-      setLocation,
       total,
-      locationStore,
       clientSettings,
       itemsPerPageOptions,
       ...toRefs(tableOptions),
@@ -84,32 +70,32 @@ export default defineComponent({
 </script>
 
 <template>
-  <v-data-table
-    v-model="locationStore.selected"
-    :selectable="!getters['Location/locationIsViameFolder']"
-    :location="locationStore.location"
+  <v-data-table-server
+    v-model="selected"
+    v-model:page="page"
+    v-model:items-per-page="clientSettings.rowsPerPage"
+    v-model:sort-by="sortBy"
     :headers="headers"
-    :page.sync="page"
-    :items-per-page.sync="clientSettings.rowsPerPage"
-    :sort-by.sync="sortBy"
-    :sort-desc.sync="sortDesc"
-    :server-items-length="total"
+    :items-length="total"
     :items="dataList"
-    :footer-props="{ itemsPerPageOptions }"
-    item-key="_id"
+    :items-per-page-options="itemsPerPageOptions"
+    item-value="_id"
+    return-object
     show-select
-    @input="$emit('input', $event)"
-    @update:location="setLocation"
+    data-testid="girder-shared-table"
   >
-    <!-- eslint-disable-next-line -->
-    <template v-slot:item.annotator="{item}">
+    <template #[`item.name`]="{ item, index }">
+      <span :data-testid="'girder-shared-row-' + index">{{ item.name }}</span>
+    </template>
+    <template #[`item.annotator`]="{ item }">
       <v-btn
         v-if="isAnnotationFolder(item)"
         class="ml-2"
-        x-small
+        size="x-small"
         color="primary"
-        depressed
+        variant="flat"
         :to="{ name: 'viewer', params: { id: item._id } }"
+        @click.stop
       >
         Launch Annotator
       </v-btn>
@@ -118,5 +104,5 @@ export default defineComponent({
       <span class="pr-4">No datasets have been shared with you yet.</span>
       <a href="https://kitware.github.io/dive/Web-Version/#sharing-data-with-teams">Learn more about sharing</a>
     </template>
-  </v-data-table>
+  </v-data-table-server>
 </template>

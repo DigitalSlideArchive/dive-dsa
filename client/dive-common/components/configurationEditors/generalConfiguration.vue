@@ -5,7 +5,7 @@ import { GirderMetadataStatic } from 'platform/web-girder/constants';
 import { useGirderRest } from 'platform/web-girder/plugins/girder';
 import { getDiveConfiguration, importUiConfiguration } from 'platform/web-girder/api/dataset.service';
 import { getUri } from 'platform/web-girder/api';
-import { GirderFileManager, GirderModelType } from '@girder/components/src';
+import { GirderFileManager, GirderModelType } from '@girder/components';
 
 import {
   defineComponent, computed, ref, Ref,
@@ -296,8 +296,14 @@ export default defineComponent({
 </script>
 
 <template>
-  <div class="ma-2">
-    <v-btn @click="launchEditor">
+  <div
+    data-testid="config-general"
+    class="ma-2"
+  >
+    <v-btn
+      data-testid="config-general-btn"
+      @click="launchEditor"
+    >
       <span>
         General
         <br>
@@ -312,18 +318,19 @@ export default defineComponent({
       v-model="generalDialog"
       max-width="480"
     >
-      <v-card>
+      <v-card data-testid="dialog-general-configuration">
         <v-card-title>
           General Configuration Settings
           <v-spacer />
           <v-btn
             icon
-            small
+            size="small"
             color="white"
+            variant="text"
             @click="generalDialog = false"
           >
             <v-icon
-              small
+              size="small"
             >
               mdi-close
             </v-icon>
@@ -342,7 +349,7 @@ export default defineComponent({
             <v-select
               v-model="baseConfiguration"
               :items="hierarchy"
-              item-text="name"
+              item-title="name"
               item-value="id"
               label="Choose Folder"
             />
@@ -386,8 +393,8 @@ export default defineComponent({
               step="1"
               label="Frame Skip Amount"
               hide-details
-              dense
-              outlined
+              density="compact"
+              variant="outlined"
               @blur="normalizeFrameSkipInput"
             />
           </v-row>
@@ -401,12 +408,12 @@ export default defineComponent({
               Transfer <v-icon>{{ transferProgress ? 'mdi-spin mdi-sync' : '' }}</v-icon>
             </v-btn>
             <v-spacer />
-            <v-tooltip bottom>
-              <template #activator="{ on: tooltipOn }">
+            <v-tooltip location="bottom">
+              <template #activator="{ props }">
                 <v-btn
                   class="ma-0"
                   color="primary"
-                  v-on="tooltipOn"
+                  v-bind="props"
                   @click="transferFolder = true"
                 >
                   <v-icon>
@@ -433,7 +440,7 @@ export default defineComponent({
               class="mr-2"
               @click="exportUiConfiguration"
             >
-              <v-icon left>
+              <v-icon start>
                 mdi-export
               </v-icon>
               Export
@@ -444,7 +451,7 @@ export default defineComponent({
               :loading="importBusy"
               @click="launchImport"
             >
-              <v-icon left>
+              <v-icon start>
                 mdi-import
               </v-icon>
               Import
@@ -454,8 +461,7 @@ export default defineComponent({
         <v-card-actions>
           <v-spacer />
           <v-btn
-            depressed
-            text
+            variant="text"
             @click="generalDialog = false"
           >
             Cancel
@@ -474,7 +480,7 @@ export default defineComponent({
       max-width="480"
       persistent
     >
-      <v-card>
+      <v-card data-testid="dialog-import-ui-configuration">
         <v-card-title>Import UI Configuration</v-card-title>
         <v-card-text>
           This will replace UI configuration, attributes, timelines, swimlanes,
@@ -484,7 +490,7 @@ export default defineComponent({
         <v-card-actions>
           <v-spacer />
           <v-btn
-            text
+            variant="text"
             :disabled="importBusy"
             @click="cancelImport"
           >
@@ -509,11 +515,10 @@ export default defineComponent({
         {{ snackbarMessage }}
       </v-alert>
 
-      <template #action="{ attrs }">
+      <template #actions>
         <v-btn
           color="blue"
-          text
-          v-bind="attrs"
+          variant="text"
           @click="snackbar = false"
         >
           Close
@@ -522,7 +527,8 @@ export default defineComponent({
     </v-snackbar>
     <v-dialog v-model="transferFolder" width="600">
       <v-card
-        outlined
+        data-testid="dialog-transfer-config"
+        border
         flat
       >
         <v-card-title>Transfer Config to Another Folder</v-card-title>
@@ -538,8 +544,8 @@ export default defineComponent({
               <v-chip
                 v-if="(item.meta && item.meta.annotate)"
                 color="white"
-                x-small
-                outlined
+                size="x-small"
+                variant="outlined"
                 class="mx-3"
               >
                 dataset
@@ -549,7 +555,7 @@ export default defineComponent({
         </v-card-text>
         <v-card-actions>
           <v-btn
-            depressed
+            variant="flat"
             block
             color="primary"
             class="mt-4"

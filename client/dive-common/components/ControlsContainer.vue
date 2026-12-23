@@ -48,6 +48,7 @@ export default defineComponent({
       default: false,
     },
   },
+  emits: ['update:collapsed', 'timeline-height', 'select-track'],
   setup(_, { emit }) {
     const currentView = ref('Detections');
     const ticks = ref([0.25, 0.5, 0.75, 1.0, 2.0, 4.0, 8.0]);
@@ -216,24 +217,28 @@ export default defineComponent({
 
 <template>
   <v-col
-    dense
-    style="position:absolute; bottom: 0px; padding: 0px; margin:0px;"
+    data-testid="controls-container"
+    style="position:absolute; bottom: 0px; padding: 0px; margin:0px; width: 100%;"
   >
     <Controls ref="controlsRef">
       <template
         v-if="!timelineDisabled && getUISetting('UITimeline')"
-        slot="timelineControls"
+        #timelineControls
       >
-        <div style="min-width: 270px">
+        <div
+          data-testid="timeline-view-buttons"
+          style="min-width: 270px"
+        >
           <v-tooltip
             open-delay="200"
-            bottom
+            location="bottom"
           >
-            <template #activator="{ on }">
+            <template #activator="{ props }">
               <v-icon
                 v-mousetrap="{ bind: 'shift+t', handler: () => $emit('update:collapsed', !collapsed) }"
-                small
-                v-on="on"
+                data-testid="timeline-collapse-toggle"
+                size="small"
+                v-bind="props"
                 @click="$emit('update:collapsed', !collapsed)"
               >
                 {{ collapsed ? 'mdi-chevron-up-box' : 'mdi-chevron-down-box' }}
@@ -244,14 +249,14 @@ export default defineComponent({
           <v-tooltip
             v-if="showLegendToggle"
             open-delay="200"
-            bottom
+            location="bottom"
           >
-            <template #activator="{ on }">
+            <template #activator="{ props }">
               <v-icon
-                small
+                size="small"
                 :color="enabledKey ? 'primary' : ''"
                 class="ml-2"
-                v-on="on"
+                v-bind="props"
                 @click="toggleLegendKey"
               >
                 mdi-key
@@ -272,96 +277,102 @@ export default defineComponent({
         </div>
       </template>
       <template #middle>
-        <file-name-time-display
-          v-if="getUISetting('UIImageNameDisplay') && datasetType === 'image-sequence'"
-          class="text-middle px-3"
-          display-type="filename"
-        />
-        <span v-else-if="datasetType === 'video'">
-          <span
-            v-if="getUISetting('UIAudioControls')"
-            class="mr-2"
-          >
-            <v-menu
-              :close-on-content-click="false"
-              top
-              offset-y
-              nudge-left="3"
-              open-on-hover
-              close-delay="500"
-              open-delay="250"
-              rounded="pill"
-            >
-              <template #activator="{ on }">
-                <v-icon
-                  @click="(!volume && setVolume(1)) || (volume && setVolume(0))"
-                  v-on="on"
-                > {{ volume === 0 ? 'mdi-volume-off' : 'mdi-volume-medium' }}
-                </v-icon>
-              </template>
-              <v-card style="overflow:hidden; width:30px">
-                <v-slider
-                  :value="volume"
-                  min="0"
-                  max="1.0"
-                  step="0.05"
-                  vertical
-                  @change="setVolume"
-                />
-              </v-card>
-            </v-menu>
-          </span>
-          <span
-            v-if="getUISetting('UISpeedControls')"
-            class="mr-2"
-          >
-            <v-menu
-              :close-on-content-click="false"
-              top
-              offset-y
-              nudge-left="3"
-              open-on-hover
-              close-delay="500"
-              open-delay="250"
-              rounded="lg"
-            >
-              <template #activator="{ on }">
-                <v-badge
-                  :value="speed != 1.0"
-                  color="#0277bd88"
-                  :content="`${speed}X`"
-                  offset-y="5px"
-                  overlap
-                >
-                  <v-icon
-                    v-on="on"
-                    @click="setSpeed(1)"
-                  > mdi-speedometer
-                  </v-icon>
-                </v-badge>
-              </template>
-              <v-card style="overflow:hidden; width:90px;">
-                <v-slider
-                  :value="ticks.indexOf(speed)"
-                  min="0"
-                  max="6"
-                  step="1"
-                  :tick-labels="ticks"
-                  ticks="always"
-                  :tick-size="4"
-                  style="font-size:0.75em;"
-                  vertical
-                  @change="setSpeed(ticks[$event])"
-                />
-
-              </v-card>
-            </v-menu>
-          </span>
+        <div data-testid="controls-middle-content">
           <file-name-time-display
-            class="text-middle pl-2"
-            display-type="time"
+            v-if="getUISetting('UIImageNameDisplay') && datasetType === 'image-sequence'"
+            class="text-middle px-3"
+            display-type="filename"
           />
-        </span>
+          <span v-else-if="datasetType === 'video'">
+            <span
+              v-if="getUISetting('UIAudioControls')"
+              class="mr-2"
+            >
+              <v-menu
+                :close-on-content-click="false"
+                location="top start"
+                :offset="8"
+                open-on-hover
+                close-delay="500"
+                open-delay="250"
+              >
+                <template #activator="{ props }">
+                  <v-icon
+                    v-bind="props"
+                    @click="(!volume && setVolume(1)) || (volume && setVolume(0))"
+                  > {{ volume === 0 ? 'mdi-volume-off' : 'mdi-volume-medium' }}
+                  </v-icon>
+                </template>
+                <v-card
+                  data-testid="controls-volume-menu"
+                  rounded="pill"
+                  style="overflow:hidden; width:30px"
+                >
+                  <v-slider
+                    :model-value="volume"
+                    min="0"
+                    max="1.0"
+                    step="0.05"
+                    direction="vertical"
+                    @update:model-value="setVolume"
+                  />
+                </v-card>
+              </v-menu>
+            </span>
+            <span
+              v-if="getUISetting('UISpeedControls')"
+              class="mr-2"
+            >
+              <v-menu
+                :close-on-content-click="false"
+                location="top start"
+                :offset="8"
+                open-on-hover
+                close-delay="500"
+                open-delay="250"
+              >
+                <template #activator="{ props }">
+                  <v-badge
+                    :model-value="speed != 1.0"
+                    color="#0277bd88"
+                    :content="`${speed}X`"
+                    location="top end"
+                    floating
+                  >
+                    <v-icon
+                      v-bind="props"
+                      @click="setSpeed(1)"
+                    > mdi-speedometer
+                    </v-icon>
+                  </v-badge>
+                </template>
+                <v-card
+                  data-testid="controls-speed-menu"
+                  rounded="lg"
+                  style="overflow:hidden; width:90px;"
+                >
+                  <v-slider
+                    :model-value="ticks.indexOf(speed)"
+                    min="0"
+                    max="6"
+                    step="1"
+                    :ticks="ticks"
+                    show-ticks="always"
+                    :tick-size="4"
+                    style="font-size:0.75em;"
+                    direction="vertical"
+                    @update:model-value="setSpeed(ticks[$event])"
+                  />
+
+                </v-card>
+              </v-menu>
+            </span>
+            <file-name-time-display
+              class="text-middle pl-2"
+              display-type="time"
+            />
+          </span>
+        </div>
       </template>
     </Controls>
     <Timeline

@@ -1,9 +1,10 @@
 <!-- eslint-disable max-len -->
 <script lang="ts">
 import {
-  defineComponent, ref, PropType, Ref, watch, del as VueDel, computed,
+  defineComponent, ref, PropType, Ref, watch, computed,
 } from 'vue';
-import { useStore } from 'platform/web-girder/store/types';
+import { useUser } from 'platform/web-girder/store/useUser';
+import { deleteRecordKey } from 'dive-common/utils/recordRef';
 import { StringKeyObject } from 'vue-media-annotator/BaseAnnotation';
 import { useCameraStore, useTrackFilters, useTrackStyleManager } from 'vue-media-annotator/provides';
 import { Attribute } from 'vue-media-annotator/use/AttributeTypes';
@@ -25,8 +26,8 @@ export default defineComponent({
     const types = computed(() => ['all', ...trackFilterControls.allTypes.value]);
 
     const cameraStore = useCameraStore();
-    const store = useStore();
-    const user = (store.state.User.user?.login || '') as string;
+    const { user: currentUser } = useUser();
+    const user = (currentUser.value?.login || '') as string;
 
     const predeterminedValues = ref(props.attribute.values || []);
 
@@ -131,7 +132,7 @@ export default defineComponent({
 
     const setOrder = (key: string, order: number) => {
       if (order === -1) {
-        VueDel(attributeColors.value, key);
+        deleteRecordKey(attributeColors, key);
         updateColors();
       } else {
         attributeOrder.value[key] = order;
@@ -140,9 +141,9 @@ export default defineComponent({
     };
 
     const deleteValue = (key: string) => {
-      VueDel(attributeColors.value, key);
+      deleteRecordKey(attributeColors, key);
       if (attributeOrder.value[key]) {
-        VueDel(attributeOrder.value, key);
+        deleteRecordKey(attributeOrder, key);
       }
       updateColors();
     };
@@ -163,7 +164,10 @@ export default defineComponent({
 
     const deleteChip = (item: string) => {
       if (colorKeySettings.value) {
-        colorKeySettings.value.trackFilter.splice(colorKeySettings.value.trackFilter.findIndex((data) => data === item));
+        const index = colorKeySettings.value.trackFilter.indexOf(item);
+        if (index >= 0) {
+          colorKeySettings.value.trackFilter.splice(index, 1);
+        }
       }
     };
 
@@ -207,13 +211,12 @@ export default defineComponent({
 });
 </script>
 <template>
-  <div>
+  <div data-testid="attribute-value-colors">
     <h3> Attribute Value Colors</h3>
     <v-container class="attribute-colors">
       <v-row
-        align="center"
-        justify="center"
         style="border: 2px solid white;"
+        class="align-center justify-center"
       >
         <v-spacer />
         <v-col
@@ -247,11 +250,11 @@ export default defineComponent({
         <v-spacer />
       </v-row>
       <v-row
-        v-for="(val, key) in attributeColors"
+        v-for="(val, key, index) in attributeColors"
         :key="val"
-        align="center"
-        justify="center"
+        :data-testid="'attribute-value-color-row-' + index"
         style="border: 1px solid white;"
+        class="align-center justify-center"
       >
         <v-spacer />
         <v-col
@@ -278,9 +281,9 @@ export default defineComponent({
         </v-col>
         <v-col>
           <v-text-field
-            :value="val"
+            :model-value="val"
             label="Hex Color"
-            @change="saveColorHex(key, $event)"
+            @update:model-value="saveColorHex(key, $event)"
           />
         </v-col>
         <v-col>
@@ -289,7 +292,7 @@ export default defineComponent({
             :model-value="attributeOrder[key] !== undefined ? attributeOrder[key] : -1"
             :rules="[v => v >= -1 || 'Value must be greater than -1']"
             label="Order"
-            @change="setOrder(key, $event)"
+            @update:model-value="setOrder(key, Number($event))"
           />
         </v-col>
         <v-col cols="1">
@@ -303,17 +306,18 @@ export default defineComponent({
 
         <v-spacer />
       </v-row>
-      <v-row dense>
+      <v-row density="compact">
         <v-checkbox
           v-model="colorKey"
           label="Color Key"
           hint="Render a key for the color values"
           persistent-hint
-          dense
+          density="compact"
         />
         <v-btn
           icon
           :color="toggleKeySettings ? 'primary' : ''"
+          variant="text"
           @click="setKeySettings()"
         >
           <v-icon>
@@ -325,13 +329,13 @@ export default defineComponent({
           label="Static Color"
           hint="All values are the Attribute Color"
           persistent-hint
-          dense
+          density="compact"
         />
         <v-checkbox
-          :input-value="!!noneColor"
+          :model-value="!!noneColor"
           label="None Color"
           hint="Set None Color"
-          dense
+          density="compact"
           @click="toggleEditNoneColor()"
         />
         <div
@@ -345,8 +349,8 @@ export default defineComponent({
       </v-row>
       <v-row
         v-if="toggleKeySettings && colorKeySettings"
-        dense
-        align="center"
+        density="compact"
+        class="align-center"
       >
         <v-radio-group
           v-model="colorKeySettings.display"
@@ -370,17 +374,18 @@ export default defineComponent({
           :items="types"
           multiple
           clearable
-          deletable-chips
+          closable-chips
           chips
           label="Filter Types"
           class="mx-2"
           style="max-width:250px"
         >
-          <template #selection="{ item }">
+          <template #chip="{ item }">
             <v-chip
-              close
+              closable
               :color="typeStylingRef.color(item)"
-              text-color="gray"
+              variant="flat"
+              :style="{ color: 'gray' }"
               @click:close="deleteChip(item)"
             >
               {{ item }}
@@ -393,7 +398,10 @@ export default defineComponent({
       v-model="editNoneColor"
       max-width="300"
     >
-      <v-card v-if="noneColor">
+      <v-card
+        v-if="noneColor"
+        data-testid="dialog-attribute-value-none-color"
+      >
         <v-card-title>
           Edit None color
         </v-card-title>
@@ -406,8 +414,7 @@ export default defineComponent({
         <v-card-actions>
           <v-spacer />
           <v-btn
-            depressed
-            text
+            variant="text"
             @click="editNoneColor = false"
           >
             Close
@@ -420,7 +427,7 @@ export default defineComponent({
       v-model="editingColor"
       max-width="300"
     >
-      <v-card>
+      <v-card data-testid="dialog-attribute-value-color">
         <v-card-title>
           Edit color
         </v-card-title>
@@ -433,8 +440,7 @@ export default defineComponent({
         <v-card-actions>
           <v-spacer />
           <v-btn
-            depressed
-            text
+            variant="text"
             @click="editingColor = false"
           >
             Cancel

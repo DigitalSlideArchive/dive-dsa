@@ -1,13 +1,13 @@
 <script lang="ts">
 import {
-  computed, defineComponent, Ref, ref, PropType, watch,
+  computed, defineComponent, Ref, ref, PropType, watch, mergeProps,
 } from 'vue';
-import { GirderFileManager, GirderModelType } from '@girder/components/src';
+import { GirderFileManager, GirderModelType } from '@girder/components';
 import useRequest from 'dive-common/use/useRequest';
 import { RootlessLocationType } from 'platform/web-girder/store/types';
 import { useGirderRest } from 'platform/web-girder/plugins/girder';
 import { getFolder } from 'platform/web-girder/api';
-import { useRouter } from 'vue-router/composables';
+import { useRouter } from 'vue-router';
 import {
   createDiveMetadataFolder,
   createDiveMetadataRecursive,
@@ -181,6 +181,7 @@ export default defineComponent({
       click,
       doCreate,
       setLocation,
+      mergeProps,
     };
   },
 });
@@ -190,20 +191,20 @@ export default defineComponent({
   <v-dialog
     v-model="open"
     :max-width="800"
-    :overlay-opacity="0.95"
+    :opacity="0.95"
   >
-    <template #activator="{ attrs, on }">
+    <!-- click() loads folder data and then opens the dialog, so the
+         dialog's activator props are not bound to the button. -->
+    <template #activator>
       <v-tooltip
-        v-bind="attrs"
-        bottom
+        location="bottom"
         open-delay="400"
-        v-on="on"
       >
-        <template #activator="{ on: ton, attrs: tattrs }">
+        <template #activator="{ props: tooltipProps }">
           <v-btn
-            v-bind="{ ...tattrs, ...buttonOptions }"
+            v-bind="mergeProps(tooltipProps, buttonOptions, { onClick: click })"
             :disabled="datasetId === null"
-            v-on="{ ...ton, click }"
+            data-testid="girder-create-metadata-btn"
           >
             <v-icon>
               mdi-format-list-bulleted
@@ -221,7 +222,10 @@ export default defineComponent({
       </v-tooltip>
     </template>
 
-    <v-card v-if="source">
+    <v-card
+      v-if="source"
+      data-testid="dialog-create-metadata"
+    >
       <v-divider />
       <v-card-title>
         Create DIVE metadata from {{ source.name }}
@@ -242,56 +246,68 @@ export default defineComponent({
             This indexes DIVE datasets under the current folder. Existing metadata rows are not
             replaced. Choose a destination folder, or enable per-subfolder creation below.
           </p>
-          <v-text-field
-            v-model="newName"
-            label="Metadata folder name"
+          <div
             class="mt-4"
-            outlined
-            dense
-            block
-          />
-          <v-text-field
-            v-model="categoricalLimit"
-            type="number"
-            label="Categorical Limit"
-            hint="number of unique values before converting to a searchable field"
-          />
-          <v-radio-group
-            v-if="isCollection"
-            v-model="scope"
-            label="Collection scope"
-            class="mt-2"
+            data-testid="girder-create-metadata-name"
           >
-            <v-radio
-              label="One metadata folder for the entire collection"
-              value="single"
+            <v-text-field
+              v-model="newName"
+              label="Metadata folder name"
+              variant="outlined"
+              density="compact"
+              block
             />
-            <v-radio
-              label="One metadata folder per top-level folder"
-              value="subfolders"
+          </div>
+          <div data-testid="girder-create-metadata-limit">
+            <v-text-field
+              v-model="categoricalLimit"
+              type="number"
+              label="Categorical Limit"
+              hint="number of unique values before converting to a searchable field"
             />
-          </v-radio-group>
+          </div>
+          <div
+            v-if="isCollection"
+            class="mt-2"
+            data-testid="girder-create-metadata-scope"
+          >
+            <v-radio-group
+              v-model="scope"
+              label="Collection scope"
+            >
+              <v-radio
+                label="One metadata folder for the entire collection"
+                value="single"
+              />
+              <v-radio
+                label="One metadata folder per top-level folder"
+                value="subfolders"
+              />
+            </v-radio-group>
+          </div>
           <template v-else>
-            <v-checkbox
-              v-model="combineMetadataFolders"
-              label="Only combine nested DIVE Metadata folders"
-              :disabled="createLoading"
-              hide-details
-              class="mt-2"
-            />
-            <v-checkbox
-              v-model="perSubfolder"
-              label="Create a sibling metadata folder for each immediate subfolder"
-              :disabled="createLoading || combineMetadataFolders"
-              class="mt-2"
-            />
+            <div data-testid="girder-create-metadata-combine">
+              <v-checkbox
+                v-model="combineMetadataFolders"
+                label="Only combine nested DIVE Metadata folders"
+                :disabled="createLoading"
+                hide-details
+                class="mt-2"
+              />
+              <v-checkbox
+                v-model="perSubfolder"
+                label="Create a sibling metadata folder for each immediate subfolder"
+                :disabled="createLoading || combineMetadataFolders"
+                class="mt-2"
+              />
+            </div>
           </template>
 
           <v-card
             v-if="!useRecursiveApi"
-            outlined
+            border
             flat
-            class="mt-2"
+            class="mt-2 girder-data-browser-snippet"
           >
             <p>Choose where the new metadata folder should be placed</p>
             <GirderFileManager
@@ -305,8 +321,8 @@ export default defineComponent({
                 <v-chip
                   v-if="(item.meta && item.meta.annotate)"
                   color="white"
-                  x-small
-                  outlined
+                  size="x-small"
+                  variant="outlined"
                   class="mx-3"
                 >
                   dataset
@@ -314,8 +330,8 @@ export default defineComponent({
                 <v-chip
                   v-if="(item.meta && item.meta.DIVEMetadata)"
                   color="primary"
-                  x-small
-                  outlined
+                  size="x-small"
+                  variant="outlined"
                   class="mx-3"
                 >
                   metadata
@@ -324,7 +340,7 @@ export default defineComponent({
             </GirderFileManager>
           </v-card>
           <v-btn
-            depressed
+            variant="flat"
             block
             color="primary"
             class="mt-4"

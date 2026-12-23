@@ -1,4 +1,4 @@
-/// <reference types="jest" />
+/// <reference types="vitest/globals" />
 import { watchEffect, nextTick } from 'vue';
 import TrackStore from './TrackStore';
 

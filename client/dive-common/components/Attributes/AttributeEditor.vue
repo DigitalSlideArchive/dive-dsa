@@ -149,8 +149,11 @@ export default defineComponent({
     }
 
     async function submit(close = true) {
-      if (form.value && !form.value.validate()) {
-        return;
+      if (form.value) {
+        const { valid } = await form.value.validate();
+        if (!valid) {
+          return;
+        }
       }
 
       const data: Attribute = {
@@ -356,25 +359,31 @@ export default defineComponent({
 </script>
 
 <template>
-  <v-card class="attribute-settings">
+  <v-card
+    data-testid="dialog-attribute-editor"
+    class="attribute-settings"
+  >
     <v-card-title class="pb-0">
       Attributes
       <v-card-text>
-        <v-card-title class="text-h6">
+        <v-card-title class="text-title-large">
           <v-tabs v-model="currentTab">
-            <v-tab> Main </v-tab>
-            <v-tab> Shortcuts </v-tab>
-            <v-tab> Custom UI </v-tab>
-            <v-tab> Rendering </v-tab>
-            <v-tab v-if="datatype === 'text' || datatype === 'number'">
+            <v-tab value="Main"> Main </v-tab>
+            <v-tab value="Shortcuts"> Shortcuts </v-tab>
+            <v-tab value="Custom UI"> Custom UI </v-tab>
+            <v-tab value="Rendering"> Rendering </v-tab>
+            <v-tab
+              v-if="datatype === 'text' || datatype === 'number'"
+              value="Value Colors"
+            >
               Value Colors
             </v-tab>
-            <v-tab> MetadataLink </v-tab>
+            <v-tab value="MetadataLink"> MetadataLink </v-tab>
           </v-tabs>
         </v-card-title>
 
-        <v-tabs-items v-model="currentTab">
-          <v-tab-item>
+        <v-tabs-window v-model="currentTab">
+          <v-tabs-window-item value="Main">
             <v-alert
               v-if="error || !addNew"
               :type="error ? 'error' : 'info'"
@@ -407,21 +416,23 @@ export default defineComponent({
                 label="Description"
               />
               <v-select
-                :value="datatype"
+                :model-value="datatype"
                 :items="[
                   { text: 'Boolean', value: 'boolean' },
                   { text: 'Number', value: 'number' },
                   { text: 'Text', value: 'text' },
                 ]"
+                item-title="text"
+                item-value="value"
                 label="Datatype"
-                @change="typeChange"
+                @update:model-value="typeChange"
               />
               <div v-if="datatype === 'number'">
                 <v-radio-group
-                  :value="(editor && editor.type) || 'combo'"
-                  row
+                  :model-value="(editor && editor.type) || 'combo'"
+                  inline
                   label="Display Type:"
-                  @change="numericChange"
+                  @update:model-value="numericChange"
                 >
                   <v-radio
                     label="Input Box"
@@ -433,7 +444,7 @@ export default defineComponent({
                   />
                 </v-radio-group>
               </div>
-              <v-row dense>
+              <v-row density="compact">
                 <v-checkbox
                   v-model="user"
                   label="User Attribute"
@@ -455,8 +466,8 @@ export default defineComponent({
                 <v-row class="pt-2">
                   <v-text-field
                     v-model.number="editor.range[0]"
-                    dense
-                    outlined
+                    density="compact"
+                    variant="outlined"
                     :step="editor.range[0] > 1 ? 1 : 0.01"
                     type="number"
                     label="Min"
@@ -469,8 +480,8 @@ export default defineComponent({
                   />
                   <v-text-field
                     v-model.number="editor.range[1]"
-                    dense
-                    outlined
+                    density="compact"
+                    variant="outlined"
                     :step="editor.range[1] > 1 ? 1 : 0.01"
                     type="number"
                     label="Max"
@@ -485,8 +496,8 @@ export default defineComponent({
                 <v-row class="pt-2">
                   <v-text-field
                     v-model.number="editor.steps"
-                    dense
-                    outlined
+                    density="compact"
+                    variant="outlined"
                     :step="editor.steps > 1 ? 1 : 0.01"
                     type="number"
                     :rules="[
@@ -505,25 +516,24 @@ export default defineComponent({
                 v-model="textValues"
                 label="Predefined values"
                 hint="Line separated values"
-                outlined
+                variant="outlined"
                 auto-grow
                 row-height="30"
               />
             </v-form>
             <v-row
               v-if="!colorEditor"
-              align="center"
-              justify="start"
+              class="align-center justify-start"
             >
               <v-col
-                align-self="center"
                 cols="2"
+                class="align-self-center"
               >
                 <h2>
                   Color:
                 </h2>
               </v-col>
-              <v-col align-self="center">
+              <v-col class="align-self-center">
                 <div
                   v-if="!color"
                   class="edit-color-box"
@@ -552,19 +562,19 @@ export default defineComponent({
               </v-col>
               <v-spacer />
             </v-row>
-          </v-tab-item>
-          <v-tab-item>
+          </v-tabs-window-item>
+          <v-tabs-window-item value="Shortcuts">
             <attribute-shortcuts
               v-model="shortcuts"
               :value-type="datatype"
               :attribute-name="displayText || name"
               :attribute-color="color || tempColor"
             />
-          </v-tab-item>
-          <v-tab-item>
+          </v-tabs-window-item>
+          <v-tabs-window-item value="Custom UI">
             <AttributeCustomUIEditor v-model="customUI" :attribute="selectedAttribute" />
-          </v-tab-item>
-          <v-tab-item>
+          </v-tabs-window-item>
+          <v-tabs-window-item value="Rendering">
             <v-switch
               v-model="attributeRendering"
               label="Rendering"
@@ -574,20 +584,26 @@ export default defineComponent({
               v-model="renderingVals"
               :attribute="selectedAttribute"
             />
-          </v-tab-item>
-          <v-tab-item v-if="datatype === 'text'">
+          </v-tabs-window-item>
+          <v-tabs-window-item
+            v-if="datatype === 'text'"
+            value="Value Colors"
+          >
             <attribute-value-colors
               :attribute="selectedAttribute"
               @save="saveAttributeValueColors($event)"
             />
-          </v-tab-item>
-          <v-tab-item v-else-if="datatype === 'number'">
+          </v-tabs-window-item>
+          <v-tabs-window-item
+            v-else-if="datatype === 'number'"
+            value="Value Colors"
+          >
             <attribute-number-value-colors
               :attribute="selectedAttribute"
               @save="saveAttributeValueColors($event)"
             />
-          </v-tab-item>
-          <v-tab-item>
+          </v-tabs-window-item>
+          <v-tabs-window-item value="MetadataLink">
             <attribute-metadata-link
               v-model="metadataLink"
               :belongs="belongs"
@@ -595,17 +611,17 @@ export default defineComponent({
               :all-attributes="allAttributes"
               :current-attribute-key="selectedAttribute.key"
             />
-          </v-tab-item>
-        </v-tabs-items>
+          </v-tabs-window-item>
+        </v-tabs-window>
 
         <v-card-actions>
           <v-row>
             <v-tooltip
               open-delay="100"
-              bottom
+              location="bottom"
             >
-              <template #activator="{ on }">
-                <div v-on="on">
+              <template #activator="{ props }">
+                <div v-bind="props">
                   <v-btn
                     class="hover-show-child"
                     color="error"
@@ -624,7 +640,7 @@ export default defineComponent({
             </v-tooltip>
             <v-spacer />
             <v-btn
-              text
+              variant="text"
               class="mr-2"
               @click="$emit('close')"
             >

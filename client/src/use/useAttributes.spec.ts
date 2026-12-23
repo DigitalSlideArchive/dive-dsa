@@ -1,6 +1,6 @@
-/// <reference types="jest" />
+/// <reference types="vitest/globals" />
 import { ref, shallowRef } from 'vue';
-import type Vuetify from 'vuetify/lib';
+import type { ThemeInstance } from 'vuetify';
 import StyleManager from '../StyleManager';
 import Track from '../track';
 import type CameraStore from '../CameraStore';
@@ -8,16 +8,12 @@ import UseAttributes from './useAttributes';
 import { Attribute, DisplayTrackFilterSettings } from './AttributeTypes';
 
 const vuetify = {
-  preset: {
-    theme: {
-      themes: {
-        dark: {
-          accent: 'blue',
-        },
-      },
-    },
-  },
-} as Vuetify;
+  theme: {
+    themes: ref({
+      dark: { colors: { accent: 'blue' } },
+    }),
+  } as unknown as ThemeInstance,
+};
 
 /** Minimal CameraStore: a reactive id list plus lookup, like a single-camera TrackStore */
 function mockCameraStore(tracks: Track[]) {

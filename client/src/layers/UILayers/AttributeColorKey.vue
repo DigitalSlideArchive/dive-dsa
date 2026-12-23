@@ -161,7 +161,6 @@ export default defineComponent({
 <template>
   <v-card
     v-if="numberValueColors.length || stringValueColors.length"
-    dark
     :style="`max-height:${maxHeight}px;
      overflow-y:scroll; z-index:20; min-width:250px; border: 3px white solid;`"
   >
@@ -170,18 +169,16 @@ export default defineComponent({
       :key="`${item.name}_${index}`"
     >
       <v-row
-        dense
-        align="center"
-        justify="center"
+        density="compact"
+        class="align-center justify-center"
       >
         <b>
           {{ item.displayName }}
         </b>
       </v-row>
       <v-row
-        dense
-        align="center"
-        justify="center"
+        density="compact"
+        class="align-center justify-center"
       >
         <span class="mx-2">{{ item.range[0] }}</span>
         <svg
@@ -198,9 +195,8 @@ export default defineComponent({
       :key="`${item.name}_${index}`"
     >
       <v-row
-        dense
-        align="center"
-        justify="center"
+        density="compact"
+        class="align-center justify-center"
       >
         <b>
           {{ item.displayName }}
@@ -209,8 +205,8 @@ export default defineComponent({
       <v-row
         v-for="[value, color] in item.values"
         :key="`${value}_${color}`"
-        dense
-        justify="center"
+        density="compact"
+        class="justify-center"
       >
         <v-col
           cols="4"

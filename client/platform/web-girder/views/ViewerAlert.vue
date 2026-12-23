@@ -1,13 +1,12 @@
 <script lang="ts">
-import { defineComponent, ref, toRef } from 'vue';
-import { useStore } from 'platform/web-girder/store/types';
+import { defineComponent, ref } from 'vue';
+import { useBrand } from 'platform/web-girder/store/useBrand';
 
 export default defineComponent({
   name: 'ViewerAlert',
   setup() {
     const dialog = ref(false);
-    const store = useStore();
-    const brandData = toRef(store.state.Brand, 'brandData');
+    const { brandData } = useBrand();
 
     return {
       dialog,
@@ -22,18 +21,19 @@ export default defineComponent({
     v-if="brandData.alertMessage"
     v-model="dialog"
     max-width="600px"
-    overlay-opacity="0.90"
+    opacity="0.90"
   >
-    <template #activator="{ on, attrs }">
+    <template #activator="{ props }">
       <v-btn
         icon
-        dark
         color="warning"
-        v-bind="attrs"
-        v-on="on"
+        data-testid="topbar-alert-btn"
+
+        v-bind="props"
+        variant="text"
       >
         <v-icon
-          large
+          size="large"
         >
           mdi-alert-circle
         </v-icon>
@@ -42,6 +42,7 @@ export default defineComponent({
     <v-card
       color="warning"
       class="d-flex justify-space-between align-center pa-4"
+      data-testid="dialog-girder-alert"
     >
       {{ brandData.alertMessage }}
       <v-btn

@@ -1,8 +1,8 @@
 /**
  * @jest-environment jsdom
  */
-/* eslint-disable @typescript-eslint/no-explicit-any, global-require, class-methods-use-this */
-/// <reference types="jest" />
+/* eslint-disable @typescript-eslint/no-explicit-any, class-methods-use-this */
+/// <reference types="vitest/globals" />
 /*
  * `createMaskFromBinary` (used to store confirmed SAM masks): the mask is
  * registered locally before the upload so a render triggered by flagging
@@ -10,14 +10,14 @@
  * and rejects — callers flag `hasMask` only after this resolves, so a
  * rejection must leave nothing behind that a later Save could point at.
  */
-import Vue, {
-  computed, ref, shallowRef,
+import {
+  computed, defineComponent, h, nextTick, ref, shallowRef,
 } from 'vue';
-// eslint-disable-next-line import/no-extraneous-dependencies
-import { mount } from '@vue/test-utils';
+import { mount } from 'vue-media-annotator/testing/testUtils';
 import type { AggregateMediaController } from 'vue-media-annotator/components/annotators/mediaControllerType';
 import type { Handler } from 'vue-media-annotator/provides';
 import { binaryMaskToCropped, DataArray, encode } from './rle';
+import useMasks from './useMasks';
 
 const mockUploadMask = jest.fn();
 const mockBinaryMaskToImage = jest.fn();
@@ -25,7 +25,7 @@ const mockBinaryMaskToImage = jest.fn();
 let mockMaskImage: { data: Uint8Array; width: number; height: number } | null = null;
 
 const mockGetRLEMaskData = jest.fn(async () => ({ data: {} as unknown }));
-jest.mock('platform/web-girder/api/annotation.service', () => ({
+vi.mock('platform/web-girder/api/annotation.service', () => ({
   getRLEMaskData: () => mockGetRLEMaskData(),
   uploadMask: (folderId: string, trackId: number, frameId: number, blob: Blob) => mockUploadMask(folderId, trackId, frameId, blob),
   deleteMask: jest.fn(async () => undefined),
@@ -33,22 +33,22 @@ jest.mock('platform/web-girder/api/annotation.service', () => ({
 
 // The worker construction (import.meta) and worker pool cannot run under
 // Jest's CommonJS transform; the RLE encode/decode path stays real.
-jest.mock('./rleWorkerFactory', () => ({
+vi.mock('./rleWorkerFactory', () => ({
   __esModule: true,
   default: jest.fn(() => ({
     postMessage: jest.fn(), terminate: jest.fn(), onmessage: null, onerror: null,
   })),
 }));
 const mockPreloadRLEMasks = jest.fn();
-jest.mock('./usePreloadWorkers', () => ({
+vi.mock('./usePreloadWorkers', () => ({
   createRLEPreloader: () => ({
     preloadRLEMasks: (...args: unknown[]) => mockPreloadRLEMasks(...args),
     clearQueue: jest.fn(),
     cancelPending: jest.fn(),
   }),
 }));
-jest.mock('./rle', () => {
-  const actual = jest.requireActual('./rle');
+vi.mock('./rle', async () => {
+  const actual = await vi.importActual<typeof import('./rle')>('./rle');
   return {
     ...actual,
     binaryMaskToImage: (data: Uint8Array, width: number, height: number) => mockBinaryMaskToImage(data, width, height),
@@ -100,10 +100,6 @@ function stubCanvas() {
   };
 }
 
-// Imported after the mocks/worker stub above are registered.
-// eslint-disable-next-line @typescript-eslint/no-var-requires
-const useMasks = require('./useMasks').default as typeof import('./useMasks').default;
-
 const flush = () => new Promise((resolve) => setTimeout(resolve, 0));
 
 // 4x2 mask covering columns 1-2 of both rows (row-major).
@@ -121,7 +117,7 @@ function setup(visibleMaskIds: number[] = [], options: { frame?: number; playing
     playing: ref(options.playing ?? false),
   } as unknown as AggregateMediaController);
   let api!: ReturnType<typeof useMasks>;
-  const wrapper = mount(Vue.extend({
+  const wrapper = mount(defineComponent({
     setup() {
       api = useMasks(
         ref(options.frame ?? 0),
@@ -135,7 +131,7 @@ function setup(visibleMaskIds: number[] = [], options: { frame?: number; playing
       );
       return {};
     },
-    render(h) { return h('div'); },
+    render() { return h('div'); },
   }));
   return { api, wrapper };
 }
@@ -266,4 +262,51 @@ describe('preload window', () => {
     expect(min).toBe(100);
     expect(max).toBe(101);
   });
+});
+
+it('does not throw when cameras are not registered yet', async () => {
+  const handler = {
+    updateRectBounds: jest.fn(),
+    trackSelect: jest.fn(),
+    save: jest.fn(),
+    removeAnnotation: jest.fn(),
+  } as unknown as Handler;
+  const camerasReady = ref(false);
+  const playing = ref(false);
+  const aggregateController = computed(() => {
+    if (!camerasReady.value) {
+      throw new Error('no camera controllers currently exist');
+    }
+    return { playing } as unknown as AggregateMediaController;
+  });
+  const errors: unknown[] = [];
+  const spy = vi.spyOn(console, 'error').mockImplementation((...args) => {
+    errors.push(args);
+  });
+  try {
+    mount(defineComponent({
+      setup() {
+        useMasks(
+          ref(0),
+          ref(0),
+          ref('dataset-id'),
+          handler,
+          computed(() => false),
+          ref([1]),
+          aggregateController,
+          ref(null),
+        );
+        return {};
+      },
+      render() { return h('div'); },
+    }));
+    expect(errors).toEqual([]);
+    camerasReady.value = true;
+    await nextTick();
+    playing.value = true;
+    await nextTick();
+    expect(errors).toEqual([]);
+  } finally {
+    spy.mockRestore();
+  }
 });

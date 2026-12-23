@@ -1,6 +1,6 @@
 <script lang="ts">
 import {
-  defineComponent, ref, computed, watch, PropType,
+  defineComponent, ref, computed, watch, PropType, mergeProps,
 } from 'vue';
 import { cloneDeep, flatten } from 'lodash';
 import { Mousetrap, OverlayPreferences } from 'vue-media-annotator/types';
@@ -8,7 +8,7 @@ import { EditAnnotationTypes, VisibleAnnotationTypes } from 'vue-media-annotator
 import Recipe from 'vue-media-annotator/recipe';
 import { hexToRgb } from 'vue-media-annotator/utils';
 import { useMasks, useConfiguration, useVisualMaskManager } from 'vue-media-annotator/provides';
-import { useStore } from 'platform/web-girder/store/types';
+import { useUser } from 'platform/web-girder/store/useUser';
 import MaskTracking from 'dive-common/components/MaskTracking.vue';
 import SegmentationPointClick, { SegmentationRecipeName } from 'dive-common/recipes/segmentationpointclick';
 import {
@@ -58,17 +58,15 @@ interface ButtonData {
   click: () => void;
 }
 
+// v2 `outlined` + `text` + `depressed` was a transparent button with a border.
 const buttonOptions = {
-  text: true,
-  color: 'grey lighten-1',
-  outlined: true,
-  depressed: true,
+  variant: 'outlined',
+  color: 'grey-lighten-1',
   class: ['mx-1'],
 };
 
 const menuOptions = {
-  offsetY: true,
-  bottom: true,
+  location: 'bottom',
 };
 
 export default defineComponent({
@@ -110,15 +108,16 @@ export default defineComponent({
     },
     getUISetting: { type: Function, required: true },
   },
+  emits: ['set-annotation-state', 'update:overlay-settings', 'update:tail-settings'],
   setup(props, { emit }) {
     const toolTipForce = ref(false);
     let toolTimeTimeout: number | undefined;
     const { editorOptions, editorFunctions } = useMasks();
     const configMan = useConfiguration();
     const visualMaskManager = useVisualMaskManager();
-    const store = useStore();
+    const { user } = useUser();
     const isOwnerAdmin = computed(() => {
-      const currentUser = store.state.User.user as ({
+      const currentUser = user.value as ({
         admin?: boolean;
         _id?: string;
         groups?: string[];
@@ -449,6 +448,7 @@ export default defineComponent({
       };
     });
     return {
+      mergeProps,
       toolTipForce,
       editButtons,
       viewButtons,
@@ -488,12 +488,14 @@ export default defineComponent({
 <template>
   <v-row
     v-mousetrap="mousetrap"
-    class="pa-0 ma-0 grow"
+    data-testid="editbar"
+    class="pa-0 ma-0 flex-grow-1 flex-shrink-0"
     no-gutters
   >
-    <div class="d-flex align-center grow">
+    <div class="d-flex align-center flex-grow-1 flex-shrink-0">
       <div
         v-if="getUISetting('UIEditingInfo')"
+        data-testid="editbar-mode-header"
         class="pa-1 d-flex"
         style="width: 280px;"
       >
@@ -501,7 +503,7 @@ export default defineComponent({
           {{ editingHeader.icon }}
         </v-icon>
         <div>
-          <div class="text-subtitle-2">
+          <div class="text-title-small">
             {{ editingHeader.text }}
           </div>
           <div
@@ -521,29 +523,35 @@ export default defineComponent({
         </div>
       </div>
       <span
-        v-for="button in editButtons"
-        :key="button.id + 'view'"
+        data-testid="editbar-edit-buttons"
+        class="d-inline-flex align-center flex-nowrap"
       >
-        <v-tooltip bottom>
-          <template #activator="{ on }">
-            <div v-on="on">
-              <v-btn
-                v-if="getUISetting('UIEditingTypes') === true || getUISetting('UIEditingTypes')[button.uiIndex] !== false"
-                :disabled="button.disabled"
-                :outlined="!button.active"
-                :color="button.color || ''"
-                class="mx-1"
-                small
-                @click="button.click"
-              >
-                <pre v-if="button.mousetrap">{{ button.mousetrap[0].bind }}:</pre>
-                <v-icon>{{ button.icon }}</v-icon>
-              </v-btn>
-            </div>
-          </template>
-          <span v-if="button.disabledReason"> {{ button.disabledReason }}</span>
-          <span v-else-if="button.tooltip"> {{ button.tooltip }}</span>
-        </v-tooltip></span>
+        <span
+          v-for="(button, index) in editButtons"
+          :key="button.id + 'view'"
+        >
+          <v-tooltip location="bottom">
+            <template #activator="{ props }">
+              <div v-bind="props">
+                <v-btn
+                  v-if="getUISetting('UIEditingTypes') === true || getUISetting('UIEditingTypes')[button.uiIndex] !== false"
+                  :data-testid="'editbar-btn-' + index"
+                  :disabled="button.disabled"
+                  :variant="button.active ? 'flat' : 'outlined'"
+                  :color="button.color || ''"
+                  class="mx-1"
+                  size="small"
+                  @click="button.click"
+                >
+                  <pre v-if="button.mousetrap">{{ button.mousetrap[0].bind }}:</pre>
+                  <v-icon>{{ button.icon }}</v-icon>
+                </v-btn>
+              </div>
+            </template>
+            <span v-if="button.disabledReason"> {{ button.disabledReason }}</span>
+            <span v-else-if="button.tooltip"> {{ button.tooltip }}</span>
+          </v-tooltip></span>
+      </span>
       <!-- No Del Point/Del Annotation in SAM mode: Reset clears the prompt
            points and the previewed polygon instead. -->
       <slot
@@ -556,160 +564,170 @@ export default defineComponent({
         :button-options="buttonOptions"
         :menu-options="menuOptions"
       />
-      <span class="pb-1">
+      <span
+        data-testid="visibility-bar"
+        class="visibility-bar pb-1 d-inline-flex align-center"
+      >
         <span class="mr-1 px-3 py-1">
           <v-icon class="pr-1">
             mdi-eye
           </v-icon>
-          <span class="text-subtitle-2">
+          <span class="text-title-small">
             Visibility
           </span>
         </span>
-        <span
-          v-for="(button, index) in viewButtons"
-          :key="button.id"
-        >
-          <v-tooltip
-            v-if="button.tooltip
-              && (getUISetting('UIVisibility') === true || getUISetting('UIVisibility')[index])"
+        <span data-testid="visibility-buttons-group">
+          <span
+            v-for="(button, index) in viewButtons"
+            :key="button.id"
           >
-            <template #activator="{ on: tooltipOn }">
-              <v-badge
-                v-if="button.id === 'Mask'"
-                overlap
-                bottom
-                :color="maskIcon.color"
-                :content="maskIcon.content"
-                :icon="maskIcon.icon"
-                :value="maskIcon.value"
-                :offset-x="maskIcon.offsetX"
-                offset-y="18"
-              >
-
-                <v-menu
-                  open-on-hover
-                  bottom
-                  offset-y
-                  :close-on-content-click="false"
+            <v-tooltip
+              v-if="button.tooltip
+                && (getUISetting('UIVisibility') === true || getUISetting('UIVisibility')[index])"
+            >
+              <template #activator="{ props: tooltipProps }">
+                <v-badge
+                  v-if="button.id === 'Mask'"
+                  v-bind="tooltipProps"
+                  floating
+                  location="bottom end"
+                  :color="maskIcon.color"
+                  :content="maskIcon.content"
+                  :icon="maskIcon.icon"
+                  :model-value="maskIcon.value"
                 >
-                  <template #activator="{ on: menuOn, attrs }">
-                    <v-btn
-                      v-if="getUISetting('Masks')"
-                      v-bind="attrs"
-                      :color="isVisible('Mask') ? 'grey darken-2' : ''"
-                      class="mx-1 mode-button"
-                      small
-                      v-on="{ ...tooltipOn, ...menuOn }"
-                      @click="button.click"
-                    >
-                      <v-icon>{{ button.icon }}</v-icon>
-                    </v-btn>
-                  </template>
-                  <v-card
-                    class="pa-4 flex-column d-flex"
-                    outlined
+
+                  <v-menu
+                    open-on-hover
+                    location="bottom"
+                    :close-on-content-click="false"
                   >
-                    <v-card-text>Segementation Masks</v-card-text>
-                    <v-alert
-                      v-if="maskWarningMessage"
-                      dense
-                      text
-                      type="warning"
-                      class="mb-2"
+                    <template #activator="{ props: menuProps }">
+                      <v-btn
+                        v-if="getUISetting('Masks')"
+                        v-bind="mergeProps(menuProps, tooltipProps)"
+                        :data-testid="'visibility-btn-' + index"
+                        :color="isVisible('Mask') ? 'grey-darken-2' : ''"
+                        class="mx-1 mode-button"
+                        variant="flat"
+                        size="small"
+                        @click="button.click"
+                      >
+                        <v-icon>{{ button.icon }}</v-icon>
+                      </v-btn>
+                    </template>
+                    <v-card
+                      data-testid="visibility-menu-mask-settings"
+                      class="pa-4 flex-column d-flex"
+                      border
                     >
-                      {{ maskWarningMessage }}
-                    </v-alert>
-                    <v-progress-linear
-                      v-if="maskLoadingPercent && maskLoadingPercent < 100"
-                      :value="maskLoadingPercent"
-                      height="10"
-                      class="mb-4"
-                      color="primary"
-                    />
-                    <label for="frames-before">Opacity: {{ maskOpacity }}</label>
-                    <input
-                      id="frames-before"
-                      type="range"
-                      name="frames-before"
-                      class="tail-slider-width"
-                      label
-                      min="0"
-                      max="100"
-                      :value="maskOpacity"
-                      @input="updateMaskOpacity($event)"
-                    >
-                    <label for="cache-seconds">Cache Seconds: {{ maskCacheSeconds }}</label>
-                    <input
-                      id="cache-seconds"
-                      type="range"
-                      name="cache-seconds"
-                      class="tail-slider-width"
-                      label
-                      min="0.1"
-                      :max="maxCacheSeconds"
-                      step="0.1"
-                      :value="maskCacheSeconds"
-                      @input="updateMaskCacheSeconds($event)"
-                    >
-                    <v-checkbox
-                      v-model="pauseOnLoading"
-                      label="Pause on Loading Masks"
-                      hide-details
-                    />
-                  </v-card>
-                </v-menu>
-              </v-badge>
-              <v-btn
-                v-else
-                :color="button.active ? 'grey darken-2' : ''"
-                class="mx-1 mode-button"
-                small
-                v-on="tooltipOn"
-                @click="button.click"
-              >
-                <v-icon>{{ button.icon }}</v-icon>
-              </v-btn>
-            </template>
-            <span v-if="button.id === 'Mask' && tooManyMasks">
-              Too many masks in the current cache window.
-            </span>
-            <span v-else-if="button.id === 'Mask' && maskWarningMessage">
-              {{ maskWarningMessage }}
-            </span>
-            <span v-else> {{ button.tooltip }}</span>
-          </v-tooltip>
-          <v-btn
-            v-else-if="getUISetting('UIVisibility') === true || getUISetting('UIVisibility')[index]"
-            :color="button.active ? 'grey darken-2' : ''"
-            class="mx-1 mode-button"
-            small
-            @click="button.click"
-          >
-            <v-icon>{{ button.icon }}</v-icon>
-          </v-btn>
+                      <v-card-text>Segementation Masks</v-card-text>
+                      <v-alert
+                        v-if="maskWarningMessage"
+                        density="compact"
+                        variant="text"
+                        type="warning"
+                        class="mb-2"
+                      >
+                        {{ maskWarningMessage }}
+                      </v-alert>
+                      <v-progress-linear
+                        v-if="maskLoadingPercent && maskLoadingPercent < 100"
+                        :model-value="maskLoadingPercent"
+                        height="10"
+                        class="mb-4"
+                        color="primary"
+                      />
+                      <label for="frames-before">Opacity: {{ maskOpacity }}</label>
+                      <input
+                        id="frames-before"
+                        type="range"
+                        name="frames-before"
+                        class="tail-slider-width"
+                        label
+                        min="0"
+                        max="100"
+                        :value="maskOpacity"
+                        @input="updateMaskOpacity($event)"
+                      >
+                      <label for="cache-seconds">Cache Seconds: {{ maskCacheSeconds }}</label>
+                      <input
+                        id="cache-seconds"
+                        type="range"
+                        name="cache-seconds"
+                        class="tail-slider-width"
+                        label
+                        min="0.1"
+                        :max="maxCacheSeconds"
+                        step="0.1"
+                        :value="maskCacheSeconds"
+                        @input="updateMaskCacheSeconds($event)"
+                      >
+                      <v-checkbox
+                        v-model="pauseOnLoading"
+                        label="Pause on Loading Masks"
+                        hide-details
+                      />
+                    </v-card>
+                  </v-menu>
+                </v-badge>
+                <v-btn
+                  v-else
+                  :data-testid="'visibility-btn-' + index"
+                  :color="button.active ? 'grey-darken-2' : ''"
+                  class="mx-1 mode-button"
+                  variant="flat"
+                  size="small"
+                  v-bind="tooltipProps"
+                  @click="button.click"
+                >
+                  <v-icon>{{ button.icon }}</v-icon>
+                </v-btn>
+              </template>
+              <span v-if="button.id === 'Mask' && tooManyMasks">
+                Too many masks in the current cache window.
+              </span>
+              <span v-else-if="button.id === 'Mask' && maskWarningMessage">
+                {{ maskWarningMessage }}
+              </span>
+              <span v-else> {{ button.tooltip }}</span>
+            </v-tooltip>
+            <v-btn
+              v-else-if="getUISetting('UIVisibility') === true || getUISetting('UIVisibility')[index]"
+              :data-testid="'visibility-btn-' + index"
+              :color="button.active ? 'grey-darken-2' : ''"
+              class="mx-1 mode-button"
+              variant="flat"
+              size="small"
+              @click="button.click"
+            >
+              <v-icon>{{ button.icon }}</v-icon>
+            </v-btn>
+          </span>
         </span>
         <v-menu
           open-on-hover
-          bottom
-          offset-y
+          location="bottom"
           :close-on-content-click="false"
         >
-          <template #activator="{ on, attrs }">
+          <template #activator="{ props }">
             <v-btn
               v-if="getUISetting('UITrackTrails')"
-              v-bind="attrs"
-              :color="isVisible('TrackTail') ? 'grey darken-2' : ''"
+
+              :color="isVisible('TrackTail') ? 'grey-darken-2' : ''"
               class="mx-1 mode-button"
-              small
-              v-on="on"
+              variant="flat"
+              size="small"
+              v-bind="props"
               @click="toggleVisible('TrackTail')"
             >
               <v-icon>mdi-navigation</v-icon>
             </v-btn>
           </template>
           <v-card
+            data-testid="visibility-menu-tail-settings"
             class="pa-4 flex-column d-flex"
-            outlined
+            border
           >
             <label for="frames-before">Frames before: {{ tailSettings.before }}</label>
             <input
@@ -740,36 +758,38 @@ export default defineComponent({
         <v-menu
           v-if="overlays.length"
           open-on-hover
-          bottom
-          offset-y
+          location="bottom"
           :close-on-content-click="false"
-          :close-on-click="false"
+          persistent
           min-width="400"
           max-width="400"
         >
-          <template #activator="{ on, attrs }">
+          <template #activator="{ props }">
             <v-btn
-              v-bind="attrs"
-              :color="isVisible('overlays') ? 'grey darken-2' : ''"
+
+              :color="isVisible('overlays') ? 'grey-darken-2' : ''"
               class="mx-1 mode-button"
-              small
-              v-on="on"
+              variant="flat"
+              size="small"
+              v-bind="props"
               @click="toggleVisible('overlays')"
             >
               <v-icon>mdi-layers</v-icon>
             </v-btn>
           </template>
           <v-card
+            data-testid="visibility-menu-overlay-settings"
             class="pa-4 flex-column d-flex"
-            outlined
+            border
           >
             <v-expansion-panels>
               <v-expansion-panel
                 v-for="(overlay, index) in overlaySettings"
                 :key="`overlay-${index}`"
+                :data-testid="'visibility-overlay-row-' + index"
                 :title="`Video Overlay:${index}`"
               >
-                <v-expansion-panel-header>
+                <v-expansion-panel-title>
                   <span style="max-width:300px; overflow:hidden; white-space: nowrap; text-overflow: ellipsis">
                     <v-icon v-if="overlay.enabled" color="success" class="pr-2">mdi-check</v-icon>
                     <v-icon v-else color="error" class="pr-2">mdi-close</v-icon>
@@ -777,26 +797,26 @@ export default defineComponent({
                       Video: {{ overlay.name }}
                     </span>
                   </span>
-                </v-expansion-panel-header>
-                <v-expansion-panel-content>
-                  <v-row dense>
+                </v-expansion-panel-title>
+                <v-expansion-panel-text>
+                  <v-row density="compact">
                     <v-checkbox
-                      :input-value="overlay.enabled"
+                      :model-value="overlay.enabled"
                       label="Enabled"
-                      @change="updateOverlaySetting(index, 'enabled', $event)"
+                      @update:model-value="updateOverlaySetting(index, 'enabled', $event)"
                     />
                   </v-row>
 
-                  <v-row dense>
+                  <v-row density="compact">
                     <label for="overlay-opacity">Opacity: {{ overlay.opacity }}%</label>
                     <v-tooltip
                       open-delay="100"
-                      bottom
+                      location="bottom"
                     >
-                      <template #activator="{ on }">
+                      <template #activator="{ props }">
                         <v-icon
                           class="ml-2"
-                          v-on="on"
+                          v-bind="props"
                         >
                           mdi-information
                         </v-icon>
@@ -815,20 +835,20 @@ export default defineComponent({
                     :value="overlay.opacity"
                     @change="updateOverlaySetting(index, 'opacity', Number.parseFloat($event.target.value))"
                   >
-                  <v-row dense>
+                  <v-row density="compact">
                     <v-checkbox
-                      :input-value="overlay.colorTransparency"
+                      :model-value="overlay.colorTransparency"
                       label="Color Transparency"
-                      @change="updateOverlaySetting(index, 'colorTransparency', $event)"
+                      @update:model-value="updateOverlaySetting(index, 'colorTransparency', $event)"
                     />
                     <v-tooltip
                       open-delay="100"
-                      bottom
+                      location="bottom"
                     >
-                      <template #activator="{ on }">
+                      <template #activator="{ props }">
                         <v-icon
                           class="ml-2"
-                          v-on="on"
+                          v-bind="props"
                         >
                           mdi-information
                         </v-icon>
@@ -837,22 +857,22 @@ export default defineComponent({
                         will replace that color with transparency</span>
                     </v-tooltip>
                   </v-row>
-                  <v-row dense>
+                  <v-row density="compact">
                     <v-checkbox
                       v-if="overlay.colorTransparency"
-                      :input-value="overlay.overrideValue"
+                      :model-value="overlay.overrideValue"
                       label="Override"
-                      @change="updateOverlaySetting(index, 'overrideValue', $event)"
+                      @update:model-value="updateOverlaySetting(index, 'overrideValue', $event)"
                     />
                     <v-tooltip
                       v-if="overlay.colorTransparency"
                       open-delay="100"
-                      bottom
+                      location="bottom"
                     >
-                      <template #activator="{ on }">
+                      <template #activator="{ props }">
                         <v-icon
                           class="ml-2"
-                          v-on="on"
+                          v-bind="props"
                         >
                           mdi-information
                         </v-icon>
@@ -861,7 +881,7 @@ export default defineComponent({
                         the metadata for testing new values</span>
                     </v-tooltip>
                   </v-row>
-                  <v-row dense>
+                  <v-row density="compact">
                     <label
                       v-if="overlay.colorTransparency && overlay.overrideValue"
                       for="overlay-variance"
@@ -881,8 +901,8 @@ export default defineComponent({
                   >
                   <v-row
                     v-if="overlay.colorTransparency"
-                    dense
-                    align="center"
+                    density="compact"
+                    class="align-center"
                   >
                     <span> Transparency Color:</span>
                     <div
@@ -896,26 +916,26 @@ export default defineComponent({
                     <v-color-picker
                       v-if="overlay.colorTransparency
                         && overlay.overrideValue && editTransparentcolor"
-                      :value="overlay.overrideColor || 'white'"
+                      :model-value="overlay.overrideColor || 'white'"
                       hide-inputs
-                      @input="updateOverlaySetting(index, 'overrideColor', $event)"
+                      @update:model-value="updateOverlaySetting(index, 'overrideColor', $event)"
                     />
                   </v-row>
-                  <v-row dense>
+                  <v-row density="compact">
                     <v-checkbox
-                      :input-value="overlay.colorScale"
+                      :model-value="overlay.colorScale"
                       label="Color Scaling"
-                      @change="updateOverlaySetting(index, 'colorScale', $event)"
+                      @update:model-value="updateOverlaySetting(index, 'colorScale', $event)"
                     />
                     <v-tooltip
                       v-if="overlay.colorTransparency"
                       open-delay="100"
-                      bottom
+                      location="bottom"
                     >
-                      <template #activator="{ on }">
+                      <template #activator="{ props }">
                         <v-icon
                           class="ml-2"
-                          v-on="on"
+                          v-bind="props"
                         >
                           mdi-information
                         </v-icon>
@@ -925,8 +945,8 @@ export default defineComponent({
                   </v-row>
                   <v-row
                     v-if="overlay.colorScale"
-                    dense
-                    align="center"
+                    density="compact"
+                    class="align-center"
                   >
                     <span> Black Color Replacement:</span>
                     <div
@@ -938,17 +958,16 @@ export default defineComponent({
                     />
                     <v-color-picker
                       v-if="editBlackColorScale"
-                      :value="overlay.blackColorScale || '#00FF00'"
+                      :model-value="overlay.blackColorScale || '#00FF00'"
                       hide-inputs
-                      @input="updateOverlaySetting(index, 'blackColorScale', $event)"
+                      @update:model-value="updateOverlaySetting(index, 'blackColorScale', $event)"
                     />
 
                   </v-row>
                   <v-row
                     v-if="overlay.colorScale"
-                    dense
-                    class="mt-2"
-                    align="center"
+                    density="compact"
+                    class="mt-2 align-center"
                   >
                     <span> White Color Replacement:</span>
                     <div
@@ -961,9 +980,9 @@ export default defineComponent({
 
                     <v-color-picker
                       v-if="editWhiteColorScale"
-                      :value="overlay.whiteColorScale || '#FF0000'"
+                      :model-value="overlay.whiteColorScale || '#FF0000'"
                       hide-inputs
-                      @input="updateOverlaySetting(index, 'whiteColorScale', $event)"
+                      @update:model-value="updateOverlaySetting(index, 'whiteColorScale', $event)"
                     />
 
                   </v-row>
@@ -971,17 +990,17 @@ export default defineComponent({
                   <v-row
                     v-if="overlay.colorTransparency && overlay.overrideValue
                       || overlay.colorScale"
-                    dense
+                    density="compact"
                   >
                     <v-spacer />
                     <v-tooltip
                       open-delay="100"
-                      bottom
+                      location="bottom"
                     >
-                      <template #activator="{ on }">
+                      <template #activator="{ props }">
                         <v-btn
                           class="ml-2"
-                          v-on="on"
+                          v-bind="props"
                           @click="copyJSON"
                         >
                           Copy:
@@ -995,7 +1014,7 @@ export default defineComponent({
                     <v-spacer />
 
                   </v-row>
-                </v-expansion-panel-content>
+                </v-expansion-panel-text>
               </v-expansion-panel>
             </v-expansion-panels>
           </v-card>
@@ -1019,6 +1038,12 @@ export default defineComponent({
 }
 .mode-button{
   border: 1px solid grey;
+}
+.visibility-bar :deep(.v-badge),
+.visibility-bar :deep(.v-menu) {
+  display: inline-flex;
+  align-items: center;
+  vertical-align: middle;
 }
 .tail-slider-width {
   width: 240px;

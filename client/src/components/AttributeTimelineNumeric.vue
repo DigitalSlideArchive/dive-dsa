@@ -84,7 +84,7 @@ export default defineComponent({
 
 <template>
   <div>
-    <v-card>
+    <v-card data-testid="context-panel-attribute-timeline-numeric">
       <ul>
         <li>
           Display the selected attributes numberical values in the timeline
@@ -100,13 +100,13 @@ export default defineComponent({
         <v-row
           v-for="item in timelineGraphs"
           :key="item.name"
-          dense
+          density="compact"
         >
           <v-checkbox
             class="my-0 ml-1 pt-0 mr-2"
-            dense
+            density="compact"
             hide-details
-            :input-value="item.enabled"
+            :model-value="item.enabled"
             @click="setTimelineEnabled(item.name, !item.enabled)"
           />
           <span>{{ item.name }}</span>

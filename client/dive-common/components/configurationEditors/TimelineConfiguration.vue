@@ -116,28 +116,32 @@ export default defineComponent({
 </script>
 
 <template>
-  <v-card>
+  <v-card data-testid="config-timeline-configuration">
     <h2>Custom Timeline List</h2>
     <v-card-text>
-      <v-row dense>
+      <v-row density="compact">
         <v-text-field
-          :value="configName"
+          :model-value="configName"
           label="Configuration Name"
-          outlined
-          dense
+          variant="outlined"
+          density="compact"
           class="mr-2"
-          @input="$emit('update-config-name', $event)"
+          @update:model-value="$emit('update-config-name', $event)"
         />
       </v-row>
-      <v-row dense>
+      <v-row density="compact">
         <v-select
           v-model="addTimeline"
           :items="availableTimelines"
-          item-text="name"
+          item-title="name"
+          item-value="name"
           label="Timeline"
         >
-          <template #item="{ item }">
-            <span>Name: {{ item.name }} Type: {{ item.type }} </span>
+          <template #item="{ props, item }">
+            <v-list-item
+              v-bind="props"
+              :title="`Name: ${item.name} Type: ${item.type}`"
+            />
           </template>
         </v-select>
         <v-btn
@@ -147,20 +151,20 @@ export default defineComponent({
           Add Timeline
         </v-btn>
       </v-row>
-      <v-row dense>
+      <v-row density="compact">
         <v-text-field
           v-model.number="baseHeight"
           type="number"
           label="Max Timeline Area Height"
           style="max-width: 150px;"
           :rules="[v => (v >= 50) || 'Value needs to be 50 or higher']"
-          @change="$emit('update-height', $event)"
+          @update:model-value="$emit('update-height', Number($event))"
         />
       </v-row>
       <v-row
         v-for="(timeline, index) in timelineConfig.timelines"
         :key="timeline.name"
-        dense
+        density="compact"
       >
         <v-col cols="3">
           {{ timeline.name }}
@@ -201,13 +205,13 @@ export default defineComponent({
         style="border: 2px solid white;"
       >
         <v-card-title> Editing </v-card-title>
-        <v-row dense>
+        <v-row density="compact">
           <v-col><h2> Name: {{ currentEditName }}</h2></v-col>
           <v-col>
             <h2> Type: {{ currentEditType }}</h2>
           </v-col>
         </v-row>
-        <v-row dense>
+        <v-row density="compact">
           <v-text-field
             v-model.number="currentEditMaxHeight"
             label="Max Height"
@@ -227,7 +231,7 @@ export default defineComponent({
             style="max-width:100px"
           />
         </v-row>
-        <v-row dense>
+        <v-row density="compact">
           <v-switch
             v-model="currentEditDismissable"
             label="Dismissable"
@@ -236,8 +240,7 @@ export default defineComponent({
         <v-card-actions>
           <v-spacer />
           <v-btn
-            depressed
-            text
+            variant="text"
             @click="cancel()"
           >
             Cancel

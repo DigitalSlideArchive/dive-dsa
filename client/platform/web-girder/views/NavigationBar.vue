@@ -1,10 +1,10 @@
 <script>
-import { mapActions, mapGetters, mapState } from 'vuex';
-
-import { GirderSearch } from '@girder/components/src';
+import { GirderSearch } from '@girder/components';
 import NavigationTitle from 'dive-common/components/NavigationTitle.vue';
 import UserGuideButton from 'dive-common/components/UserGuideButton.vue';
 
+import { useBrand } from '../store/useBrand';
+import { useLocation } from '../store/useLocation';
 import JobsTab from './JobsTab.vue';
 
 export default {
@@ -16,12 +16,19 @@ export default {
     GirderSearch,
   },
   inject: ['girderRest'],
+  setup() {
+    const { brandData } = useBrand();
+    const { locationRoute, setRouteFromLocation } = useLocation();
+    return {
+      brandData,
+      locationRoute,
+      setRouteFromLocation,
+    };
+  },
   data: () => ({
     runningJobIds: [],
   }),
   computed: {
-    ...mapGetters('Location', ['locationRoute']),
-    ...mapState('Brand', ['brandData']),
     isAdmin() {
       if (this.girderRest) {
         return this.girderRest?.user?.admin || false;
@@ -32,11 +39,10 @@ export default {
   async created() {
     this.girderRest.$on('logout', this.onLogout);
   },
-  beforeDestroy() {
+  beforeUnmount() {
     this.girderRest.$off('logout', this.onLogout);
   },
   methods: {
-    ...mapActions('Location', ['setRouteFromLocation']),
     onLogout() {
       this.$router.push({ name: 'login' });
     },
@@ -49,16 +55,22 @@ export default {
 
 <template>
   <div>
-    <v-app-bar app>
+    <v-app-bar
+      class="web-nav-bar"
+      data-testid="topbar-app-bar"
+    >
       <NavigationTitle :name="brandData.name" />
       <v-tabs
-        icons-and-text
+        stacked
+        show-arrows="never"
         color="accent"
-        class="mx-2"
+        class="mx-2 web-nav-tabs"
+        data-testid="topbar-nav-tabs"
       >
         <v-tab
           exact
           :to="locationRoute"
+          data-testid="topbar-data-tab"
         >
           Data
           <v-icon>mdi-database</v-icon>
@@ -67,6 +79,7 @@ export default {
         <v-tab
           v-if="isAdmin"
           :to="`/admin`"
+          data-testid="topbar-admin-tab"
         >
           Admin <v-icon>mdi-badge-account</v-icon>
         </v-tab>
@@ -77,12 +90,14 @@ export default {
         placeholder="search"
         hide-options-menu
         hide-search-icon
-        class="mx-2 grow"
+        class="mx-2"
+        data-testid="topbar-search"
         @select="setRouteFromLocation"
       />
       <user-guide-button />
       <v-btn
-        text
+        variant="text"
+        data-testid="topbar-logout-btn"
         @click="logout"
       >
         Logout
@@ -91,11 +106,11 @@ export default {
     <v-banner
       v-if="brandData.alertMessage"
       color="warning"
-      app
+      data-testid="girder-alert-banner"
     >
       <v-icon
         class="pr-2"
-        large
+        size="large"
       >
         mdi-alert-circle
       </v-icon>
@@ -103,6 +118,51 @@ export default {
     </v-banner>
   </div>
 </template>
+
+<style lang="scss" scoped>
+/* Vuetify 2 toolbar: 16px side padding, title sized to its text, tabs fill the rest. */
+.web-nav-bar :deep(.v-toolbar__content) {
+  padding: 0 16px;
+}
+
+.web-nav-bar :deep(.v-toolbar-title) {
+  flex: 0 0 auto;
+}
+
+.web-nav-tabs {
+  flex: 1 1 auto;
+  width: 100%;
+}
+
+/*
+ * Stacked icon/label layout lives in v2-compat.scss (shared with the annotator
+ * viewer-nav-tabs). Unselected tab dimming is also a global default there.
+ */
+.web-nav-tabs :deep(.v-tab) {
+  min-width: 90px;
+}
+
+/*
+ * girder_web_components' GirderSearch: its `.data-search` rule ships in GWC's
+ * components.css, and the Vue 3 build ignores `hide-search-icon`
+ * and still renders the options button when `hide-options-menu` is set.
+ */
+.web-nav-bar :deep(.data-search) {
+  display: flex;
+  align-items: center;
+  /* v2's text field took its input's intrinsic width; v4's has none. */
+  flex: 0 0 211px;
+}
+
+.web-nav-bar :deep(.v-toolbar__content > .v-btn:last-child) {
+  margin-inline-end: 0;
+}
+
+.web-nav-bar :deep(.data-search > .v-btn),
+.web-nav-bar :deep(.data-search .v-field__prepend-inner) {
+  display: none;
+}
+</style>
 
 <style lang="scss">
 .rotate {

@@ -1,6 +1,7 @@
 <script>
-import Vue from 'vue';
-import { mixins } from '@girder/components/src';
+import { defineComponent } from 'vue';
+import { formatSize, usefileUploader } from '@girder/components';
+import { useGirderRest } from 'platform/web-girder/plugins/girder';
 import { clone } from 'lodash';
 import { getResponseError } from 'vue-media-annotator/utils';
 import {
@@ -10,15 +11,14 @@ import {
   fileSuffixRegex,
 } from 'platform/web-girder/constants';
 import { makeViameFolder, postProcess } from 'platform/web-girder/api';
-import { all as allJobStatuses } from '@girder/components/src/components/Job/status';
+import { all as allJobStatuses } from 'platform/web-girder/components/job/status';
 import eventBus from 'platform/web-girder/eventBus';
+import { useJobs } from 'platform/web-girder/store/useJobs';
 
 const JobStatus = allJobStatuses();
 
-export default Vue.extend({
+export default defineComponent({
   name: 'GirderUpload',
-  mixins: [mixins.fileUploader, mixins.sizeFormatter, mixins.progressReporter],
-  inject: ['girderRest'],
   props: {
     location: {
       type: Object,
@@ -32,6 +32,13 @@ export default Vue.extend({
       type: String,
       default: null,
     },
+  },
+  setup(_props, { emit }) {
+    const uploader = usefileUploader({
+      girderRest: useGirderRest(),
+      onError: ({ error, file }) => emit('error', { err: error, name: file?.file?.name ?? 'Upload' }),
+    });
+    return { ...uploader, formatSize };
   },
   computed: {
     uploadEnabled() {
@@ -157,12 +164,13 @@ export default Vue.extend({
           const jobIds = (result?.job_ids || []).map(String);
           if (jobIds.length) {
             // Update Jobs tab + folder spinner immediately; do not wait for websockets.
-            this.$store.dispatch('Jobs/trackJobs', {
+            const jobs = useJobs();
+            jobs.trackJobs({
               jobIds,
               datasetId: folder._id,
               status: JobStatus.QUEUED.value,
             });
-            this.$store.dispatch('Jobs/updateJobs');
+            jobs.updateJobs();
           }
           eventBus.$emit('refresh-data-browser');
         } catch (err) {
@@ -182,12 +190,10 @@ export default Vue.extend({
 </script>
 
 <template>
-  <div>
+  <div data-testid="girder-upload-progress">
     <!-- errorMessage is provided by the fileUploader mixin -->
     <div v-if="errorMessage || preUploadErrorMessage">
       <v-alert
-        :value="true"
-        dark="dark"
         type="error"
         class="my-3"
       >
@@ -195,9 +201,8 @@ export default Vue.extend({
         <v-btn
           v-if="preUploadErrorMessage || pendingUploads[0].uploading"
           class="ml-3"
-          dark="dark"
-          small="small"
-          outlined="outlined"
+          size="small"
+          variant="outlined"
           @click="abort(pendingUploads[0])"
         >
           Abort

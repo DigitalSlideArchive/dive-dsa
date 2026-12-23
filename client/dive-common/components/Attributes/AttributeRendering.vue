@@ -9,7 +9,7 @@ import { Attribute, AttributeRendering } from 'vue-media-annotator/use/Attribute
 export default defineComponent({
   name: 'AttributeRendering',
   props: {
-    value: {
+    modelValue: {
       type: Object as PropType<AttributeRendering>,
       required: true,
     },
@@ -19,46 +19,50 @@ export default defineComponent({
     },
 
   },
+  emits: ['update:modelValue'],
   setup(props, { emit }) {
     const typeStylingRef = useTrackStyleManager().typeStyling;
     const trackFilterControls = useTrackFilters();
     const types = computed(() => ['all', ...trackFilterControls.allTypes.value]);
 
-    const typeFilter: Ref<string[]> = ref(props.value.typeFilter || ['all']);
+    const typeFilter: Ref<string[]> = ref(props.modelValue.typeFilter || ['all']);
 
     const deleteChip = (item: string) => {
-      typeFilter.value.splice(typeFilter.value.findIndex((data) => data === item));
+      const index = typeFilter.value.indexOf(item);
+      if (index >= 0) {
+        typeFilter.value.splice(index, 1);
+      }
     };
 
-    const selected = ref(props.value.selected || false);
+    const selected = ref(props.modelValue.selected || false);
 
-    const displayName = ref(props.value.displayName);
-    const displayTextSize = ref(props.value.displayTextSize);
-    const valueTextSize = ref(props.value.valueTextSize);
-    const displayColor = ref(props.value.displayColor);
-    const displayColorAuto = ref(props.value.displayColor === 'auto');
-    const valueColor = ref(props.value.valueColor);
-    const valueColorAuto = ref(props.value.valueColor === 'auto');
-    const order = ref(props.value.order);
+    const displayName = ref(props.modelValue.displayName);
+    const displayTextSize = ref(props.modelValue.displayTextSize);
+    const valueTextSize = ref(props.modelValue.valueTextSize);
+    const displayColor = ref(props.modelValue.displayColor);
+    const displayColorAuto = ref(props.modelValue.displayColor === 'auto');
+    const valueColor = ref(props.modelValue.valueColor);
+    const valueColorAuto = ref(props.modelValue.valueColor === 'auto');
+    const order = ref(props.modelValue.order);
     const locationOptions = ref(['inside', 'outside']);
-    const location = ref(props.value.location);
-    const box = ref(props.value.box);
-    const boxColor = ref(props.value.boxColor);
-    const boxColorAuto = ref(props.value.boxColor === 'auto');
-    const boxThickness = ref(props.value.boxThickness);
-    const boxBackground: Ref<string | undefined> = ref(props.value.boxBackground);
-    const boxBackgroundSwitch = ref(!!props.value.boxBackground);
-    const boxOpacity: Ref<number | undefined> = ref(props.value.boxOpacity);
+    const location = ref(props.modelValue.location);
+    const box = ref(props.modelValue.box);
+    const boxColor = ref(props.modelValue.boxColor);
+    const boxColorAuto = ref(props.modelValue.boxColor === 'auto');
+    const boxThickness = ref(props.modelValue.boxThickness);
+    const boxBackground: Ref<string | undefined> = ref(props.modelValue.boxBackground);
+    const boxBackgroundSwitch = ref(!!props.modelValue.boxBackground);
+    const boxOpacity: Ref<number | undefined> = ref(props.modelValue.boxOpacity);
     const layoutOptions = ref(['vertical', 'horizontal']);
-    const layout = ref(props.value.layout);
+    const layout = ref(props.modelValue.layout);
     const cornerOptions = ref(['SE', 'SW', 'NW']);
-    const corner = ref(props.value.corner);
-    const sticky = ref(props.value.sticky || false);
+    const corner = ref(props.modelValue.corner);
+    const sticky = ref(props.modelValue.sticky || false);
     const displayDimOptions = ref(['px', '%', 'auto']);
-    const displayWidthType = ref(props.value.displayWidth.type);
-    const displayWidthVal = ref(props.value.displayWidth.val);
-    const displayHeightType = ref(props.value.displayHeight.type);
-    const displayHeightVal = ref(props.value.displayHeight.val);
+    const displayWidthType = ref(props.modelValue.displayWidth.type);
+    const displayWidthVal = ref(props.modelValue.displayWidth.val);
+    const displayHeightType = ref(props.modelValue.displayHeight.type);
+    const displayHeightVal = ref(props.modelValue.displayHeight.val);
     const currentEditColor = ref('');
     const currentEditColorType = ref('');
     const editingColor = ref(false);
@@ -86,7 +90,7 @@ export default defineComponent({
       location, box, boxColor, boxThickness, layout, location, corner, displayWidthType, displayWidthVal,
       displayHeightType, displayHeightVal, typeFilter, computedBoxColor,
       computedDisplayColor, computedValueColor, selected, boxBackground, boxOpacity, boxThickness, sticky], () => {
-      emit('input', {
+      emit('update:modelValue', {
         selected: selected.value,
         typeFilter: typeFilter.value,
         displayName: displayName.value,
@@ -209,18 +213,18 @@ export default defineComponent({
 });
 </script>
 <template>
-  <div>
+  <div data-testid="attribute-rendering">
     <v-expansion-panels class="py-10">
       <v-expansion-panel>
-        <v-expansion-panel-header>
+        <v-expansion-panel-title>
           <h3>
             Main Settings
             <v-tooltip
               open-delay="100"
-              bottom
+              location="bottom"
             >
-              <template #activator="{ on }">
-                <v-icon v-on="on">
+              <template #activator="{ props }">
+                <v-icon v-bind="props">
                   mdi-information
                 </v-icon>
               </template>
@@ -233,8 +237,8 @@ export default defineComponent({
               </span>
             </v-tooltip>
           </h3>
-        </v-expansion-panel-header>
-        <v-expansion-panel-content>
+        </v-expansion-panel-title>
+        <v-expansion-panel-text>
           <v-row class="my-2 border">
             <v-switch
               v-model="selected"
@@ -248,17 +252,18 @@ export default defineComponent({
               :items="types"
               multiple
               clearable
-              deletable-chips
+              closable-chips
               chips
               label="Filter Types"
               class="mx-2"
               style="max-width:250px"
             >
-              <template #selection="{ item }">
+              <template #chip="{ item }">
                 <v-chip
-                  close
+                  closable
                   :color="typeStylingRef.color(item)"
-                  text-color="gray"
+                  variant="flat"
+                  :style="{ color: 'gray' }"
                   @click:close="deleteChip(item)"
                 >
                   {{ item }}
@@ -278,18 +283,18 @@ export default defineComponent({
           <v-row class="my-2 border">
             <v-checkbox v-model="sticky" label="sticky" hint="Persist Values when undefined" persistent-hint />
           </v-row>
-        </v-expansion-panel-content>
+        </v-expansion-panel-text>
       </v-expansion-panel>
       <v-expansion-panel>
-        <v-expansion-panel-header>
+        <v-expansion-panel-title>
           <h3>
             Layout
             <v-tooltip
               open-delay="100"
-              bottom
+              location="bottom"
             >
-              <template #activator="{ on }">
-                <v-icon v-on="on">
+              <template #activator="{ props }">
+                <v-icon v-bind="props">
                   mdi-information
                 </v-icon>
               </template>
@@ -302,8 +307,8 @@ export default defineComponent({
               </span>
             </v-tooltip>
           </h3>
-        </v-expansion-panel-header>
-        <v-expansion-panel-content>
+        </v-expansion-panel-title>
+        <v-expansion-panel-text>
           <v-row class="my-2 border">
             <v-select
               v-model="location"
@@ -327,19 +332,19 @@ export default defineComponent({
               style="max-width:100px"
             />
           </v-row>
-        </v-expansion-panel-content>
+        </v-expansion-panel-text>
       </v-expansion-panel>
 
       <v-expansion-panel>
-        <v-expansion-panel-header>
+        <v-expansion-panel-title>
           <h3>
             Display Name
             <v-tooltip
               open-delay="100"
-              bottom
+              location="bottom"
             >
-              <template #activator="{ on }">
-                <v-icon v-on="on">
+              <template #activator="{ props }">
+                <v-icon v-bind="props">
                   mdi-information
                 </v-icon>
               </template>
@@ -352,8 +357,8 @@ export default defineComponent({
               </span>
             </v-tooltip>
           </h3>
-        </v-expansion-panel-header>
-        <v-expansion-panel-content>
+        </v-expansion-panel-title>
+        <v-expansion-panel-text>
           <v-row class="mb-2 border">
             <v-text-field
               v-model="displayName"
@@ -381,18 +386,18 @@ export default defineComponent({
               @click="setEditingColor('display', !displayColorAuto)"
             />
           </v-row>
-        </v-expansion-panel-content>
+        </v-expansion-panel-text>
       </v-expansion-panel>
       <v-expansion-panel>
-        <v-expansion-panel-header>
+        <v-expansion-panel-title>
           <h3>
             Value
             <v-tooltip
               open-delay="100"
-              bottom
+              location="bottom"
             >
-              <template #activator="{ on }">
-                <v-icon v-on="on">
+              <template #activator="{ props }">
+                <v-icon v-bind="props">
                   mdi-information
                 </v-icon>
               </template>
@@ -404,8 +409,8 @@ export default defineComponent({
               </span>
             </v-tooltip>
           </h3>
-        </v-expansion-panel-header>
-        <v-expansion-panel-content>
+        </v-expansion-panel-title>
+        <v-expansion-panel-text>
           <v-row class="mb-2 border">
             <v-text-field
               v-model.number="valueTextSize"
@@ -428,18 +433,18 @@ export default defineComponent({
               @click="setEditingColor('value', !valueColorAuto)"
             />
           </v-row>
-        </v-expansion-panel-content>
+        </v-expansion-panel-text>
       </v-expansion-panel>
       <v-expansion-panel v-if="layout === 'vertical'">
-        <v-expansion-panel-header>
+        <v-expansion-panel-title>
           <h3>
             Dimensions
             <v-tooltip
               open-delay="100"
-              bottom
+              location="bottom"
             >
-              <template #activator="{ on }">
-                <v-icon v-on="on">
+              <template #activator="{ props }">
+                <v-icon v-bind="props">
                   mdi-information
                 </v-icon>
               </template>
@@ -453,10 +458,10 @@ export default defineComponent({
               </span>
             </v-tooltip>
           </h3>
-        </v-expansion-panel-header>
-        <v-expansion-panel-content>
+        </v-expansion-panel-title>
+        <v-expansion-panel-text>
           <v-row class="border mb-2">
-            <v-row dense>
+            <v-row density="compact">
               <v-select
                 v-model="displayWidthType"
                 :items="['%', 'px']"
@@ -471,7 +476,7 @@ export default defineComponent({
                 class="mx-2"
               />
             </v-row>
-            <v-row dense>
+            <v-row density="compact">
               <v-select
                 v-model="displayHeightType"
                 :items="displayDimOptions"
@@ -487,18 +492,18 @@ export default defineComponent({
               />
             </v-row>
           </v-row>
-        </v-expansion-panel-content>
+        </v-expansion-panel-text>
       </v-expansion-panel>
       <v-expansion-panel v-if="layout === 'vertical'">
-        <v-expansion-panel-header>
+        <v-expansion-panel-title>
           <h3>
             Box
             <v-tooltip
               open-delay="100"
-              bottom
+              location="bottom"
             >
-              <template #activator="{ on }">
-                <v-icon v-on="on">
+              <template #activator="{ props }">
+                <v-icon v-bind="props">
                   mdi-information
                 </v-icon>
               </template>
@@ -507,10 +512,10 @@ export default defineComponent({
               </span>
             </v-tooltip>
           </h3>
-        </v-expansion-panel-header>
-        <v-expansion-panel-content>
+        </v-expansion-panel-title>
+        <v-expansion-panel-text>
           <v-row class="my-2 border">
-            <v-row dense>
+            <v-row density="compact">
               <v-switch
                 v-model="box"
                 label="Draw Box"
@@ -543,7 +548,7 @@ export default defineComponent({
             </v-row>
             <v-row
               v-if="box"
-              dense
+              density="compact"
             >
               <v-switch
                 v-model="boxBackgroundSwitch"
@@ -569,14 +574,14 @@ export default defineComponent({
               />
             </v-row>
           </v-row>
-        </v-expansion-panel-content>
+        </v-expansion-panel-text>
       </v-expansion-panel>
     </v-expansion-panels>
     <v-dialog
       v-model="editingColor"
       max-width="300"
     >
-      <v-card>
+      <v-card data-testid="dialog-attribute-rendering-color">
         <v-card-title>
           Edit color
         </v-card-title>
@@ -589,8 +594,7 @@ export default defineComponent({
         <v-card-actions>
           <v-spacer />
           <v-btn
-            depressed
-            text
+            variant="text"
             @click="editingColor = false"
           >
             Cancel

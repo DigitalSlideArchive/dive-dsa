@@ -104,7 +104,7 @@ export default defineComponent({
       v-for="category in categories"
       id="helpdialog"
       :key="category.name"
-      outlined
+      border
       flat
       width="360"
       class="my-3"
@@ -114,12 +114,12 @@ export default defineComponent({
         v-for="(item, index) in category.data"
         :key="`${item.name}_${index}`"
         color="red"
-        top
+        location="top"
       >
-        <template #activator="{ on }">
+        <template #activator="{ props }">
           <v-row
             class="helpContextRow ma-0 align-center"
-            v-on="on"
+            v-bind="props"
           >
             <v-col cols="4">
               {{ item.name }}
@@ -127,7 +127,7 @@ export default defineComponent({
             <v-col cols="2">
               <v-icon>{{ item.icon }}</v-icon>
             </v-col>
-            <v-col col="6">
+            <v-col cols="6">
               <div
                 v-for="action in item.actions"
                 :key="action"

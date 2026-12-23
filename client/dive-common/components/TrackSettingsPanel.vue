@@ -98,19 +98,23 @@ export default defineComponent({
 </script>
 
 <template>
-  <div class="TrackSettings">
+  <div
+    data-testid="tracklist-settings-panel"
+    class="TrackSettings"
+  >
     <v-card
-      outlined
+      data-testid="tracklist-settings-section-new-tracks"
+      border
       class="pa-2"
       width="300"
-      color="blue-grey darken-3"
+      color="blue-grey-darken-3"
     >
       <div class="subheading">
         New Annotation Settings
       </div>
       <v-row
-        align="end"
-        dense
+        density="compact"
+        class="align-end"
       >
         <v-col
           class="mx-2 px-0"
@@ -118,29 +122,28 @@ export default defineComponent({
         >
           Mode:
         </v-col>
-        <v-col>
+        <v-col data-testid="tracklist-settings-mode">
           <v-select
             v-model="clientSettings.trackSettings.newTrackSettings.mode"
             class="ml-0 pa-0"
-            x-small
             :items="modes"
-            dense
+            density="compact"
             hide-details
           />
         </v-col>
         <v-col
           cols="2"
-          align="right"
+          class="text-right"
         >
           <v-tooltip
             open-delay="200"
-            bottom
+            location="bottom"
             max-width="200"
           >
-            <template #activator="{ on }">
+            <template #activator="{ props }">
               <v-icon
-                small
-                v-on="on"
+                size="small"
+                v-bind="props"
               >
                 mdi-help
               </v-icon>
@@ -152,9 +155,8 @@ export default defineComponent({
         </v-col>
       </v-row>
       <v-row
-        align="end"
-        dense
-        class="mb-2"
+        density="compact"
+        class="mb-2 align-end"
       >
         <v-col
           class="mx-2"
@@ -162,29 +164,28 @@ export default defineComponent({
         >
           Type:
         </v-col>
-        <v-col>
+        <v-col data-testid="tracklist-settings-default-type">
           <v-combobox
             v-model="clientSettings.trackSettings.newTrackSettings.type"
             class="ml-0 pa-0"
-            x-small
             :items="typeList"
-            dense
+            density="compact"
             hide-details
           />
         </v-col>
         <v-col
           cols="2"
-          align="right"
+          class="text-right"
         >
           <v-tooltip
             open-delay="200"
             max-width="200"
-            bottom
+            location="bottom"
           >
-            <template #activator="{ on }">
+            <template #activator="{ props }">
               <v-icon
-                small
-                v-on="on"
+                size="small"
+                v-bind="props"
               >
                 mdi-help
               </v-icon>
@@ -200,24 +201,23 @@ export default defineComponent({
               v-model="
                 clientSettings.trackSettings.newTrackSettings.modeSettings.Track.autoAdvanceFrame"
               class="my-0 ml-1 pt-0"
-              dense
+              density="compact"
               label="Advance Frame"
               hide-details
             />
           </v-col>
           <v-col
-            class="py-1 shrink"
-            align="right"
+            class="py-1 flex-grow-0 flex-shrink-1 text-right"
           >
             <v-tooltip
               open-delay="200"
               max-width="200"
-              bottom
+              location="bottom"
             >
-              <template #activator="{ on }">
+              <template #activator="{ props }">
                 <v-icon
-                  small
-                  v-on="on"
+                  size="small"
+                  v-bind="props"
                 >
                   mdi-help
                 </v-icon>
@@ -232,24 +232,23 @@ export default defineComponent({
               v-model="
                 clientSettings.trackSettings.newTrackSettings.modeSettings.Track.interpolate"
               class="my-0 ml-1 pt-0"
-              dense
+              density="compact"
               label="Interpolate"
               hide-details
             />
           </v-col>
           <v-col
-            class="py-1 shrink"
-            align="right"
+            class="py-1 flex-grow-0 flex-shrink-1 text-right"
           >
             <v-tooltip
               open-delay="200"
               max-width="200"
-              bottom
+              location="bottom"
             >
-              <template #activator="{ on }">
+              <template #activator="{ props }">
                 <v-icon
-                  small
-                  v-on="on"
+                  size="small"
+                  v-bind="props"
                 >
                   mdi-help
                 </v-icon>
@@ -267,24 +266,23 @@ export default defineComponent({
             v-model="
               clientSettings.trackSettings.newTrackSettings.modeSettings.Detection.continuous"
             class="my-0 ml-1 pt-0"
-            dense
+            density="compact"
             label="Continuous"
             hide-details
           />
         </v-col>
         <v-col
-          class="py-1 shrink"
-          align="right"
+          class="py-1 flex-grow-0 flex-shrink-1 text-right"
         >
           <v-tooltip
             open-delay="200"
             max-width="200"
-            bottom
+            location="bottom"
           >
-            <template #activator="{ on }">
+            <template #activator="{ props }">
               <v-icon
-                small
-                v-on="on"
+                size="small"
+                v-bind="props"
               >
                 mdi-help
               </v-icon>
@@ -294,36 +292,38 @@ export default defineComponent({
         </v-col>
       </v-row>
       <v-divider class="my-2" />
-      <div class="subheading">
+      <div
+        data-testid="tracklist-settings-section-track-list"
+        class="subheading"
+      >
         Deletion Settings
       </div>
       <v-row
-        align="end"
-        dense
+        density="compact"
+        class="align-end"
       >
         <v-col class="py-1">
           <v-switch
             v-model="clientSettings.trackSettings.deletionSettings.promptUser"
             class="my-0 ml-1 pt-0"
-            dense
+            density="compact"
             label="Prompt User"
             hide-details
           />
         </v-col>
         <v-col
           cols="2"
-          class="py-1"
-          align="right"
+          class="py-1 text-right"
         >
           <v-tooltip
             open-delay="200"
             max-width="200"
-            bottom
+            location="bottom"
           >
-            <template #activator="{ on }">
+            <template #activator="{ props }">
               <v-icon
-                small
-                v-on="on"
+                size="small"
+                v-bind="props"
               >
                 mdi-help
               </v-icon>
@@ -333,15 +333,17 @@ export default defineComponent({
         </v-col>
       </v-row>
       <v-divider class="my-2" />
-      <div class="subheading">
+      <div
+        data-testid="tracklist-settings-section-segmentation"
+        class="subheading"
+      >
         Segmentation (SAM2)
       </div>
       <v-row
         v-for="setting in segmentationRows"
         :key="setting.key"
-        align="end"
-        dense
-        class="mb-1"
+        density="compact"
+        class="mb-1 align-end"
       >
         <v-col
           class="mx-2 px-0"
@@ -353,25 +355,26 @@ export default defineComponent({
           <v-select
             v-model="clientSettings.segmentationSettings[setting.key]"
             class="ml-0 pa-0"
-            x-small
             :items="setting.items"
-            dense
+            item-title="text"
+            item-value="value"
+            density="compact"
             hide-details
           />
         </v-col>
         <v-col
           cols="2"
-          align="right"
+          class="text-right"
         >
           <v-tooltip
             open-delay="200"
             max-width="200"
-            bottom
+            location="bottom"
           >
-            <template #activator="{ on }">
+            <template #activator="{ props }">
               <v-icon
-                small
-                v-on="on"
+                size="small"
+                v-bind="props"
               >
                 mdi-help
               </v-icon>
@@ -382,9 +385,8 @@ export default defineComponent({
       </v-row>
       <v-row
         v-if="clientSettings.segmentationSettings.outputMode === 'polygon'"
-        align="end"
-        dense
-        class="mb-1"
+        density="compact"
+        class="mb-1 align-end"
       >
         <v-col
           class="mx-2 px-0"
@@ -400,24 +402,24 @@ export default defineComponent({
             :min="polygonPointsMin"
             :max="polygonPointsMax"
             step="5"
-            dense
+            density="compact"
             hide-details
-            @change="clampPolygonPoints"
+            @update:model-value="clampPolygonPoints"
           />
         </v-col>
         <v-col
           cols="2"
-          align="right"
+          class="text-right"
         >
           <v-tooltip
             open-delay="200"
             max-width="200"
-            bottom
+            location="bottom"
           >
-            <template #activator="{ on }">
+            <template #activator="{ props }">
               <v-icon
-                small
-                v-on="on"
+                size="small"
+                v-bind="props"
               >
                 mdi-help
               </v-icon>
@@ -428,7 +430,7 @@ export default defineComponent({
       </v-row>
       <div
         v-if="!gpuAvailable"
-        class="text-caption mt-1"
+        class="text-body-small mt-1"
       >
         No hardware GPU was found in this browser, so segmentation runs on the CPU.
       </div>

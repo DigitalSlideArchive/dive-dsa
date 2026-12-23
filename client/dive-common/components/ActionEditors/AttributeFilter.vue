@@ -145,17 +145,20 @@ export default defineComponent({
 </script>
 
 <template>
-  <div class="ma-2">
-    <v-row dense>
+  <div
+    data-testid="action-editor-attribute-filter"
+    class="ma-2"
+  >
+    <v-row density="compact">
       <v-btn
-        x-small
+        size="x-small"
         class="mx-2"
         @click="addAttribute('track')"
       >
         <v-icon>mdi-plus</v-icon> Track Attribute
       </v-btn>
       <v-btn
-        x-small
+        size="x-small"
         class="mx-2"
         @click="addAttribute('detection')"
       >
@@ -164,12 +167,12 @@ export default defineComponent({
     </v-row>
     <v-row
       v-if="trackAtrList.length"
-      dense
+      density="compact"
     >
       <v-row
         v-for="item in trackAtrList"
         :key="`trackAtr_${item.key}`"
-        dense
+        density="compact"
       >
         <v-col>{{ item.key }}</v-col>
         <v-col>{{ item.item.op }}</v-col>
@@ -191,12 +194,12 @@ export default defineComponent({
     </v-row>
     <v-row
       v-if="detectionAtrList.length"
-      dense
+      density="compact"
     >
       <v-row
         v-for="item in detectionAtrList"
         :key="`detectionAttr_${item.key}`"
-        dense
+        density="compact"
         style="border: 1px gray solid; margin:2px"
       >
         <v-col cols="1">
@@ -227,25 +230,25 @@ export default defineComponent({
       v-model="creatingAttribute"
       max-width="400"
     >
-      <v-card>
+      <v-card data-testid="dialog-attribute-filter">
         <v-card-title>Attribute Filter</v-card-title>
         <v-card-text>
-          <v-row dense>
+          <v-row density="compact">
             <v-select
               v-model="editingAtrKey"
               :items="attributeList"
               label="Attribute"
             />
           </v-row>
-          <v-row dense>
+          <v-row density="compact">
             <v-select
               v-model="editingAtrOp"
               :items="editingOps"
               label="Operator"
-              @change="changeAttributeType"
+              @update:model-value="changeAttributeType"
             />
           </v-row>
-          <v-row dense>
+          <v-row density="compact">
             <v-text-field
               v-if="!['range', 'in'].includes(editingAtrOp)"
               v-model="editingAtrVal"
@@ -257,7 +260,7 @@ export default defineComponent({
               <v-combobox
                 v-model="editingAtrVal"
                 chips
-                deletable-chips
+                closable-chips
                 :type="attributeTypes[editingAtrKey] === 'text' ? 'text' : 'number'"
               />
             </div>

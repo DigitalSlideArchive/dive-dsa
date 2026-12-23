@@ -1,8 +1,8 @@
-import { GirderModel, RestClient } from '@girder/components/src';
+import { GirderModel, RestClient } from '@girder/components';
 
 // TODO remove after GWC types are fixed
 interface AugmentedRestClient extends RestClient {
-  user: GirderModel;
+  user: GirderModel | null;
 }
 
 export interface GirderNotification {
@@ -33,10 +33,10 @@ export default function registerNotifications(_rc: any) {
   function emitNotification(notification: GirderNotification) {
     const { type } = notification;
     for (let i = type.indexOf('.'); i !== -1; i = type.indexOf('.', i + 1)) {
-      rc.$emit(`message:${type.substring(0, i)}`, notification);
+      rc.emit(`message:${type.substring(0, i)}`, notification);
     }
-    rc.$emit(`message:${type}`, notification);
-    rc.$emit('message', notification);
+    rc.emit(`message:${type}`, notification);
+    rc.emit('message', notification);
   }
 
   function onWebSocketMessage(e: MessageEvent) {
@@ -45,20 +45,30 @@ export default function registerNotifications(_rc: any) {
 
   function disconnect() {
     if (webSocketInstance) {
-      webSocketInstance.close();
+      const socket = webSocketInstance;
+      webSocketInstance = null;
+      socket.close();
     }
     webSocketInstance = null;
   }
 
-  function onWebSocketError() {
+  function onWebSocketError(socket: WebSocket) {
+    if (webSocketInstance !== socket) {
+      return;
+    }
     disconnect();
     // eslint-disable-next-line @typescript-eslint/no-use-before-define
     window.setTimeout(connect, retryMsDefault);
   }
 
-  function onWebSocketClose() {
+  function onWebSocketClose(socket: WebSocket) {
+    // A close from a socket that disconnect() already dropped, or that a later
+    // connect() replaced, must not clear the current socket or schedule a retry.
+    if (webSocketInstance !== socket) {
+      return;
+    }
     webSocketInstance = null;
-    // Attempt to reconnect after a delay
+    // Reconnect after any close of the current socket, including a clean 1000.
     if (rc.user) {
       window.setTimeout(connect, retryMsDefault);
     }
@@ -81,14 +91,15 @@ export default function registerNotifications(_rc: any) {
     const { protocol, host } = window.location;
     const wsProtocol = protocol === 'https:' ? 'wss:' : 'ws:';
     const url = `${wsProtocol}//${host}/notifications/me?token=${token}`;
-    webSocketInstance = new WebSocket(url);
-    webSocketInstance.onmessage = onWebSocketMessage;
-    webSocketInstance.onerror = onWebSocketError;
-    webSocketInstance.onclose = onWebSocketClose;
+    const socket = new WebSocket(url);
+    webSocketInstance = socket;
+    socket.onmessage = onWebSocketMessage;
+    socket.onerror = () => onWebSocketError(socket);
+    socket.onclose = () => onWebSocketClose(socket);
   }
 
-  rc.$on('login', connect);
-  rc.$on('logout', disconnect);
+  rc.on('userLoggedIn', connect);
+  rc.on('userLoggedOut', disconnect);
 
-  return { connect, disconnect };
+  return { connect, disconnect, connected };
 }

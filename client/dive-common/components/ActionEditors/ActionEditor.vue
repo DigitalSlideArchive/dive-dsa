@@ -24,16 +24,17 @@ export default defineComponent({
     DiveMetadataActionVue,
   },
   props: {
-    value: {
+    modelValue: {
       type: Object as PropType<DIVEAction>,
       required: true,
     },
   },
+  emits: ['update:modelValue', 'cancel'],
   setup(props, { emit }) {
     const typeStylingRef = useTrackStyleManager().typeStyling;
     const attributesList = useAttributes();
-    const editingAction: Ref<DIVEAction> = ref(props.value);
-    const addEditActionType: Ref<'TrackSelection' | 'GoToFrame' | 'CreateTrackAction' | 'CreateFullFrameTrackAction' | 'Metadata'> = ref(props.value.action.type);
+    const editingAction: Ref<DIVEAction> = ref(props.modelValue);
+    const addEditActionType: Ref<'TrackSelection' | 'GoToFrame' | 'CreateTrackAction' | 'CreateFullFrameTrackAction' | 'Metadata'> = ref(props.modelValue.action.type);
 
     const saveAction = (action: TrackSelectAction | CreateTrackAction | CreateFullFrameTrackAction | DIVEMetadataAction, type: DIVEAction['action']['type']) => {
       let diveAction: DIVEAction = {
@@ -48,7 +49,7 @@ export default defineComponent({
 
         };
       }
-      emit('input', diveAction);
+      emit('update:modelValue', diveAction);
     };
 
     const changeType = () => {
@@ -137,7 +138,7 @@ export default defineComponent({
 </script>
 
 <template>
-  <v-card>
+  <v-card data-testid="dialog-action-editor-form">
     <v-card-title>Action Editor</v-card-title>
     <v-card-text>
       <div>
@@ -147,7 +148,7 @@ export default defineComponent({
             v-model="addEditActionType"
             :items="['GoToFrame', 'TrackSelection', 'CreateTrackAction', 'CreateFullFrameTrackAction', 'Metadata']"
             label="Action Type"
-            @change="changeType"
+            @update:model-value="changeType"
           />
         </v-row>
         <v-row v-if="addEditActionType === 'TrackSelection'">
