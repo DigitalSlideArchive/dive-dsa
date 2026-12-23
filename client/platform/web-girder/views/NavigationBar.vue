@@ -64,7 +64,7 @@ export default {
         stacked
         show-arrows="never"
         color="accent"
-        class="mx-2 web-nav-tabs"
+        class="ml-7 mr-2 web-nav-tabs"
         data-testid="topbar-nav-tabs"
       >
         <v-tab

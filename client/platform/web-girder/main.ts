@@ -1,4 +1,6 @@
 import { createApp } from 'vue';
+// eslint-disable-next-line import/no-unresolved -- package exports
+import { VBreadcrumbs } from 'vuetify/components';
 
 import registerNotifications from 'vue-media-annotator/notificatonBus';
 import promptService from 'dive-common/vue-utilities/prompt-service';
@@ -22,6 +24,10 @@ bindWebGirderRouter(router);
 
 const app = createApp(App);
 app.use(vMousetrap);
+// girder_web_components bundles its own Vuetify components, and the build only has
+// styles for the ones DSA uses. Only GWC uses breadcrumbs; registering the component
+// brings in its styles.
+app.component('VBreadcrumbs', VBreadcrumbs);
 
 Promise.all([
   useBrand().loadBrand(),
