@@ -189,6 +189,15 @@
     }
   }
 
+  // v2 card titles were wrapping flex rows, so a v-spacer pushes the close button
+  // to the right of the title.
+  .v-card-title {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    white-space: normal;
+  }
+
   // v2 alerts had a bottom margin, which keeps them off the field below.
   .v-alert {
     margin-bottom: 16px;
