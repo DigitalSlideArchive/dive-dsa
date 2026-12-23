@@ -1,5 +1,5 @@
 import { reactive, shallowRef, toRefs } from 'vue';
-import { AxiosResponse } from 'axios';
+import type { AxiosError, AxiosResponse } from 'axios';
 import { getResponseError } from 'vue-media-annotator/utils';
 
 export default function useRequest() {
@@ -19,7 +19,7 @@ export default function useRequest() {
       return val;
     } catch (err) {
       state.loading = false;
-      state.error = getResponseError(err);
+      state.error = getResponseError(err as AxiosError);
       throw err;
     }
   }

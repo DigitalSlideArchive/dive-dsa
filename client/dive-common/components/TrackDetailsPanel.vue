@@ -564,7 +564,7 @@ export default defineComponent({
         v-if="editingAttribute != null"
         :selected-attribute="editingAttribute"
         :all-attributes="attributes"
-        :error="editingError"
+        :error="editingError || undefined"
         @close="closeEditor"
         @save="saveAttributeHandler"
         @delete="deleteAttributeHandler"

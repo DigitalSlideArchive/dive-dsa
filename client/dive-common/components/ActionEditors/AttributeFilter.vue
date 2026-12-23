@@ -111,6 +111,10 @@ export default defineComponent({
       return found?.color || 'white';
     };
 
+    /** The [low, high] pair being edited, or null when the operator is not `range`. */
+    const editingAtrRange = computed(() => (
+      Array.isArray(editingAtrVal.value) ? editingAtrVal.value as number[] : null));
+
     const changeAttributeType = () => {
       if (editingAtrOp.value === 'range') {
         editingAtrVal.value = [0, 1];
@@ -128,6 +132,7 @@ export default defineComponent({
       editingOps,
       editingAtrOp,
       editingAtrVal,
+      editingAtrRange,
       addAttribute,
       cancelAttr,
       saveAttr,
@@ -265,15 +270,15 @@ export default defineComponent({
               />
             </div>
             <div
-              v-else-if="'range' === editingAtrOp && editingAtrVal.length > 0"
+              v-else-if="'range' === editingAtrOp && editingAtrRange && editingAtrRange.length > 0"
             >
               <v-text-field
-                v-model="editingAtrVal[0]"
+                v-model="editingAtrRange[0]"
                 :type="'number'"
                 label="low"
               />
               <v-text-field
-                v-model="editingAtrVal[1]"
+                v-model="editingAtrRange[1]"
                 :type="'number'"
                 label="high"
               />

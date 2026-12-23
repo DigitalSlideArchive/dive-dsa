@@ -198,11 +198,14 @@ export {
 };
 
 export {
+  DatasetMetaMutableKeys,
+};
+
+export type {
   AnnotationSchema,
   Api,
   DatasetMeta,
   DatasetMetaMutable,
-  DatasetMetaMutableKeys,
   DatasetType,
   SubType,
   FrameImage,

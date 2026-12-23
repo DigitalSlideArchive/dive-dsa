@@ -53,11 +53,16 @@ export default defineComponent({
       return item._modelType === 'folder' && item.meta.DIVEMetadata;
     }
 
-    function isClonedMetadataFolder(item: GirderModel) {
+    /** Route to the filtered source metadata of a cloned metadata folder, if this is one. */
+    function clonedMetadataRoute(item: GirderModel) {
       if (item._modelType === 'folder' && item.meta.DIVEMetadataClonedFilter && item.meta.DIVEMetadataClonedFilterBase) {
-        return { id: item.meta.DIVEMetadataClonedFilterBase, filter: item.meta.DIVEMetadataClonedFilter };
+        return {
+          name: 'metadata',
+          params: { id: item.meta.DIVEMetadataClonedFilterBase },
+          query: { filter: item.meta.DIVEMetadataClonedFilter },
+        };
       }
-      return false;
+      return undefined;
     }
 
     const shouldShowUpload = computed(() => (
@@ -94,7 +99,7 @@ export default defineComponent({
       /* methods */
       isAnnotationFolder,
       isMetadataFolder,
-      isClonedMetadataFolder,
+      clonedMetadataRoute,
       handleNotification,
       setLocation,
       updateUploading,
@@ -144,7 +149,7 @@ export default defineComponent({
           </v-btn>
         </template>
         <Upload
-          :location="location"
+          :location="location!"
           @update:uploading="updateUploading"
           @close="uploaderDialog = false"
         />
@@ -176,12 +181,12 @@ export default defineComponent({
         View Metadata
       </v-btn>
       <v-btn
-        v-if="isClonedMetadataFolder(item)"
+        v-if="clonedMetadataRoute(item)"
         class="ml-2"
         size="x-small"
         color="info"
         variant="flat"
-        :to="{ name: 'metadata', params: { id: isClonedMetadataFolder(item).id }, query: { filter: isClonedMetadataFolder(item).filter } }"
+        :to="clonedMetadataRoute(item)"
         @click.stop
       >
         View Metadata Filter

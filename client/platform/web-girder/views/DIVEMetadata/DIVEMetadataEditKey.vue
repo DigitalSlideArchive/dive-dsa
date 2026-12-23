@@ -78,7 +78,7 @@ export default defineComponent({
       </div>
       <div v-else-if="category === 'categorical'">
         <v-combobox
-          v-model="localValue"
+          v-model="localValue as string | null"
           label="Value"
           :items="setValues"
           hide-details

@@ -289,7 +289,7 @@ export default defineComponent({
                     density="compact"
                     hide-details
                     class="mx-2 mt-0"
-                    @update:model-value="setAttributeDisplayNameSetting(attrName, $event)"
+                    @update:model-value="setAttributeDisplayNameSetting(attrName, !!$event)"
                   />
                 </v-col>
               </v-row>

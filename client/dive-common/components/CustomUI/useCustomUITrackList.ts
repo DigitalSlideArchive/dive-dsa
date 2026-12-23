@@ -81,18 +81,19 @@ export default function useCustomUITrackList(settingsRef: Ref<CustomUITrackListS
     const frame = frameRef.value;
     return trackFilters.filteredAnnotations.value
       .filter((item) => {
-        if (!trackMatchesTypeFilter(item.annotation, typeFilter)) {
+        const track = item.annotation as Track;
+        if (!trackMatchesTypeFilter(track, typeFilter)) {
           return false;
         }
         if (filterCurrentFrame.value) {
-          return trackMatchesCurrentFrame(item.annotation, frame);
+          return trackMatchesCurrentFrame(track, frame);
         }
         return true;
       })
       .map((item) => {
         const confidencePair = item.annotation.getType(item.context.confidencePairIndex);
         return {
-          track: item.annotation,
+          track: item.annotation as Track,
           trackId: item.annotation.id,
           trackType: confidencePair[0],
         };

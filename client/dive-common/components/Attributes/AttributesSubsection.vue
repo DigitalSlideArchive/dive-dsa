@@ -34,6 +34,8 @@ import CurrentFrameLabel from 'dive-common/components/Attributes/CurrentFrameLab
 
 const EMPTY_VALUES: StringKeyObject = Object.freeze({}) as StringKeyObject;
 
+type AttributeValue = string | number | boolean | null | undefined;
+
 export default defineComponent({
   components: {
     AttributeInput,
@@ -230,16 +232,16 @@ export default defineComponent({
       context.openClose('AttributesSideBar', true, value);
     }
 
-    function getAttributeValue(attribute: Attribute) {
+    function getAttributeValue(attribute: Attribute): AttributeValue {
       const { values } = frameValues.value;
       if (!attribute.user) {
-        return values[attribute.name];
+        return values[attribute.name] as AttributeValue;
       }
       const user = props.user || currentUser.value?.login || null;
       const userAttributes = values.userAttributes as StringKeyObject | undefined;
       if (user && userAttributes !== undefined && userAttributes[user]) {
         if ((userAttributes[user] as StringKeyObject)[attribute.name]) {
-          return ((userAttributes[user] as StringKeyObject)[attribute.name]);
+          return (userAttributes[user] as StringKeyObject)[attribute.name] as AttributeValue;
         }
       }
       return undefined;
@@ -440,7 +442,7 @@ export default defineComponent({
           @click="openTimeline('Timeline')"
         />
         <tooltip-btn
-          v-if="mode === 'Detection' && getUISetting('UIAttrnavigateToFeatureAttributeValueibuteDetails') && user === ''"
+          v-if="mode === 'Detection' && getUISetting('UIAttributeDetails') && user === ''"
           icon="mdi-chart-timeline"
           :color="swimlaneActive ? 'primary' : 'default'"
           tooltip-text="Swimlane Settings for Detection Attributes"
@@ -574,7 +576,7 @@ export default defineComponent({
                 :name="attribute.name"
                 :disabled="readOnlyMode
                   || (mode === 'Detection' && isInterpolated)"
-                :values="attribute.values ? attribute.values : null"
+                :values="attribute.values || undefined"
                 :value="getAttributeValue(attribute)"
                 :locked-value="!!attribute.lockedValues"
                 :type-settings="attribute.editor || null"
@@ -594,7 +596,7 @@ export default defineComponent({
                     :datatype="attribute.datatype"
                     :name="attribute.name"
                     :disabled="readOnlyMode"
-                    :values="attribute.values ? attribute.values : null"
+                    :values="attribute.values || undefined"
                     :value="getAttributeValue(attribute)"
                     :locked-value="!!attribute.lockedValues"
                     :type-settings="attribute.editor || null"

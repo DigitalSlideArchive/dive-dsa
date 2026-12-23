@@ -1,9 +1,9 @@
 import { GirderModel, RestClient } from '@girder/components';
 
 // TODO remove after GWC types are fixed
-interface AugmentedRestClient extends RestClient {
+type AugmentedRestClient = Omit<RestClient, 'user'> & {
   user: GirderModel | null;
-}
+};
 
 export interface GirderNotification {
   _id: string;

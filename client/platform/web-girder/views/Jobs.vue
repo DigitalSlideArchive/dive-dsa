@@ -144,7 +144,7 @@ export default defineComponent({
               :disabled="loading"
               label="Enable private runner queue"
               hide-details
-              @update:model-value="setPrivateQueueEnabled"
+              @update:model-value="setPrivateQueueEnabled(!!$event)"
             />
           </div>
           <v-alert

@@ -555,7 +555,7 @@ export default class ConfigurationManager {
     if (this.configuration.value?.UISettings) {
       const { UISettings } = this.configuration.value;
       if (UISettings) {
-        UISettings[key] = val;
+        (UISettings as Record<string, unknown>)[key] = val;
       }
     }
   }

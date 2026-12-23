@@ -21,7 +21,7 @@ const flush = () => new Promise((resolve) => setTimeout(resolve, 0));
 
 function harness({ initialize = true, activate = true } = {}) {
   const recipe = new SegmentationPointClick();
-  const predict = jest.fn<Promise<SegmentationPredictResponse>, [SegmentationPredictRequest, number]>(async () => success);
+  const predict = jest.fn<(request: SegmentationPredictRequest, frame: number) => Promise<SegmentationPredictResponse>>(async () => success);
   const ready = jest.fn(async () => undefined);
   if (initialize) recipe.initialize({ predictFn: predict, initializeServiceFn: ready });
   const events: Record<string, unknown[][]> = {};
