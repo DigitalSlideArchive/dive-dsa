@@ -16,8 +16,6 @@ import { useGirderConfig } from './store/useGirderConfig';
 import { useUser } from './store/useUser';
 import { useJobs } from './store/useJobs';
 import 'vue-girder-slicer-cli-ui/dist/vue-girder-slicer-cli-ui.css';
-// eslint-disable-next-line import/no-unresolved -- GWC publishes style.css via package exports
-import '@girder/components/style.css';
 import 'dive-common/girderDataBrowser.scss';
 
 bindWebGirderRouter(router);

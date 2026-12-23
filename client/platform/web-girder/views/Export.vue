@@ -50,15 +50,15 @@ export default defineComponent({
     let currentSaveUrl = '';
     /** State populated from provides if the dialog exists inside a viewer context */
     let save = () => Promise.resolve();
-    const pendingSaveCount = ref(0);
-    const checkedTypes = ref([] as readonly string[]);
-    const revisionId = ref(null as null | number);
+    let pendingSaveCount: Readonly<Ref<number>> = ref(0);
+    let checkedTypes: Readonly<Ref<readonly string[]>> = ref([]);
+    let revisionId: Readonly<Ref<number | undefined>> = ref(undefined);
     const hasMasks = ref(false);
     if (props.blockOnUnsaved) {
       save = useHandler().save;
-      pendingSaveCount.value = usePendingSaveCount().value;
-      checkedTypes.value = useTrackFilters().checkedTypes.value;
-      revisionId.value = useRevisionId().value ?? null;
+      pendingSaveCount = usePendingSaveCount();
+      checkedTypes = useTrackFilters().checkedTypes;
+      revisionId = useRevisionId();
       const { editorOptions } = useMasks();
       hasMasks.value = editorOptions.hasMasks.value;
       watch(editorOptions.hasMasks, (val) => {
