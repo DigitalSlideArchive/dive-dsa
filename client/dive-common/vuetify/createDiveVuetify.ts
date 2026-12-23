@@ -173,7 +173,15 @@ export const diveVuetifyOptions: VuetifyOptions = {
       VIcon: { size: 20 },
     },
     VSwitch: { density: 'compact', color: 'primary', inset: false },
-    VSlider: { density: 'compact', color: 'primary' },
+    // v2 sliders: 12px thumb on a 2px track, only the filled part colored. v4 draws
+    // the whole track in `color`, which hides the position on the frame slider.
+    VSlider: {
+      density: 'compact', color: 'primary', thumbSize: 12, trackSize: 2, trackColor: '#FFFFFF',
+    },
+    // v2 colored the active tab primary; v4 leaves it the text color.
+    VTabs: { color: 'primary' },
+    VDataTable: { itemsPerPageText: 'Rows per page:' },
+    VDataTableServer: { itemsPerPageText: 'Rows per page:' },
     // Vuetify defaults eager:true so every tooltip mounts into the shared
     // overlay container up front; false mounts content on first open instead.
     VTooltip: { location: 'bottom', eager: false },

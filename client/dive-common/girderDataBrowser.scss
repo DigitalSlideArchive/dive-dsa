@@ -1,9 +1,31 @@
 /*
- * girder_web_components' own (scoped) DataTable styles ship only in its
- * components.css. DSA loads that file, but v4 checkbox metrics still leave
- * the row separator and folder names off the Vue 2 positions. This restores
- * the header bar and checkbox/folder alignment, matching DIVE's Vue 3 port.
+ * girder_web_components' own (scoped) styles ship only in its components.css.
+ * Do not load that file: it bundles a stock Vuetify build that overrides
+ * dive-common/vuetify/settings.scss. The rules DSA needs from it are here, with
+ * the header bar and checkbox/folder alignment matching DIVE's Vue 3 port.
  */
+.data-search {
+  display: flex;
+  align-items: center;
+}
+
+.g-md-viewer {
+  :where(*) {
+    margin: 0;
+    padding: 0;
+  }
+
+  ul {
+    padding-left: 20px;
+  }
+}
+
+.context-menu {
+  position: fixed;
+  display: flex;
+  padding: 0;
+}
+
 .file-manager .data-table-header,
 .girder-data-browser-snippet .data-table-header {
   display: flex;

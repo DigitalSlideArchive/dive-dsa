@@ -247,7 +247,7 @@ export default defineComponent({
       >
         <v-col id="type-header" class="d-flex flex-row align-center py-0 mr-8">
           <v-checkbox
-            :model-value="headCheckState !== -1 ? headCheckState : false"
+            :model-value="headCheckState === 1"
             :indeterminate="headCheckState === -1"
             density="compact"
             hide-details

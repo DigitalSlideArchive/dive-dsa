@@ -1,4 +1,6 @@
 import { createApp } from 'vue';
+// eslint-disable-next-line import/no-unresolved -- package exports
+import { VBreadcrumbs } from 'vuetify/components';
 
 import registerNotifications from 'vue-media-annotator/notificatonBus';
 import promptService from 'dive-common/vue-utilities/prompt-service';
@@ -16,14 +18,16 @@ import { useGirderConfig } from './store/useGirderConfig';
 import { useUser } from './store/useUser';
 import { useJobs } from './store/useJobs';
 import 'vue-girder-slicer-cli-ui/dist/vue-girder-slicer-cli-ui.css';
-// eslint-disable-next-line import/no-unresolved -- GWC publishes style.css via package exports
-import '@girder/components/style.css';
 import 'dive-common/girderDataBrowser.scss';
 
 bindWebGirderRouter(router);
 
 const app = createApp(App);
 app.use(vMousetrap);
+// girder_web_components bundles its own Vuetify components, and the build only has
+// styles for the ones DSA uses. Only GWC uses breadcrumbs; registering the component
+// brings in its styles.
+app.component('VBreadcrumbs', VBreadcrumbs);
 
 Promise.all([
   useBrand().loadBrand(),

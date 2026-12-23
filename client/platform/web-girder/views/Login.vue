@@ -103,6 +103,16 @@ export default defineComponent({
   opacity: 1;
 }
 
+/* v2 drew the Log In / Register tabs on a primary bar. */
+.dive-login-dialog .authentication .v-card-item {
+  padding: 0;
+  background-color: rgb(var(--v-theme-primary));
+
+  .v-tab {
+    color: #fff;
+  }
+}
+
 /* GWC's Vuetify 4 build hardcodes `rounded` on its buttons; v2 was square. */
 .dive-login-dialog .v-btn {
   border-radius: 4px;

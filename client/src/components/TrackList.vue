@@ -343,7 +343,9 @@ export default defineComponent({
   height: 100%;
 }
 .trackHeader{
-  height: auto;
+  display: flex;
+  align-items: center;
+  min-height: 48px;
   font-size: 14px;
 }
 .tracks {
