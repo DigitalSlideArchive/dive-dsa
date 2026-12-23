@@ -207,7 +207,7 @@ export default defineComponent({
             />
           </v-col>
           <v-col
-            class="py-1 shrink text-right"
+            class="py-1 flex-grow-0 flex-shrink-1 text-right"
           >
             <v-tooltip
               open-delay="200"
@@ -238,7 +238,7 @@ export default defineComponent({
             />
           </v-col>
           <v-col
-            class="py-1 shrink text-right"
+            class="py-1 flex-grow-0 flex-shrink-1 text-right"
           >
             <v-tooltip
               open-delay="200"
@@ -272,7 +272,7 @@ export default defineComponent({
           />
         </v-col>
         <v-col
-          class="py-1 shrink text-right"
+          class="py-1 flex-grow-0 flex-shrink-1 text-right"
         >
           <v-tooltip
             open-delay="200"

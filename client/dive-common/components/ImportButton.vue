@@ -5,7 +5,7 @@ import { defineComponent, PropType } from 'vue';
 export const DefaultButtonAttrs = {
   block: true,
   color: 'primary',
-  class: ['grow'],
+  class: ['flex-grow-1', 'flex-shrink-0'],
 };
 
 export default defineComponent({
