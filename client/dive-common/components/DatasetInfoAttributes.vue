@@ -377,8 +377,8 @@ export default defineComponent({
   min-height: 36px;
   padding: 0 8px;
 }
-:deep(.v-expansion-panel-content__wrap) {
-  margin: 0 !important;
-  padding: 0 !important;
+:deep(.v-expansion-panel-text__wrapper) {
+  margin: 0;
+  padding: 0;
 }
 </style>

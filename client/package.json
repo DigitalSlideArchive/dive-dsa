@@ -24,6 +24,8 @@
     "test": "vitest run src/ dive-common/ platform/",
     "typecheck": "vue-tsc --noEmit -p tsconfig.typecheck.json",
     "inventory:vue3": "node scripts/vue3-inventory.mjs",
+    "layout:check": "playwright test -c layout-check/playwright.config.ts",
+    "layout:report": "cross-env LAYOUT_REPORT_ONLY=1 playwright test -c layout-check/playwright.config.ts",
     "parity:baseline": "cross-env PARITY_MODE=baseline playwright test -c parity/playwright.config.ts",
     "parity:check": "cross-env PARITY_MODE=check playwright test -c parity/playwright.config.ts"
   },
