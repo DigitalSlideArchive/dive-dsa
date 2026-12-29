@@ -18,7 +18,7 @@ ARG PYTHON_GIRDER=5.0.19
 # ---------------------------------------------------------------------------
 # DIVE annotator SPA → packaged at dive_server/dive_client/ → served at /dive
 # ---------------------------------------------------------------------------
-FROM node:20 AS dive-spa
+FROM node:24 AS dive-spa
 WORKDIR /repo/client
 COPY client/package.json client/package-lock.json ./
 RUN npm ci --no-audit --no-fund
