@@ -12,6 +12,7 @@ const testExcludes = ['**/node_modules/**', '**/dist/**'];
 // window still need a DOM; the rest can stay on node.
 const domTests = [
   'src/use/useMasks.spec.ts',
+  'src/components/controls/EventChart.spec.ts',
   'src/layers/textMeasure.spec.ts',
   'src/layers/AnnotationLayers/AttributeLayer.spec.ts',
   'src/notificatonBus.spec.ts',

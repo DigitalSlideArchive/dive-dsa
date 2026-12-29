@@ -213,18 +213,24 @@ export default defineComponent({
 });
 </script>
 <template>
-  <div data-testid="attribute-rendering">
-    <v-expansion-panels class="py-10">
+  <div
+    data-testid="attribute-rendering"
+    class="attribute-rendering"
+  >
+    <v-expansion-panels class="py-2">
       <v-expansion-panel>
         <v-expansion-panel-title>
-          <h3>
+          <h3 class="d-inline-flex align-center">
             Main Settings
             <v-tooltip
               open-delay="100"
               location="bottom"
             >
               <template #activator="{ props }">
-                <v-icon v-bind="props">
+                <v-icon
+                  v-bind="props"
+                  class="ml-1"
+                >
                   mdi-information
                 </v-icon>
               </template>
@@ -239,7 +245,7 @@ export default defineComponent({
           </h3>
         </v-expansion-panel-title>
         <v-expansion-panel-text>
-          <v-row class="my-2 border">
+          <v-row class="attribute-border">
             <v-switch
               v-model="selected"
               label="Selected Track"
@@ -280,21 +286,24 @@ export default defineComponent({
               class="mx-2"
             />
           </v-row>
-          <v-row class="my-2 border">
-            <v-checkbox v-model="sticky" label="sticky" hint="Persist Values when undefined" persistent-hint />
+          <v-row class="attribute-border">
+            <v-checkbox v-model="sticky" class="mx-2" label="sticky" hint="Persist Values when undefined" persistent-hint />
           </v-row>
         </v-expansion-panel-text>
       </v-expansion-panel>
       <v-expansion-panel>
         <v-expansion-panel-title>
-          <h3>
+          <h3 class="d-inline-flex align-center">
             Layout
             <v-tooltip
               open-delay="100"
               location="bottom"
             >
               <template #activator="{ props }">
-                <v-icon v-bind="props">
+                <v-icon
+                  v-bind="props"
+                  class="ml-1"
+                >
                   mdi-information
                 </v-icon>
               </template>
@@ -309,27 +318,27 @@ export default defineComponent({
           </h3>
         </v-expansion-panel-title>
         <v-expansion-panel-text>
-          <v-row class="my-2 border">
+          <v-row class="attribute-border">
             <v-select
               v-model="location"
               :items="locationOptions"
               label="Location"
               class="mx-2"
-              style="max-width:100px"
+              style="max-width:140px"
             />
             <v-select
               v-model="layout"
               :items="layoutOptions"
               label="Layout"
               class="mx-2"
-              style="max-width:100px"
+              style="max-width:140px"
             />
             <v-select
               v-model="corner"
               :items="cornerOptions"
               label="Corner"
               class="mx-2"
-              style="max-width:100px"
+              style="max-width:140px"
             />
           </v-row>
         </v-expansion-panel-text>
@@ -337,14 +346,17 @@ export default defineComponent({
 
       <v-expansion-panel>
         <v-expansion-panel-title>
-          <h3>
+          <h3 class="d-inline-flex align-center">
             Display Name
             <v-tooltip
               open-delay="100"
               location="bottom"
             >
               <template #activator="{ props }">
-                <v-icon v-bind="props">
+                <v-icon
+                  v-bind="props"
+                  class="ml-1"
+                >
                   mdi-information
                 </v-icon>
               </template>
@@ -359,7 +371,7 @@ export default defineComponent({
           </h3>
         </v-expansion-panel-title>
         <v-expansion-panel-text>
-          <v-row class="mb-2 border">
+          <v-row class="attribute-border">
             <v-text-field
               v-model="displayName"
               label="Display Name"
@@ -378,7 +390,7 @@ export default defineComponent({
               class="mx-2"
             />
             <div
-              class="color-box mx-2 mt-5"
+              class="color-box mx-2"
               :class="{ 'edit-color-box': !displayColorAuto }"
               :style="{
                 backgroundColor: computedDisplayColor,
@@ -390,14 +402,17 @@ export default defineComponent({
       </v-expansion-panel>
       <v-expansion-panel>
         <v-expansion-panel-title>
-          <h3>
+          <h3 class="d-inline-flex align-center">
             Value
             <v-tooltip
               open-delay="100"
               location="bottom"
             >
               <template #activator="{ props }">
-                <v-icon v-bind="props">
+                <v-icon
+                  v-bind="props"
+                  class="ml-1"
+                >
                   mdi-information
                 </v-icon>
               </template>
@@ -411,7 +426,7 @@ export default defineComponent({
           </h3>
         </v-expansion-panel-title>
         <v-expansion-panel-text>
-          <v-row class="mb-2 border">
+          <v-row class="attribute-border">
             <v-text-field
               v-model.number="valueTextSize"
               type="number"
@@ -425,7 +440,7 @@ export default defineComponent({
               class="mx-2"
             />
             <div
-              class="color-box mx-2 mt-5"
+              class="color-box mx-2"
               :class="{ 'edit-color-box': !valueColorAuto }"
               :style="{
                 backgroundColor: computedValueColor,
@@ -437,14 +452,17 @@ export default defineComponent({
       </v-expansion-panel>
       <v-expansion-panel v-if="layout === 'vertical'">
         <v-expansion-panel-title>
-          <h3>
+          <h3 class="d-inline-flex align-center">
             Dimensions
             <v-tooltip
               open-delay="100"
               location="bottom"
             >
               <template #activator="{ props }">
-                <v-icon v-bind="props">
+                <v-icon
+                  v-bind="props"
+                  class="ml-1"
+                >
                   mdi-information
                 </v-icon>
               </template>
@@ -460,7 +478,7 @@ export default defineComponent({
           </h3>
         </v-expansion-panel-title>
         <v-expansion-panel-text>
-          <v-row class="border mb-2">
+          <v-row class="attribute-border">
             <v-row density="compact">
               <v-select
                 v-model="displayWidthType"
@@ -496,14 +514,17 @@ export default defineComponent({
       </v-expansion-panel>
       <v-expansion-panel v-if="layout === 'vertical'">
         <v-expansion-panel-title>
-          <h3>
+          <h3 class="d-inline-flex align-center">
             Box
             <v-tooltip
               open-delay="100"
               location="bottom"
             >
               <template #activator="{ props }">
-                <v-icon v-bind="props">
+                <v-icon
+                  v-bind="props"
+                  class="ml-1"
+                >
                   mdi-information
                 </v-icon>
               </template>
@@ -514,7 +535,7 @@ export default defineComponent({
           </h3>
         </v-expansion-panel-title>
         <v-expansion-panel-text>
-          <v-row class="my-2 border">
+          <v-row class="attribute-border">
             <v-row density="compact">
               <v-switch
                 v-model="box"
@@ -528,7 +549,7 @@ export default defineComponent({
                 type="number"
                 step="1"
                 class="mx-2"
-                style="max-width:75px;"
+                style="max-width:100px;"
               />
               <v-switch
                 v-if="box"
@@ -538,7 +559,7 @@ export default defineComponent({
               />
               <div
                 v-if="box"
-                class="color-box mx-2 mt-5"
+                class="color-box mx-2"
                 :class="{ 'edit-color-box': !boxColorAuto }"
                 :style="{
                   backgroundColor: computedBoxColor,
@@ -557,7 +578,7 @@ export default defineComponent({
               />
               <div
                 v-if="boxBackgroundSwitch"
-                class="color-box mx-2 mt-2 edit-color-box"
+                class="color-box mx-2 edit-color-box"
                 :style="{
                   backgroundColor: boxBackground,
                 }"
@@ -612,22 +633,48 @@ export default defineComponent({
 </template>
 
 <style lang="scss">
-.color-box {
-  display: inline-block;
-  margin-left: 20px;
-  min-width: 50px;
-  max-width: 50px;
-  min-height: 50px;
-  max-height: 50px;
-}
-.edit-color-box {
-  &:hover {
-    cursor: pointer;
-    border: 2px solid white
+.attribute-rendering {
+  .color-box {
+    display: inline-block;
+    margin-left: 20px;
+    min-width: 50px;
+    max-width: 50px;
+    min-height: 50px;
+    max-height: 50px;
+  }
+  .edit-color-box {
+    &:hover {
+      cursor: pointer;
+      border: 2px solid white
+    }
+  }
+  // Not `.border`: v4's `border` utility class is !important and wins over it.
+  // Underlined fields draw their floating label above the input, so the box needs
+  // room at the top to keep the label inside.
+  .attribute-border {
+    border: 2px solid gray;
+    margin: 0 0 8px;
+    padding: 16px 4px 8px;
+    align-items: center;
+    row-gap: 12px;
+
+    > .v-input {
+      min-width: 0;
+    }
+
+    > .v-switch,
+    > .v-checkbox {
+      flex: 0 0 auto;
+    }
+
+    > .v-row {
+      margin: 0;
+      align-items: center;
+
+      > .v-input {
+        min-width: 0;
+      }
+    }
   }
 }
-.border {
-  border: 2px solid gray;
-}
-
 </style>

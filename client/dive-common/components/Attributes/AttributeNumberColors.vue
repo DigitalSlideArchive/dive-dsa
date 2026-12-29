@@ -226,7 +226,10 @@ export default defineComponent({
 });
 </script>
 <template>
-  <div data-testid="attribute-number-colors">
+  <div
+    data-testid="attribute-number-colors"
+    class="attribute-number-colors"
+  >
     <h3> Attribute Value Colors</h3>
     <v-container class="attribute-colors">
       <v-row
@@ -492,45 +495,29 @@ export default defineComponent({
 </template>
 
 <style lang="scss">
-.column {
-  height: 100%;
-}
-.value-text {
-  font-size: 18px;
-}
-.attribute-colors {
-  overflow-y:auto;
-  max-height: 600px;
-}
-.small-color-box {
-  display: inline-block;
-  margin-left: 10px;
-  min-width: 20px;
-  max-width: 20px;
-  min-height: 20px;
-  max-height: 20px;
-  &:hover {
-    cursor: pointer;
-    border: 2px solid white
+.attribute-number-colors {
+  .column {
+    height: 100%;
   }
-
-}
-
-.color-box {
-  display: inline-block;
-  margin-left: 10px;
-  min-width: 20px;
-  max-width: 20px;
-  min-height: 20px;
-  max-height: 20px;
-}
-.edit-color-box {
-  &:hover {
-    cursor: pointer;
-    border: 2px solid white
+  .value-text {
+    font-size: 18px;
   }
-}
-.border {
-  border: 2px solid gray;
+  .attribute-colors {
+    overflow-y:auto;
+    max-height: 600px;
+  }
+  .small-color-box {
+    display: inline-block;
+    margin-left: 10px;
+    min-width: 20px;
+    max-width: 20px;
+    min-height: 20px;
+    max-height: 20px;
+    &:hover {
+      cursor: pointer;
+      border: 2px solid white
+    }
+
+  }
 }
 </style>

@@ -50,6 +50,11 @@ export default defineComponent({
       required: true,
     },
   },
+  setup() {
+    // useTheme only works during setup; update() also runs from watchers and timers.
+    const { themes } = useDiveTheme();
+    return { themes };
+  },
   data() {
     return {
       x: null,
@@ -175,8 +180,7 @@ export default defineComponent({
       canvas.width = this.clientWidth + this.margin;
       canvas.height = bars.slice(-1)[0].top + 15;
       const muteOpacity = '30'; // Hex string: how much to mute regular colors: '#RRGGBB[AA]'
-      const vuetify = useDiveTheme();
-      const selectedColor = vuetify.themes.value.dark.accent || 'rgb(44, 117, 150)';
+      const selectedColor = this.themes.dark.accent || 'rgb(44, 117, 150)';
       const overflow = 0.7; // How much of a frame-width each detection box should occupy
       const barHeight = 10;
       bars.forEach((bar) => {

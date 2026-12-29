@@ -3,7 +3,7 @@
  *
  * Everything here aims to keep DIVE looking as it did on Vuetify 2. Each choice
  * that changes or restores a look is a row in the migration's CSS change ledger
- * (G-n below).
+ * (G-n below). Check changes with `npm run layout:check`.
  *
  * Sass-level settings (type scale, breakpoints for CSS, button text) live in
  * `./settings.scss`, which vite-plugin-vuetify compiles Vuetify's styles with.
