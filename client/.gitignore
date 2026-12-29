@@ -23,9 +23,5 @@ yarn-error.log*
 *.sln
 *.sw?
 
-# Visual parity harness outputs
-/parity/report
-/parity/baselines
-
 # Layout check output
 /layout-check/report
