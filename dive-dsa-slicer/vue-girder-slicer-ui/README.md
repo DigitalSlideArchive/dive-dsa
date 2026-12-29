@@ -5,6 +5,8 @@ https://github.com/girder/slicer_cli_web
 
 This Vue component library can be used with the above plugin to list and set values for slicer CLI plugins.
 
+The DIVE-DSA client compiles this source directly, so changes here reach the client without an npm release.
+
 # GirderSlicerTasksIntegrated.vue
 
 This is a single component that provies a listing of the tasks as well as an interface to set the paramemter values.

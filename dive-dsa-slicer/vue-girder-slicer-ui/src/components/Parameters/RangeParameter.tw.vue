@@ -45,8 +45,7 @@ const currentValue: Ref<XMLBaseValue> = ref(0);
     <label for="parameterInput">{{ data.title }} <span
       v-if="error"
       class="error-msg"
-    > {{ error }}</span></label>
-    <label for="parameterInput">{{ data.title }} <span
+    > {{ error }}</span> <span
       v-if="disabledReason"
       class="warning-msg"
     > {{ disabledReason }}</span></label>

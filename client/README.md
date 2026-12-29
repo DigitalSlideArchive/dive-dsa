@@ -28,6 +28,10 @@ npm test
 ./checkbuild.sh
 ```
 
+## Slicer UI
+
+The client compiles the slicer UI from `../dive-dsa-slicer/vue-girder-slicer-ui/src`, imported as `vue-girder-slicer-cli-ui`. Its runtime dependencies are installed with the client. If the slicer UI starts importing a new package, add it to `client/package.json`, `scripts/slicerUi.ts`, and the `paths` in `tsconfig.json`.
+
 ## Publishing
 
 Create a new release tagged `X.X.X` through github.

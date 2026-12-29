@@ -4,8 +4,7 @@ import { openAnnotator } from '../fixtures/annotator';
 
 /**
  * DSA-only annotator surfaces: CustomUI is covered with the other context panels.
- * This file opens ActionEditors and the UI Settings tabs. The slicer task runner is left
- * out while the client uses a stub for that package.
+ * This file opens ActionEditors and the UI Settings tabs.
  */
 test.describe('annotator DSA configuration', () => {
   async function openConfiguration(page: import('@playwright/test').Page) {

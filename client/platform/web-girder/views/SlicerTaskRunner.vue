@@ -2,8 +2,8 @@
 import {
   computed, defineComponent, onBeforeUnmount, ref, Ref,
 } from 'vue';
-import { GirderSlicerTasksIntegrated } from 'vue-girder-slicer-cli-ui';
-import type { XMLParameters } from 'vue-girder-slicer-cli-ui/dist/parser/parserTypes';
+import { GirderSlicerTasksIntegrated } from 'platform/web-girder/plugins/slicerUi';
+import type { XMLParameters } from 'vue-girder-slicer-cli-ui/parser/parserTypes';
 import { cloneDeep } from 'lodash';
 import { getTaskDefaults } from 'platform/web-girder/api/dataset.service';
 import {
@@ -14,7 +14,7 @@ import {
 } from 'vue-media-annotator/provides';
 import { useJobs } from 'platform/web-girder/store/useJobs';
 import { usePrompt } from 'dive-common/vue-utilities/prompt-service';
-import type { JobResponse, SlicerTask } from 'vue-girder-slicer-cli-ui/dist/api/girderSlicerApi';
+import type { JobResponse, SlicerTask } from 'vue-girder-slicer-cli-ui/api/girderSlicerApi';
 import type { GirderJob } from 'platform/web-girder/components/job/status';
 import { useGirderRest } from 'platform/web-girder/plugins/girder';
 import { all } from 'platform/web-girder/components/job/status';

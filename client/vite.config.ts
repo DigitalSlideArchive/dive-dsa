@@ -1,11 +1,12 @@
 /* eslint-disable import/no-extraneous-dependencies */
-import { loadEnv } from 'vite';
+import { loadEnv, searchForWorkspaceRoot } from 'vite';
 import { defineConfig } from 'vitest/config';
 import vue from '@vitejs/plugin-vue';
 import vuetify from 'vite-plugin-vuetify';
 import { gitDescribeSync } from 'git-describe';
 import path from 'path';
 import packagejson from './package.json';
+import { slicerUiDependencies, slicerUiStyles } from './scripts/slicerUi';
 
 const testExcludes = ['**/node_modules/**', '**/dist/**'];
 // Jest 27 defaulted to jsdom. Specs that mount Vue, stub canvas, or read
@@ -21,6 +22,7 @@ const domTests = [
 ];
 
 const rootDir = __dirname;
+const slicerRoot = path.resolve(rootDir, '../dive-dsa-slicer/vue-girder-slicer-ui');
 
 function getBase(mode: string, env: Record<string, string>) {
   if (mode !== 'production') {
@@ -52,20 +54,20 @@ export default defineConfig(({ mode }) => {
   };
 
   return {
-    plugins: [vue(), vuetify({
+    plugins: [slicerUiStyles(rootDir, slicerRoot), vue(), vuetify({
       autoImport: true,
       styles: { configFile: 'dive-common/vuetify/settings.scss' },
     })],
     base: getBase(mode, env),
     resolve: {
-      dedupe: ['axios', 'vue', 'vuetify'],
+      dedupe: [...slicerUiDependencies, 'vuetify'],
       alias: [
         { find: 'dive-common', replacement: path.resolve(rootDir, 'dive-common') },
         { find: 'vue-media-annotator', replacement: path.resolve(rootDir, 'src') },
         { find: 'src', replacement: path.resolve(rootDir, 'src') },
         { find: 'platform', replacement: path.resolve(rootDir, 'platform') },
-        // Vue 2 package; keep the client on Vue 3 until Phase S.
-        { find: 'vue-girder-slicer-cli-ui', replacement: path.resolve(rootDir, 'stubs/vue-girder-slicer-cli-ui') },
+        // Built from the slicer UI source in this repository.
+        { find: 'vue-girder-slicer-cli-ui', replacement: path.join(slicerRoot, 'src') },
       ],
       preserveSymlinks: false,
     },
@@ -89,6 +91,7 @@ export default defineConfig(({ mode }) => {
     server: {
       port: 8080,
       strictPort: true,
+      fs: { allow: [searchForWorkspaceRoot(rootDir), slicerRoot] },
       proxy: {
         '/api': {
           target: 'http://localhost:8010',
@@ -107,11 +110,8 @@ export default defineConfig(({ mode }) => {
     },
     optimizeDeps: {
       include: [
-        'axios',
-        'qs',
+        ...slicerUiDependencies,
         'markdown-it',
-        'js-cookie',
-        'vue',
         // Vuetify 4 in dev: prebundle the overlay components together, or overlays opened
         // inside a dialog stack behind it (each chunk would get its own z-index stack).
         'vuetify/components/VOverlay',

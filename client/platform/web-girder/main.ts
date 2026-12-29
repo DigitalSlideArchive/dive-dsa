@@ -6,7 +6,7 @@ import registerNotifications from 'vue-media-annotator/notificatonBus';
 import promptService from 'dive-common/vue-utilities/prompt-service';
 import vMousetrap from 'dive-common/vue-utilities/v-mousetrap';
 
-import GirderSlicerUI from 'vue-girder-slicer-cli-ui';
+import GirderSlicerUI from './plugins/slicerUi';
 import getVuetify from './plugins/vuetify';
 import girderRest, { provideGirder } from './plugins/girder';
 import App from './App.vue';
@@ -17,7 +17,6 @@ import { useBrand } from './store/useBrand';
 import { useGirderConfig } from './store/useGirderConfig';
 import { useUser } from './store/useUser';
 import { useJobs } from './store/useJobs';
-import 'vue-girder-slicer-cli-ui/dist/vue-girder-slicer-cli-ui.css';
 import 'dive-common/girderDataBrowser.scss';
 
 bindWebGirderRouter(router);
