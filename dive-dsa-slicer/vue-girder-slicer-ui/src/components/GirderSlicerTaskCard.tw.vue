@@ -9,7 +9,6 @@ import SvgIcon from '@jamescoyle/vue-icon';
 import { mdiClose } from '@mdi/js';
 export default defineComponent({
   name:'GirderSlicerTaskCard',
-  compatConfig: { mode: 2 },
   components: {
     GirderControlsPanel,
     SvgIcon

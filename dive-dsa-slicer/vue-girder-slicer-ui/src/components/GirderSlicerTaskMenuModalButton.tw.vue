@@ -1,11 +1,10 @@
 <script lang="ts">
-import { computed, defineComponent, ref } from "vue";
+import { PropType, computed, defineComponent, ref } from "vue";
 import SvgIcon from "@jamescoyle/vue-icon";
 import Modal from './FileBrowser/Modal.tw.vue';
 import GirderSlicerTaskMenu from "./GirderSlicerTaskMenu.tw.vue";
 import RestClient from "../api/girderRest";
 import { mdiAlert } from "@mdi/js";
-import { PropType } from "vue/types/v3-component-props";
 import { SlicerImage } from "../api/girderSlicerApi";
 export default defineComponent({
   components: {
@@ -79,10 +78,10 @@ export default defineComponent({
     @cancel="modalOpen =false; $emit('cancel')"
     @confirm="accept()"
     >
-        <template slot="header">
+        <template #header>
             <span>Task Selection</span>
         </template>
-        <template slot="body">
+        <template #body>
             <GirderSlicerTaskMenu
             :api-url="apiUrl"
             :filter="filter"

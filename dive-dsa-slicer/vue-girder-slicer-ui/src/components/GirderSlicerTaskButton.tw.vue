@@ -7,7 +7,7 @@ import { mdiAlert, mdiChevronDown, mdiChevronRight } from "@mdi/js";
 import SvgIcon from "@jamescoyle/vue-icon";
 import { OnClickOutside } from '@vueuse/components'
 
-type TaskHierarchy = Record<
+export type TaskHierarchy = Record<
   string,
   {
     tag: string;
