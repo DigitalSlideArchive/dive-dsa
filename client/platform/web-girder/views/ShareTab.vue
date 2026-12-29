@@ -29,7 +29,7 @@ export default defineComponent({
   <v-tabs
     density="compact"
     align-tabs="end"
-    class="px-4"
+    class="px-4 flex-grow-1"
     data-testid="girder-share-tabs"
     @update:model-value="clearSelected"
   >

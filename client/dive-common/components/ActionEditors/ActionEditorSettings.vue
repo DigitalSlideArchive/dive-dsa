@@ -249,9 +249,9 @@ export default defineComponent({
               </v-col>
               <v-col v-if="item.action.type === 'CreateFullFrameTrackAction'">
                 <span class="mr-1"> Use Existing: </span>
-                <v-icon> {{ item.action.useExisting ? 'mdi-checkbox-outline' : 'mdi-checkobx-blank-outline' }}</v-icon>
+                <v-icon> {{ item.action.useExisting ? 'mdi-checkbox-outline' : 'mdi-checkbox-blank-outline' }}</v-icon>
                 <span class="ml-3 mr-1"> Select Track After: </span>
-                <v-icon> {{ item.action.selectTrackAfter ? 'mdi-checkbox-outline' : 'mdi-checkobx-blank-outline' }}</v-icon>
+                <v-icon> {{ item.action.selectTrackAfter ? 'mdi-checkbox-outline' : 'mdi-checkbox-blank-outline' }}</v-icon>
               </v-col>
               <v-col v-if="item.action.type === 'GoToFrame' && item.action.track">
                 <v-row

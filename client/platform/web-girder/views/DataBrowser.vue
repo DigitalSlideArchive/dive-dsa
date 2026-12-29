@@ -35,13 +35,13 @@ export default defineComponent({
     }
 
     function handleNotification() {
-      fileManager.value.$refs.girderBrowser.refresh();
+      fileManager.value?.refresh();
     }
 
     function updateUploading(newval: boolean) {
       uploading.value = newval;
       if (!newval) {
-        fileManager.value.$refs.girderBrowser.refresh();
+        fileManager.value?.refresh();
         uploaderDialog.value = false;
       }
     }
@@ -111,7 +111,7 @@ export default defineComponent({
 <template>
   <GirderFileManager
     ref="fileManager"
-    v-model:items-per-page="clientSettings.rowsPerPage"
+    :items-per-page="clientSettings.rowsPerPage"
     :selected="selected"
     data-testid="girder-data-browser"
     :selectable="!locationIsViameFolder"
@@ -122,6 +122,7 @@ export default defineComponent({
     :items-per-page-options="itemsPerPageOptions"
     @update:selected="selected = [...$event]"
     @update:location="setLocation($event)"
+    @update:options="clientSettings.rowsPerPage = $event.itemsPerPage"
   >
     <template #headerwidget>
       <v-dialog
