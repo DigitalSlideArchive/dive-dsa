@@ -15,6 +15,7 @@
     "platform/**/*.ts",
     "platform/**/*.vue",
     "src/**/*.ts",
-    "src/**/*.vue"
+    "src/**/*.vue",
+    "../dive-dsa-slicer/vue-girder-slicer-ui/src/@types/*.d.ts"
   ]
 }

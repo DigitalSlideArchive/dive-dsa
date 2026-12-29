@@ -5,11 +5,11 @@ import {
   PropType,
   ref,
 } from 'vue';
-import { GirderSlicerTasksIntegrated } from 'vue-girder-slicer-cli-ui';
-import type { XMLBaseValue } from 'vue-girder-slicer-cli-ui/dist/parser/parserTypes';
+import { GirderSlicerTasksIntegrated } from 'platform/web-girder/plugins/slicerUi';
+import type { XMLBaseValue } from 'vue-girder-slicer-cli-ui/parser/parserTypes';
 import { useJobs } from 'platform/web-girder/store/useJobs';
 import { usePrompt } from 'dive-common/vue-utilities/prompt-service';
-import type { SlicerTask } from 'vue-girder-slicer-cli-ui/dist/api/girderSlicerApi';
+import type { SlicerTask } from 'vue-girder-slicer-cli-ui/api/girderSlicerApi';
 import type { GirderJob } from 'platform/web-girder/components/job/status';
 import { useGirderRest } from 'platform/web-girder/plugins/girder';
 import { all, Status } from 'platform/web-girder/components/job/status';

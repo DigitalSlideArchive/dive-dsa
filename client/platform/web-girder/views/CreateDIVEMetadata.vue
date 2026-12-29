@@ -14,7 +14,7 @@ import {
 } from 'platform/web-girder/api/divemetadata.service';
 import { usePrompt } from 'dive-common/vue-utilities/prompt-service';
 import { notifyAndWatchMetadataIngestJob } from 'platform/web-girder/utils/metadataIngestJobUi';
-import type { GirderModel } from 'vue-girder-slicer-cli-ui/dist/girderTypes';
+import type { GirderModel } from 'vue-girder-slicer-cli-ui/girderTypes';
 import eventBus from '../eventBus';
 
 export default defineComponent({

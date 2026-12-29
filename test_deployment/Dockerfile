@@ -19,10 +19,13 @@ ARG PYTHON_GIRDER=5.0.19
 # DIVE annotator SPA → packaged at dive_server/dive_client/ → served at /dive
 # ---------------------------------------------------------------------------
 FROM node:20 AS dive-spa
-WORKDIR /app
+WORKDIR /repo/client
 COPY client/package.json client/package-lock.json ./
 RUN npm ci --no-audit --no-fund
 COPY client/ ./
+# The client compiles the slicer UI from source.
+COPY dive-dsa-slicer/vue-girder-slicer-ui/src/ /repo/dive-dsa-slicer/vue-girder-slicer-ui/src/
+COPY dive-dsa-slicer/vue-girder-slicer-ui/tailwind.config.js dive-dsa-slicer/vue-girder-slicer-ui/index.html dive-dsa-slicer/vue-girder-slicer-ui/package.json /repo/dive-dsa-slicer/vue-girder-slicer-ui/
 # Production base must match the CherryPy mount in dive_server/__init__.py
 ENV VUE_APP_STATIC_PATH=/dive/static
 RUN npm run build:web
@@ -72,7 +75,7 @@ COPY server/scripts ./scripts
 # Do not copy .git here: dive_client/ is gitignored, and Hatchling would
 # omit it from the wheel when VCS ignore is active. Version falls back to
 # pyproject [tool.uv-dynamic-versioning] fallback-version.
-COPY --from=dive-spa /app/dist/ ./dive_server/dive_client/
+COPY --from=dive-spa /repo/client/dist/ ./dive_server/dive_client/
 COPY --from=dive-plugin-web /app/dist/ ./dive_server/web_client/dist/
 
 RUN uv build && ls -la dist/ && python - <<'PY'

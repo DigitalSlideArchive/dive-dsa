@@ -6,11 +6,13 @@
  *
  * So theme and utilities are imported WITHOUT a layer and compete on normal
  * specificity, as they did under Tailwind v3. Preflight stays in the `base`
- * layer on purpose: layered, it cannot restyle the host application.
+ * layer on purpose: layered, it cannot restyle the host application. A host
+ * that uses cascade layers itself should order `gsu-base` and `gsu-utilities`
+ * before its own layers.
  */
-@layer base;
+@layer gsu-base;
 @import 'tailwindcss/theme.css';
-@import 'tailwindcss/preflight.css' layer(base);
+@import 'tailwindcss/preflight.css' layer(gsu-base);
 @import 'tailwindcss/utilities.css';
 
 @config '../tailwind.config.js';
@@ -23,7 +25,7 @@
   If we ever want to remove these styles, we need to add an explicit border
   color utility to any element that depends on these defaults.
 */
-@layer base {
+@layer gsu-base {
   *,
   ::after,
   ::before,
@@ -179,7 +181,7 @@
   @apply text-textColor bg-backgroundColor  hover:bg-highlightedColor hover:cursor-pointer border-2 border-borderColor;
 }
 
-@layer utilities {
+@layer gsu-utilities {
   /* :root {
   --gsu-color-primary: rgb(59, 130, 246);
   --gsu-color-secondary: #000;
