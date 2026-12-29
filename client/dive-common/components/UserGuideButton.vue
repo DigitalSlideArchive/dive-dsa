@@ -39,6 +39,7 @@ export default {
       v-else
       v-model="dialog"
       width="800"
+      scrollable
     >
       <template #activator="{ props }">
         <v-btn
@@ -60,7 +61,9 @@ export default {
         </v-btn>
       </template>
       <v-card data-testid="dialog-help">
-        <user-guide-dialog />
+        <v-card-text class="pa-0">
+          <user-guide-dialog />
+        </v-card-text>
         <v-card-actions>
           <v-spacer />
           <v-btn

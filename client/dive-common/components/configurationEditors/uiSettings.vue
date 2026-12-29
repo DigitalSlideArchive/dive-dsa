@@ -137,8 +137,12 @@ export default defineComponent({
     <v-dialog
       v-model="generalDialog"
       max-width="900"
+      scrollable
     >
-      <v-card data-testid="dialog-ui-settings">
+      <v-card
+        data-testid="dialog-ui-settings"
+        class="ui-settings-dialog"
+      >
         <v-card-title>
           UI Settings
           <v-spacer />
@@ -310,4 +314,8 @@ export default defineComponent({
 </template>
 
 <style lang="scss">
+.ui-settings-dialog .v-window-item {
+  // The tabs window clips its content, and switch tracks reach past their input.
+  padding: 8px;
+}
 </style>

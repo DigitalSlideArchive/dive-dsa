@@ -368,7 +368,7 @@ export default defineComponent({
           </div>
         </v-row>
         <v-expansion-panels>
-          <v-expansion-panel v-for="group in getDisplayedSections(item).groups" :key="`${group.id}_${item.DIVEDataset}`" class="border">
+          <v-expansion-panel v-for="group in getDisplayedSections(item).groups" :key="`${group.id}_${item.DIVEDataset}`" class="metadata-border">
             <v-expansion-panel-title>
               <span class="font-weight-bold d-inline-flex align-center">
                 {{ group.name }}
@@ -407,11 +407,11 @@ export default defineComponent({
           </v-expansion-panel>
         </v-expansion-panels>
         <v-expansion-panels>
-          <v-expansion-panel class="border">
+          <v-expansion-panel class="metadata-border">
             <v-expansion-panel-title>Advanced</v-expansion-panel-title>
             <v-expansion-panel-text>
-              <v-row v-for="advanced in getAdvancedSections(item).ungrouped" :key="`${advanced.key}_${timeString}`" class="border" density="compact">
-                <v-col cols="2" class="border">
+              <v-row v-for="advanced in getAdvancedSections(item).ungrouped" :key="`${advanced.key}_${timeString}`" class="metadata-border" density="compact">
+                <v-col cols="2" class="metadata-border">
                   <span class="font-weight-bold">
                     <MetadataKeyLabel
                       :key-name="advanced.key"
@@ -435,7 +435,7 @@ export default defineComponent({
                 <v-spacer />
               </v-row>
               <v-expansion-panels>
-                <v-expansion-panel v-for="group in getAdvancedSections(item).groups" :key="`advanced_${group.id}_${item.DIVEDataset}`" class="border mt-2">
+                <v-expansion-panel v-for="group in getAdvancedSections(item).groups" :key="`advanced_${group.id}_${item.DIVEDataset}`" class="metadata-border mt-2">
                   <v-expansion-panel-title>
                     <span class="font-weight-bold d-inline-flex align-center">
                       {{ group.name }}
@@ -450,8 +450,8 @@ export default defineComponent({
                     </span>
                   </v-expansion-panel-title>
                   <v-expansion-panel-text>
-                    <v-row v-for="groupKey in group.keys" :key="`${group.id}_${groupKey}_${timeString}`" class="border" density="compact">
-                      <v-col cols="2" class="border">
+                    <v-row v-for="groupKey in group.keys" :key="`${group.id}_${groupKey}_${timeString}`" class="metadata-border" density="compact">
+                      <v-col cols="2" class="metadata-border">
                         <span class="font-weight-bold">
                           <MetadataKeyLabel
                             :key-name="groupKey"
@@ -485,7 +485,7 @@ export default defineComponent({
 </template>
 
 <style scoped>
-.border {
+.metadata-border {
   border: 1px solid white
 }
 

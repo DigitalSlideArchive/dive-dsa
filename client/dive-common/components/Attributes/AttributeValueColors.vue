@@ -211,7 +211,10 @@ export default defineComponent({
 });
 </script>
 <template>
-  <div data-testid="attribute-value-colors">
+  <div
+    data-testid="attribute-value-colors"
+    class="attribute-value-colors"
+  >
     <h3> Attribute Value Colors</h3>
     <v-container class="attribute-colors">
       <v-row
@@ -242,7 +245,7 @@ export default defineComponent({
           Order
         </v-col>
         <v-col
-          cols="1"
+          cols="2"
           class="column"
         >
           Remove
@@ -295,7 +298,7 @@ export default defineComponent({
             @update:model-value="setOrder(key, Number($event))"
           />
         </v-col>
-        <v-col cols="1">
+        <v-col cols="2">
           <v-icon
             color="error"
             @click="deleteValue(key)"
@@ -458,45 +461,43 @@ export default defineComponent({
 </template>
 
 <style lang="scss">
-.column {
-  height: 100%;
-}
-.value-text {
-  font-size: 18px;
-}
-.attribute-colors {
-  overflow-y:auto;
-  max-height: 600px;
-}
-.color-box {
-  display: inline-block;
-  margin-left: 10px;
-  min-width: 20px;
-  max-width: 20px;
-  min-height: 20px;
-  max-height: 20px;
-}
-.small-color-box {
-  display: inline-block;
-  margin-left: 10px;
-  min-width: 20px;
-  max-width: 20px;
-  min-height: 20px;
-  max-height: 20px;
-  &:hover {
-    cursor: pointer;
-    border: 2px solid white
+.attribute-value-colors {
+  .column {
+    height: 100%;
   }
+  .value-text {
+    font-size: 18px;
+  }
+  .attribute-colors {
+    overflow-y:auto;
+    max-height: 600px;
+  }
+  .color-box {
+    display: inline-block;
+    margin-left: 10px;
+    min-width: 20px;
+    max-width: 20px;
+    min-height: 20px;
+    max-height: 20px;
+  }
+  .small-color-box {
+    display: inline-block;
+    margin-left: 10px;
+    min-width: 20px;
+    max-width: 20px;
+    min-height: 20px;
+    max-height: 20px;
+    &:hover {
+      cursor: pointer;
+      border: 2px solid white
+    }
 
-}
-.edit-color-box {
-  &:hover {
-    cursor: pointer;
-    border: 2px solid white
+  }
+  .edit-color-box {
+    &:hover {
+      cursor: pointer;
+      border: 2px solid white
+    }
   }
 }
-.border {
-  border: 2px solid gray;
-}
-
 </style>

@@ -799,7 +799,7 @@ export default defineComponent({
   <div style="position: relative;" :class="hoveredState">
     <div
       ref="chart"
-      class="event-chart"
+      class="swimlane-chart"
       :style="`height: ${clientHeight - 10}px;`"
       @mousewheel.prevent
       @scroll="recordScroll"
@@ -853,7 +853,7 @@ export default defineComponent({
 </template>
 
 <style lang="scss">
-.event-chart {
+.swimlane-chart {
   position: relative;
   height: calc(100% - 10px);
   margin: 0px 0;
