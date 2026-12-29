@@ -1,4 +1,3 @@
-/// <reference types="jest" />
 import { computed, ref } from 'vue';
 
 import { deleteRecordKey, setRecordKey } from './recordRef';

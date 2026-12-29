@@ -149,7 +149,7 @@ export default defineComponent({
     <div v-if="filterItem.category === 'categorical' && filterItem.unique || 0 < categoricalLimit && set?.length">
       <v-row density="compact">
         <v-select
-          v-model="value"
+          v-model="value as string[]"
           :items="set"
           multiple
           chips
@@ -272,7 +272,7 @@ export default defineComponent({
 
         <template v-if="!useTextInput && enabled">
           <v-range-slider
-            v-model="value"
+            v-model="value as number[]"
             :min="filterItem.range.min"
             :max="filterItem.range.max"
             :step="stepSize"

@@ -7,6 +7,7 @@ import { MultiType } from 'dive-common/constants';
 import { DatasetMetaMutable } from 'dive-common/apispec';
 import { DiveConfiguration } from 'vue-media-annotator/ConfigurationManager';
 import { ref } from 'vue';
+import type { GirderModelType } from '@girder/components';
 
 import { useLocation } from './useLocation';
 
@@ -53,7 +54,7 @@ export function useDataset() {
     if (parentId && parentCollection) {
       await useLocation().hydrate({
         _id: parentId,
-        _modelType: parentCollection,
+        _modelType: parentCollection as GirderModelType,
       });
     } else {
       throw new Error(`dataset ${datasetId} was not a valid girder folder`);

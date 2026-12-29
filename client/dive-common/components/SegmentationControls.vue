@@ -262,7 +262,7 @@ export default defineComponent({
       <span class="text-body-small">{{ statusText }}</span>
       <v-progress-linear
         v-if="downloading"
-        :model-value="progress.percent"
+        :model-value="progress?.percent"
         height="6"
         rounded
         class="ml-2 download"

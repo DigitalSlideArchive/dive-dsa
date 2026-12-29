@@ -745,7 +745,7 @@ export default defineComponent({
             });
           }
         }
-        if (props.revision > 0) {
+        if (props.revision !== undefined && props.revision > 0) {
           latestRevisionId.value = props.revision;
         } else {
           const revisionInfo = (await getLatestRevision(datasetId.value)).data;
@@ -1122,7 +1122,6 @@ export default defineComponent({
         trackStyleManager,
         visibleModes,
         readOnlyMode: readonlyState,
-        readOnlyReason: toRef(props, 'readOnlyReason'),
         imageEnhancements,
         masks: {
           getMask, getRLEMask, getCroppedMask, setMaskColorResolver, editorFunctions, editorOptions,

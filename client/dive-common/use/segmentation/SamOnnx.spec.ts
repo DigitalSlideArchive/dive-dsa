@@ -33,7 +33,7 @@ function fakeTransformers() {
     reshape_input_points: jest.fn(() => new FakeTensor('float32', new Float32Array(2), [1, 1, 1, 2])),
   });
   type LoadOptions = { progress_callback?: (info: SamProgressInfo) => void };
-  const fromPretrained = jest.fn<Promise<unknown>, [string, LoadOptions?]>(async () => makeModel());
+  const fromPretrained = jest.fn<(id: string, options?: LoadOptions) => Promise<unknown>>(async () => makeModel());
   const onnx = { wasm: { proxy: false as boolean } };
   const module = {
     Sam2Model: { from_pretrained: fromPretrained },

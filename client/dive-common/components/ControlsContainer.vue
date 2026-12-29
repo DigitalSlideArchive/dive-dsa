@@ -4,6 +4,8 @@ import {
   defineComponent, ref, PropType, computed, watch, Ref,
 } from 'vue';
 import type { DatasetType } from 'dive-common/apispec';
+import type { EventChartDataBundle } from 'vue-media-annotator/components/controls/useTimelineKeyData';
+import type { LineChartData } from 'vue-media-annotator/use/useLineChart';
 import FileNameTimeDisplay from 'vue-media-annotator/components/controls/FileNameTimeDisplay.vue';
 import {
   Controls,
@@ -28,15 +30,15 @@ export default defineComponent({
   },
   props: {
     lineChartData: {
-      type: Array as PropType<unknown[]>,
+      type: Array as PropType<LineChartData[]>,
       required: true,
     },
     eventChartData: {
-      type: Object as PropType<unknown>,
+      type: Object as PropType<EventChartDataBundle>,
       required: true,
     },
     groupChartData: {
-      type: Object as PropType<unknown>,
+      type: Object as PropType<EventChartDataBundle>,
       required: true,
     },
     datasetType: {
@@ -271,7 +273,7 @@ export default defineComponent({
             :current-view="currentView"
             class="ml-2"
             @toggle="toggleView($event)"
-            @collapse="collaped = $event"
+            @collapse="$emit('update:collapsed', $event)"
             @enable="removeDismissedButton($event)"
           />
         </div>

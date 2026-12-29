@@ -38,7 +38,7 @@ export default defineComponent({
       //update the filter value
       emit('update-value', val);
     };
-    const setActive = (val: boolean) => {
+    const setActive = (val: boolean | null) => {
       //update the filter value
       emit('update-active', val);
     };

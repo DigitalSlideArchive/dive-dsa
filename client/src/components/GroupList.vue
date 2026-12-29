@@ -13,6 +13,7 @@ import {
   useCameraStore,
   useSelectedCamera,
 } from '../provides';
+import type Group from '../Group';
 import useVirtualScrollTo from '../use/useVirtualScrollTo';
 import GroupItem from './GroupItem.vue';
 
@@ -82,7 +83,7 @@ export default defineComponent({
     function getItemProps(item: typeof virtualListItems.value[number]) {
       const confidencePair = item.filteredGroup.annotation.getType();
       return {
-        group: item.filteredGroup.annotation,
+        group: item.filteredGroup.annotation as Group,
         color: typeStylingRef.value.color(confidencePair[0]),
         selected: item.filteredGroup.annotation.id === selectedId.value,
         selectedTrackId: selectedTrack.value,

@@ -623,11 +623,7 @@ async function processImportedFile(rootId:string, replace = false) {
   );
 }
 
-interface HTMLFile extends File {
-  webkitRelativePath?: string;
-}
-
-async function importMetadataFile(parentId: string, path: string, file?: HTMLFile, replace = false) {
+async function importMetadataFile(parentId: string, path: string, file?: File, replace = false) {
   if (file === undefined) {
     return false as const;
   }

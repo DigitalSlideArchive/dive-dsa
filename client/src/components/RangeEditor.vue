@@ -84,7 +84,7 @@ export default defineComponent({
       >
         <template
           v-if="!disabled"
-          #append-outer
+          #append
         >
           <tooltip-btn
             icon="mdi-map-marker"
@@ -116,7 +116,7 @@ export default defineComponent({
       >
         <template
           v-if="!disabled"
-          #append-outer
+          #append
         >
           <tooltip-btn
             icon="mdi-map-marker"

@@ -92,7 +92,7 @@ export default defineComponent({
       metadataLinkFromAttribute(props.selectedAttribute),
     );
 
-    const customUIFromAttribute = (attr: Attribute): AttributeCustomUI => (
+    const customUIFromAttribute = (attr: Pick<Attribute, 'belongs' | 'customUI' | 'shortcuts'>): AttributeCustomUI => (
       resolvedCustomUIToEditorValue(resolveAttributeCustomUI(attr))
     );
 
@@ -138,7 +138,7 @@ export default defineComponent({
       metadataLink.value = {
         key: '', updateValue: false, useDynamicKeyFromAttribute: false, dynamicKeyAttributeKey: undefined,
       };
-      customUI.value = customUIFromAttribute({ shortcuts: [] });
+      customUI.value = customUIFromAttribute({ belongs: 'track', shortcuts: [] });
     }
     function add() {
       setDefaultValue();
@@ -239,7 +239,13 @@ export default defineComponent({
       }
       datatype.value = type;
     };
-    const numericChange = (type: 'combo' | 'slider') => {
+    /** The editor options when the attribute is a slider with a range. */
+    const sliderEditor = computed(() => {
+      const options = editor.value;
+      return options?.type === 'slider' && options.range
+        ? options as NumericAttributeEditorOptions & { range: number[] } : null;
+    });
+    const numericChange = (type: NumericAttributeEditorOptions['type'] | StringAttributeEditorOptions['type'] | null) => {
       if (type === 'combo') {
         editor.value = {
           type: 'combo',
@@ -349,6 +355,7 @@ export default defineComponent({
       deleteAttribute,
       typeChange,
       numericChange,
+      sliderEditor,
       launchColorEditor,
       saveAttributeValueColors,
       metadataLink,
@@ -462,47 +469,47 @@ export default defineComponent({
                   class="py-2 mx-2"
                 />
               </v-row>
-              <div v-if="datatype === 'number' && editor && editor.type === 'slider'">
+              <div v-if="datatype === 'number' && sliderEditor">
                 <v-row class="pt-2">
                   <v-text-field
-                    v-model.number="editor.range[0]"
+                    v-model.number="sliderEditor.range[0]"
                     density="compact"
                     variant="outlined"
-                    :step="editor.range[0] > 1 ? 1 : 0.01"
+                    :step="sliderEditor.range[0] > 1 ? 1 : 0.01"
                     type="number"
                     label="Min"
                     :rules="[
                       v => !isNaN(parseFloat(v)) || 'Number is required',
-                      v => v < editor.range[1] || 'Min needs to be smaller than the Max']"
-                    :max="editor.range[1]"
+                      v => v < sliderEditor!.range[1] || 'Min needs to be smaller than the Max']"
+                    :max="sliderEditor.range[1]"
                     hint="Min limit for slider"
                     persistent-hint
                   />
                   <v-text-field
-                    v-model.number="editor.range[1]"
+                    v-model.number="sliderEditor.range[1]"
                     density="compact"
                     variant="outlined"
-                    :step="editor.range[1] > 1 ? 1 : 0.01"
+                    :step="sliderEditor.range[1] > 1 ? 1 : 0.01"
                     type="number"
                     label="Max"
                     :rules="[
                       v => !isNaN(parseFloat(v)) || 'Number is required',
-                      v => v > editor.range[0] || 'Max needs to be larger than the Min']"
-                    :min="editor.range[0]"
+                      v => v > sliderEditor!.range[0] || 'Max needs to be larger than the Min']"
+                    :min="sliderEditor.range[0]"
                     hint="Max limit for slider"
                     persistent-hint
                   />
                 </v-row>
                 <v-row class="pt-2">
                   <v-text-field
-                    v-model.number="editor.steps"
+                    v-model.number="sliderEditor.steps"
                     density="compact"
                     variant="outlined"
-                    :step="editor.steps > 1 ? 1 : 0.01"
+                    :step="(sliderEditor.steps || 0) > 1 ? 1 : 0.01"
                     type="number"
                     :rules="[
                       v => !isNaN(parseFloat(v)) || 'Number is required',
-                      v => v < (editor.range[1] - editor.range[0])
+                      v => v < (sliderEditor!.range[1] - sliderEditor!.range[0])
                         || 'Steps should be smaller than the range']"
                     label="Slider Step Interval"
                     min="0"

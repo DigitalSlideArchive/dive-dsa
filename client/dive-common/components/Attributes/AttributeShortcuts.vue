@@ -290,6 +290,7 @@ export default defineComponent({
 
     return {
       editShortcutDialog,
+      selectedShortcut,
       selectedShortcutType,
       selectedShortcutDescription,
       selectedShortcutKey,

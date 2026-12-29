@@ -25,23 +25,27 @@
 </template>
 
 <script lang="ts">
-import { defineComponent } from 'vue';
+import { defineComponent, PropType } from 'vue';
 import { diveIconValues } from 'vue-media-annotator/use/useDiveVuetify';
 import {
   GirderDetailList,
   formatDate,
   formatSize,
   formatUsername,
+  GirderModel,
 } from '@girder/components';
+import { useGirderRest } from '../plugins/girder';
 
-/**
- * @type {Array<{
- *  value: String,
- *  name: String,
- *  transform: Function
- * }>}
- */
-export const DefaultInfoKeys = [
+interface InfoKey {
+  value: string;
+  name: string;
+  /** Read the value from the folder metadata instead of the model. */
+  meta?: boolean;
+  // eslint-disable-next-line @typescript-eslint/no-explicit-any
+  transform?: (value: any) => string;
+}
+
+export const DefaultInfoKeys: InfoKey[] = [
   {
     value: 'size',
     name: 'Contents: ',
@@ -77,25 +81,27 @@ export default defineComponent({
   components: {
     GirderDetailList,
   },
-  inject: ['girderRest'],
   props: {
     value: {
       required: true,
-      type: Array,
+      type: Array as PropType<GirderModel[]>,
     },
     infoKeys: {
-      type: Array,
+      type: Array as PropType<InfoKey[]>,
       default: () => DefaultInfoKeys,
     },
+  },
+  setup() {
+    return { girderRest: useGirderRest() };
   },
   data() {
     return {
       showUpsert: false,
-      details: null as Record<string, unknown> | null,
+      details: null as GirderModel | null,
     };
   },
   computed: {
-    title() {
+    title(): string {
       if (this.details) {
         return this.details.name || formatUsername(this.details);
       }
@@ -109,23 +115,24 @@ export default defineComponent({
       }
       return `${this.value.length} Selection(s)`;
     },
-    datum() {
+    datum(): GirderModel | undefined {
       return this.value.length === 1 ? this.value[0] : undefined;
     },
-    icon() {
+    icon(): string {
       const icons = diveIconValues;
       return this.datum
         ? icons[this.datum._modelType as keyof typeof icons]
         : icons.fileMultiple;
     },
-    info() {
-      if (this.details) {
+    info(): (string | null)[] {
+      const { details } = this;
+      if (details) {
         /* If this is a single datum */
         return this.infoKeys
           .map((k) => {
             let val = k.meta
-              ? this.details.meta?.[k.value]
-              : this.details[k.value];
+              ? details.meta?.[k.value]
+              : details[k.value];
             if (!val) {
               return null;
             }
@@ -137,7 +144,7 @@ export default defineComponent({
           .filter((v) => v);
       } if (this.value.length > 1) {
         /* If this is a multi-selection */
-        const reducer = (acc, curr) => {
+        const reducer = (acc: Record<string, number>, curr: GirderModel) => {
           acc[curr._modelType] += 1;
           acc.size += curr.size;
           return acc;
@@ -168,7 +175,7 @@ export default defineComponent({
     },
   },
   methods: {
-    async fetchDetails(datum) {
+    async fetchDetails(datum?: GirderModel): Promise<GirderModel | null> {
       if (datum && datum.created) {
         return datum;
       } if (datum && datum._id && datum._modelType) {

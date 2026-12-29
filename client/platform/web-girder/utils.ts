@@ -4,7 +4,7 @@ import {
 } from 'dive-common/constants';
 import { DatasetType } from 'dive-common/apispec';
 import type { LocationType, RootlessLocationType } from 'platform/web-girder/store/types';
-import type { RouteLocationNormalized, RouteLocationRaw } from 'vue-router';
+import type { RouteLocationNormalized, RouteLocationRaw, RouteParamsGeneric } from 'vue-router';
 
 /**
  * If the current route is representable by a LocationType, return it.
@@ -13,7 +13,8 @@ import type { RouteLocationNormalized, RouteLocationRaw } from 'vue-router';
 function getLocationFromRoute(
   route: Pick<RouteLocationNormalized, 'params'> | RouteLocationRaw,
 ): LocationType | null {
-  const params = 'params' in route && route.params ? route.params : {};
+  const params: RouteParamsGeneric = typeof route === 'object' && 'params' in route && route.params
+    ? route.params as RouteParamsGeneric : {};
   const routeType = Array.isArray(params.routeType) ? params.routeType[0] : params.routeType;
   const routeId = Array.isArray(params.routeId) ? params.routeId[0] : params.routeId;
   if (['root', 'collections', 'users'].indexOf(routeType as string) >= 0) {

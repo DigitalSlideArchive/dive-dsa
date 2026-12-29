@@ -89,6 +89,7 @@ export default defineComponent({
           created: moment(item.created).format('MM/DD/YY @ h:mm a'),
           modified: moment(item.updated).format('MM/DD/YY @ h:mm a'),
           status: item.status,
+          updated: item.updated,
           params,
           actions: item._id,
         };
@@ -106,7 +107,7 @@ export default defineComponent({
     });
 
     const formatStatus = (status: number, updated: string) => {
-      const statusDef = getByValue(status);
+      const statusDef = getByValue(status) || JobStatus.INACTIVE;
       return {
         statusText: statusDef.text,
         statusColor: statusDef.color,
@@ -247,7 +248,7 @@ export default defineComponent({
             {{ item.type }}
           </template>
           <template #[`item.status`]="{ item }">
-            <JobProgress :formatted-job="formatStatus(item.status)" />
+            <JobProgress :formatted-job="formatStatus(item.status, item.updated)" />
           </template>
           <template #[`item.params`]="{ item }">
             <div v-if="item.type === 'pipelines'">

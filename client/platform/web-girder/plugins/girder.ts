@@ -21,16 +21,20 @@ function restEvent(event: string) {
   return event;
 }
 
+// Each message carries its own payload shape, so handlers declare what they read.
+// eslint-disable-next-line @typescript-eslint/no-explicit-any
+type RestEventHandler = (payload: any) => void;
+
 class DiveRestClient extends RestClient {
   getUri(config?: AxiosRequestConfig): string {
     return this._axios.getUri(config);
   }
 
-  $on(event: string, handler: (payload?: unknown) => void) {
+  $on(event: string, handler: RestEventHandler) {
     this.on(restEvent(event), handler);
   }
 
-  $off(event: string, handler: (payload?: unknown) => void) {
+  $off(event: string, handler: RestEventHandler) {
     this.off(restEvent(event), handler);
   }
 

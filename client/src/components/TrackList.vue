@@ -19,6 +19,7 @@ import {
   useCameraStore,
   useConfiguration,
 } from '../provides';
+import type Track from '../track';
 import useVirtualScrollTo from '../use/useVirtualScrollTo';
 import TrackItem from './TrackItem.vue';
 
@@ -121,13 +122,12 @@ export default defineComponent({
       const selected = item.selectedTrackId === item.filteredTrack.annotation.id;
       return {
         trackType,
-        track: item.filteredTrack.annotation,
+        track: item.filteredTrack.annotation as Track,
         inputValue: item.checkedTrackIds.includes(item.filteredTrack.annotation.id),
         selected,
         secondarySelected: item.multiSelect.includes(item.filteredTrack.annotation.id),
         editing: selected && item.editingTrack,
         color: typeStylingRef.value.color(trackType),
-        types: item.allTypes,
       };
     }
 

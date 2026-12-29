@@ -36,6 +36,9 @@ const fileSuffixRegex = /\.[^.]*$/;
 
 export {
   fileSuffixRegex,
+};
+
+export type {
   GirderMetadataStatic,
   GirderMetadata,
 };

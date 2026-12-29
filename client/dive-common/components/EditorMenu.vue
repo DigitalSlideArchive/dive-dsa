@@ -45,8 +45,6 @@ const EditingHotkey: Record<string, string> = {
 
 interface ButtonData {
   id: string;
-  /** Index in the UIEditingTypes setting */
-  uiIndex: number;
   icon: string;
   type?: VisibleAnnotationTypes;
   active: boolean;
@@ -56,6 +54,11 @@ interface ButtonData {
   disabledReason?: string;
   color?: string;
   click: () => void;
+}
+
+interface EditButtonData extends ButtonData {
+  /** Index in the UIEditingTypes setting */
+  uiIndex: number;
 }
 
 // v2 `outlined` + `text` + `depressed` was a transparent button with a border.
@@ -138,7 +141,7 @@ export default defineComponent({
     const inSegmentationMode = computed(() => segmentationActive.value
       || (segmentationLoading.value && props.editingTrack));
 
-    const editButtons = computed((): ButtonData[] => {
+    const editButtons = computed((): EditButtonData[] => {
       const recipeButtons = props.recipes
         .filter((r) => r.toggleable.value)
         .map((r, i) => ({
@@ -154,7 +157,7 @@ export default defineComponent({
             ...r.mousetrap(),
           ],
         }));
-      const buttons: ButtonData[] = [{
+      const buttons: EditButtonData[] = [{
         id: 'rectangle',
         uiIndex: EditingTypeIndex.rectangle,
         icon: 'mdi-vector-square',
@@ -326,7 +329,7 @@ export default defineComponent({
       navigator.clipboard.writeText(JSON.stringify(obj));
     };
 
-    const updateOverlaySetting = (index: number, key: keyof OverlayPreferences, val: number | boolean | string | undefined) => {
+    const updateOverlaySetting = (index: number, key: keyof OverlayPreferences, val: number | boolean | string | null | undefined) => {
       if (index < props.overlaySettings.length) {
         const overLayCopy = cloneDeep(props.overlaySettings);
         overLayCopy[index][key] = val as never;
@@ -373,6 +376,8 @@ export default defineComponent({
       }
       return { text: 'Not editing', icon: 'mdi-pencil-off-outline', color: '' };
     });
+
+    const numberFromEvent = (event: Event) => Number.parseFloat((event.target as HTMLInputElement).value);
 
     const updateMaskOpacity = (event: Event) => {
       const target = event.target as HTMLInputElement;
@@ -434,7 +439,7 @@ export default defineComponent({
         return {
           icon: undefined,
           color: 'warning',
-          value: maskLoadingPercent.value && maskLoadingPercent.value < 100,
+          value: true,
           content: `${Math.round(maskLoadingPercent.value)}%`,
           offsetX: 35,
         };
@@ -454,6 +459,7 @@ export default defineComponent({
       viewButtons,
       copyJSON,
       updateOverlaySetting,
+      numberFromEvent,
       toggleVisible,
       isVisible,
       mousetrap,
@@ -739,7 +745,7 @@ export default defineComponent({
               min="0"
               max="100"
               :value="tailSettings.before"
-              @input="$emit('update:tail-settings', { ...tailSettings, before: Number.parseFloat($event.target.value) })"
+              @input="$emit('update:tail-settings', { ...tailSettings, before: numberFromEvent($event) })"
             >
             <div class="py-2" />
             <label for="frames-after">Frames after: {{ tailSettings.after }}</label>
@@ -751,7 +757,7 @@ export default defineComponent({
               min="0"
               max="100"
               :value="tailSettings.after"
-              @input="$emit('update:tail-settings', { ...tailSettings, after: Number.parseFloat($event.target.value) })"
+              @input="$emit('update:tail-settings', { ...tailSettings, after: numberFromEvent($event) })"
             >
           </v-card>
         </v-menu>
@@ -833,7 +839,7 @@ export default defineComponent({
                     min="0"
                     max="100"
                     :value="overlay.opacity"
-                    @change="updateOverlaySetting(index, 'opacity', Number.parseFloat($event.target.value))"
+                    @change="updateOverlaySetting(index, 'opacity', numberFromEvent($event))"
                   >
                   <v-row density="compact">
                     <v-checkbox
@@ -897,7 +903,7 @@ export default defineComponent({
                     min="0"
                     max="255"
                     :value="overlay.overrideVariance || 0"
-                    @change="updateOverlaySetting(index, 'overrideVariance', Number.parseFloat($event.target.value))"
+                    @change="updateOverlaySetting(index, 'overrideVariance', numberFromEvent($event))"
                   >
                   <v-row
                     v-if="overlay.colorTransparency"

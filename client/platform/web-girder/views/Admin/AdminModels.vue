@@ -331,15 +331,15 @@ export default defineComponent({
               <td>
                 <span
                   v-if="checks[row.kind]"
-                  :class="`text-${checkIcons[checks[row.kind]].color}`"
+                  :class="`text-${checkIcons[checks[row.kind]!].color}`"
                 >
                   <v-icon
                     size="small"
-                    :color="checkIcons[checks[row.kind]].color"
+                    :color="checkIcons[checks[row.kind]!].color"
                   >
-                    {{ checkIcons[checks[row.kind]].icon }}
+                    {{ checkIcons[checks[row.kind]!].icon }}
                   </v-icon>
-                  {{ checkIcons[checks[row.kind]].text }}
+                  {{ checkIcons[checks[row.kind]!].text }}
                 </span>
               </td>
             </tr>

@@ -385,14 +385,14 @@ export default defineComponent({
                   :style="getKeyRowStyle(subItem.color)"
                 >
                   <span
-                    v-if="getSwimlaneRowLabel(subKey, timeline.name, getTimelineByName(timeline.name, 'swimlane'))"
+                    v-if="getSwimlaneRowLabel(subKey, timeline.name, legacySwimlaneData(timeline.name))"
                     class="key-text"
-                  >{{ getSwimlaneRowLabel(subKey, timeline.name, getTimelineByName(timeline.name, 'swimlane')) }}</span>
+                  >{{ getSwimlaneRowLabel(subKey, timeline.name, legacySwimlaneData(timeline.name)) }}</span>
                 </div>
               </div>
             </template>
             <div class="key-tooltip-title">
-              {{ getSwimlaneTooltipTitle(subKey, timeline.name, getTimelineByName(timeline.name, 'swimlane')) }}
+              {{ getSwimlaneTooltipTitle(subKey, timeline.name, legacySwimlaneData(timeline.name)) }}
             </div>
             <div v-if="subItem.type === 'text'">
               <v-row
