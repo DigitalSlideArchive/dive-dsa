@@ -1,10 +1,10 @@
 /**
  * @jest-environment jsdom
  */
-/// <reference types="jest" />
+/// <reference types="vitest/globals" />
 import { HUGGING_FACE_HOST, localModelHost, modelHostFor } from './hfmodels.service';
 
-jest.mock('platform/web-girder/plugins/girder', () => ({
+vi.mock('platform/web-girder/plugins/girder', () => ({
   __esModule: true,
   default: { apiRoot: 'api/v1', get: jest.fn(), put: jest.fn() },
 }));

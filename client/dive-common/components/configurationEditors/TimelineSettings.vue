@@ -228,16 +228,19 @@ export default defineComponent({
     };
 
     const headers = computed(() => ([
-      { text: 'Name', value: 'name', sortable: false },
-      { text: 'Timelines', value: 'timelineCount', sortable: false },
-      { text: 'Max Height', value: 'maxHeight', sortable: false },
+      { title: 'Name', key: 'name', sortable: false },
+      { title: 'Timelines', key: 'timelineCount', sortable: false },
+      { title: 'Max Height', key: 'maxHeight', sortable: false },
       {
-        text: 'Actions',
-        value: 'actions',
+        title: 'Actions',
+        key: 'actions',
         sortable: false,
-        align: 'end',
+        align: 'end' as const,
       },
     ]));
+    const timelineRowProps = ({ item }: { item: { isActive: boolean } }) => ({
+      class: item.isActive ? 'active-timeline-row' : '',
+    });
 
     const tableTimelineConfigList = computed(() => (timelineConfigsList.value.map((config, index) => ({
       index,
@@ -273,6 +276,7 @@ export default defineComponent({
       saveChanges,
       configMan,
       headers,
+      timelineRowProps,
 
     };
   },
@@ -280,8 +284,15 @@ export default defineComponent({
 </script>
 
 <template>
-  <div class="ma-2">
-    <v-btn :disabled="disabled" @click="launchEditor">
+  <div
+    data-testid="config-timeline-settings"
+    class="ma-2"
+  >
+    <v-btn
+      data-testid="config-timeline-settings-btn"
+      :disabled="disabled"
+      @click="launchEditor"
+    >
       <span>
         Timeline Settings
         <br>
@@ -296,39 +307,40 @@ export default defineComponent({
       v-model="generalDialog"
       max-width="900"
     >
-      <v-card>
+      <v-card data-testid="dialog-timeline-settings">
         <v-card-title>
           Timeline Settings
           <v-spacer />
           <v-btn
             icon
-            small
+            size="small"
             color="white"
+            variant="text"
             @click="generalDialog = false"
           >
             <v-icon
-              small
+              size="small"
             >
               mdi-close
             </v-icon>
           </v-btn>
         </v-card-title>
         <v-card-text>
-          <v-card-title class="text-h6">
+          <v-card-title class="text-title-large">
             <v-tabs v-model="currentTab">
-              <v-tab> Main </v-tab>
-              <v-tab>
+              <v-tab value="Main"> Main </v-tab>
+              <v-tab value="Filter Timelines">
                 Filter Timelines
               </v-tab>
             </v-tabs>
           </v-card-title>
-          <v-tabs-items v-model="currentTab">
-            <v-tab-item>
+          <v-tabs-window v-model="currentTab">
+            <v-tabs-window-item value="Main">
               <div class="mb-4">
                 <v-data-table
                   :headers="headers"
                   :items="tableTimelineConfigList"
-                  :item-class="(item) => item.isActive ? 'active-timeline-row' : ''"
+                  :row-props="timelineRowProps"
                   :items-per-page="-1"
                   hide-default-footer
                   class="elevation-1"
@@ -339,17 +351,17 @@ export default defineComponent({
                       <v-spacer />
                       <v-btn
                         color="primary"
-                        small
+                        size="small"
                         @click="addNewTimelineConfig"
                       >
-                        <v-icon small class="mr-1">
+                        <v-icon size="small" class="mr-1">
                           mdi-plus
                         </v-icon>
                         Add Config
                       </v-btn>
                     </v-toolbar>
                   </template>
-                  <template #item.name="{ item }">
+                  <template #[`item.name`]="{ item }">
                     <span
                       :class="{ 'font-weight-bold': item.isActive }"
                       style="cursor: pointer; user-select: none;"
@@ -358,7 +370,7 @@ export default defineComponent({
                       {{ item.name }}
                       <v-icon
                         v-if="item.isActive"
-                        x-small
+                        size="x-small"
                         class="ml-1"
                         color="primary"
                       >
@@ -366,76 +378,78 @@ export default defineComponent({
                       </v-icon>
                     </span>
                   </template>
-                  <template #item.timelineCount="{ item }">
+                  <template #[`item.timelineCount`]="{ item }">
                     {{ item.timelineCount }}
                   </template>
-                  <template #item.maxHeight="{ item }">
+                  <template #[`item.maxHeight`]="{ item }">
                     {{ item.maxHeight }}px
                   </template>
-                  <template #item.actions="{ item }">
+                  <template #[`item.actions`]="{ item }">
                     <div class="d-flex align-center">
-                      <v-tooltip bottom>
-                        <template #activator="{ on, attrs }">
+                      <v-tooltip location="bottom">
+                        <template #activator="{ props }">
                           <v-btn
                             icon
-                            x-small
-                            v-bind="attrs"
+                            size="x-small"
+
                             :color="item.isActive ? 'primary' : ''"
-                            v-on="on"
+                            v-bind="props"
+                            variant="text"
                             @click="switchTimelineConfig(item.index)"
                           >
-                            <v-icon x-small>
+                            <v-icon size="x-small">
                               mdi-pencil
                             </v-icon>
                           </v-btn>
                         </template>
                         <span>Edit</span>
                       </v-tooltip>
-                      <v-tooltip bottom>
-                        <template #activator="{ on, attrs }">
+                      <v-tooltip location="bottom">
+                        <template #activator="{ props }">
                           <v-btn
                             icon
-                            x-small
-                            v-bind="attrs"
+                            size="x-small"
+
                             :disabled="item.index === 0"
-                            v-on="on"
+                            v-bind="props"
                             @click="moveConfigUp(item.index)"
                           >
-                            <v-icon x-small>
+                            <v-icon size="x-small">
                               mdi-arrow-up
                             </v-icon>
                           </v-btn>
                         </template>
                         <span>Move Up</span>
                       </v-tooltip>
-                      <v-tooltip bottom>
-                        <template #activator="{ on, attrs }">
+                      <v-tooltip location="bottom">
+                        <template #activator="{ props }">
                           <v-btn
                             icon
-                            x-small
-                            v-bind="attrs"
+                            size="x-small"
+
                             :disabled="item.index === timelineConfigsList.length - 1"
-                            v-on="on"
+                            v-bind="props"
                             @click="moveConfigDown(item.index)"
                           >
-                            <v-icon x-small>
+                            <v-icon size="x-small">
                               mdi-arrow-down
                             </v-icon>
                           </v-btn>
                         </template>
                         <span>Move Down</span>
                       </v-tooltip>
-                      <v-tooltip bottom>
-                        <template #activator="{ on, attrs }">
+                      <v-tooltip location="bottom">
+                        <template #activator="{ props }">
                           <v-btn
                             icon
-                            x-small
-                            v-bind="attrs"
+                            size="x-small"
+
                             color="error"
-                            v-on="on"
+                            v-bind="props"
+                            variant="text"
                             @click="removeTimelineConfig(item.index)"
                           >
-                            <v-icon x-small>
+                            <v-icon size="x-small">
                               mdi-delete
                             </v-icon>
                           </v-btn>
@@ -449,7 +463,7 @@ export default defineComponent({
               <v-alert
                 v-if="selectedConfigIndex < 0"
                 type="info"
-                outlined
+                variant="outlined"
                 class="mt-4"
               >
                 Please select a timeline configuration from the table above to edit.
@@ -465,22 +479,21 @@ export default defineComponent({
                   @update-config-name="updateConfigName(selectedConfigIndex, $event)"
                 />
               </div>
-            </v-tab-item>
-            <v-tab-item>
+            </v-tabs-window-item>
+            <v-tabs-window-item value="Filter Timelines">
               <timeline-filter-settings
                 :filter-timelines="timelineFilters"
                 @update-timeline="updateTimelineFilter($event)"
                 @delete-timeline="deleteTimelineFilter($event)"
                 @add-timeline="addTimelineFilter()"
               />
-            </v-tab-item>
-          </v-tabs-items>
+            </v-tabs-window-item>
+          </v-tabs-window>
         </v-card-text>
         <v-card-actions>
           <v-spacer />
           <v-btn
-            depressed
-            text
+            variant="text"
             @click="generalDialog = false"
           >
             Cancel
@@ -498,11 +511,11 @@ export default defineComponent({
 </template>
 
 <style lang="scss">
-::v-deep .active-timeline-row {
+:deep(.active-timeline-row) {
   background-color: rgba(25, 118, 210, 0.1) !important;
 }
 
-::v-deep .active-timeline-row:hover {
+:deep(.active-timeline-row:hover) {
   background-color: rgba(25, 118, 210, 0.15) !important;
 }
 </style>

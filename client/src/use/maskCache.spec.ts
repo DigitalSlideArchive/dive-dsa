@@ -1,4 +1,4 @@
-/// <reference types="jest" />
+/// <reference types="vitest/globals" />
 import MaskCache, { MASK_ENTRY_OVERHEAD_BYTES, parseMaskKey } from './maskCache';
 import type { CroppedMask } from './rle';
 

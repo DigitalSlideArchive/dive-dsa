@@ -1,0 +1,17 @@
+/* Slicer UI reset and color defaults sit below Vuetify. */
+@layer properties, gsu-base, gsu-utilities;
+@layer vuetify-core {
+  @layer reset, base;
+}
+@layer vuetify-components;
+@layer vuetify-overrides;
+@layer vuetify-utilities {
+  @layer theme-base;
+  @layer typography;
+  @layer helpers;
+  @layer theme-background;
+  @layer theme-foreground;
+}
+@layer vuetify-final {
+  @layer transitions, trumps;
+}

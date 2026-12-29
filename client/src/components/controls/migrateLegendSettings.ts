@@ -51,6 +51,6 @@ export default function migrateLegendSettingsUISettings(uiSettings?: UISettings)
   return {
     ...uiSettings,
     UITimeline: timeline,
-    UIControls: restControls,
+    UIControls: restControls as UISettings['UIControls'],
   };
 }

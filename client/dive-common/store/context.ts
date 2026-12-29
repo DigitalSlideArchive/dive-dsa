@@ -30,42 +30,42 @@ const state: ContextState = reactive({
 });
 
 const componentMap: Record<string, ComponentMapItem> = {
-  [DatasetInfo.name]: {
+  [DatasetInfo.name as string]: {
     description: 'Dataset Info',
     component: DatasetInfo,
     width: 300,
   },
-  [TypeThreshold.name]: {
+  [TypeThreshold.name as string]: {
     description: 'Threshold Controls',
     component: TypeThreshold,
     width: 300,
   },
-  [ImageEnhancements.name]: {
+  [ImageEnhancements.name as string]: {
     description: 'Image Enhancements',
     component: ImageEnhancements,
     width: 300,
   },
-  [GroupSidebar.name]: {
+  [GroupSidebar.name as string]: {
     description: 'Group Manager',
     component: GroupSidebar,
     width: 300,
   },
-  [MultiCamTools.name]: {
+  [MultiCamTools.name as string]: {
     description: 'Multi Camera Tools',
     component: MultiCamTools,
     width: 300,
   },
-  [AttributesSideBar.name]: {
+  [AttributesSideBar.name as string]: {
     description: 'Attribute Details',
     component: AttributesSideBar,
     width: 300,
   },
-  [AtributeUserReview.name]: {
+  [AtributeUserReview.name as string]: {
     description: 'Attribute User Review',
     component: AtributeUserReview,
     width: 300,
   },
-  [CustomUIBase.name]: {
+  [CustomUIBase.name as string]: {
     description: 'Custom UI',
     component: CustomUIBase,
     width: 300,

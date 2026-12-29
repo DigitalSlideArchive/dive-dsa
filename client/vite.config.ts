@@ -1,11 +1,28 @@
 /* eslint-disable import/no-extraneous-dependencies */
-import { defineConfig, loadEnv } from 'vite';
-import vue from '@vitejs/plugin-vue2';
+import { loadEnv, searchForWorkspaceRoot } from 'vite';
+import { defineConfig } from 'vitest/config';
+import vue from '@vitejs/plugin-vue';
+import vuetify from 'vite-plugin-vuetify';
 import { gitDescribeSync } from 'git-describe';
 import path from 'path';
 import packagejson from './package.json';
+import { slicerUiDependencies, slicerUiStyles } from './scripts/slicerUi';
+
+const testExcludes = ['**/node_modules/**', '**/dist/**'];
+// Jest 27 defaulted to jsdom. Specs that mount Vue, stub canvas, or read
+// window still need a DOM; the rest can stay on node.
+const domTests = [
+  'src/use/useMasks.spec.ts',
+  'src/components/controls/EventChart.spec.ts',
+  'src/layers/textMeasure.spec.ts',
+  'src/layers/AnnotationLayers/AttributeLayer.spec.ts',
+  'src/notificatonBus.spec.ts',
+  'platform/web-girder/**/*.spec.ts',
+  'dive-common/use/useModeManager.segmentation.spec.ts',
+];
 
 const rootDir = __dirname;
+const slicerRoot = path.resolve(rootDir, '../dive-dsa-slicer/vue-girder-slicer-ui');
 
 function getBase(mode: string, env: Record<string, string>) {
   if (mode !== 'production') {
@@ -37,16 +54,20 @@ export default defineConfig(({ mode }) => {
   };
 
   return {
-    plugins: [vue()],
+    plugins: [slicerUiStyles(rootDir, slicerRoot), vue(), vuetify({
+      autoImport: true,
+      styles: { configFile: 'dive-common/vuetify/settings.scss' },
+    })],
     base: getBase(mode, env),
     resolve: {
-      dedupe: ['axios', 'vue', 'vuetify'],
+      dedupe: [...slicerUiDependencies, 'vuetify'],
       alias: [
         { find: 'dive-common', replacement: path.resolve(rootDir, 'dive-common') },
         { find: 'vue-media-annotator', replacement: path.resolve(rootDir, 'src') },
         { find: 'src', replacement: path.resolve(rootDir, 'src') },
         { find: 'platform', replacement: path.resolve(rootDir, 'platform') },
-        { find: /^vue$/, replacement: path.resolve(rootDir, 'node_modules/vue/dist/vue.runtime.esm.js') },
+        // Built from the slicer UI source in this repository.
+        { find: 'vue-girder-slicer-cli-ui', replacement: path.join(slicerRoot, 'src') },
       ],
       preserveSymlinks: false,
     },
@@ -70,6 +91,7 @@ export default defineConfig(({ mode }) => {
     server: {
       port: 8080,
       strictPort: true,
+      fs: { allow: [searchForWorkspaceRoot(rootDir), slicerRoot] },
       proxy: {
         '/api': {
           target: 'http://localhost:8010',
@@ -87,11 +109,50 @@ export default defineConfig(({ mode }) => {
       sourcemap: true,
     },
     optimizeDeps: {
-      include: ['axios', 'qs', 'markdown-it', 'js-cookie'],
+      include: [
+        ...slicerUiDependencies,
+        'markdown-it',
+        // Vuetify 4 in dev: prebundle the overlay components together, or overlays opened
+        // inside a dialog stack behind it (each chunk would get its own z-index stack).
+        'vuetify/components/VOverlay',
+        'vuetify/components/VDialog',
+        'vuetify/components/VMenu',
+        'vuetify/components/VSelect',
+        'vuetify/components/VTooltip',
+      ],
       // onnxruntime (used by transformers.js for SAM2) locates its .wasm next
       // to its own module URL; pre-bundled into node_modules/.vite/deps that
       // path resolves to the SPA fallback and the runtime fails to start.
       exclude: ['onnxruntime-web', 'onnxruntime-web/webgpu'],
+    },
+    test: {
+      globals: true,
+      // Vuetify 4 imports its own .css per component. Node cannot load those, so
+      // run Vuetify through Vite, which hands CSS to Vitest.
+      server: { deps: { inline: ['vuetify'] } },
+      setupFiles: ['./test/vitest.setup.ts', './test/setup/vuetify.ts'],
+      // vite-plugin-vuetify keeps generated style modules in memory, so modules
+      // restored from Vitest's on-disk cache can import styles that no longer exist.
+      fsModuleCache: false,
+      projects: [
+        {
+          extends: true,
+          test: {
+            name: 'node',
+            environment: 'node',
+            exclude: [...testExcludes, ...domTests],
+          },
+        },
+        {
+          extends: true,
+          test: {
+            name: 'dom',
+            environment: 'jsdom',
+            include: domTests,
+            exclude: testExcludes,
+          },
+        },
+      ],
     },
   };
 });

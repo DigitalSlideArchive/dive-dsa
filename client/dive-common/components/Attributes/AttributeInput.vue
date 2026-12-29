@@ -1,10 +1,12 @@
 <script lang="ts">
 import {
+  computed,
   defineComponent,
   ref,
   PropType,
   onMounted,
   watch,
+  useId,
 } from 'vue';
 import { NumericAttributeEditorOptions, StringAttributeEditorOptions } from 'vue-media-annotator/use/AttributeTypes';
 
@@ -23,7 +25,7 @@ export default defineComponent({
       required: true,
     },
     values: {
-      type: Array,
+      type: Array as PropType<string[]>,
       default: () => [],
     },
     focus: {
@@ -46,6 +48,7 @@ export default defineComponent({
   setup(props, { emit }) {
     const tempVal = ref(props.value as null | boolean | number | string);
     const inputBoxRef = ref(undefined as undefined | HTMLInputElement);
+    const optionsListId = useId();
     const boolOpts = [
       { text: '', value: undefined },
       { text: 'true', value: true },
@@ -88,7 +91,7 @@ export default defineComponent({
       }
     }
 
-    function change(event: InputEvent): void {
+    function change(event: Event): void {
       const target = event.target as HTMLInputElement;
       const { name } = props;
       const value = target.value.trim();
@@ -108,8 +111,13 @@ export default defineComponent({
       emit('change', { name, value: num });
     }
 
+    const sliderRange = computed(() => (
+      (props.typeSettings?.type === 'slider' && props.typeSettings.range) || [0, 1]));
+
     return {
+      sliderRange,
       inputBoxRef,
+      optionsListId,
       tempVal,
       boolOpts,
       blurType,
@@ -123,10 +131,10 @@ export default defineComponent({
 </script>
 
 <template>
-  <div>
+  <div data-testid="attribute-input">
     <datalist
       v-if="datatype === 'text' && values && values.length"
-      :id="`optionsList_${_uid}`"
+      :id="`optionsList_${optionsListId}`"
       :disabled="disabled"
     >
       <option
@@ -143,7 +151,7 @@ export default defineComponent({
       v-model="tempVal"
       type="text"
       :disabled="disabled"
-      :list="`optionsList_${_uid}`"
+      :list="`optionsList_${optionsListId}`"
       class="input-box"
       @change="change"
       @focus="onFocus"
@@ -151,10 +159,10 @@ export default defineComponent({
     >
     <v-select
       v-else-if="datatype === 'text' && lockedValue"
-      v-model="tempVal"
+      v-model="tempVal as string | null"
       :items="values"
       class="input-box"
-      dense
+      density="compact"
     />
     <input
       v-else-if="datatype === 'number' && (!typeSettings || typeSettings.type === 'combo')"
@@ -162,7 +170,7 @@ export default defineComponent({
       :label="datatype"
       :value="value"
       :disabled="disabled"
-      :step="value <= 1 ? .01 : 1"
+      :step="Number(value) <= 1 ? .01 : 1"
       class="input-box"
       type="number"
       @change="change"
@@ -175,14 +183,13 @@ export default defineComponent({
         {{ value }}
       </div>
       <v-slider
-        :value="value"
-        :step="typeSettings.steps ? typeSettings.steps
-          : (typeSettings.range[1] - typeSettings.range[0]) / 2.0"
-        :min="typeSettings.range[0]"
-        :max="typeSettings.range[1]"
-        dense
+        :model-value="Number(value)"
+        :step="typeSettings.steps ? typeSettings.steps : (sliderRange[1] - sliderRange[0]) / 2.0"
+        :min="sliderRange[0]"
+        :max="sliderRange[1]"
+        density="compact"
         class="attribute-slider"
-        @change="sliderChange"
+        @update:model-value="sliderChange"
       />
     </div>
     <select

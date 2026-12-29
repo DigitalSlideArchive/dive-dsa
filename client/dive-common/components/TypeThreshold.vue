@@ -42,32 +42,37 @@ export default defineComponent({
 </script>
 
 <template>
-  <div class="mx-4">
-    <span class="text-body-2">
+  <div
+    data-testid="typelist-threshold"
+    class="mx-4"
+  >
+    <span class="text-body-medium">
       Any individual type thresholds take effect when they are set higher than the base threshold.
     </span>
     <v-divider class="my-3" />
     <ConfidenceFilter
-      :confidence.sync="confidenceFiltersRef.default"
+      v-model:confidence="confidenceFiltersRef.default"
       text="Base Confidence Threshold"
       @end="saveThreshold"
     />
     <v-divider class="my-3" />
     <div
-      v-for="type in checkedTypesRef"
+      v-for="(type, index) in checkedTypesRef"
       :key="type"
+      :data-testid="'typelist-threshold-row-' + index"
       class="slidercontainer"
     >
       <ConfidenceFilter
-        :confidence.sync="confidenceFiltersRef[type]"
+        v-model:confidence="confidenceFiltersRef[type]"
         :text="type"
         :color="typeStylingRef.color(type)"
         @end="saveThreshold"
       />
     </div>
     <v-btn
+      data-testid="typelist-threshold-reset-btn"
       block
-      depressed
+      variant="flat"
       class="my-3"
       color="warning"
       @click="resetThresholds"

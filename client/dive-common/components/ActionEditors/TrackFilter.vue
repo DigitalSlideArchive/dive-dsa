@@ -129,13 +129,20 @@ export default defineComponent({
     };
 
     const deleteChip = (item: string) => {
-      typeFilter.value.splice(typeFilter.value.findIndex((data) => data === item));
+      const index = typeFilter.value.indexOf(item);
+      if (index !== -1) {
+        typeFilter.value.splice(index, 1);
+      }
     };
 
     const getAttributeColor = (item: string) => {
       const found = attributes.value.find((atr) => atr.key === item || atr.key === `detection_${item}`);
       return found?.color || 'white';
     };
+
+    /** The [low, high] pair being edited, or null when the operator is not `range`. */
+    const editingAtrRange = computed(() => (
+      Array.isArray(editingAtrVal.value) ? editingAtrVal.value as number[] : null));
 
     const changeAttributeType = () => {
       if (editingAtrOp.value === 'range') {
@@ -162,6 +169,7 @@ export default defineComponent({
       editingOps,
       editingAtrOp,
       editingAtrVal,
+      editingAtrRange,
       addAttribute,
       cancelAttr,
       saveAttr,
@@ -181,7 +189,10 @@ export default defineComponent({
 </script>
 
 <template>
-  <div class="ma-2 action-editor">
+  <div
+    data-testid="action-editor-track-filter"
+    class="ma-2 action-editor"
+  >
     <v-card>
       <v-card-title>Track Filter Creation</v-card-title>
       <v-card-text>
@@ -190,22 +201,23 @@ export default defineComponent({
           a frame filtered by the settings below
         </p>
         <div>
-          <v-row dense>
+          <v-row density="compact">
             <v-col class="mx-3">
               <v-select
                 v-model="typeFilter"
                 :items="types"
                 multiple
                 clearable
-                deletable-chips
+                closable-chips
                 chips
                 label="Filter Types"
               >
-                <template #selection="{ item }">
+                <template #chip="{ item }">
                   <v-chip
-                    close
+                    closable
                     :color="typeStylingRef.color(item)"
-                    text-color="gray"
+                    variant="flat"
+                    :style="{ color: 'gray' }"
                     @click:close="deleteChip(item)"
                   >
                     {{ item }}
@@ -231,7 +243,7 @@ export default defineComponent({
               />
             </v-col>
           </v-row>
-          <v-row dense>
+          <v-row density="compact">
             <v-col class="mx-3">
               <p>-1 will start at current track</p>
               <v-text-field
@@ -264,16 +276,16 @@ export default defineComponent({
             </v-col>
           </v-row>
         </div>
-        <v-row dense>
+        <v-row density="compact">
           <v-btn
-            x-small
+            size="x-small"
             class="mx-2"
             @click="addAttribute('track')"
           >
             <v-icon>mdi-plus</v-icon> Track Attribute
           </v-btn>
           <v-btn
-            x-small
+            size="x-small"
             class="mx-2"
             @click="addAttribute('detection')"
           >
@@ -282,12 +294,12 @@ export default defineComponent({
         </v-row>
         <v-row
           v-if="trackAtrList.length"
-          dense
+          density="compact"
         >
           <v-row
             v-for="item in trackAtrList"
             :key="`trackAtr_${item.key}`"
-            dense
+            density="compact"
           >
             <v-col>{{ item.key }}</v-col>
             <v-col>{{ item.item.op }}</v-col>
@@ -309,12 +321,12 @@ export default defineComponent({
         </v-row>
         <v-row
           v-if="detectionAtrList.length"
-          dense
+          density="compact"
         >
           <v-row
             v-for="item in detectionAtrList"
             :key="`detectionAttr_${item.key}`"
-            dense
+            density="compact"
             style="border: 1px gray solid; margin:2px"
           >
             <v-col cols="1">
@@ -343,16 +355,16 @@ export default defineComponent({
         </v-row>
       </v-card-text>
       <v-card-actions>
-        <v-row dense>
+        <v-row density="compact">
           <v-spacer />
           <v-btn
-            small
+            size="small"
             @click="$emit('cancel')"
           >
             Cancel
           </v-btn>
           <v-btn
-            small
+            size="small"
             color="primary"
             @click="saveFilter()"
           >
@@ -365,25 +377,25 @@ export default defineComponent({
       v-model="creatingAttribute"
       max-width="400"
     >
-      <v-card>
+      <v-card data-testid="dialog-action-attribute-filter">
         <v-card-title>Attribute Filter</v-card-title>
         <v-card-text>
-          <v-row dense>
+          <v-row density="compact">
             <v-select
               v-model="editingAtrKey"
               :items="attributeList"
               label="Attribute"
             />
           </v-row>
-          <v-row dense>
+          <v-row density="compact">
             <v-select
               v-model="editingAtrOp"
               :items="editingOps"
               label="Operator"
-              @change="changeAttributeType"
+              @update:model-value="changeAttributeType"
             />
           </v-row>
-          <v-row dense>
+          <v-row density="compact">
             <v-text-field
               v-if="!['range', 'in'].includes(editingAtrOp)"
               v-model="editingAtrVal"
@@ -395,20 +407,20 @@ export default defineComponent({
               <v-combobox
                 v-model="editingAtrVal"
                 chips
-                deletable-chips
+                closable-chips
                 :type="attributeTypes[editingAtrKey] === 'text' ? 'text' : 'number'"
               />
             </div>
             <div
-              v-else-if="'range' === editingAtrOp && editingAtrVal.length > 0"
+              v-else-if="'range' === editingAtrOp && editingAtrRange && editingAtrRange.length > 0"
             >
               <v-text-field
-                v-model="editingAtrVal[0]"
+                v-model="editingAtrRange[0]"
                 :type="'number'"
                 label="low"
               />
               <v-text-field
-                v-model="editingAtrVal[1]"
+                v-model="editingAtrRange[1]"
                 :type="'number'"
                 label="high"
               />
@@ -416,7 +428,7 @@ export default defineComponent({
           </v-row>
         </v-card-text>
         <v-card-actions>
-          <v-row dense>
+          <v-row density="compact">
             <v-spacer />
             <v-btn @click="cancelAttr">
               Cancel

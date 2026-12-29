@@ -120,20 +120,25 @@ export default defineComponent({
 
 <template>
   <div
+    data-testid="typelist-editor"
     class="type-edit"
   >
     <v-card>
-      <v-card-title>
+      <v-card-title
+        data-testid="typelist-editor-title"
+        class="d-flex align-center"
+      >
         Editing Type
         <v-spacer />
         <v-btn
           icon
-          small
+          size="small"
           color="white"
+          variant="text"
           @click="$emit('close')"
         >
           <v-icon
-            small
+            size="small"
           >
             mdi-close
           </v-icon>
@@ -149,7 +154,10 @@ export default defineComponent({
       <v-card-text>
         <v-form v-model="data.valid">
           <v-row>
-            <v-col clas="py-0">
+            <v-col
+              class="py-0"
+              data-testid="typelist-editor-name"
+            >
               <v-text-field
                 v-model="data.editingType"
                 :disabled="readOnlyMode"
@@ -162,23 +170,23 @@ export default defineComponent({
             <v-col>
               <v-checkbox
                 v-model="data.editingShowLabel"
+                class="type-editor-checkbox"
                 label="Show Label"
-                dense
-                shrink
+                density="compact"
                 hide-details
               />
               <v-checkbox
                 v-model="data.editingShowConfidence"
+                class="type-editor-checkbox"
                 label="Show Confidence"
-                dense
-                shrink
+                density="compact"
                 hide-details
               />
             </v-col>
           </v-row>
 
           <v-row class="align-center">
-            <v-col>
+            <v-col data-testid="typelist-editor-thickness">
               <v-text-field
                 v-model="data.editingThickness"
                 type="number"
@@ -194,22 +202,20 @@ export default defineComponent({
               <v-checkbox
                 v-model="data.editingFill"
                 label="Fill"
-                dense
-                shrink
+                density="compact"
                 hint="Toggle Box Shading"
                 persistent-hint
               />
             </v-col>
           </v-row>
           <v-row>
-            <v-col>
+            <v-col data-testid="typelist-editor-opacity">
               <v-slider
                 v-model="data.editingOpacity"
                 :label="`${data.editingOpacity.toFixed(2)}`"
                 min="0.0"
                 max="1.0"
                 step="0.01"
-                height="8"
                 hint="Border & Fill Opacity"
                 class="pr-3"
                 persistent-hint
@@ -217,10 +223,10 @@ export default defineComponent({
             </v-col>
           </v-row>
           <v-row
-            dense
-            align="center"
+            density="compact"
+            class="align-center"
           >
-            <v-col class="mx-2">
+            <v-col class="mx-2" data-testid="typelist-editor-color">
               <v-color-picker
                 v-model="data.editingColor"
                 hide-inputs
@@ -229,19 +235,19 @@ export default defineComponent({
           </v-row>
         </v-form>
       </v-card-text>
-      <v-card-actions class="">
+      <v-card-actions data-testid="typelist-editor-actions" class="">
         <v-tooltip
           v-if="!group"
           open-delay="100"
-          bottom
+          location="bottom"
           :color="usedTypesRef.includes(data.selectedType) ? 'error' : ''"
         >
-          <template #activator="{ on }">
-            <div v-on="on">
+          <template #activator="{ props }">
+            <div v-bind="props">
               <v-btn
                 class="hover-show-child"
                 :disabled="usedTypesRef.includes(data.selectedType)"
-                small
+                size="small"
                 color="error"
                 @click="clickDeleteType(data.selectedType)"
               >
@@ -257,15 +263,14 @@ export default defineComponent({
         </v-tooltip>
         <v-spacer />
         <v-btn
-          depressed=""
-          text
+          variant="text"
           @click="$emit('close')"
         >
           Cancel
         </v-btn>
         <v-btn
           color="primary"
-          depressed
+          variant="flat"
           :disabled="!data.valid"
           @click="acceptChanges"
         >
@@ -275,3 +280,10 @@ export default defineComponent({
     </v-card>
   </div>
 </template>
+
+<style scoped>
+/* v2 dense checkboxes stacked at 32px; v3 compact checkboxes are 40px. */
+.type-editor-checkbox {
+  --v-input-control-height: 32px;
+}
+</style>

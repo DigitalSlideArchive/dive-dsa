@@ -330,20 +330,21 @@ export default defineComponent({
 </script>
 
 <template>
-  <v-card class="pb-2">
+  <v-card
+    class="pb-2"
+    data-testid="metadata-search-toolbar"
+  >
     <v-container>
       <v-row class="pt-2">
         <v-btn
           class="ma-1 pa-0"
-          :depressed="filtersOn"
-          outlined
+          :variant="filtersOn ? 'flat' : 'outlined'"
           :color="filtersOn ? 'success' : ''"
-          text
-          x-small
+          size="x-small"
           @click.stop.prevent="filtersOn = !filtersOn"
         >
           <v-icon
-            left
+            start
             class="mx-1"
           >
             mdi-filter
@@ -353,14 +354,13 @@ export default defineComponent({
         <v-btn
           v-if="ownerAdmin"
           class="ma-1 pa-0"
-          outlined
+          variant="outlined"
           color="warning"
-          text
-          x-small
+          size="x-small"
           :to="`/metadata-edit/${id}`"
         >
           <v-icon
-            left
+            start
             class="mx-1"
           >
             mdi-pencil
@@ -384,16 +384,20 @@ export default defineComponent({
         <DIVEMetadataImportVue v-if="ownerAdmin" :metadata-root="id" class="mr-2" @updated="metadataImported()" />
         <DIVEMetadataExportVue :metadata-root="id" :filters="currentFilter" class="pr-4" />
         <v-chip><span class="pr-1">Filtered:</span>{{ filtered }} / {{ count }}</v-chip>
-        <v-select
-          v-model="sortValue"
-          class="mx-2 pa-0 fit"
-          style="max-width: 150px"
-          x-small
-          :items="sortParams"
-          dense
-          label="Sort"
-          hide-details
-        />
+        <div
+          class="mx-2"
+          data-testid="metadata-search-sort"
+        >
+          <v-select
+            v-model="sortValue"
+            class="pa-0 fit"
+            style="max-width: 150px"
+            :items="sortParams"
+            density="compact"
+            label="Sort"
+            hide-details
+          />
+        </div>
         <v-icon v-if="sortDir === 1" @click="sortDir = -1">
           mdi-sort-ascending
         </v-icon>
@@ -402,21 +406,25 @@ export default defineComponent({
         </v-icon>
       </v-row>
       <v-row
-        no-wrap
-        class="mt-3 mx-2"
+        class="mt-3 mx-2 flex-nowrap"
       >
-        <v-text-field
-          v-model="search"
-          label="search"
-          clearable
-          @change="updateFilter"
-        />
+        <div
+          class="flex-grow-1"
+          data-testid="metadata-search-query"
+        >
+          <v-text-field
+            v-model="search"
+            label="search"
+            clearable
+            @change="updateFilter"
+          />
+        </div>
         <v-tooltip
           open-delay="100"
-          bottom
+          location="bottom"
         >
-          <template #activator="{ on }">
-            <v-btn variant="plain" :ripple="false" icon :color="regEx ? 'blue' : ''" v-on="on" @click="toggleRegex()">
+          <template #activator="{ props }">
+            <v-btn variant="plain" :ripple="false" icon :color="regEx ? 'blue' : ''" v-bind="props" @click="toggleRegex()">
               <v-icon>
                 mdi-regex
               </v-icon>
@@ -426,8 +434,7 @@ export default defineComponent({
         </v-tooltip>
       </v-row>
       <v-row
-        no-wrap
-        class="mt-3 mx-2"
+        class="mt-3 mx-2 flex-nowrap"
         :class="{ 'mb-4': !filtersOn }"
       >
         <v-spacer />
@@ -447,8 +454,7 @@ export default defineComponent({
       </v-row>
       <v-row
         v-if="filtersOn"
-        no-wrap
-        class="mt-3 mb-4"
+        class="mt-3 mb-4 flex-nowrap"
       >
         <v-spacer />
         <div v-for="filterEntry in splitFilters.advanced" :key="`filterItem_${filterEntry.key}`">
@@ -471,13 +477,12 @@ export default defineComponent({
         <v-select
           class="mx-2 pa-0 fit"
           style="max-width: 50px"
-          x-small
           :items="pageList"
-          :value="currentPage + 1"
-          dense
+          :model-value="currentPage + 1"
+          density="compact"
           label="Page"
           hide-details
-          @change="changePage"
+          @update:model-value="changePage"
         />
       </v-row>
       <slot name="additionalOptions" />

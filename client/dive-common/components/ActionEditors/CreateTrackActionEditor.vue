@@ -51,7 +51,10 @@ export default defineComponent({
 </script>
 
 <template>
-  <div class="ma-2 action-editor">
+  <div
+    data-testid="action-editor-create-track"
+    class="ma-2 action-editor"
+  >
     <v-card>
       <v-card-title>Edit: Create Track Action</v-card-title>
       <v-card-text>
@@ -59,14 +62,14 @@ export default defineComponent({
           v-model="localAction.geometryType"
           :items="geometryTypes"
           label="Geometry Type"
-          outlined
-          dense
+          variant="outlined"
+          density="compact"
         />
         <v-alert
           v-if="localAction.geometryType === 'Mask'"
           type="info"
-          dense
-          outlined
+          density="compact"
+          variant="outlined"
           class="mt-2"
         >
           Opens mask editing on a new track. Users must click Save in the mask toolbar to commit;
@@ -74,7 +77,7 @@ export default defineComponent({
         </v-alert>
 
         <!-- Editable Type Toggle -->
-        <v-row dense align="center" justify="center">
+        <v-row density="compact" class="align-center justify-center">
           <v-switch
             v-model="localAction.editableType"
             label="Editable Type"
@@ -82,10 +85,10 @@ export default defineComponent({
           />
           <v-tooltip
             open-delay="200"
-            bottom
+            location="bottom"
           >
-            <template #activator="{ on }">
-              <v-icon class="mb-3" v-on="on">
+            <template #activator="{ props }">
+              <v-icon class="mb-3" v-bind="props">
                 mdi-help-circle
               </v-icon>
             </template>
@@ -99,19 +102,19 @@ export default defineComponent({
           v-if="localAction.editableType"
           v-model="localAction.editableTitle"
           label="Editable Title"
-          outlined
-          dense
+          variant="outlined"
+          density="compact"
         />
 
         <v-textarea
           v-if="localAction.editableType"
           v-model="localAction.editableText"
           label="Editable Text"
-          outlined
-          dense
+          variant="outlined"
+          density="compact"
         />
 
-        <v-row dense align="center" justify="center">
+        <v-row density="compact" class="align-center justify-center">
           <v-switch
             v-model="editableTypeListEnabled"
             label="Type List"
@@ -119,10 +122,10 @@ export default defineComponent({
           />
           <v-tooltip
             open-delay="200"
-            bottom
+            location="bottom"
           >
-            <template #activator="{ on }">
-              <v-icon class="mb-3" v-on="on">
+            <template #activator="{ props }">
+              <v-icon class="mb-3" v-bind="props">
                 mdi-help-circle
               </v-icon>
             </template>
@@ -136,16 +139,16 @@ export default defineComponent({
           v-model="editableTypeList"
           label="Type List"
           details="Comma separated list of types"
-          outlined
-          dense
+          variant="outlined"
+          density="compact"
         />
 
-        <div class="text-subtitle-2 mt-3 mb-1">
+        <div class="text-title-small mt-3 mb-1">
           After track creation
         </div>
         <v-radio-group
           v-model="localAction.selectTrackAfter"
-          dense
+          density="compact"
           hide-details
           class="mt-0"
         >
@@ -158,7 +161,7 @@ export default defineComponent({
         </v-radio-group>
       </v-card-text>
       <v-card-actions>
-        <v-row dense>
+        <v-row density="compact">
           <v-spacer />
           <v-btn class="mx-2" @click="cancel">
             Cancel

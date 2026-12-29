@@ -1,4 +1,4 @@
-/// <reference types="jest" />
+/// <reference types="vitest/globals" />
 import {
   binaryMaskToCropped, CroppedMask, DataArray, decode, decodeRLECropped, encode, recolorCropped,
 } from './rle';

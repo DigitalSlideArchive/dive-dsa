@@ -101,6 +101,7 @@ export default defineComponent({
 
 <template>
   <div
+    data-testid="customui-attribute-value"
     class="custom-ui-attribute-value-display"
     :class="{
       'custom-ui-attribute-value-display--inline': inline,
@@ -113,24 +114,24 @@ export default defineComponent({
   >
     <span v-if="entry.valuePrepend">{{ entry.valuePrepend }}</span>
     <template v-if="shouldUseCustomUIValueExpansion(entry.rawLength, entry.longValueMode)">
-      <v-expansion-panels :value="panelExpanded" class="custom-ui-attribute-value-display__panel">
-        <v-expansion-panel class="border" @change="onPanelChange">
-          <v-expansion-panel-header>{{ attributeName }} Value</v-expansion-panel-header>
-          <v-expansion-panel-content>
-            <v-tooltip bottom :disabled="!showValueTooltip(entry)">
-              <template #activator="{ on }">
+      <v-expansion-panels :model-value="panelExpanded" class="custom-ui-attribute-value-display__panel">
+        <v-expansion-panel class="border" @group:selected="onPanelChange">
+          <v-expansion-panel-title>{{ attributeName }} Value</v-expansion-panel-title>
+          <v-expansion-panel-text>
+            <v-tooltip location="bottom" :disabled="!showValueTooltip(entry)">
+              <template #activator="{ props }">
                 <span
                   class="custom-ui-attribute-value-display__text"
                   :class="{ 'custom-ui-attribute-value-display__text--empty': isEmptyDisplayValue }"
                   :style="getValueTextStyle(entry)"
-                  v-on="showValueTooltip(entry) ? on : undefined"
+                  v-bind="showValueTooltip(entry) ? props : {}"
                 >
                   {{ displayValueText }}
                 </span>
               </template>
               <span>{{ entry.tooltip }}</span>
             </v-tooltip>
-          </v-expansion-panel-content>
+          </v-expansion-panel-text>
         </v-expansion-panel>
       </v-expansion-panels>
     </template>
@@ -138,13 +139,13 @@ export default defineComponent({
       v-else-if="entry.longValueMode === 'scroll'"
       class="custom-ui-attribute-value--scroll"
     >
-      <v-tooltip bottom :disabled="!showValueTooltip(entry)">
-        <template #activator="{ on }">
+      <v-tooltip location="bottom" :disabled="!showValueTooltip(entry)">
+        <template #activator="{ props }">
           <span
             class="custom-ui-attribute-value-display__text"
             :class="{ 'custom-ui-attribute-value-display__text--empty': isEmptyDisplayValue }"
             :style="getValueTextStyle(entry)"
-            v-on="showValueTooltip(entry) ? on : undefined"
+            v-bind="showValueTooltip(entry) ? props : {}"
           >
             {{ displayValueText }}
           </span>
@@ -152,13 +153,13 @@ export default defineComponent({
         <span>{{ entry.tooltip }}</span>
       </v-tooltip>
     </span>
-    <v-tooltip v-else bottom :disabled="!showValueTooltip(entry)">
-      <template #activator="{ on }">
+    <v-tooltip v-else location="bottom" :disabled="!showValueTooltip(entry)">
+      <template #activator="{ props }">
         <span
           class="custom-ui-attribute-value-display__text"
           :class="{ 'custom-ui-attribute-value-display__text--empty': isEmptyDisplayValue }"
           :style="getValueTextStyle(entry)"
-          v-on="showValueTooltip(entry) ? on : undefined"
+          v-bind="showValueTooltip(entry) ? props : {}"
         >
           {{ truncatedDisplayValueText }}
         </span>

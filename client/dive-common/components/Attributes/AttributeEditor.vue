@@ -92,7 +92,7 @@ export default defineComponent({
       metadataLinkFromAttribute(props.selectedAttribute),
     );
 
-    const customUIFromAttribute = (attr: Attribute): AttributeCustomUI => (
+    const customUIFromAttribute = (attr: Pick<Attribute, 'belongs' | 'customUI' | 'shortcuts'>): AttributeCustomUI => (
       resolvedCustomUIToEditorValue(resolveAttributeCustomUI(attr))
     );
 
@@ -138,7 +138,7 @@ export default defineComponent({
       metadataLink.value = {
         key: '', updateValue: false, useDynamicKeyFromAttribute: false, dynamicKeyAttributeKey: undefined,
       };
-      customUI.value = customUIFromAttribute({ shortcuts: [] });
+      customUI.value = customUIFromAttribute({ belongs: 'track', shortcuts: [] });
     }
     function add() {
       setDefaultValue();
@@ -149,8 +149,11 @@ export default defineComponent({
     }
 
     async function submit(close = true) {
-      if (form.value && !form.value.validate()) {
-        return;
+      if (form.value) {
+        const { valid } = await form.value.validate();
+        if (!valid) {
+          return;
+        }
       }
 
       const data: Attribute = {
@@ -236,7 +239,13 @@ export default defineComponent({
       }
       datatype.value = type;
     };
-    const numericChange = (type: 'combo' | 'slider') => {
+    /** The editor options when the attribute is a slider with a range. */
+    const sliderEditor = computed(() => {
+      const options = editor.value;
+      return options?.type === 'slider' && options.range
+        ? options as NumericAttributeEditorOptions & { range: number[] } : null;
+    });
+    const numericChange = (type: NumericAttributeEditorOptions['type'] | StringAttributeEditorOptions['type'] | null) => {
       if (type === 'combo') {
         editor.value = {
           type: 'combo',
@@ -346,6 +355,7 @@ export default defineComponent({
       deleteAttribute,
       typeChange,
       numericChange,
+      sliderEditor,
       launchColorEditor,
       saveAttributeValueColors,
       metadataLink,
@@ -356,311 +366,335 @@ export default defineComponent({
 </script>
 
 <template>
-  <v-card class="attribute-settings">
-    <v-card-title class="pb-0">
+  <v-card
+    data-testid="dialog-attribute-editor"
+    class="attribute-settings"
+  >
+    <v-card-title class="pb-2 px-6">
       Attributes
-      <v-card-text>
-        <v-card-title class="text-h6">
-          <v-tabs v-model="currentTab">
-            <v-tab> Main </v-tab>
-            <v-tab> Shortcuts </v-tab>
-            <v-tab> Custom UI </v-tab>
-            <v-tab> Rendering </v-tab>
-            <v-tab v-if="datatype === 'text' || datatype === 'number'">
-              Value Colors
-            </v-tab>
-            <v-tab> MetadataLink </v-tab>
-          </v-tabs>
-        </v-card-title>
+    </v-card-title>
+    <v-tabs
+      v-model="currentTab"
+      class="attribute-settings-tabs px-4"
+      show-arrows
+    >
+      <v-tab value="Main"> Main </v-tab>
+      <v-tab value="Shortcuts"> Shortcuts </v-tab>
+      <v-tab value="Custom UI"> Custom UI </v-tab>
+      <v-tab value="Rendering"> Rendering </v-tab>
+      <v-tab
+        v-if="datatype === 'text' || datatype === 'number'"
+        value="Value Colors"
+      >
+        Value Colors
+      </v-tab>
+      <v-tab value="MetadataLink"> MetadataLink </v-tab>
+    </v-tabs>
 
-        <v-tabs-items v-model="currentTab">
-          <v-tab-item>
-            <v-alert
-              v-if="error || !addNew"
-              :type="error ? 'error' : 'info'"
-            >
-              <div style="word-break: break-word;">
-                {{
-                  error ? error
-                  : 'Changes to Attribute Datatypes or Names do not effect \
-               currently set attributes on tracks.'
-                }}
-              </div>
-            </v-alert>
-            <v-form
-              ref="form"
-              v-model="areSettingsValid"
-            >
-              <v-text-field
-                v-model="name"
-                label="Name"
-                :rules="[v => !!v || 'Name is required', v => !v.includes(' ')
-                  || 'No spaces', v => v !== 'userAttributes' || 'Reserved Name']"
-                required
-              />
-              <v-text-field
-                v-model="displayText"
-                label="Display Text"
-              />
-              <v-text-field
-                v-model="description"
-                label="Description"
-              />
-              <v-select
-                :value="datatype"
-                :items="[
-                  { text: 'Boolean', value: 'boolean' },
-                  { text: 'Number', value: 'number' },
-                  { text: 'Text', value: 'text' },
-                ]"
-                label="Datatype"
-                @change="typeChange"
-              />
-              <div v-if="datatype === 'number'">
-                <v-radio-group
-                  :value="(editor && editor.type) || 'combo'"
-                  row
-                  label="Display Type:"
-                  @change="numericChange"
-                >
-                  <v-radio
-                    label="Input Box"
-                    value="combo"
-                  />
-                  <v-radio
-                    label="Slider"
-                    value="slider"
-                  />
-                </v-radio-group>
-              </div>
-              <v-row dense>
-                <v-checkbox
-                  v-model="user"
-                  label="User Attribute"
-                  hint="Attribute data is saved per user instead of globally."
-                  persistent-hint
-                  class="py-2 mx-2"
+    <v-card-text class="attribute-settings-body px-3 pt-2">
+      <v-tabs-window v-model="currentTab">
+        <v-tabs-window-item value="Main">
+          <v-alert
+            v-if="error || !addNew"
+            :type="error ? 'error' : 'info'"
+          >
+            <div style="word-break: break-word;">
+              {{
+                error ? error
+                : 'Changes to Attribute Datatypes or Names do not effect \
+             currently set attributes on tracks.'
+              }}
+            </div>
+          </v-alert>
+          <v-form
+            ref="form"
+            v-model="areSettingsValid"
+          >
+            <v-text-field
+              v-model="name"
+              label="Name"
+              :rules="[v => !!v || 'Name is required', v => !v.includes(' ')
+                || 'No spaces', v => v !== 'userAttributes' || 'Reserved Name']"
+              required
+            />
+            <v-text-field
+              v-model="displayText"
+              label="Display Text"
+            />
+            <v-text-field
+              v-model="description"
+              label="Description"
+            />
+            <v-select
+              :model-value="datatype"
+              :items="[
+                { text: 'Boolean', value: 'boolean' },
+                { text: 'Number', value: 'number' },
+                { text: 'Text', value: 'text' },
+              ]"
+              item-title="text"
+              item-value="value"
+              label="Datatype"
+              @update:model-value="typeChange"
+            />
+            <div v-if="datatype === 'number'">
+              <v-radio-group
+                :model-value="(editor && editor.type) || 'combo'"
+                inline
+                label="Display Type:"
+                @update:model-value="numericChange"
+              >
+                <v-radio
+                  label="Input Box"
+                  value="combo"
                 />
-                <v-spacer />
-                <v-checkbox
-                  v-if="textValues.length && datatype === 'text'"
-                  v-model="lockedValues"
-                  label="Lock Values"
-                  hint="Lock Values to only predefined Values"
+                <v-radio
+                  label="Slider"
+                  value="slider"
+                />
+              </v-radio-group>
+            </div>
+            <v-row density="compact">
+              <v-checkbox
+                v-model="user"
+                label="User Attribute"
+                hint="Attribute data is saved per user instead of globally."
+                persistent-hint
+                class="py-2 mx-2"
+              />
+              <v-spacer />
+              <v-checkbox
+                v-if="textValues.length && datatype === 'text'"
+                v-model="lockedValues"
+                label="Lock Values"
+                hint="Lock Values to only predefined Values"
+                persistent-hint
+                class="py-2 mx-2"
+              />
+            </v-row>
+            <div v-if="datatype === 'number' && sliderEditor">
+              <v-row class="pt-2">
+                <v-text-field
+                  v-model.number="sliderEditor.range[0]"
+                  density="compact"
+                  variant="outlined"
+                  :step="sliderEditor.range[0] > 1 ? 1 : 0.01"
+                  type="number"
+                  label="Min"
+                  :rules="[
+                    v => !isNaN(parseFloat(v)) || 'Number is required',
+                    v => v < sliderEditor!.range[1] || 'Min needs to be smaller than the Max']"
+                  :max="sliderEditor.range[1]"
+                  hint="Min limit for slider"
                   persistent-hint
-                  class="py-2 mx-2"
+                />
+                <v-text-field
+                  v-model.number="sliderEditor.range[1]"
+                  density="compact"
+                  variant="outlined"
+                  :step="sliderEditor.range[1] > 1 ? 1 : 0.01"
+                  type="number"
+                  label="Max"
+                  :rules="[
+                    v => !isNaN(parseFloat(v)) || 'Number is required',
+                    v => v > sliderEditor!.range[0] || 'Max needs to be larger than the Min']"
+                  :min="sliderEditor.range[0]"
+                  hint="Max limit for slider"
+                  persistent-hint
                 />
               </v-row>
-              <div v-if="datatype === 'number' && editor && editor.type === 'slider'">
-                <v-row class="pt-2">
-                  <v-text-field
-                    v-model.number="editor.range[0]"
-                    dense
-                    outlined
-                    :step="editor.range[0] > 1 ? 1 : 0.01"
-                    type="number"
-                    label="Min"
-                    :rules="[
-                      v => !isNaN(parseFloat(v)) || 'Number is required',
-                      v => v < editor.range[1] || 'Min needs to be smaller than the Max']"
-                    :max="editor.range[1]"
-                    hint="Min limit for slider"
-                    persistent-hint
-                  />
-                  <v-text-field
-                    v-model.number="editor.range[1]"
-                    dense
-                    outlined
-                    :step="editor.range[1] > 1 ? 1 : 0.01"
-                    type="number"
-                    label="Max"
-                    :rules="[
-                      v => !isNaN(parseFloat(v)) || 'Number is required',
-                      v => v > editor.range[0] || 'Max needs to be larger than the Min']"
-                    :min="editor.range[0]"
-                    hint="Max limit for slider"
-                    persistent-hint
-                  />
-                </v-row>
-                <v-row class="pt-2">
-                  <v-text-field
-                    v-model.number="editor.steps"
-                    dense
-                    outlined
-                    :step="editor.steps > 1 ? 1 : 0.01"
-                    type="number"
-                    :rules="[
-                      v => !isNaN(parseFloat(v)) || 'Number is required',
-                      v => v < (editor.range[1] - editor.range[0])
-                        || 'Steps should be smaller than the range']"
-                    label="Slider Step Interval"
-                    min="0"
-                    hint="Each movement will move X amount"
-                    persistent-hint
-                  />
-                </v-row>
-              </div>
-              <v-textarea
-                v-if="datatype === 'text'"
-                v-model="textValues"
-                label="Predefined values"
-                hint="Line separated values"
-                outlined
-                auto-grow
-                row-height="30"
-              />
-            </v-form>
-            <v-row
-              v-if="!colorEditor"
-              align="center"
-              justify="start"
-            >
-              <v-col
-                align-self="center"
-                cols="2"
-              >
-                <h2>
-                  Color:
-                </h2>
-              </v-col>
-              <v-col align-self="center">
-                <div
-                  v-if="!color"
-                  class="edit-color-box"
-                  :style="{
-                    backgroundColor: tempColor,
-                  }"
-                  @click="launchColorEditor"
-                /><div
-                  v-else
-                  class="edit-color-box"
-                  :style="{
-                    backgroundColor: color,
-                  }"
-                  @click="launchColorEditor"
+              <v-row class="pt-2">
+                <v-text-field
+                  v-model.number="sliderEditor.steps"
+                  density="compact"
+                  variant="outlined"
+                  :step="(sliderEditor.steps || 0) > 1 ? 1 : 0.01"
+                  type="number"
+                  :rules="[
+                    v => !isNaN(parseFloat(v)) || 'Number is required',
+                    v => v < (sliderEditor!.range[1] - sliderEditor!.range[0])
+                      || 'Steps should be smaller than the range']"
+                  label="Slider Step Interval"
+                  min="0"
+                  hint="Each movement will move X amount"
+                  persistent-hint
                 />
-              </v-col>
-              <v-spacer />
-            </v-row>
-            <v-row v-if="colorEditor">
-              <v-spacer />
-              <v-col>
-                <v-color-picker
-                  v-model="color"
-                  hide-inputs
-                />
-              </v-col>
-              <v-spacer />
-            </v-row>
-          </v-tab-item>
-          <v-tab-item>
-            <attribute-shortcuts
-              v-model="shortcuts"
-              :value-type="datatype"
-              :attribute-name="displayText || name"
-              :attribute-color="color || tempColor"
+              </v-row>
+            </div>
+            <v-textarea
+              v-if="datatype === 'text'"
+              v-model="textValues"
+              label="Predefined values"
+              hint="Line separated values"
+              variant="outlined"
+              auto-grow
+              row-height="30"
             />
-          </v-tab-item>
-          <v-tab-item>
-            <AttributeCustomUIEditor v-model="customUI" :attribute="selectedAttribute" />
-          </v-tab-item>
-          <v-tab-item>
-            <v-switch
-              v-model="attributeRendering"
-              label="Rendering"
+          </v-form>
+          <div
+            v-if="!colorEditor"
+            class="d-flex align-center mt-4"
+          >
+            <h2>
+              Color:
+            </h2>
+            <div
+              class="attribute-color-swatch"
+              data-testid="attribute-editor-color"
+              :style="{
+                backgroundColor: color || tempColor,
+              }"
+              @click="launchColorEditor"
             />
-            <attribute-rendering
-              v-if="attributeRendering && renderingVals !== undefined"
-              v-model="renderingVals"
-              :attribute="selectedAttribute"
+          </div>
+          <div
+            v-else
+            class="d-flex justify-center mt-4"
+          >
+            <v-color-picker
+              v-model="color"
+              hide-inputs
             />
-          </v-tab-item>
-          <v-tab-item v-if="datatype === 'text'">
-            <attribute-value-colors
-              :attribute="selectedAttribute"
-              @save="saveAttributeValueColors($event)"
-            />
-          </v-tab-item>
-          <v-tab-item v-else-if="datatype === 'number'">
-            <attribute-number-value-colors
-              :attribute="selectedAttribute"
-              @save="saveAttributeValueColors($event)"
-            />
-          </v-tab-item>
-          <v-tab-item>
-            <attribute-metadata-link
-              v-model="metadataLink"
-              :belongs="belongs"
-              :datatype="datatype"
-              :all-attributes="allAttributes"
-              :current-attribute-key="selectedAttribute.key"
-            />
-          </v-tab-item>
-        </v-tabs-items>
-
-        <v-card-actions>
-          <v-row>
-            <v-tooltip
-              open-delay="100"
-              bottom
-            >
-              <template #activator="{ on }">
-                <div v-on="on">
-                  <v-btn
-                    class="hover-show-child"
-                    color="error"
-                    :disabled="!selectedAttribute.key.length"
-                    @click.prevent="deleteAttribute"
-                  >
-                    Delete
-                  </v-btn>
-                </div>
-              </template>
-              <span
-                class="ma-0 pa-1"
-              >
-                Deletion of Attribute
-              </span>
-            </v-tooltip>
-            <v-spacer />
+          </div>
+        </v-tabs-window-item>
+        <v-tabs-window-item value="Shortcuts">
+          <attribute-shortcuts
+            v-model="shortcuts"
+            :value-type="datatype"
+            :attribute-name="displayText || name"
+            :attribute-color="color || tempColor"
+          />
+        </v-tabs-window-item>
+        <v-tabs-window-item value="Custom UI">
+          <AttributeCustomUIEditor v-model="customUI" :attribute="selectedAttribute" />
+        </v-tabs-window-item>
+        <v-tabs-window-item value="Rendering">
+          <v-switch
+            v-model="attributeRendering"
+            label="Rendering"
+          />
+          <attribute-rendering
+            v-if="attributeRendering && renderingVals !== undefined"
+            v-model="renderingVals"
+            :attribute="selectedAttribute"
+          />
+        </v-tabs-window-item>
+        <v-tabs-window-item
+          v-if="datatype === 'text'"
+          value="Value Colors"
+        >
+          <attribute-value-colors
+            :attribute="selectedAttribute"
+            @save="saveAttributeValueColors($event)"
+          />
+        </v-tabs-window-item>
+        <v-tabs-window-item
+          v-else-if="datatype === 'number'"
+          value="Value Colors"
+        >
+          <attribute-number-value-colors
+            :attribute="selectedAttribute"
+            @save="saveAttributeValueColors($event)"
+          />
+        </v-tabs-window-item>
+        <v-tabs-window-item value="MetadataLink">
+          <attribute-metadata-link
+            v-model="metadataLink"
+            :belongs="belongs"
+            :datatype="datatype"
+            :all-attributes="allAttributes"
+            :current-attribute-key="selectedAttribute.key"
+          />
+        </v-tabs-window-item>
+      </v-tabs-window>
+    </v-card-text>
+    <v-card-actions class="attribute-settings-actions px-6 py-3">
+      <v-tooltip
+        open-delay="100"
+        location="bottom"
+      >
+        <template #activator="{ props }">
+          <div v-bind="props">
             <v-btn
-              text
-              class="mr-2"
-              @click="$emit('close')"
+              class="hover-show-child"
+              color="error"
+              :disabled="!selectedAttribute.key.length"
+              @click.prevent="deleteAttribute"
             >
-              Cancel
+              Delete
             </v-btn>
-            <v-btn
-              color="primary"
-              :disabled="!areSettingsValid || (!name || name.includes(' '))"
-              @click.prevent="submit"
-            >
-              Save
-            </v-btn>
-          </v-row>
-        </v-card-actions>
-      </v-card-text>
-    </v-card-title>
+          </div>
+        </template>
+        <span
+          class="ma-0 pa-1"
+        >
+          Deletion of Attribute
+        </span>
+      </v-tooltip>
+      <v-spacer />
+      <v-btn
+        variant="text"
+        class="mr-2"
+        @click="$emit('close')"
+      >
+        Cancel
+      </v-btn>
+      <v-btn
+        color="primary"
+        :disabled="!areSettingsValid || (!name || name.includes(' '))"
+        @click.prevent="submit"
+      >
+        Save
+      </v-btn>
+    </v-card-actions>
   </v-card>
 </template>
 
 <style lang="scss">
 .attribute-settings {
+  // Keep the tabs and the action buttons in view; only the tab body scrolls.
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+
+  > .v-card-title,
+  > .attribute-settings-tabs,
+  > .attribute-settings-actions {
+    flex: 0 0 auto;
+  }
+
+  > .attribute-settings-body {
+    flex: 1 1 auto;
+    min-height: 0;
+    overflow-y: auto;
+  }
+
+  .attribute-settings-tabs .v-tab {
+    min-width: 0;
+    padding-inline: 12px;
+  }
+
+  // The tabs window clips its content: leave room for v-rows' negative margins
+  // and for floating field labels.
+  .v-window-item {
+    padding: 8px 12px 0;
+  }
+
   .v-textarea textarea {
     line-height: 24px;
   }
-}
-.edit-color-box {
-  display: inline-block;
-  margin-left: 20px;
-  min-width: 50px;
-  max-width: 50px;
-  min-height: 50px;
-  max-height: 50px;
-  &:hover {
-    cursor: pointer;
-    border: 2px solid white
+
+  .attribute-color-swatch {
+    display: inline-block;
+    margin-left: 20px;
+    min-width: 50px;
+    max-width: 50px;
+    min-height: 50px;
+    max-height: 50px;
+    &:hover {
+      cursor: pointer;
+      border: 2px solid white
+    }
   }
 }
-
 </style>

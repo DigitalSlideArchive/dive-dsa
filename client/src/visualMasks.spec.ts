@@ -1,4 +1,4 @@
-/// <reference types="jest" />
+/// <reference types="vitest/globals" />
 import VisualMaskManager, { VisualMask } from './visualMasks';
 import StyleManager from './StyleManager';
 

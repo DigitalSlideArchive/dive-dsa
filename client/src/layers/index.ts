@@ -27,7 +27,7 @@ export {
   ToolTipLayer,
   UILayerTypes,
   /* Other */
-  VisibleAnnotationTypes,
   EditAnnotationLayer,
-  EditAnnotationTypes,
 };
+
+export type { EditAnnotationTypes, VisibleAnnotationTypes };

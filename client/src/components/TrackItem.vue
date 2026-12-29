@@ -4,7 +4,7 @@ import {
 } from 'vue';
 import context from 'dive-common/store/context';
 import { UISettingsKey } from 'vue-media-annotator/ConfigurationManager';
-import { useVuetify } from 'platform/web-girder/plugins/vuetify';
+import { useDiveTheme } from 'vue-media-annotator/use/useDiveVuetify';
 import TooltipBtn from './TooltipButton.vue';
 import TypePicker from './TypePicker.vue';
 import {
@@ -61,7 +61,7 @@ export default defineComponent({
   },
 
   setup(props, { emit }) {
-    const vuetify = useVuetify();
+    const vuetify = useDiveTheme();
     const { frame: frameRef } = useTime();
     const handler = useHandler();
     const trackFilters = useTrackFilters();
@@ -106,7 +106,7 @@ export default defineComponent({
     const style = computed(() => {
       if (props.selected) {
         return {
-          'background-color': `${vuetify?.theme.themes.dark.accentBackground}`,
+          'background-color': `${vuetify.themes.value.dark.accentBackground}`,
         };
       }
       if (props.secondarySelected) {
@@ -186,7 +186,7 @@ export default defineComponent({
     :style="style"
   >
     <v-row
-      class="pt-2 justify-center item-row"
+      class="pt-2 justify-center item-row align-center"
       no-gutters
     >
       <div
@@ -196,25 +196,24 @@ export default defineComponent({
           backgroundColor: color,
         }"
       />
-      <v-checkbox
+      <v-checkbox-btn
         v-else
-        class="my-0 ml-1 pt-0"
-        dense
-        hide-details
-        :input-value="inputValue"
+        class="track-checkbox"
+        density="compact"
+        :model-value="inputValue"
         :color="color"
-        @change="trackFilters.updateCheckedId(track.trackId, $event)"
+        @update:model-value="trackFilters.updateCheckedId(track.trackId, $event)"
       />
       <v-tooltip
         open-delay="200"
-        bottom
+        location="bottom"
         max-width="200"
         :disabled="track.trackId.toString().length < 8"
       >
-        <template #activator="{ on }">
+        <template #activator="{ props }">
           <div
             class="trackNumber pl-0 pr-2"
-            v-on="on"
+            v-bind="props"
             @click.self="getUISetting('UISelection') && handler.trackSeek(track.trackId)"
           >
             {{ track.trackId }}
@@ -224,11 +223,11 @@ export default defineComponent({
       </v-tooltip>
       <v-spacer />
       <TypePicker
-        :value="trackType"
+        :model-value="trackType"
         v-bind="{
           lockTypes, readOnlyMode, allTypes, selected,
         }"
-        @input="setTrackType($event)"
+        @update:model-value="setTrackType($event)"
       />
     </v-row>
     <v-row
@@ -339,9 +338,19 @@ export default defineComponent({
 
 .track-item {
   border-radius: inherit;
+  /* TrackList's itemHeight. v2's virtual scroll placed rows 70px apart while their content was 72px;
+     v4 measures each row, so pin the height to keep the same spacing. */
+  height: 70px;
 
   .item-row {
     width: 100%;
+  }
+
+  /* v2's dense checkbox: a 24px box, 4px from the row's edge and 8px before the id */
+  .track-checkbox {
+    --v-selection-control-size: 24px;
+    flex: 0 0 auto;
+    margin: 0 8px 0 4px;
   }
 
   .type-color-box {

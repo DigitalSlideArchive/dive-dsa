@@ -54,19 +54,21 @@ export default defineComponent({
   <div>
     <v-menu
       v-model="active"
-      :nudge-bottom="28"
+      location="bottom"
+      :offset="28"
       :close-on-content-click="false"
     >
-      <template #activator="{ on, attrs }">
+      <template #activator="{ props }">
         <v-btn
+          data-testid="typelist-settings-btn"
           icon
-          small
+          size="small"
           class="mx-2"
-          v-bind="attrs"
-          v-on="on"
+
+          v-bind="props"
         >
           <v-icon
-            small
+            size="small"
             :color="active ? 'accent' : 'default'"
           >
             mdi-cog
@@ -75,21 +77,21 @@ export default defineComponent({
       </template>
 
       <v-card
-        outlined
+        data-testid="typelist-settings-menu"
+        border
         class="pa-2 pr-4"
-        color="blue-grey darken-3"
+        color="blue-grey-darken-3"
       >
         Type Settings
         <v-row>
           <v-col class="py-1">
             <v-btn
-              dense
-              small
-              outlined
+              size="small"
+              variant="outlined"
               hide-details
               @click="importDialog = true"
             >
-              <v-icon small>
+              <v-icon size="small">
                 mdi-plus
               </v-icon>
               Types
@@ -97,18 +99,17 @@ export default defineComponent({
           </v-col>
           <v-col
             cols="2"
-            class="py-1"
-            align="right"
+            class="py-1 text-right"
           >
             <v-tooltip
               open-delay="200"
-              bottom
+              location="bottom"
               max-width="200"
             >
-              <template #activator="{ on }">
+              <template #activator="{ props }">
                 <v-icon
-                  small
-                  v-on="on"
+                  size="small"
+                  v-bind="props"
                 >
                   mdi-help
                 </v-icon>
@@ -122,25 +123,24 @@ export default defineComponent({
             <v-switch
               v-model="clientSettings.typeSettings.showEmptyTypes"
               class="my-0 ml-1 pt-0"
-              dense
+              density="compact"
               label="Show Empty"
               hide-details
             />
           </v-col>
           <v-col
             cols="2"
-            class="py-1"
-            align="right"
+            class="py-1 text-right"
           >
             <v-tooltip
               open-delay="200"
-              bottom
+              location="bottom"
               max-width="200"
             >
-              <template #activator="{ on }">
+              <template #activator="{ props }">
                 <v-icon
-                  small
-                  v-on="on"
+                  size="small"
+                  v-bind="props"
                 >
                   mdi-help
                 </v-icon>
@@ -155,23 +155,22 @@ export default defineComponent({
               v-model="clientSettings.typeSettings.lockTypes"
               label="Lock Types"
               class="my-0 ml-1 pt-0"
-              dense
+              density="compact"
               hide-details
             />
           </v-col>
           <v-col
             cols="2"
-            class="py-1"
-            align="right"
+            class="py-1 text-right"
           >
             <v-tooltip
               open-delay="200"
-              bottom
+              location="bottom"
             >
-              <template #activator="{ on }">
+              <template #activator="{ props }">
                 <v-icon
-                  small
-                  v-on="on"
+                  size="small"
+                  v-bind="props"
                 >
                   mdi-help
                 </v-icon>
@@ -188,17 +187,17 @@ export default defineComponent({
       width="350"
     >
       <div>
-        <v-card>
-          <v-card-title>
+        <v-card data-testid="typelist-import-dialog">
+          <v-card-title class="d-flex align-center">
             Types
             <v-spacer />
             <v-btn
               icon
-              small
+              size="small"
               @click="importDialog = false"
             >
               <v-icon
-                small
+                size="small"
               >
                 mdi-close
               </v-icon>
@@ -211,7 +210,7 @@ export default defineComponent({
                 <v-col>
                   <v-textarea
                     v-model="importTypes"
-                    outlined
+                    variant="outlined"
                     no-resize
                     rows="10"
                   />
@@ -219,7 +218,7 @@ export default defineComponent({
               </v-row>
             </v-form>
             <v-alert
-              text
+              variant="text"
               color="error"
             >
               Note:  You will have to check 'View Unused' in the settings to see new empty types
@@ -228,15 +227,14 @@ export default defineComponent({
           <v-card-actions>
             <v-spacer />
             <v-btn
-              depressed=""
-              text
+              variant="text"
               @click="importDialog = false"
             >
               Cancel
             </v-btn>
             <v-btn
               color="primary"
-              depressed
+              variant="flat"
               @click="confirmImport"
             >
               Add

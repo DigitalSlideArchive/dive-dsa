@@ -1,4 +1,6 @@
-import Vue, { ref, watch, Ref } from 'vue';
+import {
+  nextTick, ref, watch, type ComponentPublicInstance, type Ref,
+} from 'vue';
 
 import type Group from '../Group';
 import type Track from '../track';
@@ -20,7 +22,7 @@ export default function useVirtualScrollTo({
   multiSelectList: Ref<Readonly<AnnotationId[]>>;
   selectNext: (id: AnnotationId) => void;
 }) {
-  const virtualList = ref(null as null | Vue);
+  const virtualList = ref(null as null | ComponentPublicInstance);
 
   function scrollTo(id: AnnotationId | null): void {
     if (id !== null && virtualList.value !== null) {
@@ -41,9 +43,9 @@ export default function useVirtualScrollTo({
 
   function scrollToSelected(): void {
     if (selectedIdRef.value !== null) {
-      Vue.nextTick(() => scrollTo(selectedIdRef.value));
+      nextTick(() => scrollTo(selectedIdRef.value));
     } else if (multiSelectList.value.length >= 1) {
-      Vue.nextTick(() => scrollTo(multiSelectList.value[0]));
+      nextTick(() => scrollTo(multiSelectList.value[0]));
     }
   }
 

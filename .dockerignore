@@ -1,7 +1,10 @@
 # Git
 .gitignore
 .gitattributes
-dive-dsa-slicer/
+dive-dsa-slicer/*
+!dive-dsa-slicer/vue-girder-slicer-ui/
+dive-dsa-slicer/vue-girder-slicer-ui/node_modules/
+dive-dsa-slicer/vue-girder-slicer-ui/dist/
 scripts/
 !server/scripts/build_release_assets.sh
 testutils/

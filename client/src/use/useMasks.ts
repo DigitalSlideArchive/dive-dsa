@@ -505,8 +505,18 @@ export default function useMasks(
     frameRate.value = newRate;
   }
 
+  function getAggregateController(): AggregateMediaController | undefined {
+    try {
+      return aggregateController.value;
+    } catch {
+      // Viewer setup runs useMasks before child annotators register cameras.
+      // getController() throws until then; nothing can be playing yet.
+      return undefined;
+    }
+  }
+
   function isPlaying() {
-    return Boolean(aggregateController.value?.playing?.value);
+    return Boolean(getAggregateController()?.playing?.value);
   }
 
   /** Frames kept behind the playhead: none while playing, 0.5s when paused */
@@ -815,9 +825,9 @@ export default function useMasks(
 
   watch(frame, (newFrame) => {
     maskPerf.frameChanged(newFrame);
-    if (typeof newFrame === 'number' && maskModeEnabled.value && aggregateController.value.playing.value) {
+    if (typeof newFrame === 'number' && maskModeEnabled.value && isPlaying()) {
       preloadWindow(newFrame);
-    } else if (typeof newFrame === 'number' && maskModeEnabled.value && !aggregateController.value.playing.value) {
+    } else if (typeof newFrame === 'number' && maskModeEnabled.value && !isPlaying()) {
       // Wait until frame is settled for 300ms before preloading
       debouncedPreloadWindow(newFrame);
     }
@@ -872,9 +882,9 @@ export default function useMasks(
 
   if (maskPerf.enabled) {
     maskPerf.setPlaybackHooks({
-      play: () => aggregateController.value.play(),
-      pause: () => aggregateController.value.pause(),
-      seek: (f: number) => aggregateController.value.seek(f),
+      play: () => getAggregateController()?.play(),
+      pause: () => getAggregateController()?.pause(),
+      seek: (f: number) => getAggregateController()?.seek(f),
       frame: () => frame.value,
     });
   }
@@ -888,12 +898,16 @@ export default function useMasks(
 
   let mediaWasPlaying = false;
   watch(maskLoadingPercent, (newVal) => {
-    if (newVal === 0 && aggregateController.value.playing.value && pauseOnLoading.value) {
+    const controller = getAggregateController();
+    if (!controller) {
+      return;
+    }
+    if (newVal === 0 && controller.playing.value && pauseOnLoading.value) {
       mediaWasPlaying = true;
-      aggregateController.value.pause();
+      controller.pause();
     }
     if (newVal === 100 && mediaWasPlaying && pauseOnLoading.value) {
-      aggregateController.value.play();
+      controller.play();
       mediaWasPlaying = false;
     }
   });

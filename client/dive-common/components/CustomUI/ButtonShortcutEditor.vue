@@ -29,7 +29,7 @@ function cloneButton(button: ButtonShortcut): ButtonShortcut {
 export default defineComponent({
   name: 'ButtonShortcutEditor',
   props: {
-    value: {
+    modelValue: {
       type: Object as PropType<ButtonShortcut | undefined>,
       required: false,
     },
@@ -50,11 +50,12 @@ export default defineComponent({
       default: undefined,
     },
   },
+  emits: ['update:modelValue'],
   setup(props, { emit }) {
-    const buttonShortcutEnabled = ref(!!props.value);
+    const buttonShortcutEnabled = ref(!!props.modelValue);
     const buttonShortcut = ref<ButtonShortcut>(
-      props.value
-        ? cloneButton(props.value)
+      props.modelValue
+        ? cloneButton(props.modelValue)
         : defaultButtonForType(
           props.shortcutType,
           props.attributeName,
@@ -68,9 +69,9 @@ export default defineComponent({
         return;
       }
       if (buttonShortcutEnabled.value) {
-        emit('input', buttonShortcut.value);
+        emit('update:modelValue', buttonShortcut.value);
       } else {
-        emit('input', undefined);
+        emit('update:modelValue', undefined);
       }
     };
 
@@ -90,7 +91,7 @@ export default defineComponent({
     };
 
     watch(
-      () => [props.value, props.shortcutType] as const,
+      () => [props.modelValue, props.shortcutType] as const,
       ([newValue, shortcutType], [oldValue, oldShortcutType]) => {
         const valueChanged = newValue !== oldValue;
         const typeChanged = shortcutType !== oldShortcutType;
@@ -122,8 +123,8 @@ export default defineComponent({
         return;
       }
       if (enabled && !wasEnabled) {
-        if (props.value) {
-          buttonShortcut.value = cloneButton(props.value);
+        if (props.modelValue) {
+          buttonShortcut.value = cloneButton(props.modelValue);
         } else {
           applyTypeDefaults();
         }
@@ -145,12 +146,12 @@ export default defineComponent({
 </script>
 
 <template>
-  <div>
+  <div data-testid="customui-button-shortcut-editor">
     <v-switch v-model="buttonShortcutEnabled" label="Enable Button Shortcut" />
     <div v-if="buttonShortcutEnabled">
       <v-text-field v-model="buttonShortcut.buttonText" label="Button Text" />
       <v-text-field v-model="buttonShortcut.buttonToolTip" label="Button Tooltip" />
-      <v-row dense align="center">
+      <v-row density="compact" class="align-center">
         <v-col>
           <v-text-field
             v-model="buttonShortcut.iconPrepend"
@@ -168,7 +169,7 @@ export default defineComponent({
           </v-icon>
         </v-col>
       </v-row>
-      <v-row dense align="center">
+      <v-row density="compact" class="align-center">
         <v-col>
           <v-text-field
             v-model="buttonShortcut.iconAppend"

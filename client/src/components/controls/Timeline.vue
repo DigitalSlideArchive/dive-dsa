@@ -126,7 +126,7 @@ export default {
     // Only resize when finished dragging the window
     window.addEventListener('resize', this.resizeHandler);
   },
-  beforeDestroy() {
+  beforeUnmount() {
     window.removeEventListener('resize', this.resizeHandler);
     if (this.resizeObserver && this.$refs.workarea) {
       this.resizeObserver.unobserve(this.$refs.workarea);
@@ -309,6 +309,7 @@ export default {
 
 <template>
   <div
+    data-testid="timeline"
     class="timeline"
     :style="`height: ${timelineHeight}px`"
     @wheel="onwheel"
@@ -317,6 +318,7 @@ export default {
   >
     <div
       ref="workarea"
+      data-testid="timeline-work-area"
       class="work-area"
       @mouseup="workareaMouseup"
       @mousedown="workareaMousedown"
@@ -344,6 +346,7 @@ export default {
     </div>
     <div
       ref="minimap"
+      data-testid="timeline-minimap"
       class="minimap"
     >
       <div

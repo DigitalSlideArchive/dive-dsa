@@ -1,11 +1,11 @@
 <script lang="ts">
-import { defineComponent, ref } from 'vue';
+import { defineComponent, ref, mergeProps } from 'vue';
 import { useApi } from 'dive-common/apispec';
 import { usePrompt } from 'dive-common/vue-utilities/prompt-service';
 import { getResponseError } from 'vue-media-annotator/utils';
 import { importMetadataFile } from 'platform/web-girder/api/divemetadata.service';
 import { notifyAndWatchMetadataIngestJob } from 'platform/web-girder/utils/metadataIngestJobUi';
-import { useRouter } from 'vue-router/composables';
+import { useRouter } from 'vue-router';
 
 export default defineComponent({
   name: 'DIVEMetadataImport',
@@ -88,7 +88,7 @@ export default defineComponent({
       processing,
       menuOpen,
       replace,
-
+      mergeProps,
     };
   },
 });
@@ -98,18 +98,17 @@ export default defineComponent({
   <v-menu
     v-model="menuOpen"
     :close-on-content-click="false"
-    :nudge-width="120"
     v-bind="menuOptions"
     max-width="280"
   >
-    <template #activator="{ on: menuOn }">
-      <v-tooltip bottom>
-        <template #activator="{ on: tooltipOn }">
+    <template #activator="{ props: menuProps }">
+      <v-tooltip location="bottom">
+        <template #activator="{ props: tooltipProps }">
           <v-btn
             class="ma-0 mx-2"
-            v-bind="buttonOptions"
+            v-bind="mergeProps(buttonOptions, tooltipProps, menuProps)"
             :disabled="processing"
-            v-on="{ ...tooltipOn, ...menuOn }"
+            data-testid="metadata-import-btn"
           >
             <div>
               <v-icon>
@@ -127,9 +126,10 @@ export default defineComponent({
         <span>Import Metadata</span>
       </v-tooltip>
     </template>
-    <template>
+    <template #default>
       <v-card
-        outlined
+        border
+        data-testid="metadata-import-menu"
       >
         <v-card-title>
           Import Formats
@@ -154,7 +154,7 @@ export default defineComponent({
           <v-col>
             <v-row>
               <v-btn
-                depressed
+                variant="flat"
                 block
                 :disabled="processing"
                 @click="openUpload"

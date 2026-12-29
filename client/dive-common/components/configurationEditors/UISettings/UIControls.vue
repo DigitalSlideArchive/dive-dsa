@@ -58,66 +58,66 @@ export default defineComponent({
 </script>
 
 <template>
-  <v-card>
+  <v-card data-testid="uisettings-controls">
     <v-card-title>Playback Controls</v-card-title>
     <v-card-text>
       <div>
-        <v-row dense>
+        <v-row density="compact">
           <v-switch
             v-model="UITimelineSelection"
             label="Timeline Selection Button"
           />
         </v-row>
-        <v-row dense>
+        <v-row density="compact">
           <v-switch
             v-model="UIPlaybackControls"
             label="Playback Controls"
           />
         </v-row>
-        <v-row dense>
+        <v-row density="compact">
           <v-switch
             v-model="UIFrameSkipControls"
             :disabled="!UIPlaybackControls"
             label="Frame Skip Buttons (amount set in General settings)"
           />
         </v-row>
-        <v-row dense>
+        <v-row density="compact">
           <v-switch
             v-model="UIAudioControls"
             label="Audio/Volume settings"
           />
         </v-row>
-        <v-row dense>
+        <v-row density="compact">
           <v-switch
             v-model="UISpeedControls"
             label="Playback Speed controls"
           />
         </v-row>
-        <v-row dense>
+        <v-row density="compact">
           <v-switch
             v-model="UITimeDisplay"
             label="Time Display"
           />
         </v-row>
-        <v-row dense>
+        <v-row density="compact">
           <v-switch
             v-model="UIFrameDisplay"
             label="Frame Number Display"
           />
         </v-row>
-        <v-row dense>
+        <v-row density="compact">
           <v-switch
             v-model="UIImageNameDisplay"
             label="Image Name Display"
           />
         </v-row>
-        <v-row dense>
+        <v-row density="compact">
           <v-switch
             v-model="UILockCamera"
             label="Lock Camera Button"
           />
         </v-row>
-        <v-row dense>
+        <v-row density="compact">
           <v-switch
             v-model="UIResetCamera"
             label="Reset Camera Button"

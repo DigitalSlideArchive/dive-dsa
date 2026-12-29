@@ -1,7 +1,7 @@
 /**
  * @jest-environment jsdom
  */
-/// <reference types="jest" />
+/// <reference types="vitest/globals" />
 import type { Attribute, AttributeRendering } from '../../use/AttributeTypes';
 import type { TypeStyling } from '../../StyleManager';
 import Track from '../../track';

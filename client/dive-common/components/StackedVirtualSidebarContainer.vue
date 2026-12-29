@@ -51,7 +51,7 @@ export default defineComponent({
   <v-card
     v-resize="onResize"
     :width="width"
-    tile
+    rounded="0"
     class="sidebar-virtual d-flex flex-column"
     style="z-index:1;"
   >

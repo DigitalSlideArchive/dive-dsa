@@ -1,5 +1,5 @@
 <script>
-import Vue from 'vue';
+import { defineComponent } from 'vue';
 import { throttle } from 'lodash';
 import * as d3 from 'd3';
 import sampleTimelineValues from './timelineSampling';
@@ -9,7 +9,7 @@ import {
   TIMELINE_TOOLTIP_Z_INDEX,
 } from './timelineTooltip';
 
-export default Vue.extend({
+export default defineComponent({
   name: 'LineChart',
   props: {
     startFrame: {
@@ -117,7 +117,7 @@ export default Vue.extend({
       this.chartTop = this.$refs.chart.offsetTop;
     }
   },
-  beforeDestroy() {
+  beforeUnmount() {
     if (this.lineChartTooltip) {
       this.lineChartTooltip.remove();
       this.lineChartTooltip = null;
@@ -365,13 +365,13 @@ export default Vue.extend({
     <v-tooltip
       v-if="atrributesChart"
       open-delay="100"
-      top
+      location="top"
     >
-      <template #activator="{ on }">
+      <template #activator="{ props }">
         <div
           class="yaxisclick"
           :style="`height: ${clientHeight}px; top:${chartTop}px`"
-          v-on="on"
+          v-bind="props"
           @dblclick="doubleClick"
         />
       </template>
@@ -416,8 +416,7 @@ export default Vue.extend({
         </v-card-text>
         <v-card-actions>
           <v-btn
-            depressed
-            text
+            variant="text"
             @click="cancelRange"
           >
             Cancel

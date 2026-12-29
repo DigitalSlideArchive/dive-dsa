@@ -6,7 +6,7 @@ import { usePrompt } from 'dive-common/vue-utilities/prompt-service';
 import context from 'dive-common/store/context';
 import { useConfiguration } from 'vue-media-annotator/provides';
 import { UISettingsKey } from 'vue-media-annotator/ConfigurationManager';
-import { useRoute } from 'vue-router/composables';
+import { useRoute } from 'vue-router';
 import { injectAggregateController } from '../annotators/useMediaController';
 
 export default defineComponent({
@@ -112,23 +112,38 @@ export default defineComponent({
         disabled: visible(),
       },
     ]"
+    data-testid="controls-bar"
   >
     <v-card
       class="px-4 py-1 controller"
-      tile
+      rounded="0"
     >
-      <v-slider
-        hide-details
-        :min="0"
-        :max="mediaController.maxFrame.value"
-        :value="data.frame"
-        @start="dragHandler.start"
-        @end="dragHandler.end"
-        @input="input"
-      />
-      <v-row no-gutters>
-        <v-col class="pl-1 py-1 grow">
-          <v-row>
+      <!-- Plain wrapper so the test id sits on the slider's box in Vuetify 2 and 3
+        (Vuetify 2's VSlider forwards $attrs to its inner <input>). -->
+      <div data-testid="controls-frame-slider">
+        <v-slider
+          hide-details
+          :min="0"
+          :max="mediaController.maxFrame.value"
+          :model-value="data.frame"
+          @start="dragHandler.start"
+          @end="dragHandler.end"
+          @update:model-value="input"
+        />
+      </div>
+      <v-row
+        class="align-center"
+        data-testid="controls-row"
+        no-gutters
+      >
+        <v-col
+          data-testid="controls-left"
+          class="pl-1 py-1 flex-grow-1"
+        >
+          <v-row
+            class="align-center"
+            no-gutters
+          >
             <slot
               justify="start"
               name="timelineControls"
@@ -137,13 +152,14 @@ export default defineComponent({
         </v-col>
         <v-col
           v-if="getUISetting('UIPlaybackControls')"
-          class="py-1 shrink"
+          data-testid="controls-playback-buttons"
+          class="py-1 flex-grow-0 d-flex align-center"
           style="min-width: 160px;"
         >
           <v-btn
             v-if="getUISetting('UIFrameSkipControls')"
             icon
-            small
+            size="small"
             :title="`(shift+d, shift+left-arrow) back ${skipAmount} frames`"
             @click="skipBack"
           >
@@ -151,7 +167,7 @@ export default defineComponent({
           </v-btn>
           <v-btn
             icon
-            small
+            size="small"
             title="(d, left-arrow) previous frame"
             @click="mediaController.prevFrame"
           >
@@ -160,7 +176,7 @@ export default defineComponent({
           <v-btn
             v-if="!mediaController.playing.value"
             icon
-            small
+            size="small"
             title="(space) Play"
             @click="mediaController.play"
           >
@@ -169,7 +185,7 @@ export default defineComponent({
           <v-btn
             v-else
             icon
-            small
+            size="small"
             title="(space) Pause"
             @click="mediaController.pause"
           >
@@ -177,7 +193,7 @@ export default defineComponent({
           </v-btn>
           <v-btn
             icon
-            small
+            size="small"
             title="(f, right-arrow) next frame"
             @click="mediaController.nextFrame"
           >
@@ -186,7 +202,7 @@ export default defineComponent({
           <v-btn
             v-if="getUISetting('UIFrameSkipControls')"
             icon
-            small
+            size="small"
             :title="`(shift+f, shift+right-arrow) forward ${skipAmount} frames`"
             @click="skipForward"
           >
@@ -194,20 +210,23 @@ export default defineComponent({
           </v-btn>
         </v-col>
         <v-col
-          class="pl-1 py-1"
+          data-testid="controls-middle"
+          class="pl-1 py-1 d-flex align-center"
         >
           <slot name="middle" />
         </v-col>
         <v-col
-          class="pl-1 py-1 shrink d-flex"
-          align="right"
+          data-testid="controls-actions"
+          class="pl-1 py-1 flex-grow-0 d-flex align-center justify-end"
         >
           <v-btn
             v-if="getUISetting('UILockCamera')"
+            data-testid="controls-lock-camera-btn"
             icon
-            small
+            size="small"
             :color="mediaController.lockedCamera.value ? 'primary' : 'default'"
             title="center camera on selected track"
+            variant="text"
             @click="mediaController.toggleLockedCamera"
           >
             <v-icon>
@@ -217,7 +236,7 @@ export default defineComponent({
           <v-btn
             v-if="getUISetting('UIResetCamera')"
             icon
-            small
+            size="small"
             title="(r)eset pan and zoom"
             @click="mediaController.resetZoom"
           >
@@ -225,8 +244,9 @@ export default defineComponent({
           </v-btn>
           <v-btn
             v-if="getUISetting('UIImageEnhancements')"
+            data-testid="controls-image-adjust-btn"
             icon
-            small
+            size="small"
             title="Image Enhancements"
             @click="toggleEnhancements"
           >
@@ -236,7 +256,7 @@ export default defineComponent({
           <v-btn
             v-if="mediaController.cameras.value.length > 1"
             icon
-            small
+            size="small"
             :color="mediaController.cameraSync.value ? 'primary' : 'default'"
             title="Synchronize camera controls"
 

@@ -1,4 +1,4 @@
-/// <reference types="jest" />
+/// <reference types="vitest/globals" />
 import { ref } from 'vue';
 import { binaryMaskToCropped } from 'vue-media-annotator/use/rle';
 import MaskLayer from './maskLayer';

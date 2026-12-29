@@ -1,4 +1,4 @@
-import type { GirderModel } from '@girder/components/src';
+import type { GirderModel } from '@girder/components';
 
 import {
   DatasetMetaMutable, FrameImage, SaveTimelineArgs,
@@ -9,10 +9,6 @@ import { GirderMetadataStatic } from 'platform/web-girder/constants';
 import girderRest from 'platform/web-girder/plugins/girder';
 import { DiveConfiguration } from 'vue-media-annotator/ConfigurationManager';
 import { postProcess } from './rpc.service';
-
-interface HTMLFile extends File {
-  webkitRelativePath?: string;
-}
 
 function getDataset(folderId: string) {
   return girderRest.get<GirderMetadataStatic>(`dive_dataset/${folderId}`);
@@ -112,7 +108,7 @@ function makeViameFolder({
   );
 }
 
-async function importAnnotationFile(parentId: string, path: string, file?: HTMLFile, additive = false, additivePrepend = '', maskLogic: 'replace' | 'merge' = 'merge') {
+async function importAnnotationFile(parentId: string, path: string, file?: File, additive = false, additivePrepend = '', maskLogic: 'replace' | 'merge' = 'merge') {
   if (file === undefined) {
     return false;
   }
@@ -140,9 +136,9 @@ async function importAnnotationFile(parentId: string, path: string, file?: HTMLF
       }
       const final = await postProcess(parentId, skipJobs, false, additive, additivePrepend, maskLogic);
       if ((final.data?.job_ids || []).length) {
-        // Lazy import avoids circular deps with the Vuex store module graph.
-        const { default: store } = await import('platform/web-girder/store');
-        store.dispatch('Jobs/updateJobs');
+        // Lazy import avoids circular deps with the jobs composable module graph.
+        const { useJobs } = await import('platform/web-girder/store/useJobs');
+        useJobs().updateJobs();
       }
       return final.status === 200;
     }

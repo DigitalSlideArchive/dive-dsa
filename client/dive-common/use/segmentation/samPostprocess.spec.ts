@@ -1,4 +1,4 @@
-/// <reference types="jest" />
+/// <reference types="vitest/globals" />
 import { bestCandidate, samPostprocess } from './samPostprocess';
 
 const scores = (...values: number[]) => ({ data: new Float32Array(values) });

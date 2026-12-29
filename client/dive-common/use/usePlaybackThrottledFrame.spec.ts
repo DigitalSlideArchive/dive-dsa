@@ -1,4 +1,4 @@
-/// <reference types="jest" />
+/// <reference types="vitest/globals" />
 import { nextTick, ref } from 'vue';
 import usePlaybackThrottledFrame from './usePlaybackThrottledFrame';
 

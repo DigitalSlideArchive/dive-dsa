@@ -1,7 +1,7 @@
 import girderRest from 'platform/web-girder/plugins/girder';
-import type { JobResponse } from 'vue-girder-slicer-cli-ui/dist/api/girderSlicerApi';
-import type { GirderModelBase } from 'vue-girder-slicer-cli-ui/dist/girderTypes';
-import type { XMLBaseValue } from 'vue-girder-slicer-cli-ui/dist/parser/parserTypes';
+import type { JobResponse } from 'vue-girder-slicer-cli-ui/api/girderSlicerApi';
+import type { GirderModelBase } from 'vue-girder-slicer-cli-ui/girderTypes';
+import type { XMLBaseValue } from 'vue-girder-slicer-cli-ui/parser/parserTypes';
 import { StringKeyObject } from 'vue-media-annotator/BaseAnnotation';
 
 export interface MetadataFilterItem {
@@ -623,11 +623,7 @@ async function processImportedFile(rootId:string, replace = false) {
   );
 }
 
-interface HTMLFile extends File {
-  webkitRelativePath?: string;
-}
-
-async function importMetadataFile(parentId: string, path: string, file?: HTMLFile, replace = false) {
+async function importMetadataFile(parentId: string, path: string, file?: File, replace = false) {
   if (file === undefined) {
     return false as const;
   }

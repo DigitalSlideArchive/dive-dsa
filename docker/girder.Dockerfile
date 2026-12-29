@@ -2,15 +2,18 @@
 # == CLIENT BUILD STAGE ==
 # ========================
 FROM node:24 AS client-builder
-WORKDIR /app
+WORKDIR /repo/client
 SHELL ["/bin/bash", "-c"]
 
 # Install dependencies
-COPY client/package.json client/package-lock.json /app/
+COPY client/package.json client/package-lock.json /repo/client/
 RUN npm ci --no-audit --no-fund
 # Build
-COPY .git/ /app/.git/
-COPY client/ /app/
+COPY .git/ /repo/.git/
+COPY client/ /repo/client/
+# The client compiles the slicer UI from source.
+COPY dive-dsa-slicer/vue-girder-slicer-ui/src/ /repo/dive-dsa-slicer/vue-girder-slicer-ui/src/
+COPY dive-dsa-slicer/vue-girder-slicer-ui/tailwind.config.js dive-dsa-slicer/vue-girder-slicer-ui/index.html dive-dsa-slicer/vue-girder-slicer-ui/package.json /repo/dive-dsa-slicer/vue-girder-slicer-ui/
 RUN npm run build:web
 
 FROM node:20 AS girder-client-builder
@@ -74,8 +77,8 @@ ENV PATH="/opt/dive/local/venv/bin:/usr/local/bin:$PATH"
 COPY --from=ghcr.io/astral-sh/uv:latest /uv /usr/local/bin/uv
 COPY --from=server-builder /opt/dive/local/venv /opt/dive/local/venv
 COPY --from=server-builder /opt/dive/src /opt/dive/src
-COPY --from=client-builder /app/dist/ /opt/dive/clients/dive
-COPY --from=client-builder /app/dist/ /opt/dive/src/dive_server/dive_client
+COPY --from=client-builder /repo/client/dist/ /opt/dive/clients/dive
+COPY --from=client-builder /repo/client/dist/ /opt/dive/src/dive_server/dive_client
 COPY --from=girder-client-builder /app/girder/girder/web/dist/ /opt/dive/clients/girder
 COPY --from=dive-plugin-client-builder /opt/dive/src/dive_server/web_client/dist /opt/dive/clients/dive-plugin-web-client
 COPY --from=dive-plugin-client-builder /opt/dive/src/dive_server/web_client/dist /opt/dive/src/dive_server/web_client/dist

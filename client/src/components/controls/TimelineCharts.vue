@@ -15,6 +15,7 @@ import { TimelineDisplay } from 'vue-media-annotator/ConfigurationManager';
 import { DisplayTrackFilterSettings } from 'vue-media-annotator/use/AttributeTypes';
 import { requiresSelectedTrack } from 'vue-media-annotator/use/displayTrackFilterSettings';
 import TimelineKeySection from './TimelineKeySection.vue';
+import type { EventChartDataBundle } from './useTimelineKeyData';
 import {
   useAttributesFilters, useConfiguration, useSelectedTrackId, useTimelineFilters,
 } from '../../provides';
@@ -48,11 +49,11 @@ export default defineComponent({
       required: true,
     },
     eventChartData: {
-      type: Object as PropType<unknown>,
+      type: Object as PropType<EventChartDataBundle>,
       required: true,
     },
     groupChartData: {
-      type: Object as PropType<unknown>,
+      type: Object as PropType<EventChartDataBundle>,
       required: true,
     },
     currentView: {
@@ -376,9 +377,9 @@ export default defineComponent({
         >
           <v-row
             v-if="timelineList.length > 0 && shouldShowTimelineHeader(timeline)"
-            dense
-            justify="center"
+            density="compact"
             style="max-height: 20px;"
+            class="justify-center"
           >
             <v-spacer />
             <h4 class="timeline-header">

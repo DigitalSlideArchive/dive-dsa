@@ -117,8 +117,11 @@ export default defineComponent({
 </script>
 
 <template>
-  <div class="mx-4">
-    <span class="text-body-2">
+  <div
+    data-testid="context-panel-multicam-tools"
+    class="mx-4"
+  >
+    <span class="text-body-medium">
       Multicam Tools for creating tracks, linking and unlinking tracks
     </span>
     <v-divider class="my-3" />
@@ -127,8 +130,9 @@ export default defineComponent({
       <span> Selected Track: {{ selectedTrackId }}  Frame: {{ frame }}</span>
       <div>
         <div
-          v-for="camera in cameras"
+          v-for="(camera, index) in cameras"
           :key="camera"
+          :data-testid="'multicam-tools-camera-row-' + index"
         >
           <v-row>
             <h2 :class="{ selected: camera === selectedCamera }">
@@ -188,7 +192,7 @@ export default defineComponent({
     </div>
     <div
       v-else
-      class="text-body-2"
+      class="text-body-medium"
     >
       <p>No track selected.</p>
       <p>

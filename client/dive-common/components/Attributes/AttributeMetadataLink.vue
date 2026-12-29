@@ -42,7 +42,7 @@ function isLockedTextDetection(attr: Attribute, excludeKey: string): boolean {
 export default defineComponent({
   name: 'AttributeMetadataLink',
   props: {
-    value: {
+    modelValue: {
       type: Object as PropType<MetadataLinkOptions>,
       default: () => ({
         key: '',
@@ -66,6 +66,7 @@ export default defineComponent({
       default: '',
     },
   },
+  emits: ['update:modelValue'],
   setup(props, { emit }) {
     const { getDiveMetadataRootId } = useHandler();
     const girderRest = useGirderRest();
@@ -80,8 +81,8 @@ export default defineComponent({
     const operationError = ref('');
 
     const mergeEmit = (partial: Partial<MetadataLinkOptions>) => {
-      const current = props.value || { key: '', updateValue: false };
-      emit('input', {
+      const current = props.modelValue || { key: '', updateValue: false };
+      emit('update:modelValue', {
         ...current,
         ...partial,
       });
@@ -157,14 +158,14 @@ export default defineComponent({
     const isMetadataConnected = computed(() => !!getDiveMetadataRootId());
 
     const updateValueModel = computed({
-      get: () => props.value?.updateValue || false,
+      get: () => props.modelValue?.updateValue || false,
       set: (newVal: boolean) => {
         mergeEmit({ updateValue: newVal });
       },
     });
 
     const metadataKeyModel = computed({
-      get: () => props.value?.key || '',
+      get: () => props.modelValue?.key || '',
       set: (newVal: string | null) => {
         const key = newVal != null ? String(newVal) : '';
         mergeEmit({ key });
@@ -172,7 +173,7 @@ export default defineComponent({
     });
 
     const useDynamicKeyModel = computed({
-      get: () => !!props.value?.useDynamicKeyFromAttribute,
+      get: () => !!props.modelValue?.useDynamicKeyFromAttribute,
       set: (enabled: boolean) => {
         if (!enabled) {
           mergeEmit({ useDynamicKeyFromAttribute: false });
@@ -183,7 +184,7 @@ export default defineComponent({
     });
 
     const dynamicKeyAttributeKeyModel = computed({
-      get: () => props.value?.dynamicKeyAttributeKey || '',
+      get: () => props.modelValue?.dynamicKeyAttributeKey || '',
       set: (newVal: string | null) => {
         mergeEmit({
           dynamicKeyAttributeKey: newVal != null ? String(newVal) : '',
@@ -199,7 +200,7 @@ export default defineComponent({
       })));
 
     const selectedDynamicKeySource = computed((): Attribute | null => {
-      const k = props.value?.dynamicKeyAttributeKey;
+      const k = props.modelValue?.dynamicKeyAttributeKey;
       if (!k) {
         return null;
       }
@@ -250,7 +251,7 @@ export default defineComponent({
       if (!showMetadataLinkFields.value || !isMetadataConnected.value) return false;
       if (!isMetadataRootOwnerAdmin.value) return false;
       if (keysLoadState.value !== 'ready') return false;
-      if (!props.value?.useDynamicKeyFromAttribute) return false;
+      if (!props.modelValue?.useDynamicKeyFromAttribute) return false;
       if (!selectedDynamicKeySource.value) return false;
       if (!uniqueCandidateMetadataKeys.value.length) return false;
       return dynamicUnknownKeys.value.length > 0 || dynamicLockedKeys.value.length > 0;
@@ -262,17 +263,17 @@ export default defineComponent({
     );
 
     const useConditionalsModel = computed({
-      get: () => props.value?.useConditionals || false,
+      get: () => props.modelValue?.useConditionals || false,
       set: (enabled: boolean) => {
         if (!enabled) {
           mergeEmit({ useConditionals: false });
           return;
         }
         const next: Partial<MetadataLinkOptions> = { useConditionals: true };
-        if (props.datatype === 'number' && !props.value?.numberConditions) {
+        if (props.datatype === 'number' && !props.modelValue?.numberConditions) {
           next.numberConditions = { mode: 'greater_than', threshold: 0 };
         }
-        if (props.datatype === 'text' && !props.value?.stringConditions) {
+        if (props.datatype === 'text' && !props.modelValue?.stringConditions) {
           next.stringConditions = { mode: 'contains', substring: '' };
         }
         mergeEmit(next);
@@ -287,11 +288,11 @@ export default defineComponent({
     ];
 
     const numberModeModel = computed({
-      get: () => props.value?.numberConditions?.mode ?? 'greater_than',
+      get: () => props.modelValue?.numberConditions?.mode ?? 'greater_than',
       set: (mode: MetadataLinkNumberConditions['mode']) => {
         mergeEmit({
           numberConditions: {
-            ...props.value?.numberConditions,
+            ...props.modelValue?.numberConditions,
             mode,
           },
         });
@@ -299,12 +300,12 @@ export default defineComponent({
     });
 
     const numberThresholdModel = computed({
-      get: () => props.value?.numberConditions?.threshold ?? 0,
+      get: () => props.modelValue?.numberConditions?.threshold ?? 0,
       set: (threshold: number) => {
         mergeEmit({
           numberConditions: {
-            ...props.value?.numberConditions,
-            mode: props.value?.numberConditions?.mode ?? 'greater_than',
+            ...props.modelValue?.numberConditions,
+            mode: props.modelValue?.numberConditions?.mode ?? 'greater_than',
             threshold,
           },
         });
@@ -312,7 +313,7 @@ export default defineComponent({
     });
 
     const stringContainsModel = computed({
-      get: () => props.value?.stringConditions?.substring ?? '',
+      get: () => props.modelValue?.stringConditions?.substring ?? '',
       set: (substring: string) => {
         mergeEmit({
           stringConditions: {
@@ -324,18 +325,18 @@ export default defineComponent({
     });
 
     const showNumberThreshold = computed(() => {
-      const m = props.value?.numberConditions?.mode;
+      const m = props.modelValue?.numberConditions?.mode;
       return m === 'greater_than' || m === 'less_than';
     });
 
-    const trimmedMetadataKey = computed(() => (props.value?.key || '').trim());
+    const trimmedMetadataKey = computed(() => (props.modelValue?.key || '').trim());
 
     const showUnlinkedWarning = computed(
       () => showMetadataLinkFields.value && !isMetadataConnected.value,
     );
 
     const showUnknownKeyWarning = computed(() => {
-      if (props.value?.useDynamicKeyFromAttribute) {
+      if (props.modelValue?.useDynamicKeyFromAttribute) {
         return false;
       }
       if (!showMetadataLinkFields.value || !isMetadataConnected.value) {
@@ -348,7 +349,7 @@ export default defineComponent({
     });
 
     const showLockedKeyWarning = computed(() => {
-      if (props.value?.useDynamicKeyFromAttribute) {
+      if (props.modelValue?.useDynamicKeyFromAttribute) {
         return false;
       }
       if (!showMetadataLinkFields.value || !isMetadataConnected.value) {
@@ -372,7 +373,7 @@ export default defineComponent({
     });
 
     const showCreateOrUnlockButton = computed(() => {
-      if (props.value?.useDynamicKeyFromAttribute) return false;
+      if (props.modelValue?.useDynamicKeyFromAttribute) return false;
       if (!showMetadataLinkFields.value || !isMetadataConnected.value) return false;
       if (!isMetadataRootOwnerAdmin.value) return false;
       if (keysLoadState.value !== 'ready') return false;
@@ -448,7 +449,7 @@ export default defineComponent({
     };
 
     watch(
-      () => [props.value?.key, props.value?.dynamicKeyAttributeKey],
+      () => [props.modelValue?.key, props.modelValue?.dynamicKeyAttributeKey],
       () => {
         operationError.value = '';
       },
@@ -492,11 +493,14 @@ export default defineComponent({
 </script>
 
 <template>
-  <div class="pb-4">
+  <div
+    data-testid="attribute-metadata-link"
+    class="pb-4"
+  >
     <v-alert
       v-if="belongs !== 'detection'"
       type="info"
-      dense
+      density="compact"
     >
       Metadata links are only applied for Detection attributes.
     </v-alert>
@@ -509,22 +513,22 @@ export default defineComponent({
       <v-alert
         v-if="showUnlinkedWarning"
         type="warning"
-        dense
+        density="compact"
         class="mb-2"
       >
         No DIVEMetadata link in this session — key suggestions would appear here if the viewer were opened with a metadata root (for example <code>diveMetadataRootId</code> in the URL).
       </v-alert>
       <v-switch
         v-model="useDynamicKeyModel"
-        dense
+        density="compact"
         class="mt-2"
         label="Use another detection attribute's value as the DIVEMetadata key name"
       />
       <template v-if="useDynamicKeyModel">
         <v-alert
           type="info"
-          dense
-          outlined
+          density="compact"
+          variant="outlined"
           class="mt-2 mb-0"
         >
           Only <strong>text</strong> detection attributes with <strong>locked predefined values</strong> are listed. Each predefined value should be the exact name of a DIVEMetadata field to update.
@@ -533,20 +537,20 @@ export default defineComponent({
           v-model="dynamicKeyAttributeKeyModel"
           class="mt-3"
           :items="dynamicKeyPickerItems"
-          item-text="text"
+          item-title="text"
           item-value="value"
           label="Key source attribute"
           hint="The current value of this attribute on the detection picks which metadata field receives updates."
           persistent-hint
-          outlined
-          dense
+          variant="outlined"
+          density="compact"
           clearable
           hide-details="auto"
         />
         <v-alert
           v-if="useDynamicKeyModel && !dynamicKeyPickerItems.length"
           type="warning"
-          dense
+          density="compact"
           class="mt-2"
         >
           No qualifying attributes found. Add another detection attribute that is text with locked values, or turn off this option and enter a fixed key.
@@ -554,7 +558,7 @@ export default defineComponent({
         <v-alert
           v-else-if="useDynamicKeyModel && !dynamicKeyAttributeKeyModel"
           type="info"
-          dense
+          density="compact"
           class="mt-2"
         >
           Select which attribute supplies the metadata key name.
@@ -562,7 +566,7 @@ export default defineComponent({
         <v-alert
           v-else-if="selectedDynamicKeySource && !uniqueCandidateMetadataKeys.length"
           type="warning"
-          dense
+          density="compact"
           class="mt-2"
         >
           The selected attribute has no predefined values. Add values to that attribute so each can name a metadata key.
@@ -570,7 +574,7 @@ export default defineComponent({
         <v-alert
           v-if="dynamicUnknownKeys.length"
           type="warning"
-          dense
+          density="compact"
           class="mt-2"
         >
           These metadata keys are not in the linked DIVEMetadata yet:
@@ -579,7 +583,7 @@ export default defineComponent({
         <v-alert
           v-if="dynamicLockedKeys.length"
           type="warning"
-          dense
+          density="compact"
           class="mt-2"
         >
           These keys exist but are not editable:
@@ -591,14 +595,14 @@ export default defineComponent({
         >
           <v-switch
             v-model="makeKeyVisible"
-            dense
+            density="compact"
             hide-details
             class="mt-0 pt-0"
             label="Add keys to default visible columns"
           />
           <v-btn
             color="primary"
-            small
+            size="small"
             class="mt-1"
             :loading="creatingOrUnlocking"
             @click="fixAllDynamicMetadataKeys"
@@ -608,7 +612,7 @@ export default defineComponent({
           <v-alert
             v-if="operationError"
             type="error"
-            dense
+            density="compact"
             class="mt-2 mb-0"
           >
             {{ operationError }}
@@ -623,15 +627,15 @@ export default defineComponent({
           label="DIVEMetadata key name"
           hint="Suggestions list editable (unlocked) keys only; you can still type another key name."
           persistent-hint
-          outlined
-          dense
+          variant="outlined"
+          density="compact"
           clearable
           hide-no-data
         />
         <v-alert
           v-if="showUnknownKeyWarning"
           type="warning"
-          dense
+          density="compact"
           class="mt-2"
         >
           This key is not present in the linked DIVEMetadata yet. Create it in DIVEMetadata before relying on updates to succeed.
@@ -639,7 +643,7 @@ export default defineComponent({
         <v-alert
           v-if="showLockedKeyWarning"
           type="warning"
-          dense
+          density="compact"
           class="mt-2"
         >
           This key exists in DIVEMetadata but is not editable (locked). Ask a metadata owner to unlock it or choose an unlocked key.
@@ -650,14 +654,14 @@ export default defineComponent({
         >
           <v-switch
             v-model="makeKeyVisible"
-            dense
+            density="compact"
             hide-details
             class="mt-0 pt-0"
             label="Add key to default visible columns"
           />
           <v-btn
             color="primary"
-            small
+            size="small"
             class="mt-1"
             :loading="creatingOrUnlocking"
             @click="fixMetadataKey"
@@ -667,7 +671,7 @@ export default defineComponent({
           <v-alert
             v-if="operationError"
             type="error"
-            dense
+            density="compact"
             class="mt-2 mb-0"
           >
             {{ operationError }}
@@ -677,7 +681,7 @@ export default defineComponent({
       <v-alert
         v-if="keysLoadState === 'error' && isMetadataConnected"
         type="info"
-        dense
+        density="compact"
         class="mt-2"
       >
         Could not load metadata keys for the linked root. You can still enter a key name manually but make sure it is unlocked and available in the MetadataRoot as an editable key.
@@ -685,19 +689,19 @@ export default defineComponent({
 
       <template v-if="showConditionalSection">
         <v-divider class="my-4" />
-        <div class="text-subtitle-2 mb-2">
+        <div class="text-title-small mb-2">
           Conditional updates
         </div>
         <v-switch
           v-model="useConditionalsModel"
-          dense
+          density="compact"
           label="Only update metadata when conditions are met"
         />
         <v-alert
           v-if="!useConditionalsModel"
           type="info"
-          dense
-          outlined
+          density="compact"
+          variant="outlined"
           class="mb-0"
         >
           The linked metadata key is updated on every change to this attribute.
@@ -707,19 +711,19 @@ export default defineComponent({
             <v-select
               v-model="numberModeModel"
               :items="numberModeItems"
-              item-text="text"
+              item-title="text"
               item-value="value"
               label="When to update"
-              outlined
-              dense
+              variant="outlined"
+              density="compact"
               hide-details="auto"
               class="mb-2"
             />
             <v-alert
               v-if="numberModeModel === 'min'"
               type="info"
-              dense
-              outlined
+              density="compact"
+              variant="outlined"
               class="mb-2"
             >
               Updates only when the new attribute value is <strong>less than</strong> the value currently stored in the linked metadata key for this dataset. If the key has no numeric value yet, the next change is written.
@@ -727,8 +731,8 @@ export default defineComponent({
             <v-alert
               v-if="numberModeModel === 'max'"
               type="info"
-              dense
-              outlined
+              density="compact"
+              variant="outlined"
               class="mb-2"
             >
               Updates only when the new attribute value is <strong>greater than</strong> the value currently stored in the linked metadata key for this dataset. If the key has no numeric value yet, the next change is written.
@@ -742,8 +746,8 @@ export default defineComponent({
                 ? 'Update runs when the value is greater than this number.'
                 : 'Update runs when the value is less than this number.'"
               persistent-hint
-              outlined
-              dense
+              variant="outlined"
+              density="compact"
             />
           </template>
           <template v-else-if="datatype === 'text'">
@@ -752,8 +756,8 @@ export default defineComponent({
               label="Contains"
               hint="Update runs only when the attribute text includes this substring."
               persistent-hint
-              outlined
-              dense
+              variant="outlined"
+              density="compact"
             />
           </template>
         </template>
@@ -761,8 +765,8 @@ export default defineComponent({
       <v-alert
         v-else-if="showMetadataLinkFields && datatype === 'boolean'"
         type="info"
-        dense
-        outlined
+        density="compact"
+        variant="outlined"
         class="mt-4 mb-0"
       >
         Boolean attributes always push every value change to the linked metadata key (no conditional rules).

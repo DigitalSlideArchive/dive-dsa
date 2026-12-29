@@ -1,5 +1,5 @@
 <template>
-  <v-app>
+  <v-app data-testid="girder-app">
     <router-view />
   </v-app>
 </template>
@@ -10,8 +10,9 @@ import {
   DatasetMeta, DatasetMetaMutable, provideApi,
 } from 'dive-common/apispec';
 import { DiveConfiguration } from 'vue-media-annotator/ConfigurationManager';
-import { useStore } from 'platform/web-girder/store/types';
-import { useRoute } from 'vue-router/composables';
+import { useDataset } from 'platform/web-girder/store/useDataset';
+import { useLocation } from 'platform/web-girder/store/useLocation';
+import { useRoute } from 'vue-router';
 import {
   saveMetadata,
   saveAttributes,
@@ -33,16 +34,17 @@ export default defineComponent({
   name: 'App',
   components: {},
   setup() {
-    const store = useStore();
+    const { load } = useDataset();
+    const { setLocationFromRoute } = useLocation();
     const route = useRoute();
     async function loadMetadata(datasetId: string): Promise<{
       metadata: DatasetMeta & DatasetMetaMutable;
     diveConfig: DiveConfiguration;
     }> {
-      return store.dispatch('Dataset/load', datasetId);
+      return load(datasetId);
     }
 
-    store.dispatch('Location/setLocationFromRoute', route);
+    setLocationFromRoute(route);
 
     provideApi({
       loadDetections,

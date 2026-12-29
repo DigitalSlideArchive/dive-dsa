@@ -41,35 +41,35 @@ export default defineComponent({
 </script>
 
 <template>
-  <v-card>
+  <v-card data-testid="uisettings-track-details">
     <v-card-title>Track Details</v-card-title>
     <v-card-text>
       <div>
-        <v-row dense>
+        <v-row density="compact">
           <v-switch
             v-model="UITrackBrowser"
             label="Track Browser Controls"
           />
         </v-row>
-        <v-row dense>
+        <v-row density="compact">
           <v-switch
             v-model="UITrackMerge"
             label="Track Merging"
           />
         </v-row>
-        <v-row dense>
+        <v-row density="compact">
           <v-switch
             v-model="UIConfidencePairs"
             label="Confidence Pairs Viewer"
           />
         </v-row>
-        <v-row dense>
+        <v-row density="compact">
           <v-switch
             v-model="UITrackAttributes"
             label="Track Attributes"
           />
         </v-row>
-        <v-row dense>
+        <v-row density="compact">
           <v-switch
             v-model="UIDetectionAttributes"
             label="Detection Attributes"

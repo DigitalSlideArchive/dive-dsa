@@ -1,9 +1,11 @@
-/* disabled this rule for Vue.prototype.FOO = */
-/* eslint-disable no-param-reassign,func-names */
-
-import { VueConstructor, watch } from 'vue';
-import Vuetify from 'vuetify/lib';
+import {
+  createApp, watch, type App, type ComponentPublicInstance,
+} from 'vue';
+import type { createVuetify } from 'vuetify';
+import vMousetrap from 'dive-common/vue-utilities/v-mousetrap';
 import Prompt from './Prompt.vue';
+
+type VuetifyInstance = ReturnType<typeof createVuetify>;
 
 export interface PromptParams {
   title: string;
@@ -23,10 +25,15 @@ class PromptService {
   // eslint-disable-next-line @typescript-eslint/no-explicit-any
   private component: any;
 
-  constructor(Vue: VueConstructor, vuetify: Vuetify) {
-    const PromptComponent = Vue.extend({ vuetify, ...Prompt });
-    const component = new PromptComponent();
-    this.component = component;
+  private mountEl: HTMLElement;
+
+  /** The prompt is its own small app, sharing the main app's Vuetify instance. */
+  constructor(vuetify: VuetifyInstance) {
+    this.mountEl = document.createElement('div');
+    const app = createApp(Prompt);
+    app.use(vuetify);
+    app.use(vMousetrap);
+    this.component = app.mount(this.mountEl);
   }
 
   set(
@@ -84,7 +91,7 @@ class PromptService {
           maxWidth,
         );
       } else {
-        const unwatch = watch(this.component.show, () => {
+        const unwatch = watch(() => this.component.show, () => {
           unwatch();
           this.set(
             title,
@@ -136,7 +143,7 @@ class PromptService {
         );
         return this.component.value;
       }
-      const unwatch = watch(this.component.show, () => {
+      const unwatch = watch(() => this.component.show, () => {
         unwatch();
         this.set(title, text, positiveButton, negativeButton, confirm, resolve, valueType);
         return null;
@@ -158,7 +165,7 @@ class PromptService {
   }
 
   mount(element: HTMLElement): void {
-    this.component.$mount(element);
+    element.appendChild(this.mountEl);
   }
 }
 
@@ -178,20 +185,25 @@ export function usePrompt() {
   };
 }
 
-export default function (vuetify: Vuetify) {
-  return function install(Vue: VueConstructor) {
-    // in vue 3 should use provide instead of singleton
-    promptService = new PromptService(Vue, vuetify);
+export default function promptServicePlugin(vuetify: VuetifyInstance) {
+  return {
+    install(app: App) {
+      // in vue 3 should use provide instead of singleton
+      promptService = new PromptService(vuetify);
 
-    Vue.prototype.$promptAttach = function () {
-      const div = document.createElement('div');
-      // Mount outside the app tree so dialogs are not affected by app layout
-      // (overflow / sticky / transform containing blocks).
-      document.body.appendChild(div);
-      if (promptService) {
-        promptService.mount(div);
-      }
-      return this;
-    };
+      // eslint-disable-next-line no-param-reassign
+      app.config.globalProperties.$promptAttach = function promptAttach(
+        this: ComponentPublicInstance,
+      ) {
+        const div = document.createElement('div');
+        // Mount outside the app tree so dialogs are not affected by app layout
+        // (overflow / sticky / transform containing blocks).
+        document.body.appendChild(div);
+        if (promptService) {
+          promptService.mount(div);
+        }
+        return this;
+      };
+    },
   };
 }

@@ -10,7 +10,7 @@ import { useTrackStyleManager } from '../provides';
 export default defineComponent({
   name: 'DisplayTrackFilterSettingsEditor',
   props: {
-    value: {
+    modelValue: {
       type: Object as PropType<DisplayTrackFilterSettings>,
       required: true,
     },
@@ -19,12 +19,13 @@ export default defineComponent({
       required: true,
     },
   },
+  emits: ['update:modelValue'],
   setup(props, { emit }) {
     const typeStylingRef = useTrackStyleManager().typeStyling;
 
     const displaySettings = computed({
-      get: () => props.value,
-      set: (val: DisplayTrackFilterSettings) => emit('input', val),
+      get: () => props.modelValue,
+      set: (val: DisplayTrackFilterSettings) => emit('update:modelValue', val),
     });
 
     const deleteChip = (item: string) => {
@@ -45,8 +46,8 @@ export default defineComponent({
 </script>
 
 <template>
-  <div>
-    <v-row dense>
+  <div data-testid="tracklist-settings-content">
+    <v-row density="compact">
       <v-radio-group
         v-model="displaySettings.display"
         class="pr-2"
@@ -76,15 +77,15 @@ export default defineComponent({
         :items="types"
         multiple
         clearable
-        deletable-chips
+        closable-chips
         chips
         label="Filter Types"
         class="mx-2"
         style="max-width:250px"
       >
-        <template #selection="{ item }">
+        <template #chip="{ item }">
           <v-chip
-            close
+            closable
             :color="typeStylingRef.color(item)"
             text-color="gray"
             @click:close="deleteChip(item)"

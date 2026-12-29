@@ -16,7 +16,7 @@ import {
 import { SwimlaneAttribute, SwimlaneData, SwimlaneGraph } from 'vue-media-annotator/use/AttributeTypes';
 import { getDisplayTrackId } from 'vue-media-annotator/use/displayTrackFilterSettings';
 import { mdiArrowLeftRightBold } from '@mdi/js';
-import { useStore } from 'platform/web-girder/store/types';
+import { useUser } from 'platform/web-girder/store/useUser';
 import { injectAggregateController } from '../annotators/useMediaController';
 import BodyPortal from './BodyPortal.vue';
 import { timelineTooltipStyle } from './timelineTooltip';
@@ -70,7 +70,7 @@ export default defineComponent({
     const attributes = useAttributes();
     const cameraStore = useCameraStore();
     const selectedTrackIdRef = useSelectedTrackId();
-    const store = useStore();
+    const { user } = useUser();
     const chartTop = ref(0);
     const x = ref<any>(null);
     const tooltip: Ref<null | {
@@ -109,7 +109,7 @@ export default defineComponent({
     function getAttributeUser({ name, belongs }: { name: string; belongs: 'track' | 'detection' }) {
       const attribute = attributes.value.find((attr) => attr.name === name && attr.belongs === belongs);
       if (attribute?.user) {
-        return store.state.User.user?.login || null;
+        return user.value?.login || null;
       }
       return null;
     }
@@ -799,19 +799,19 @@ export default defineComponent({
   <div style="position: relative;" :class="hoveredState">
     <div
       ref="chart"
-      class="event-chart"
+      class="swimlane-chart"
       :style="`height: ${clientHeight - 10}px;`"
       @mousewheel.prevent
       @scroll="recordScroll"
       @mouseleave="mouseout"
       @mouseout="mouseout"
     >
-      <v-tooltip open-delay="100" top>
-        <template #activator="{ on }">
+      <v-tooltip open-delay="100" location="top">
+        <template #activator="{ props }">
           <div
             class="yaxisclick"
             :style="`height: ${clientHeight - 10}px !important; top:${chartTop}px`"
-            v-on="on"
+            v-bind="props"
             @click="showSymbols = !showSymbols; update()"
           />
         </template>
@@ -822,7 +822,7 @@ export default defineComponent({
         <canvas ref="overlayCanvas" class="swimlane-overlay" />
       </div>
     </div>
-    <body-portal v-if="tooltipComputed && (tooltipComputed.subDisplay?.length ? tooltipComputed.subDisplay.length < 50 : true)">
+    <body-portal v-if="tooltipComputed && String(tooltipComputed.subDisplay ?? '').length < 50">
       <div
         class="tooltip"
         :style="tooltipComputed.style"
@@ -853,7 +853,7 @@ export default defineComponent({
 </template>
 
 <style lang="scss">
-.event-chart {
+.swimlane-chart {
   position: relative;
   height: calc(100% - 10px);
   margin: 0px 0;

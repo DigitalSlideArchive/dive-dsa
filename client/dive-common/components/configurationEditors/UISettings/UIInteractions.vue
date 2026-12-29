@@ -30,17 +30,17 @@ export default defineComponent({
 </script>
 
 <template>
-  <v-card>
+  <v-card data-testid="uisettings-interactions">
     <v-card-title>Context Bar (Right side) Settings</v-card-title>
     <v-card-text>
       <div>
-        <v-row dense>
+        <v-row density="compact">
           <v-switch
             v-model="UISelection"
             label="UI Selecting/Deselecting"
           />
         </v-row>
-        <v-row dense>
+        <v-row density="compact">
           <v-switch
             v-model="UIEditing"
             label="UI Editing Annotations"

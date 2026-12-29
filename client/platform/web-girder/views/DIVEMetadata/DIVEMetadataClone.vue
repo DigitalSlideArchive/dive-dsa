@@ -2,11 +2,11 @@
 import {
   computed, defineComponent, Ref, ref, PropType,
 } from 'vue';
-import { GirderFileManager, GirderModelType } from '@girder/components/src';
+import { GirderFileManager, GirderModelType } from '@girder/components';
 import useRequest from 'dive-common/use/useRequest';
 import { RootlessLocationType } from 'platform/web-girder/store/types';
 import { useGirderRest } from 'platform/web-girder/plugins/girder';
-import { useRouter } from 'vue-router/composables';
+import { useRouter } from 'vue-router';
 import { DIVEMetadataFilter, createDiveMetadataClone } from 'platform/web-girder/api/divemetadata.service';
 
 export default defineComponent({
@@ -60,7 +60,7 @@ export default defineComponent({
 </script>
 
 <template>
-  <v-card>
+  <v-card data-testid="dialog-metadata-clone-card">
     <v-divider />
     <v-card-title>
       Create a new clone
@@ -69,7 +69,7 @@ export default defineComponent({
       <v-alert
         v-if="cloneError"
         type="error"
-        dismissible
+        closable
       >
         {{ cloneError }}
       </v-alert>
@@ -77,8 +77,9 @@ export default defineComponent({
       to edit annotations and run pipelines on the cloned datasets.  This operation does not
       copy, but instead directly references the source media.
       <v-card
-        outlined
+        border
         flat
+        class="girder-data-browser-snippet"
       >
         <GirderFileManager
           new-folder-enabled
@@ -91,8 +92,8 @@ export default defineComponent({
             <v-chip
               v-if="(item.meta && item.meta.annotate)"
               color="white"
-              x-small
-              outlined
+              size="x-small"
+              variant="outlined"
               class="mx-3"
             >
               dataset
@@ -101,12 +102,13 @@ export default defineComponent({
         </GirderFileManager>
       </v-card>
       <v-btn
-        depressed
+        variant="flat"
         block
         color="primary"
         class="mt-4"
         :loading="cloneLoading"
         :disabled="!locationIsFolder || cloneLoading"
+        data-testid="metadata-clone-confirm-btn"
         @click="doClone"
       >
         <span v-if="!locationIsFolder">

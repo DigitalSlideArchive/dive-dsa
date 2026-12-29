@@ -56,17 +56,18 @@ export default defineComponent({
 <template>
   <v-expansion-panels
     v-model="panelExpanded"
+    data-testid="customui-track-list"
     flat
     class="custom-ui-track-list mb-3"
   >
     <v-expansion-panel>
-      <v-expansion-panel-header class="py-2">
+      <v-expansion-panel-title class="py-2">
         <span>{{ resolvedSettings.title }} ({{ filteredTracks.length }})</span>
-      </v-expansion-panel-header>
-      <v-expansion-panel-content>
+      </v-expansion-panel-title>
+      <v-expansion-panel-text>
         <p
           v-if="!resolvedSettings.typeFilter.length"
-          class="text-caption grey--text mb-2"
+          class="text-body-small text-grey mb-2"
         >
           Configure track types in Custom UI settings to populate this list.
         </p>
@@ -75,8 +76,9 @@ export default defineComponent({
           :style="{ maxHeight: `${resolvedSettings.maxHeight}px` }"
         >
           <div
-            v-for="entry in filteredTracks"
+            v-for="(entry, index) in filteredTracks"
             :key="entry.trackId"
+            :data-testid="'customui-track-row-' + index"
             class="custom-ui-track-list__row d-flex align-center"
             :class="{
               'custom-ui-track-list__row--selected': isSelected(entry.trackId),
@@ -103,7 +105,7 @@ export default defineComponent({
               </span>
               <span
                 v-if="resolvedSettings.display.showFrameRange"
-                class="custom-ui-track-list__frames text-caption grey--text"
+                class="custom-ui-track-list__frames text-body-small text-grey"
               >
                 f:{{ entry.track.begin }}–{{ entry.track.end }}
               </span>
@@ -115,30 +117,31 @@ export default defineComponent({
               <v-btn
                 v-if="resolvedSettings.actions.edit"
                 icon
-                x-small
+                size="x-small"
                 :disabled="readOnlyMode"
                 @click="editTrack(entry.trackId)"
               >
-                <v-icon small>
+                <v-icon size="small">
                   mdi-pencil
                 </v-icon>
               </v-btn>
               <v-btn
                 v-if="resolvedSettings.actions.delete"
                 icon
-                x-small
+                size="x-small"
                 color="error"
                 :disabled="readOnlyMode"
+                variant="text"
                 @click="deleteTrack(entry.trackId)"
               >
-                <v-icon small>
+                <v-icon size="small">
                   mdi-delete
                 </v-icon>
               </v-btn>
             </div>
           </div>
         </div>
-      </v-expansion-panel-content>
+      </v-expansion-panel-text>
     </v-expansion-panel>
   </v-expansion-panels>
 </template>

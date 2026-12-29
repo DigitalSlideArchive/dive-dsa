@@ -4,6 +4,7 @@ on:
   push:
     branches:
       - main
+      - vue3-migration
 jobs:
   build-and-test:
     defaults:
@@ -31,16 +32,47 @@ jobs:
       name: Lint
       if: ${{ matrix.target == 'web' }}
       run: npm run lint
-    - 
+    -
+      name: Typecheck
+      if: ${{ matrix.target == 'web' }}
+      run: npm run typecheck
+    -
       name: Run tests
       if: ${{ matrix.target == 'web' }}
-      run: npm test -- --collect-coverage
+      run: npm test
     -
       name: Build Web
       if: ${{ matrix.target == 'web' }}
       run: npm run build:web
       env:
         SENTRY_AUTH_TOKEN: ${{ github.ref == 'refs/heads/main' && secrets.SENTRY_AUTH_TOKEN || '' }}
+  layout-check:
+    name: Layout Check
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: client
+    steps:
+    - uses: actions/checkout@v3
+    - uses: actions/setup-node@v6
+      with:
+        node-version: '24'
+        cache: npm
+        cache-dependency-path: client/package-lock.json
+    - name: npm install
+      run: npm ci
+    - name: Install Chromium
+      run: npx playwright install --with-deps chromium
+    - name: Typecheck layout check
+      run: npx tsc -p layout-check/tsconfig.json
+    - name: Run layout check
+      run: npm run layout:check
+    - name: Upload layout report
+      if: failure()
+      uses: actions/upload-artifact@v4
+      with:
+        name: layout-report
+        path: client/layout-check/report
   test-server:
     name: Server Tests
     runs-on: ubuntu-latest

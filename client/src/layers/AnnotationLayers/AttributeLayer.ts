@@ -145,13 +145,14 @@ export function defaultFormatter(
     const context = getMeasureContext();
     const isRendered = (item: Attribute) => {
       if (item.render) {
-        if (!item.render.typeFilter.includes('all')) {
-          return item.render.typeFilter.includes(annotation.styleType[0]);
+        const typeFilter = item.render.typeFilter || [];
+        if (typeFilter.length && !typeFilter.includes('all')) {
+          return typeFilter.includes(annotation.styleType[0]);
         }
         if (item.render.selected && !annotation.selected) {
           return false;
         }
-        if (item.render.typeFilter.includes('all')) {
+        if (!typeFilter.length || typeFilter.includes('all')) {
           return true;
         }
       }
@@ -279,7 +280,8 @@ export function defaultFormatter(
           // eslint-disable-next-line no-continue
           continue;
         }
-        if (!currentRender.typeFilter.includes('all') && !currentRender.typeFilter.includes(annotation.track.getType()[0])) {
+        const currentTypeFilter = currentRender.typeFilter || [];
+        if (currentTypeFilter.length && !currentTypeFilter.includes('all') && !currentTypeFilter.includes(annotation.track.getType()[0])) {
           // eslint-disable-next-line no-continue
           continue;
         }

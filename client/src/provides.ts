@@ -101,7 +101,8 @@ const ProgressSymbol = Symbol('progress');
 type ProgressType = Readonly<{ loaded: boolean }>;
 
 const RevisionIdSymbol = Symbol('revisionId');
-type RevisionIdType = Readonly<Ref<number>>;
+/** undefined when no revision is selected. */
+type RevisionIdType = Readonly<Ref<number | undefined>>;
 
 const LatestRevisionIdSymbol = Symbol('latestRevisionId');
 type LatestRevisionIdType = Readonly<Ref<number>>;

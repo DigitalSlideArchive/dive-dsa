@@ -65,39 +65,39 @@ export default defineComponent({
 </script>
 
 <template>
-  <v-card>
+  <v-card data-testid="uisettings-toolbar">
     <v-card-title> Top Bar UI Settings</v-card-title>
     <v-card-text>
       <div>
-        <v-row dense>
+        <v-row density="compact">
           <v-switch
             v-model="UIEditingInfo"
             label="Editing/Selection Info"
           />
         </v-row>
-        <v-row dense>
+        <v-row density="compact">
           <v-select
             v-model="UIEditingTypes"
             multiple
             :items="editVisTypes"
             label="Editing Types"
             chips
-            deletable-chips
+            closable-chips
             clearable
           />
         </v-row>
-        <v-row dense>
+        <v-row density="compact">
           <v-select
             v-model="UIVisibility"
             multiple
             :items="visTypes"
             label="Visibile Types"
             chips
-            deletable-chips
+            closable-chips
             clearable
           />
         </v-row>
-        <v-row dense>
+        <v-row density="compact">
           <v-switch
             v-model="UITrackTrails"
             label="Track Trails"

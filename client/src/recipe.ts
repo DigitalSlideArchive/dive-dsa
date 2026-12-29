@@ -5,7 +5,8 @@
  * Recipes can be activated by hotkeys or UI externally.
  * Recipes will usually deactivate themselves when the recipe is complete.
  */
-import Vue, { Ref } from 'vue';
+import { Ref } from 'vue';
+import type EventBus from 'dive-common/utils/eventBus';
 
 import { Mousetrap } from './types';
 import Track from './track';
@@ -30,7 +31,7 @@ interface Recipe {
   toggleable: Ref<boolean>;
   /** Hotkey for the toolbar button; defaults to the button's position. */
   hotkey?: string;
-  bus: Vue;
+  bus: EventBus;
   update: (
     mode: 'in-progress' | 'editing',
     frameNum: number,

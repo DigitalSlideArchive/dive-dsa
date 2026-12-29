@@ -1,4 +1,4 @@
-/// <reference types="jest" />
+/// <reference types="vitest/globals" />
 import { findQuadMedia, mediaReady } from './frameCapture';
 
 const featureLayer = (data: unknown[]) => ({ features: () => [{ data: () => data }] });

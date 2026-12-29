@@ -1,5 +1,5 @@
 import girderRest from 'platform/web-girder/plugins/girder';
-import type { GirderJob } from '@girder/components/src';
+import type { GirderJob } from 'platform/web-girder/components/job/status';
 
 function postProcess(folderId: string, skipJobs = false, skipTranscoding = false, additive = false, additivePrepend = '', maskLogic: 'replace' | 'merge' = 'merge') {
   return girderRest.post(`dive_rpc/postprocess/${folderId}`, null, {

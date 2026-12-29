@@ -21,11 +21,101 @@
       ],
       "platform": [
         "platform/*"
+      ],
+      "vue-girder-slicer-cli-ui": [
+        "../dive-dsa-slicer/vue-girder-slicer-ui/src/index.ts"
+      ],
+      "vue-girder-slicer-cli-ui/*": [
+        "../dive-dsa-slicer/vue-girder-slicer-ui/src/*"
+      ],
+      "@girder/components": [
+        "node_modules/@girder/components/src/index.d.ts"
+      ],
+      "@jamescoyle/vue-icon": [
+        "node_modules/@jamescoyle/vue-icon",
+        "node_modules/@types/@jamescoyle/vue-icon"
+      ],
+      "@jamescoyle/vue-icon/*": [
+        "node_modules/@jamescoyle/vue-icon/*",
+        "node_modules/@types/@jamescoyle/vue-icon/*"
+      ],
+      "@mdi/js": [
+        "node_modules/@mdi/js",
+        "node_modules/@types/@mdi/js"
+      ],
+      "@mdi/js/*": [
+        "node_modules/@mdi/js/*",
+        "node_modules/@types/@mdi/js/*"
+      ],
+      "@vueuse/components": [
+        "node_modules/@vueuse/components",
+        "node_modules/@types/@vueuse/components"
+      ],
+      "@vueuse/components/*": [
+        "node_modules/@vueuse/components/*",
+        "node_modules/@types/@vueuse/components/*"
+      ],
+      "axios": [
+        "node_modules/axios",
+        "node_modules/@types/axios"
+      ],
+      "axios/*": [
+        "node_modules/axios/*",
+        "node_modules/@types/axios/*"
+      ],
+      "jquery": [
+        "node_modules/jquery",
+        "node_modules/@types/jquery"
+      ],
+      "jquery/*": [
+        "node_modules/jquery/*",
+        "node_modules/@types/jquery/*"
+      ],
+      "js-cookie": [
+        "node_modules/js-cookie",
+        "node_modules/@types/js-cookie"
+      ],
+      "js-cookie/*": [
+        "node_modules/js-cookie/*",
+        "node_modules/@types/js-cookie/*"
+      ],
+      "lodash": [
+        "node_modules/lodash",
+        "node_modules/@types/lodash"
+      ],
+      "lodash/*": [
+        "node_modules/lodash/*",
+        "node_modules/@types/lodash/*"
+      ],
+      "qs": [
+        "node_modules/qs",
+        "node_modules/@types/qs"
+      ],
+      "qs/*": [
+        "node_modules/qs/*",
+        "node_modules/@types/qs/*"
+      ],
+      "underscore": [
+        "node_modules/underscore",
+        "node_modules/@types/underscore"
+      ],
+      "underscore/*": [
+        "node_modules/underscore/*",
+        "node_modules/@types/underscore/*"
+      ],
+      "vue": [
+        "node_modules/vue",
+        "node_modules/@types/vue"
+      ],
+      "vue/*": [
+        "node_modules/vue/*",
+        "node_modules/@types/vue/*"
       ]
     },
     "lib": [
       "esnext",
-      "dom"
+      "dom",
+      "dom.iterable"
     ]
   },
   "include": [
@@ -36,7 +126,8 @@
     "src/**/*.ts",
     "src/@types/**/*.d.ts",
     "src/**/*.vue",
-    "tests/**/*.ts"
+    "tests/**/*.ts",
+    "../dive-dsa-slicer/vue-girder-slicer-ui/src/@types/*.d.ts"
   ],
   "exclude": [
     "node_modules"

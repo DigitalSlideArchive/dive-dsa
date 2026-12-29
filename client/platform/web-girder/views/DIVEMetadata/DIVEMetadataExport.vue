@@ -42,17 +42,15 @@ export default defineComponent({
 <template>
   <div>
     <v-menu
-      offset-y
-      offset-x
-      nudge-left="90"
+      location="bottom end"
       open-on-hover
       open-delay="250"
       close-delay="500"
     >
-      <template #activator="{ on, attrs }">
+      <template #activator="{ props }">
         <v-btn
-          v-bind="attrs"
-          v-on="on"
+
+          v-bind="props"
 
           @click="exportMetadata"
         >
@@ -62,22 +60,21 @@ export default defineComponent({
           </span>
         </v-btn>
       </template>
-      <v-card outlined>
+      <v-card
+        border
+        data-testid="metadata-export-menu"
+      >
         <v-card-title>Export Format</v-card-title>
-        <v-list dense>
+        <v-list density="compact">
           <v-list-item
             @click="format = 'json'"
           >
-            <v-list-item-content>
-              <v-list-item-title>JSON</v-list-item-title>
-            </v-list-item-content>
+            <v-list-item-title>JSON</v-list-item-title>
           </v-list-item>
           <v-list-item
             @click="format = 'csv'"
           >
-            <v-list-item-content>
-              <v-list-item-title>CSV</v-list-item-title>
-            </v-list-item-content>
+            <v-list-item-title>CSV</v-list-item-title>
           </v-list-item>
         </v-list>
       </v-card>

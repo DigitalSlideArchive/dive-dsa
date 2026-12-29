@@ -1,7 +1,7 @@
 /**
  * @jest-environment jsdom
  */
-/// <reference types="jest" />
+/// <reference types="vitest/globals" />
 
 describe('textMeasure', () => {
   afterEach(() => {

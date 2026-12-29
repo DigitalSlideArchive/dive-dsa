@@ -1,14 +1,15 @@
 /**
  * @jest-environment jsdom
  */
-/// <reference types="jest" />
+/// <reference types="vitest/globals" />
 /*
  * Point-click segmentation as driven through the mode manager: previews on the
  * selected detection, restoring on reset/cancel, and what happens on confirm.
  */
-import Vue, { ref, shallowRef } from 'vue';
-// eslint-disable-next-line import/no-extraneous-dependencies
-import { mount } from '@vue/test-utils';
+import {
+  defineComponent, h, ref, shallowRef,
+} from 'vue';
+import { mount } from 'vue-media-annotator/testing/testUtils';
 import CameraStore from 'vue-media-annotator/CameraStore';
 import TrackFilterControls from 'vue-media-annotator/TrackFilterControls';
 import GroupFilterControls from 'vue-media-annotator/GroupFilterControls';
@@ -22,10 +23,10 @@ import useModeManager from './useModeManager';
 
 const mockPrompt = jest.fn();
 // The real service mounts a .vue dialog.
-jest.mock('dive-common/vue-utilities/prompt-service', () => ({
+vi.mock('dive-common/vue-utilities/prompt-service', () => ({
   usePrompt: () => ({ prompt: mockPrompt, inputValue: jest.fn() }),
 }));
-jest.mock('platform/web-girder/api/divemetadata.service', () => ({
+vi.mock('platform/web-girder/api/divemetadata.service', () => ({
   deleteDiveDatasetMetadataKey: jest.fn(),
   setDiveDatasetMetadataKey: jest.fn(),
 }));
@@ -67,7 +68,7 @@ function setup() {
   const polygonRecipe = new PolygonBase();
   const recipes = [polygonRecipe, new HeadTail(), segmentation];
   let manager!: ReturnType<typeof useModeManager>;
-  const wrapper = mount(Vue.extend({
+  const wrapper = mount(defineComponent({
     setup() {
       manager = useModeManager({
         cameraStore,
@@ -80,7 +81,7 @@ function setup() {
       });
       return {};
     },
-    render(h) { return h('div'); },
+    render() { return h('div'); },
   }));
   const { trackStore } = cameraStore.camMap.value.get('singleCam')!;
   return {

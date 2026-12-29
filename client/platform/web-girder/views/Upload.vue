@@ -1,7 +1,8 @@
 <script lang='ts'>
 import {
-  defineComponent, Ref, ref, computed,
+  defineComponent, PropType, Ref, ref, computed,
 } from 'vue';
+import type { AxiosError } from 'axios';
 import {
   ImageSequenceType, VideoType, DefaultVideoFPS, FPSOptions,
   inputAnnotationFileTypes, websafeVideoTypes, otherVideoTypes,
@@ -12,12 +13,13 @@ import {
 } from 'platform/web-girder/constants';
 import ImportButton from 'dive-common/components/ImportButton.vue';
 import ImportMultiCamDialog from 'dive-common/components/ImportMultiCamDialog.vue';
-import { DatasetType, MultiCamImportArgs } from 'dive-common/apispec';
+import { DatasetType, MediaImportResponse, MultiCamImportArgs } from 'dive-common/apispec';
 import { validateUploadGroup } from 'platform/web-girder/api';
 import { openFromDisk } from 'platform/web-girder/utils';
 import { usePrompt } from 'dive-common/vue-utilities/prompt-service';
 import { getResponseError } from 'vue-media-annotator/utils';
 import { clientSettings } from 'dive-common/store/settings';
+import type { LocationType } from '../store/types';
 import UploadGirder from './UploadGirder.vue';
 
 export interface InteralFiles {
@@ -53,7 +55,7 @@ export default defineComponent({
   components: { ImportButton, ImportMultiCamDialog, UploadGirder },
   props: {
     location: {
-      type: Object,
+      type: Object as PropType<LocationType>,
       required: true,
     },
   },
@@ -61,7 +63,7 @@ export default defineComponent({
     const preUploadErrorMessage: Ref<string | null> = ref(null);
     const pendingUploads: Ref<PendingUpload[]> = ref([]);
     const stereo = ref(false);
-    const multiCamOpenType = ref('image-sequence');
+    const multiCamOpenType: Ref<'image-sequence' | 'video'> = ref('image-sequence');
     const importMultiCamDialog = ref(false);
     const girderUpload: Ref<null | GirderUpload> = ref(null);
     const { prompt } = usePrompt();
@@ -203,7 +205,7 @@ export default defineComponent({
               addPendingZipUpload(name, processed.fullList);
             }
           } catch (err) {
-            preUploadErrorMessage.value = err.response?.data?.message || err;
+            preUploadErrorMessage.value = getResponseError(err as AxiosError);
           }
         }
       }
@@ -225,9 +227,9 @@ export default defineComponent({
     };
     // TODO:  Implementation of initialization organization of multiCam files into a return
     // of the MediaImportResponse defined in ImportMultiCamDialog.vue
-    const multiCamImportCheck = (files: string[]) => ({
+    const multiCamImportCheck = async (path: string): Promise<MediaImportResponse> => ({
       jsonMeta: {
-        originalImageFiles: files,
+        originalImageFiles: [path],
       },
       globPattern: '',
       mediaConvertList: [],
@@ -300,8 +302,8 @@ export default defineComponent({
       }
       return {
         block: true,
-        color: 'grey darken-3',
-        depressed: true,
+        color: 'grey-darken-3',
+        variant: 'flat',
         disabled: uploading.value,
       };
     });
@@ -348,12 +350,16 @@ export default defineComponent({
 </script>
 
 <template>
-  <div class="upload">
+  <div
+    class="upload"
+    data-testid="girder-upload"
+  >
     <v-dialog
-      :value="importMultiCamDialog"
+      :model-value="importMultiCamDialog"
       persistent
-      overlay-opacity="0.95"
+      opacity="0.95"
       max-width="80%"
+      data-testid="dialog-girder-multicam-import"
     >
       <ImportMultiCamDialog
         v-if="importMultiCamDialog"
@@ -365,17 +371,19 @@ export default defineComponent({
       />
     </v-dialog>
     <v-card
-      outlined
+      border
       color="default"
+      data-testid="dialog-upload"
     >
       <v-toolbar
         flat
-        dark
+        data-testid="girder-upload-toolbar"
       >
         <v-toolbar-title>Upload datasets</v-toolbar-title>
         <v-spacer />
         <v-btn
           icon
+          data-testid="girder-upload-close-btn"
           @click="close"
         >
           <v-icon>mdi-close</v-icon>
@@ -383,14 +391,14 @@ export default defineComponent({
       </v-toolbar>
       <v-progress-linear
         v-show="girderUpload && girderUpload.totalProgressPercent"
-        :value="girderUpload && girderUpload.totalProgressPercent"
+        :model-value="girderUpload?.totalProgressPercent"
         absolute
         height="6px"
       />
       <upload-girder
         ref="girderUpload"
         :pending-uploads="pendingUploads"
-        :pre-upload-error-message="preUploadErrorMessage"
+        :pre-upload-error-message="preUploadErrorMessage || undefined"
         :location="location"
         class="mx-6"
         @remove-upload="remove"
@@ -402,13 +410,17 @@ export default defineComponent({
           <v-card
             v-for="(pendingUpload, i) of pendingUploads"
             :key="i"
-            outlined
+            border
             class="pa-4 my-4"
+            :data-testid="'girder-upload-row-' + i"
           >
             <v-row class="align-center">
-              <v-col class="py-0">
+              <v-col
+                class="py-0"
+                data-testid="girder-upload-name"
+              >
                 <v-text-field
-                  :value="getFilenameInputValue(pendingUpload)"
+                  :model-value="getFilenameInputValue(pendingUpload)"
                   class="upload-name"
                   :rules="[val => (val || '').length > 0 || 'This field is required']"
                   required
@@ -416,16 +428,19 @@ export default defineComponent({
                   :disabled="getFilenameInputStateDisabled(pendingUpload)"
                   :hint="getFilenameInputStateHint(pendingUpload)"
                   persistent-hint
-                  @input="pendingUpload.name = $event"
+                  @update:model-value="pendingUpload.name = $event"
                 />
               </v-col>
               <v-col
                 cols="3"
                 class="py-0"
+                data-testid="girder-upload-fps"
               >
                 <v-select
                   v-model="pendingUpload.fps"
                   :items="FPSOptions"
+                  item-title="text"
+                  item-value="value"
                   :disabled="pendingUpload.uploading"
                   type="number"
                   required
@@ -435,7 +450,7 @@ export default defineComponent({
                   :hint="pendingUpload.annotationFile
                     ? 'should match annotation fps' : 'annotation fps'"
                   persistent-hint
-                  @change="clientSettings.annotationFPS = $event"
+                  @update:model-value="clientSettings.annotationFPS = $event"
                 />
               </v-col>
               <v-col
@@ -444,7 +459,7 @@ export default defineComponent({
               >
                 <v-btn
                   icon
-                  outlined
+                  variant="outlined"
                   :disabled="pendingUpload.uploading"
                   @click="remove(pendingUpload)"
                 >
@@ -473,9 +488,14 @@ export default defineComponent({
                     "
                     :rules="[val => (val || '').length > 0 || 'Media Files are required']"
                     :accept="filterFileUpload(pendingUpload.type)"
-                  />
+                  >
+                    <template #selection="{ fileNames }">
+                      <span v-if="fileNames.length > 3">{{ fileNames.length }} files selected</span>
+                      <span v-else>{{ fileNames.join(', ') }}</span>
+                    </template>
+                  </v-file-input>
                 </v-row>
-                <v-row>
+                <v-row class="mt-2">
                   <v-file-input
                     v-model="pendingUpload.annotationFile"
                     show-size
@@ -501,19 +521,21 @@ export default defineComponent({
               </v-col>
             </v-row>
             <v-row v-if="pendingUpload.type === 'video'">
-              <v-checkbox
-                v-model="pendingUpload.skipTranscoding"
-                label="Skip Transcoding"
-              />
+              <div data-testid="girder-upload-skip-transcoding">
+                <v-checkbox
+                  v-model="pendingUpload.skipTranscoding"
+                  label="Skip Transcoding"
+                />
+              </div>
               <v-tooltip
                 open-delay="200"
-                right
+                location="right"
                 max-width="200"
               >
-                <template #activator="{ on }">
+                <template #activator="{ props }">
                   <v-icon
-                    small
-                    v-on="on"
+                    size="small"
+                    v-bind="props"
                   >
                     mdi-help
                   </v-icon>
@@ -529,6 +551,7 @@ export default defineComponent({
           </v-card>
           <div
             class="d-flex my-6"
+            data-testid="girder-upload-import-list"
             :class="{
               'flex-column': pendingUploads.length === 0,
             }"
@@ -537,7 +560,7 @@ export default defineComponent({
               :name="`Add ${pendingUploads.length ? 'Another ' : ''}Image Sequence`"
               icon="mdi-folder-open"
               open-type="image-sequence"
-              class="grow"
+              class="flex-grow-1"
               :small="!!pendingUploads.length"
               :class="[pendingUploads.length ? 'mr-3' : 'my-3']"
               :button-attrs="buttonAttrs"
@@ -547,7 +570,7 @@ export default defineComponent({
             <import-button
               :name="`Add ${pendingUploads.length ? 'Another ' : ''}Video`"
               icon="mdi-file-video"
-              class="grow"
+              class="flex-grow-1"
               :small="!!pendingUploads.length"
               :class="[pendingUploads.length ? 'ml-3' : 'my-3']"
               open-type="video"
@@ -558,7 +581,7 @@ export default defineComponent({
             <import-button
               :name="`Add ${pendingUploads.length ? 'Another ' : ''}Zip File`"
               icon="mdi-zip-box"
-              class="grow"
+              class="flex-grow-1"
               :small="!!pendingUploads.length"
               :class="[pendingUploads.length ? 'ml-3' : 'my-3']"
               open-type="zip"
@@ -580,9 +603,10 @@ export default defineComponent({
             v-if="pendingUploads.length"
             :disabled="uploading"
             block
-            large
+            size="large"
             color="primary"
             class="my-6"
+            data-testid="girder-upload-start-btn"
             @click="upload"
           >
             <v-icon class="pr-3">

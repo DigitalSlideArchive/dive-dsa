@@ -21,7 +21,7 @@ This is a version of DIVE that integrates with [Digital Slide Archive](https://d
 
 DIVE uses [Girder](https://girder.readthedocs.io/en/stable/) for data management and has a typical girder + girder worker + docker architecture.  See docker scripts for additional details.
 
-* The client application is a standard [@vue/cli](https://cli.vuejs.org/) application.
+* The client application is a [Vue 3](https://vuejs.org/) + [Vuetify 4](https://vuetifyjs.com/) application built with [Vite](https://vite.dev/).
 * The job runner is built on celery and [Girder Worker](https://girder-worker.readthedocs.io/en/latest/).  Command-line executables for VIAME and FFmpeg are built inside the worker docker image.
 
 ## Example Data

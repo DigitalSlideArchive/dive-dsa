@@ -9,7 +9,7 @@ import { uniq } from 'lodash';
 export default defineComponent({
   name: 'GetShortcut',
   props: {
-    value: {
+    modelValue: {
       type: Object as PropType<{
         key: string;
         modifiers?: string[];
@@ -17,10 +17,11 @@ export default defineComponent({
       required: true,
     },
   },
+  emits: ['update:modelValue'],
   setup(props, { emit }) {
     const attributes = useAttributes();
-    const selectedShortcutKey = ref(props.value.key || '');
-    const selectedShortcutModifiers: Ref<string[]> = ref(props.value.modifiers || []);
+    const selectedShortcutKey = ref(props.modelValue.key || '');
+    const selectedShortcutModifiers: Ref<string[]> = ref(props.modelValue.modifiers || []);
     const awaitingKeyPress = ref(false);
     const shortcutError: Ref<{description: string; type: 'System' | 'Custom'}| null> = ref(null);
 
@@ -75,7 +76,7 @@ export default defineComponent({
         }
         awaitingKeyPress.value = false;
         if (shortcutError.value === null) {
-          emit('input', {
+          emit('update:modelValue', {
             key: selectedShortcutKey.value,
             modifiers: selectedShortcutModifiers.value,
           });
@@ -113,7 +114,7 @@ export default defineComponent({
       }
       awaitingKeyPress.value = false;
       if (shortcutError.value === null) {
-        emit('input', {
+        emit('update:modelValue', {
           key: selectedShortcutKey.value,
           modifiers: selectedShortcutModifiers.value,
         });
@@ -147,8 +148,9 @@ export default defineComponent({
 </script>
 awaitingKeyPress
 <template>
-  <v-row>
+  <v-row data-testid="action-editor-get-shortcut">
     <v-btn
+      data-testid="action-editor-get-shortcut-btn"
       class="mr-4"
       @click="editKeyPress"
     >

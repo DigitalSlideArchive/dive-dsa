@@ -83,7 +83,7 @@ function customUIPayloadsEqual(a: AttributeCustomUI, b: AttributeCustomUI): bool
 export default defineComponent({
   name: 'AttributeCustomUIEditor',
   props: {
-    value: {
+    modelValue: {
       type: Object as PropType<AttributeCustomUI>,
       required: true,
     },
@@ -92,38 +92,39 @@ export default defineComponent({
       default: undefined,
     },
   },
+  emits: ['update:modelValue'],
   setup(props, { emit }) {
     const getAttributeValueColor = createGetAttributeValueColor(useTrackStyleManager());
-    const enabled = ref(props.value.enabled ?? true);
-    const showWithoutButtons = ref(props.value.showWithoutButtons ?? false);
-    const displayValue = ref(props.value.displayValue ?? false);
-    const stickyValue = ref(props.value.stickyValue ?? false);
+    const enabled = ref(props.modelValue.enabled ?? true);
+    const showWithoutButtons = ref(props.modelValue.showWithoutButtons ?? false);
+    const displayValue = ref(props.modelValue.displayValue ?? false);
+    const stickyValue = ref(props.modelValue.stickyValue ?? false);
     const stickyIndicator = ref<AttributeCustomUIStickyIndicator>(
-      props.value.stickyValueIndicator
-        ? { ...defaultStickyIndicator(), ...props.value.stickyValueIndicator }
+      props.modelValue.stickyValueIndicator
+        ? { ...defaultStickyIndicator(), ...props.modelValue.stickyValueIndicator }
         : defaultStickyIndicator(),
     );
-    const valuePosition = ref(props.value.valuePosition ?? 'below');
+    const valuePosition = ref(props.modelValue.valuePosition ?? 'below');
     const headerValueSeparator = ref<AttributeCustomUI['headerValueSeparator']>(
-      props.value.headerValueSeparator ?? ':',
+      props.modelValue.headerValueSeparator ?? ':',
     );
-    const headerValueOffset = ref(props.value.headerValueOffset ?? 4);
-    const longValueMode = ref(props.value.longValueMode ?? 'expand');
-    const emptyValueLabel = ref(props.value.emptyValueLabel ?? '');
-    const valuePrepend = ref(props.value.valuePrepend ?? '');
-    const valueAppend = ref(props.value.valueAppend ?? '');
-    const showHeader = ref(props.value.showHeader ?? true);
-    const valueFontSizeScale = ref(props.value.valueFontSizeScale ?? 1);
-    const valueAlign = ref(props.value.valueAlign ?? 'left');
-    const valueColor = ref<string | undefined>(props.value.valueColor);
+    const headerValueOffset = ref(props.modelValue.headerValueOffset ?? 4);
+    const longValueMode = ref(props.modelValue.longValueMode ?? 'expand');
+    const emptyValueLabel = ref(props.modelValue.emptyValueLabel ?? '');
+    const valuePrepend = ref(props.modelValue.valuePrepend ?? '');
+    const valueAppend = ref(props.modelValue.valueAppend ?? '');
+    const showHeader = ref(props.modelValue.showHeader ?? true);
+    const valueFontSizeScale = ref(props.modelValue.valueFontSizeScale ?? 1);
+    const valueAlign = ref(props.modelValue.valueAlign ?? 'left');
+    const valueColor = ref<string | undefined>(props.modelValue.valueColor);
     const valueColorCustom = ref(
-      props.value.valueColor && props.value.valueColor !== 'auto'
-        ? props.value.valueColor
+      props.modelValue.valueColor && props.modelValue.valueColor !== 'auto'
+        ? props.modelValue.valueColor
         : '#FFFFFF',
     );
     const editingValueColor = ref(false);
     const editingHighlightColor = ref(false);
-    const showDescription = ref(props.value.showDescription ?? true);
+    const showDescription = ref(props.modelValue.showDescription ?? true);
     let syncingFromProps = false;
 
     const supportsStickyValue = computed(() => props.attribute?.belongs === 'detection');
@@ -181,14 +182,14 @@ export default defineComponent({
         headerValueSeparator.value,
         headerValueOffset.value,
       );
-      if (customUIPayloadsEqual(payload, props.value)) {
+      if (customUIPayloadsEqual(payload, props.modelValue)) {
         return;
       }
-      emit('input', payload);
+      emit('update:modelValue', payload);
     };
 
     watch(
-      () => props.value,
+      () => props.modelValue,
       (newValue) => {
         syncingFromProps = true;
         enabled.value = newValue.enabled ?? true;
@@ -377,32 +378,34 @@ export default defineComponent({
 </script>
 
 <template>
-  <div class="custom-ui-editor">
+  <div
+    data-testid="attribute-custom-ui"
+    class="custom-ui-editor"
+  >
     <v-row
-      dense
-      align="center"
+      density="compact"
       no-gutters
-      class="custom-ui-option"
+      class="custom-ui-option align-center"
     >
       <v-checkbox
         v-model="enabled"
         label="Show in Custom UI"
         hide-details
-        dense
+        density="compact"
         class="mt-0 pt-0"
       />
       <v-tooltip
         open-delay="200"
-        bottom
+        location="bottom"
         max-width="280"
       >
-        <template #activator="{ on, attrs }">
+        <template #activator="{ props }">
           <v-icon
-            small
+            size="small"
             color="grey"
             class="custom-ui-option__info ml-1"
-            v-bind="attrs"
-            v-on="on"
+
+            v-bind="props"
           >
             mdi-information-outline
           </v-icon>
@@ -413,21 +416,21 @@ export default defineComponent({
         v-model="showWithoutButtons"
         label="Show Without Buttons"
         hide-details
-        dense
+        density="compact"
         class="mt-0 pt-0 ml-4"
       />
       <v-tooltip
         open-delay="200"
-        bottom
+        location="bottom"
         max-width="280"
       >
-        <template #activator="{ on, attrs }">
+        <template #activator="{ props }">
           <v-icon
-            small
+            size="small"
             color="grey"
             class="custom-ui-option__info ml-1"
-            v-bind="attrs"
-            v-on="on"
+
+            v-bind="props"
           >
             mdi-information-outline
           </v-icon>
@@ -436,30 +439,29 @@ export default defineComponent({
       </v-tooltip>
     </v-row>
     <v-row
-      dense
-      align="center"
+      density="compact"
       no-gutters
-      class="custom-ui-option"
+      class="custom-ui-option align-center"
     >
       <v-checkbox
         v-model="displayValue"
         label="Display Value"
         hide-details
-        dense
+        density="compact"
         class="mt-0 pt-0"
       />
       <v-tooltip
         open-delay="200"
-        bottom
+        location="bottom"
         max-width="280"
       >
-        <template #activator="{ on, attrs }">
+        <template #activator="{ props }">
           <v-icon
-            small
+            size="small"
             color="grey"
             class="custom-ui-option__info ml-1"
-            v-bind="attrs"
-            v-on="on"
+
+            v-bind="props"
           >
             mdi-information-outline
           </v-icon>
@@ -470,30 +472,29 @@ export default defineComponent({
     <template v-if="displayValue">
       <template v-if="supportsStickyValue">
         <v-row
-          dense
-          align="center"
+          density="compact"
           no-gutters
-          class="custom-ui-option"
+          class="custom-ui-option align-center"
         >
           <v-checkbox
             v-model="stickyValue"
             label="Sticky Value"
             hide-details
-            dense
+            density="compact"
             class="mt-0 pt-0"
           />
           <v-tooltip
             open-delay="200"
-            bottom
+            location="bottom"
             max-width="280"
           >
-            <template #activator="{ on, attrs }">
+            <template #activator="{ props }">
               <v-icon
-                small
+                size="small"
                 color="grey"
                 class="custom-ui-option__info ml-1"
-                v-bind="attrs"
-                v-on="on"
+
+                v-bind="props"
               >
                 mdi-information-outline
               </v-icon>
@@ -505,21 +506,21 @@ export default defineComponent({
           v-if="stickyValue"
           class="mb-4"
         >
-          <v-expansion-panel outlined>
-            <v-expansion-panel-header>
+          <v-expansion-panel>
+            <v-expansion-panel-title>
               Inherited Value Indicator
-            </v-expansion-panel-header>
-            <v-expansion-panel-content>
-              <p class="text-caption grey--text mb-3">
+            </v-expansion-panel-title>
+            <v-expansion-panel-text>
+              <p class="text-body-small text-grey mb-3">
                 Style applied when the value is set on the current keyframe, not when it is inherited from a previous keyframe.
               </p>
-              <v-row dense>
+              <v-row density="compact">
                 <v-col cols="12" sm="4">
                   <v-checkbox
                     v-model="stickyIndicator.bold"
                     label="Bold"
                     hide-details
-                    dense
+                    density="compact"
                   />
                 </v-col>
                 <v-col cols="12" sm="4">
@@ -527,7 +528,7 @@ export default defineComponent({
                     v-model="stickyIndicator.italic"
                     label="Italic"
                     hide-details
-                    dense
+                    density="compact"
                   />
                 </v-col>
                 <v-col cols="12" sm="4">
@@ -535,21 +536,20 @@ export default defineComponent({
                     v-model="stickyIndicator.underline"
                     label="Underline"
                     hide-details
-                    dense
+                    density="compact"
                   />
                 </v-col>
               </v-row>
               <v-row
-                dense
-                align="center"
-                class="mt-2 mb-2"
+                density="compact"
+                class="mt-2 mb-2 align-center"
               >
                 <v-col cols="auto" class="py-0">
                   <v-checkbox
                     v-model="highlightEnabled"
                     label="Font Color"
                     hide-details
-                    dense
+                    density="compact"
                     class="mt-0 pt-0"
                   />
                 </v-col>
@@ -568,7 +568,7 @@ export default defineComponent({
               <v-select
                 v-model="stickyIndicator.fontSizeScale"
                 :items="fontSizeScaleOptions"
-                item-text="text"
+                item-title="text"
                 item-value="value"
                 label="Font Size"
                 class="mb-2"
@@ -581,20 +581,20 @@ export default defineComponent({
                 step="0.05"
                 thumb-label
               />
-            </v-expansion-panel-content>
+            </v-expansion-panel-text>
           </v-expansion-panel>
         </v-expansion-panels>
       </template>
       <v-expansion-panels class="mb-4">
-        <v-expansion-panel outlined>
-          <v-expansion-panel-header>
+        <v-expansion-panel>
+          <v-expansion-panel-title>
             Value Display
-          </v-expansion-panel-header>
-          <v-expansion-panel-content>
+          </v-expansion-panel-title>
+          <v-expansion-panel-text>
             <v-select
               v-model="valuePosition"
               :items="valuePositionOptions"
-              item-text="text"
+              item-title="text"
               item-value="value"
               label="Value Position"
               class="mb-4"
@@ -603,7 +603,7 @@ export default defineComponent({
               <v-select
                 v-model="headerValueSeparator"
                 :items="headerValueSeparatorOptions"
-                item-text="text"
+                item-title="text"
                 item-value="value"
                 label="Header Separator"
                 hint="Character appended to the section title before the value."
@@ -626,7 +626,7 @@ export default defineComponent({
             <v-select
               v-model="longValueMode"
               :items="longValueModeOptions"
-              item-text="text"
+              item-title="text"
               item-value="value"
               label="Long Value Display"
               class="mb-4"
@@ -646,22 +646,21 @@ export default defineComponent({
             <v-select
               v-model="valueAlign"
               :items="valueAlignOptions"
-              item-text="text"
+              item-title="text"
               item-value="value"
               label="Value Alignment"
               class="mb-4"
             />
             <v-row
-              dense
-              align="center"
-              class="mb-4"
+              density="compact"
+              class="mb-4 align-center"
             >
               <v-col cols="auto" class="py-0">
                 <v-checkbox
                   v-model="valueColorEnabled"
                   label="Value Color"
                   hide-details
-                  dense
+                  density="compact"
                   class="mt-0 pt-0"
                 />
               </v-col>
@@ -671,7 +670,7 @@ export default defineComponent({
                     v-model="valueColorAuto"
                     label="Attribute Value Color"
                     hide-details
-                    dense
+                    density="compact"
                     class="mt-0 pt-0"
                   />
                 </v-col>
@@ -716,22 +715,22 @@ export default defineComponent({
               v-model="emptyValueLabel"
               label="Empty Value Label"
               hide-details
-              dense
+              density="compact"
               class="mt-0 pt-0"
             >
               <template #append>
                 <v-tooltip
                   open-delay="200"
-                  bottom
+                  location="bottom"
                   max-width="280"
                 >
-                  <template #activator="{ on, attrs }">
+                  <template #activator="{ props }">
                     <v-icon
-                      small
+                      size="small"
                       color="grey"
                       class="custom-ui-option__info"
-                      v-bind="attrs"
-                      v-on="on"
+
+                      v-bind="props"
                     >
                       mdi-information-outline
                     </v-icon>
@@ -740,41 +739,40 @@ export default defineComponent({
                 </v-tooltip>
               </template>
             </v-text-field>
-          </v-expansion-panel-content>
+          </v-expansion-panel-text>
         </v-expansion-panel>
       </v-expansion-panels>
     </template>
     <v-expansion-panels class="mb-4">
-      <v-expansion-panel outlined>
-        <v-expansion-panel-header>
+      <v-expansion-panel>
+        <v-expansion-panel-title>
           Header
-        </v-expansion-panel-header>
-        <v-expansion-panel-content>
+        </v-expansion-panel-title>
+        <v-expansion-panel-text>
           <v-row
-            dense
-            align="center"
+            density="compact"
             no-gutters
-            class="custom-ui-option"
+            class="custom-ui-option align-center"
           >
             <v-checkbox
               v-model="showHeader"
               label="Show Header"
               hide-details
-              dense
+              density="compact"
               class="mt-0 pt-0"
             />
             <v-tooltip
               open-delay="200"
-              bottom
+              location="bottom"
               max-width="280"
             >
-              <template #activator="{ on, attrs }">
+              <template #activator="{ props }">
                 <v-icon
-                  small
+                  size="small"
                   color="grey"
                   class="custom-ui-option__info ml-1"
-                  v-bind="attrs"
-                  v-on="on"
+
+                  v-bind="props"
                 >
                   mdi-information-outline
                 </v-icon>
@@ -783,30 +781,29 @@ export default defineComponent({
             </v-tooltip>
           </v-row>
           <v-row
-            dense
-            align="center"
+            density="compact"
             no-gutters
-            class="custom-ui-option"
+            class="custom-ui-option align-center"
           >
             <v-checkbox
               v-model="showDescription"
               label="Show Description"
               hide-details
-              dense
+              density="compact"
               class="mt-0 pt-0"
             />
             <v-tooltip
               open-delay="200"
-              bottom
+              location="bottom"
               max-width="280"
             >
-              <template #activator="{ on, attrs }">
+              <template #activator="{ props }">
                 <v-icon
-                  small
+                  size="small"
                   color="grey"
                   class="custom-ui-option__info ml-1"
-                  v-bind="attrs"
-                  v-on="on"
+
+                  v-bind="props"
                 >
                   mdi-information-outline
                 </v-icon>
@@ -814,14 +811,14 @@ export default defineComponent({
               <span>Show the attribute description above the buttons in the Custom UI panel.</span>
             </v-tooltip>
           </v-row>
-        </v-expansion-panel-content>
+        </v-expansion-panel-text>
       </v-expansion-panel>
     </v-expansion-panels>
     <v-dialog
       v-model="editingValueColor"
       max-width="300"
     >
-      <v-card>
+      <v-card data-testid="dialog-attribute-custom-ui-value-color">
         <v-card-title>
           Edit Value Color
         </v-card-title>
@@ -834,8 +831,7 @@ export default defineComponent({
         <v-card-actions>
           <v-spacer />
           <v-btn
-            depressed
-            text
+            variant="text"
             @click="editingValueColor = false"
           >
             Close
@@ -847,7 +843,7 @@ export default defineComponent({
       v-model="editingHighlightColor"
       max-width="300"
     >
-      <v-card>
+      <v-card data-testid="dialog-attribute-custom-ui-highlight-color">
         <v-card-title>
           Edit Inherited Font Color
         </v-card-title>
@@ -860,8 +856,7 @@ export default defineComponent({
         <v-card-actions>
           <v-spacer />
           <v-btn
-            depressed
-            text
+            variant="text"
             @click="editingHighlightColor = false"
           >
             Close

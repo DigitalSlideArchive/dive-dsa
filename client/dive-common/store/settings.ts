@@ -142,6 +142,7 @@ watch(clientSettings, saveSettings);
 
 export {
   clientSettings,
-  AnnotationSettings,
   hydrate,
 };
+
+export type { AnnotationSettings };

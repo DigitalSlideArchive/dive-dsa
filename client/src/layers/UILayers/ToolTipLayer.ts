@@ -1,5 +1,5 @@
+import type { AppContext } from 'vue';
 import geo, { GeoEvent } from 'geojs';
-import getVuetify from 'platform/web-girder/plugins/vuetify';
 import { MediaController } from '../../components/annotators/mediaControllerType';
 import mountGeoJsWidget from './mountGeoJsWidget';
 
@@ -19,11 +19,11 @@ export interface DOMWidget {
 
 /**
  * UILayer provides a way to add Reactive VUE DOM Widgets to GeoJS
- * These widgets are created under their own Vue App and can't rely on parent elements
- * for reactivity.
+ * These widgets are rendered into a GeoJS DOM widget, outside the parent
+ * component tree, so they can't rely on parent elements for reactivity.
  * Reactive properties for these components will need to be passed in as Refs and
  * dereferenced inside of the Vue component to properly update.
- * This will probably change once Vue 3 is adopted and <teleport> can be used
+ * Pass the app's context so the widget gets the app's plugins (Vuetify, directives).
  */
 export default class ToolTipLayer {
   annotator: MediaController;
@@ -35,8 +35,6 @@ export default class ToolTipLayer {
 
   // eslint-disable-next-line @typescript-eslint/no-explicit-any
   uiLayer: any;
-
-  vuetify = getVuetify(undefined);
 
   constructor(annotator: MediaController) {
     this.annotator = annotator;
@@ -87,6 +85,7 @@ export default class ToolTipLayer {
     // eslint-disable-next-line @typescript-eslint/no-explicit-any
     props: any,
     position = { x: 0, y: 0 },
+    appContext: AppContext | null = null,
   ) {
     const widget: DOMWidget = this.uiLayer.createWidget('dom', { position });
     widget.canvas().setAttribute('id', name);
@@ -97,7 +96,7 @@ export default class ToolTipLayer {
     parent.style.display = 'none';
     const div = document.createElement('div');
     const element = parent.appendChild(div);
-    mountGeoJsWidget(element, component, props, this.vuetify);
+    mountGeoJsWidget(element, component, props, appContext);
     widget.toolTipOffset = position;
     widget.toolTip = false;
     widget.lastMousePos = position;

@@ -1,5 +1,7 @@
 <script lang="ts">
-import { defineComponent, Ref, ref } from 'vue';
+import {
+  defineComponent, Ref, ref, mergeProps,
+} from 'vue';
 import { useApi } from 'dive-common/apispec';
 import { usePrompt } from 'dive-common/vue-utilities/prompt-service';
 import { useHandler } from 'vue-media-annotator/provides';
@@ -97,7 +99,7 @@ export default defineComponent({
       additivePrepend,
       maskActionSelection,
       maskActions,
-
+      mergeProps,
     };
   },
 });
@@ -107,18 +109,17 @@ export default defineComponent({
   <v-menu
     v-model="menuOpen"
     :close-on-content-click="false"
-    :nudge-width="120"
     v-bind="menuOptions"
     max-width="280"
   >
-    <template #activator="{ on: menuOn }">
-      <v-tooltip bottom>
-        <template #activator="{ on: tooltipOn }">
+    <template #activator="{ props: menuProps }">
+      <v-tooltip location="bottom">
+        <template #activator="{ props: tooltipProps }">
           <v-btn
+            data-testid="topbar-import-btn"
             class="ma-0"
-            v-bind="buttonOptions"
+            v-bind="mergeProps(buttonOptions, tooltipProps, menuProps)"
             :disabled="!datasetId || processing"
-            v-on="{ ...tooltipOn, ...menuOn }"
           >
             <div>
               <v-icon>
@@ -136,8 +137,11 @@ export default defineComponent({
         <span> Import Annotation Data </span>
       </v-tooltip>
     </template>
-    <template>
-      <v-card v-if="readOnlyMode">
+    <template #default>
+      <v-card
+        v-if="readOnlyMode"
+        data-testid="topbar-import-menu-readonly"
+      >
         <v-card-title> Read only Mode</v-card-title>
         <v-card-text>
           This Dataset is in ReadOnly Mode.  You cannot import annotations for this dataset.
@@ -145,7 +149,8 @@ export default defineComponent({
       </v-card>
       <v-card
         v-else
-        outlined
+        data-testid="topbar-import-menu"
+        border
       >
         <v-card-title>
           Import Formats
@@ -168,7 +173,8 @@ export default defineComponent({
           <v-col>
             <v-row>
               <v-btn
-                depressed
+                data-testid="topbar-import-menu-upload-btn"
+                variant="flat"
                 block
                 :disabled="!datasetId || processing"
                 @click="openUpload"
@@ -176,20 +182,23 @@ export default defineComponent({
                 Import
               </v-btn>
             </v-row>
-            <v-row>
+            <v-row data-testid="topbar-import-menu-additive">
               <v-switch
                 v-model="additive"
                 label="Additive"
               />
             </v-row>
-            <div v-if="additive">
+            <div
+              v-if="additive"
+              data-testid="topbar-import-menu-prepend"
+            >
               <v-text-field
                 v-model="additivePrepend"
                 label="Prepend to types"
                 clearable
               />
             </div>
-            <v-row>
+            <v-row data-testid="topbar-import-menu-mask-action">
               <v-select
                 v-model="maskActionSelection"
                 :items="maskActions"

@@ -122,6 +122,7 @@ export default defineComponent({
 
 <template>
   <StackedVirtualSidebarContainer
+    data-testid="sidebar-left"
     :width="width"
     :enable-slot="enableSlot"
   >
@@ -129,7 +130,8 @@ export default defineComponent({
       <v-btn
         v-if="getUISetting('UITrackDetails') && !hideAttributeSwap"
         v-mousetrap="mouseTrap"
-        small
+        data-testid="sidebar-swap-btn"
+        size="small"
         icon
         title="press `a`"
         class="swap-button pb-3"
@@ -141,6 +143,7 @@ export default defineComponent({
         <div
           v-if="data.currentTab === 'tracks'"
           key="type-tracks"
+          data-testid="sidebar-tracks-panel"
           class="wrapper d-flex flex-column"
         >
           <FilterList
@@ -160,7 +163,7 @@ export default defineComponent({
             </template>
           </FilterList>
           <slot v-if="enableSlot" />
-          <v-divider />
+          <v-divider class="flex-0-0" />
           <TrackList
             v-if="getUISetting('UITrackList')"
             class="flex-grow-0 flex-shrink-0"
@@ -171,7 +174,7 @@ export default defineComponent({
             :height="bottomHeight"
             @track-seek="$emit('track-seek', $event)"
           >
-            <template slot="settings">
+            <template #settings>
               <TrackSettingsPanel
                 :all-types="allTypesRef"
               />

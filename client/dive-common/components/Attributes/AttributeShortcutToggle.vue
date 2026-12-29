@@ -6,7 +6,7 @@ import {
 } from 'vue';
 import { DIVEAction, DIVEActionShortcut, UIDIVEAction } from 'dive-common/use/useActions';
 import { usePrompt } from 'dive-common/vue-utilities/prompt-service';
-import { useStore } from 'platform/web-girder/store/types';
+import { useUser } from 'platform/web-girder/store/useUser';
 import {
   useAttributes, useCameraStore, useConfiguration, useHandler, useSelectedTrackId, useTime,
   useUINotifications,
@@ -33,7 +33,7 @@ export default defineComponent({
     const showShortcuts = ref(false);
     const configMan = useConfiguration();
     const { diveActionShortcuts } = useUINotifications();
-    const store = useStore();
+    const { user } = useUser();
     const { inputValue } = usePrompt();
     const shortcutsOn = ref(true);
     const attributes = useAttributes();
@@ -148,7 +148,7 @@ export default defineComponent({
     function getAttributeUser({ name, belongs }: { name: string; belongs: 'track' | 'detection' }) {
       const attribute = attributes.value.find((attr) => attr.name === name && attr.belongs === belongs);
       if (attribute?.user) {
-        return store.state.User.user?.login || null;
+        return user.value?.login || null;
       }
       return null;
     }
@@ -178,7 +178,7 @@ export default defineComponent({
           const [feat] = track?.getFeature(frameRef.value) ?? [null];
           metaCtx = {
             featureAttributes: feat?.attributes,
-            userLogin: store.state.User.user?.login || null,
+            userLogin: user.value?.login || null,
             frame: frameRef.value,
             track: track ?? undefined,
           };
@@ -195,7 +195,7 @@ export default defineComponent({
       const index = actionShortcuts.value.findIndex((item) => item.shortcut === shortcut);
       if (index !== -1) {
         actionShortcuts.value[index].actions.forEach((action) => {
-          systemHandler.processAction(action, true, { frame: frameRef.value }, store.state.User.user?.login);
+          systemHandler.processAction(action, true, { frame: frameRef.value }, user.value?.login);
         });
       }
     };
@@ -209,7 +209,7 @@ export default defineComponent({
       });
       if (index !== -1) {
         diveActionShortcuts.value[index].actions.forEach((action) => {
-          systemHandler.processAction(action, true, { frame: frameRef.value }, store.state.User.user?.login);
+          systemHandler.processAction(action, true, { frame: frameRef.value }, user.value?.login);
         });
       }
     };
@@ -306,17 +306,17 @@ export default defineComponent({
 </script>
 
 <template>
-  <div>
+  <div data-testid="topbar-attribute-shortcuts">
     <v-tooltip
       open-delay="200"
-      left
+      location="left"
       max-width="200"
     >
-      <template #activator="{ on }">
+      <template #activator="{ props }">
         <v-icon
           v-mousetrap=" shortcutsOn ? mouseTrap : []"
           :color="shortcutsOn ? 'primary' : 'default'"
-          v-on="on"
+          v-bind="props"
           @click="shortcutsOn = !shortcutsOn"
         >
           mdi-keyboard
@@ -326,12 +326,12 @@ export default defineComponent({
     </v-tooltip>
     <v-tooltip
       open-delay="200"
-      bottom
+      location="bottom"
       max-width="200"
     >
-      <template #activator="{ on }">
+      <template #activator="{ props }">
         <v-icon
-          v-on="on"
+          v-bind="props"
           @click="showShortcuts = !showShortcuts"
         >
           mdi-information-variant
@@ -343,13 +343,13 @@ export default defineComponent({
       v-model="showShortcuts"
       max-width="600"
     >
-      <v-card>
+      <v-card data-testid="dialog-attribute-shortcuts">
         <v-card-title>
           Configured Shortcuts
         </v-card-title>
         <v-card-text>
           <v-row
-            dense
+            density="compact"
             class="helpContextRow ma-0 align-center"
           >
             <v-col cols="2">
@@ -367,7 +367,7 @@ export default defineComponent({
               <span>Description</span>
             </v-col>
           </v-row>
-          <v-row dense class="pl-2">
+          <v-row density="compact" class="pl-2">
             <b>Action Shortcuts</b>
           </v-row>
           <v-row
@@ -375,7 +375,7 @@ export default defineComponent({
             :key="`${shortcut.shortcut}_Action`"
             class="helpContextRow ma-0 align-cente py-2"
             style="border: 1px solid gray;"
-            dense
+            density="compact"
           >
             <v-col cols="2">
               <v-chip>{{ shortcut.shortcut }}</v-chip>
@@ -390,7 +390,7 @@ export default defineComponent({
               <v-chip>{{ shortcut.description }}</v-chip>
             </v-col>
           </v-row>
-          <v-row v-if="diveActionShortcuts.length" dense class="pl-2">
+          <v-row v-if="diveActionShortcuts.length" density="compact" class="pl-2">
             <b>UI Notification Shortcuts</b>
           </v-row>
           <v-row
@@ -398,7 +398,7 @@ export default defineComponent({
             :key="`${getDiveActionShortcutString(shortcut)}_DIVEAction`"
             class="helpContextRow ma-0 align-cente py-2"
             style="border: 1px solid gray;"
-            dense
+            density="compact"
           >
             <v-col cols="2">
               <v-chip>{{ getDiveActionShortcutString(shortcut) }}</v-chip>
@@ -413,7 +413,7 @@ export default defineComponent({
               <v-chip>{{ shortcut.description }}</v-chip>
             </v-col>
           </v-row>
-          <v-row v-if="shortcutList.length" dense class="pl-2">
+          <v-row v-if="shortcutList.length" density="compact" class="pl-2">
             <b>Attribute Shortcuts</b>
           </v-row>
           <v-row
@@ -421,7 +421,7 @@ export default defineComponent({
             :key="`${shortcut.shortcut}`"
             class="helpContextRow ma-0 align-center py-2"
             style="border: 1px solid gray;"
-            dense
+            density="compact"
           >
             <v-col cols="2">
               <v-chip>{{ shortcut.shortcut }}</v-chip>

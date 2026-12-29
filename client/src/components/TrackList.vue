@@ -19,6 +19,7 @@ import {
   useCameraStore,
   useConfiguration,
 } from '../provides';
+import type Track from '../track';
 import useVirtualScrollTo from '../use/useVirtualScrollTo';
 import TrackItem from './TrackItem.vue';
 
@@ -121,13 +122,12 @@ export default defineComponent({
       const selected = item.selectedTrackId === item.filteredTrack.annotation.id;
       return {
         trackType,
-        track: item.filteredTrack.annotation,
+        track: item.filteredTrack.annotation as Track,
         inputValue: item.checkedTrackIds.includes(item.filteredTrack.annotation.id),
         selected,
         secondarySelected: item.multiSelect.includes(item.filteredTrack.annotation.id),
         editing: selected && item.editingTrack,
         color: typeStylingRef.value.color(trackType),
-        types: item.allTypes,
       };
     }
 
@@ -220,28 +220,30 @@ export default defineComponent({
 </script>
 
 <template>
-  <div class="d-flex flex-column">
-    <v-subheader class="flex-grow-1 trackHeader px-2">
-      <v-container class="py-2">
-        <v-row align="center">
+  <div data-testid="tracklist" class="d-flex flex-column">
+    <div data-testid="tracklist-header" class="flex-grow-1 trackHeader px-2">
+      <v-container class="py-2 px-3">
+        <v-row data-testid="tracklist-toolbar" class="align-center">
           Tracks ({{ filteredTracks.length }})
           <v-spacer />
           <v-menu
             v-if="getUISetting('UIEditing')"
             v-model="data.settingsActive"
             :close-on-content-click="false"
-            :nudge-bottom="28"
+            location="bottom"
+            :offset="28"
           >
-            <template #activator="{ on, attrs }">
+            <template #activator="{ props }">
               <v-btn
+                data-testid="tracklist-settings-btn"
                 icon
-                small
+                size="small"
                 class="mr-2"
-                v-bind="attrs"
-                v-on="on"
+
+                v-bind="props"
               >
                 <v-icon
-                  small
+                  size="small"
                   :color="data.settingsActive ? 'accent' : 'default'"
                 >
                   mdi-cog
@@ -256,20 +258,20 @@ export default defineComponent({
           <v-tooltip
             v-if="getUISetting('UIEditing')"
             open-delay="100"
-            bottom
+            location="bottom"
           >
-            <template #activator="{ on }">
+            <template #activator="{ props }">
               <v-btn
-
+                data-testid="tracklist-delete-btn"
                 :disabled="filteredTracks.length === 0 || readOnlyMode"
                 icon
-                small
+                size="small"
                 class="mr-2"
-                v-on="on"
+                v-bind="props"
                 @click="multiDelete()"
               >
                 <v-icon
-                  small
+                  size="small"
                   color="error"
                 >
                   mdi-delete
@@ -281,20 +283,21 @@ export default defineComponent({
           <v-tooltip
             v-if="getUISetting('UIEditing')"
             open-delay="200"
-            bottom
+            location="bottom"
             max-width="200"
           >
-            <template #activator="{ on }">
+            <template #activator="{ props }">
               <v-btn
+                data-testid="tracklist-add-btn"
                 :disabled="readOnlyMode"
-                outlined
-                x-small
+                variant="outlined"
+                size="x-small"
                 class="mr-2"
                 :color="newTrackColor"
-                v-on="on"
+                v-bind="props"
                 @click="trackAdd()"
               >
-                <v-icon small>
+                <v-icon size="small">
                   mdi-plus
                 </v-icon>
                 {{ newTrackMode }}
@@ -304,7 +307,7 @@ export default defineComponent({
           </v-tooltip>
         </v-row>
       </v-container>
-    </v-subheader>
+    </div>
     <datalist id="allTypesOptions">
       <option
         v-for="type in allTypes"
@@ -317,14 +320,15 @@ export default defineComponent({
     <v-virtual-scroll
       ref="virtualList"
       v-mousetrap="mouseTrap"
+      data-testid="tracklist-rows"
       class="tracks"
       :items="virtualListItems"
       :item-height="data.itemHeight"
       :height="virtualHeight"
-      bench="1"
     >
-      <template #default="{ item }">
+      <template #default="{ item, index }">
         <track-item
+          :data-testid="'tracklist-row-' + index"
           v-bind="getItemProps(item)"
           :lock-types="lockTypes"
           @seek="$emit('track-seek', $event)"
@@ -339,16 +343,17 @@ export default defineComponent({
   height: 100%;
 }
 .trackHeader{
-  height: auto;
+  display: flex;
+  align-items: center;
+  min-height: 48px;
+  font-size: 14px;
 }
 .tracks {
   overflow-y: auto;
   overflow-x: hidden;
 
-  .v-input--checkbox {
-    label {
-      white-space: pre-wrap;
-    }
+  .v-selection-control .v-label {
+    white-space: pre-wrap;
   }
 }
 </style>

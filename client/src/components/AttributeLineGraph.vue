@@ -6,8 +6,8 @@ import {
   defineComponent,
   Ref,
   PropType,
-  del as VueDel,
 } from 'vue';
+import { deleteRecordKey } from 'dive-common/utils/recordRef';
 import AttributeKeyFilterVue from 'vue-media-annotator/components/AttributeFilter/AttributeKeyFilter.vue';
 import {
   TimeLineFilter,
@@ -130,7 +130,7 @@ export default defineComponent({
       // Don't set if default values
       if (!graphType.value && graphType.value === 'Linear') {
         if (editTimelineSettings.value && editTimelineSettings.value[editTimelineKey.value]) {
-          VueDel(editTimelineSettings.value, editTimelineKey.value);
+          deleteRecordKey(editTimelineSettings, editTimelineKey.value);
         }
       } else {
         const data: TimelineGraphSettings = {
@@ -418,8 +418,7 @@ export default defineComponent({
     <v-card-actions>
       <v-spacer />
       <v-btn
-        depressed
-        text
+        variant="text"
         @click="$emit('close')"
       >
         Cancel

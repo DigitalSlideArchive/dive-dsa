@@ -1,15 +1,15 @@
 <script lang="ts">
 import {
-  computed, defineComponent, Ref, ref,
+  computed, defineComponent, Ref, ref, mergeProps,
 } from 'vue';
-import { GirderFileManager, GirderModelType } from '@girder/components/src';
+import { GirderFileManager, GirderModelType } from '@girder/components';
 import useRequest from 'dive-common/use/useRequest';
 import { RootlessLocationType } from 'platform/web-girder/store/types';
 import { useGirderRest } from 'platform/web-girder/plugins/girder';
 import { indexDiveMetadataFromFolder } from 'platform/web-girder/api/divemetadata.service';
 import { usePrompt } from 'dive-common/vue-utilities/prompt-service';
 import { notifyAndWatchMetadataIngestJob } from 'platform/web-girder/utils/metadataIngestJobUi';
-import { useRouter } from 'vue-router/composables';
+import { useRouter } from 'vue-router';
 
 export default defineComponent({
   name: 'DIVEMetadataIndexFolder',
@@ -88,6 +88,7 @@ export default defineComponent({
       indexError,
       setLocation,
       doIndex,
+      mergeProps,
     };
   },
 });
@@ -97,15 +98,14 @@ export default defineComponent({
   <v-dialog
     v-model="open"
     :max-width="720"
-    :overlay-opacity="0.95"
+    :opacity="0.95"
   >
-    <template #activator="{ on: dialogOn, attrs }">
-      <v-tooltip bottom>
-        <template #activator="{ on: tooltipOn }">
+    <template #activator="{ props: dialogProps }">
+      <v-tooltip location="bottom">
+        <template #activator="{ props: tooltipProps }">
           <v-btn
-            v-bind="{ ...attrs, ...buttonOptions }"
+            v-bind="mergeProps(dialogProps, buttonOptions, tooltipProps)"
             :disabled="readOnlyMode"
-            v-on="{ ...tooltipOn, ...dialogOn }"
           >
             <v-icon>mdi-folder-sync</v-icon>
             <span
@@ -120,7 +120,7 @@ export default defineComponent({
       </v-tooltip>
     </template>
 
-    <v-card>
+    <v-card data-testid="dialog-metadata-index-folder">
       <v-card-title>
         Index datasets from folder
       </v-card-title>
@@ -128,7 +128,7 @@ export default defineComponent({
         <v-alert
           v-if="indexError"
           type="error"
-          dismissible
+          closable
         >
           {{ indexError }}
         </v-alert>
@@ -159,9 +159,9 @@ export default defineComponent({
           class="mb-2"
         />
         <v-card
-          outlined
+          border
           flat
-          class="mt-2"
+          class="mt-2 girder-data-browser-snippet"
         >
           <GirderFileManager
             new-folder-enabled
@@ -174,8 +174,8 @@ export default defineComponent({
               <v-chip
                 v-if="(item.meta && item.meta.annotate)"
                 color="white"
-                x-small
-                outlined
+                size="x-small"
+                variant="outlined"
                 class="mx-3"
               >
                 dataset
@@ -183,8 +183,8 @@ export default defineComponent({
               <v-chip
                 v-if="(item.meta && item.meta.DIVEMetadata)"
                 color="primary"
-                x-small
-                outlined
+                size="x-small"
+                variant="outlined"
                 class="mx-3"
               >
                 metadata
@@ -193,7 +193,7 @@ export default defineComponent({
           </GirderFileManager>
         </v-card>
         <v-btn
-          depressed
+          variant="flat"
           block
           color="primary"
           class="mt-4"

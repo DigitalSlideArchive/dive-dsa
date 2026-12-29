@@ -1,7 +1,7 @@
-import type Vuetify from 'vuetify';
+import type { ThemeInstance } from 'vuetify';
 
 import {
-  ref, Ref, computed, set as VueSet,
+  ref, Ref, computed,
 } from 'vue';
 import * as d3 from 'd3';
 import type { ScaleOrdinal } from 'd3';
@@ -41,7 +41,7 @@ export interface TypeStyling {
 
 interface UseStylingParams {
   markChangesPending: () => void;
-  vuetify?: Vuetify;
+  vuetify?: { theme: ThemeInstance };
 }
 
 /**
@@ -122,7 +122,7 @@ export default class StyleManager {
     };
     const selected: Style = {
       ...standard,
-      color: vuetify?.preset.theme.themes.dark.accent as string || 'cyan',
+      color: String(vuetify?.theme.themes.value.dark?.colors.accent || 'cyan'),
       strokeWidth: 5,
       opacity: 1.0,
       fill: false,
@@ -202,7 +202,7 @@ export default class StyleManager {
   }) {
     const { type, value } = args;
     const oldValue = this.customStyles.value[type] || {};
-    VueSet(this.customStyles.value, type, merge(oldValue, value));
+    this.customStyles.value[type] = merge(oldValue, value);
     this.revisionCounter.value += 1;
     this.markChangesPending();
   }

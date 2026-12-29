@@ -118,19 +118,18 @@ export default defineComponent({
 
 <template>
   <span>
-    <v-tooltip bottom open-delay="400">
-      <template #activator="{ on }">
+    <v-tooltip location="bottom" open-delay="400">
+      <template #activator="{ props }">
         <v-btn
           class="ma-1 pa-0"
-          outlined
+          variant="outlined"
           color="primary"
-          text
-          x-small
-          v-on="on"
+          size="x-small"
+          v-bind="props"
           @click="launchEditor"
         >
           <v-icon
-            left
+            start
             class="mx-1"
           >
             mdi-cog
@@ -144,16 +143,16 @@ export default defineComponent({
       v-model="dialog"
       max-width="900"
     >
-      <v-card>
+      <v-card data-testid="dialog-metadata-launch-configs">
         <v-card-title>
           Launch Configs
           <v-spacer />
           <v-btn
             icon
-            small
+            size="small"
             @click="dialog = false"
           >
-            <v-icon small>
+            <v-icon size="small">
               mdi-close
             </v-icon>
           </v-btn>
@@ -177,8 +176,7 @@ export default defineComponent({
         <v-card-actions>
           <v-spacer />
           <v-btn
-            text
-            depressed
+            variant="text"
             @click="dialog = false"
           >
             Cancel

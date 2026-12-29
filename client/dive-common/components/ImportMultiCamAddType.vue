@@ -32,6 +32,7 @@ export default defineComponent({
 
 <template>
   <v-row
+    data-testid="import-multicam-add-type"
     class="align-start"
     no-gutters
     style="height: 48px;"
@@ -57,9 +58,9 @@ export default defineComponent({
           v => !nameList.includes(v) || 'No duplicate Names']"
         label="name"
         placeholder="Choose a Camera Name"
-        outlined
+        variant="outlined"
         persistent-hint
-        dense
+        density="compact"
         hide-details="auto"
       />
       <v-btn

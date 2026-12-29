@@ -148,13 +148,13 @@ export default defineComponent({
     <v-tooltip
       v-if="getUISetting('UIFrameDisplay')"
       open-delay="200"
-      bottom
+      location="bottom"
     >
-      <template #activator="{ on }">
+      <template #activator="{ props }">
         <v-icon
-          small
+          size="small"
           class="mx-2"
-          v-on="on"
+          v-bind="props"
         >
           mdi-information
         </v-icon>
@@ -188,12 +188,12 @@ export default defineComponent({
                 : 'frame numbers start at zero'"
               :error-messages="jumpError"
               persistent-hint
-              outlined
-              dense
+              variant="outlined"
+              density="compact"
             />
             <div
               v-if="jumpMode === 'time' && targetFrame !== null"
-              class="mt-2 text-caption"
+              class="mt-2 text-body-small"
             >
               Nearest annotation frame: {{ targetFrame }}
             </div>
@@ -201,7 +201,7 @@ export default defineComponent({
           <v-card-actions>
             <v-spacer />
             <v-btn
-              text
+              variant="text"
               @click="jumpDialog = false"
             >
               Cancel
